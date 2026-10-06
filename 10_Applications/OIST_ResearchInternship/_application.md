@@ -33,6 +33,9 @@ Findings from matching Ahsanul's GitHub profile (24 repos, 18 public and 6 priva
 
 ## 2. Recommended faculty, in order of interest
 
+> [!important] Superseded
+> This was the first pass. The AI-focused re-ranking in [[#8. AI-focused re-ranking (final)]] replaces it for the form.
+
 | # | Faculty | Unit | Slots (Oct 26 / Apr 27) | Why it matches |
 |---|---|---|---|---|
 | 1 | **Kenji Doya** | [Neural Computation Unit](https://www.oist.jp/research/research-units/ncu) | 1 / 1 | Reinforcement learning and brain-inspired AI, with robots used for data-efficient RL benchmarks. Closest overlap with the drone navigation work, `Agro_Edge_AI` and the embedded background. |
@@ -132,6 +135,49 @@ Honest summary: alignment is **thematic, not methodological**. Martian Map is so
 - If you swap, order: Doya, Yamada, Kitano, Fukai, Chakraborty.
 - Do not claim you will do Mars research with an ML lab. Say the Space Apps project is a data-integration build you want to push toward physics-based hazard modeling.
 
+## 8. AI-focused re-ranking (final)
+
+Career focus is AI, so I screened every unit tagged Artificial Intelligence, Machine Learning or Robotics on OIST's [specialty pages](https://www.oist.jp/research/specialty/artificial-intelligence), then re-read the full availability table for AI-adjacent units. Apr 2027 slots are used below.
+
+### Candidates
+
+| Faculty / unit | Apr 2027 slots | AI content | Fit |
+|---|---|---|---|
+| **Makoto Yamada**, [Machine Learning and Data Science](https://oist.mlds.jp/) | 1 | Pure ML: kernel and deep models, GNNs, optimal transport, ML for science. Output: NeurIPS 2025 (4 papers + 2 workshop), ICML 2026, ICLR 2025 (5 papers), NeurIPS 2024 (3), EMNLP 2024. Team at CMU, Oxford, UCL. | Very high |
+| **Kenji Doya**, Neural Computation | 1 | RL and Bayesian inference, robots and RL benchmarks, embodied evolution of reward functions. Recent: Han, Doya, Li, Tani, Synergizing habits and goals with variational Bayes (Nat Commun 2024; [arXiv preprint](https://arxiv.org/pdf/2304.05008)); Tinker, Doya, Tani on intrinsic rewards and the free energy principle (Neural Comput 2024); co-author of the 2026 Science Advances curious-robots paper. | Very high |
+| **Hiroaki Kitano**, Integrated Open Systems | 1 | AI for scientific discovery, AI robotics lab automation, multi-omics pipelines. | High, but check unit capacity |
+| **Greg Stephens**, Biological Physics Theory | 1 | Deep learning on video and time series for animal behavior (zebrafish interaction dataset, 2026), dynamical systems, information theory. | High for applied ML and vision |
+| **Yifan Wang**, Nano-Mechanics, Kinetics and Sustainable Manufacturing | 2 | Deep learning for machine-learning interatomic potentials; the table says Python proficiency required. | Medium: AI-heavy, materials domain |
+| **Tomoki Fukai**, Neural Coding and Brain Computing | 2 | Neuro-AI, predictive learning, spiking models. | Medium: no neuroscience in repos |
+| **Tom Froese**, Embodied Cognitive Science | 2 (Apr 2027 only) | Agent-based models and neural nets for embodied intelligence. Table says EEG, haptics and time-series background required. | Medium-low |
+| **Kae Nemoto**, Quantum Architecture | 1 | Quantum machine learning and reservoir computing (Optica Quantum 2025, PRA 2025), BAQ workshop on biological, artificial and quantum intelligence. | Low: needs quantum background |
+| **Amedeo Esposito**, Information Theory, Probability and Statistics | 2 | Generalisation theory, information measures. | Low: math-theory heavy |
+| **Jun Tani**, Cognitive Neurorobotics | None | Closest to your drone work and led the 2026 curious-robots study, but cannot host. | Unavailable |
+
+### Final order for the form
+1. **Makoto Yamada**
+2. **Kenji Doya**
+3. **Hiroaki Kitano**
+4. **Greg Stephens**
+5. **Yifan Wang**
+
+Backups if slots vanish: Fukai, Froese. Mars wildcard if you want that angle back: Chakraborty (swap in for Wang).
+
+### Things this research turned up
+- **Yamada's own summer intern program is for Master's and PhD students only** ("hard constraint"). Undergraduates go through the OIST Research Internship, which is what this form is. His page says to write his name in the application. Decide which track you qualify for before leaning on him.
+- **His program expects ML-venue papers** and a CV plus research statement covering relevant coursework with grades, current research projects and preferred lab members. Prepare grades and a short ML research statement.
+- **Math is a real filter** for Yamada: linear algebra, optimization, probability and statistics. Highlight them.
+- **Stephens' fit is the sleeper**: your drone vision pipeline and the time-series sensor work both transfer to animal-behavior video analysis.
+- **Correction to earlier note:** the curious-robots paper (Science Advances, 2026) was led by Theodore Tinker and Jun Tani, with Doya as co-author. Tani cannot host. The paper is on [arXiv](https://arxiv.org/pdf/2510.05013).
+- **Still unverified:** Doya's 2026 "Transition from model-free to structure-informed decision making", and the 2026 arXiv items attributed to Yamada.
+
+### Pitch angles
+- **Yamada:** tabular ranking under a forward-in-time split, ensembling and neighbour propagation as a graph-flavoured method. Propose studying propagation on a learned graph with optimal-transport distances.
+- **Doya:** perception-planning-control pipeline for GPS-denied drones as an RL environment. Propose a data-efficiency benchmark.
+- **Kitano:** LLM extraction with deterministic grounding checks as a step toward autonomous data-to-claim pipelines.
+- **Stephens:** video and sensor time series, feature design, evaluation without leakage.
+- **Wang:** Python and deep learning skills applied to GNN potentials. Be honest that materials is new to you.
+
 ## Sources
 - [RI Faculty & Project Availability](https://www.oist.jp/admissions/research-internship/ri-faculty-project-availability)
 - [OIST research units](https://www.oist.jp/research/research-units)
@@ -143,3 +189,10 @@ Honest summary: alignment is **thematic, not methodological**. Martian Map is so
 - [Fluid Mechanics Unit](https://www.oist.jp/research/research-units/fmu)
 - [Crater rays press release](https://www.oist.jp/news-center/press-releases/space-detectives-sandbox-craters-reveal-secrets-planetary-splash-marks)
 - [Solar-Terrestrial Environment and Climate Unit](https://www.oist.jp/research/research-units/stec)
+- [OIST Artificial Intelligence specialty page](https://www.oist.jp/research/specialty/artificial-intelligence)
+- [MLDS Summer Intern 2026 call](https://oist.mlds.jp/2025/08/29/oist-machine-learning-and-data-science-unit-summer-intern-2026/)
+- [Neural Computation Unit publications](https://www.oist.jp/research/research-units/ncu/publications)
+- [Embodied Cognitive Science Unit](https://www.oist.jp/research/research-units/ecsu)
+- [Quantum Architecture Unit](https://www.oist.jp/research/research-units/qist)
+- [Nano-Mechanics, Kinetics and Sustainable Manufacturing Unit](https://www.oist.jp/research/research-units/nanomks)
+- [Curious robots news](https://www.oist.jp/news-center/news/2026/7/24/curious-robots-mimic-how-children-can-learn-understand-language)

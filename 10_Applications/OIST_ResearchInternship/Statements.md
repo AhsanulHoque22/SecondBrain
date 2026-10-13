@@ -23,9 +23,9 @@ Your group's work on feature selection (HSIC Lasso), optimal transport and graph
 
 ## 2. Kenji Doya
 
-Your group's work on curiosity-driven robots and evolving reward functions (Science Advances 2026, GECCO 2026) asks how an agent should explore, which is the question I want to study. My IEEE-format drone paper built its PyBullet environment, A* and RRT* planners, PID controller and a 60-trial evaluation from scratch, and my AgroEdge models were compared version by version on one fixed validation set. For your internship project I can build simulation environments and RL baselines, benchmark intrinsic-reward methods across seeds, and keep analysis code reproducible in Python notebooks.
+Your group's work on curiosity-driven robots and evolving reward functions (Science Advances 2026, GECCO 2026) asks how an agent should explore, which is the question I want to study. My IEEE-format drone paper, now under review, built its PyBullet environment, A* and RRT* planners, PID controller and a 60-trial evaluation from scratch, and my AgroEdge models were compared version by version on one fixed validation set. For your internship project I can build simulation environments and RL baselines, benchmark intrinsic-reward methods across seeds, and keep analysis code reproducible in Python notebooks.
 
-*592 characters.*
+*611 characters.*
 
 ## 3. Hiroaki Kitano
 

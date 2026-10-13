@@ -29,9 +29,9 @@ Your group's work on curiosity-driven robots and evolving reward functions (Scie
 
 ## 3. Hiroaki Kitano
 
-Your MANTA project and the Nobel Turing Challenge aim at AI-run laboratories, where robotic sample handling, standardized data and automated analysis must work as one loop. For Livora I built the data side of that loop: an ASTM E1394 server that takes results straight from lab analyzers, HL7 ingestion, and a lab-order state machine with audit logs. My scraper pipeline adds source-grounded validation and an audit of its own errors. For your internship project I can build and test instrument-to-database pipelines, quality checks and reproducible analysis code for multi-omics and microbiome data.
+Your MANTA project and the Nobel Turing Challenge aim at AI-run laboratories, where robotic sample handling, standardized data and automated analysis must work as one loop. For Livora I built the data side of that loop: an ASTM E1394 server that takes results straight from lab analyzers, HL7 ingestion, and a lab-order state machine with audit logs. My scraper pipeline adds source-grounded validation and an audit of its own errors, and my NASA Space Apps atlas joins NASA, USGS and IAU data under 182 automated tests. For your internship project I can build and test instrument-to-database pipelines, quality checks and reproducible analysis code for multi-omics and microbiome data.
 
-*600 characters.*
+*686 characters.*
 
 ## 4. Greg J Stephens
 

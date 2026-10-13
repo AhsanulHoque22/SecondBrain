@@ -29,9 +29,9 @@ Your work on reinforcement learning and intrinsic rewards, including curious rob
 
 ## 3. Hiroaki Kitano
 
-The Nobel Turing Challenge and closed-loop AI for discovery is the question I most want to work on, and your unit's AI-driven microbiome and multi-omics automation puts it into practice. I built a pipeline that extracts structured data with a five-provider LLM cascade, accepts only values grounded in the source text, and audits its own errors (19 of 20 sampled rows flawed, which drove fixes). For your internship project I can build and validate data ingestion and analysis steps, add grounding and quality checks, and write reproducible Python tooling, while learning systems biology from your team.
+Your vision of closed-loop AI for scientific discovery, from the Nobel Turing Challenge to automated multi-omics and microbiome analysis, targets what turns data into trustworthy findings, the research culture I want to join. I built a pipeline that extracts structured data with a five-provider LLM cascade, accepts only values grounded in the source text, and audits its own errors (19 of 20 sampled rows flawed, which drove fixes). For your internship project I can build, validate and benchmark ingestion and analysis steps, add grounding and quality checks, and test models over multiple seeds, in clean Python. A C compiler and a C++ OS for ESP32 taught me to write fast, low-level code.
 
-*603 characters.*
+*693 characters.*
 
 ## 4. Greg J Stephens
 

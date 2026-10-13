@@ -17,7 +17,7 @@ Form prompt: *Please provide a statement under 700 characters in English explain
 
 ## 1. Makoto Yamada
 
-Your group's work on feature selection (HSIC Lasso), optimal transport and graph learning targets what decides success on messy real data and reaches top ML venues, the culture I want to join. I placed at the top of a national-level Kaggle hackathon on fraud ranking: 160 time-safe features built on robust median/MAD statistics and drift tests, a LightGBM and PyTorch ResNet ensemble, and score propagation across customer and device neighbours, after 34 experiments. For your project I can implement and benchmark your methods on tabular and graph data with time-split, multi-seed evaluation, in clean, paper-ready Python, dropping to C/C++ where speed matters, as in my compiler and ESP32 OS.
+Your group's work on feature selection (HSIC Lasso), optimal transport and graph learning targets what decides success on messy real data and reaches top ML venues, the culture I want to join. I placed at the top of a national-level Kaggle hackathon on fraud ranking: 160 time-safe features built on robust median/MAD statistics and drift tests, a LightGBM and PyTorch ResNet ensemble, and score propagation across customer and device neighbours, after 34 experiments. Having written a compiler in C and an OS in C++, I also care about efficiency. For your project I can implement and benchmark your methods on tabular and graph data, with time-split, multi-seed evaluation and paper-ready code.
 
 *695 characters.*
 

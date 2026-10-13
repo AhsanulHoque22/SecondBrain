@@ -17,9 +17,9 @@ Form prompt: *Please provide a statement under 700 characters in English explain
 
 ## 1. Makoto Yamada
 
-Your group's work on feature selection (HSIC Lasso), optimal transport and graph learning targets what decides success on messy real data, and it reaches top ML venues, which is the research culture I want to join. I placed at the top of a national-level Kaggle hackathon on fraud ranking: 160 time-safe features, a LightGBM and ResNet ensemble, and score propagation across customer and device neighbours, after 34 experiments. For your internship project I can implement and benchmark your methods on real tabular and graph data, run time-split evaluations over multiple seeds, and test OT-based or learned propagation against my heuristic, with clean PyTorch code ready for a paper.
+Your group's work on feature selection (HSIC Lasso), optimal transport and graph learning targets what decides success on messy real data and reaches top ML venues, the culture I want to join. I placed at the top of a national-level Kaggle hackathon on fraud ranking: 160 time-safe features, a LightGBM and ResNet ensemble, and score propagation across customer and device neighbours, after 34 experiments. I code in Python (PyTorch) and C++ and rely on linear algebra, optimization and statistics. For your project I can implement and benchmark your methods on tabular and graph data with time-split, multi-seed evaluation, in paper-ready code.
 
-*685 characters.*
+*645 characters.*
 
 ## 2. Kenji Doya
 

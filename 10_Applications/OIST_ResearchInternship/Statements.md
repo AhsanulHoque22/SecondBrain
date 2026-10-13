@@ -41,9 +41,9 @@ Your group measures behavior at high resolution and then explains its dynamics, 
 
 ## 5. Tomoki Fukai
 
-Your models that link learning in single neurons to modern AI, such as simplicial Hopfield networks and few-shot temporal pattern learning, are the brain-to-machine-learning bridge I want to study. I placed at the top of a national-level Kaggle hackathon with a LightGBM and ResNet ensemble after 34 experiments, fine-tuned LoRA models under tight compute, and wrote a GPS-denied navigation paper with 60 controlled trials. For your internship project I can implement and test network models, provide strong ML baselines to compare against your biological models, and run rigorous multi-seed evaluation, while learning computational neuroscience from your group.
+Your lab asks how single neurons and small circuits can learn patterns and sequences from few examples, from MRIL's self-supervised spike-pattern detection to simplicial Hopfield networks, and that bridge between neural computation and machine learning is what I want to work on. I placed at the top of a national datathon with a LightGBM and ResNet ensemble built on 160 time-safe features, and my drone paper, now under review, ran 60 controlled simulation trials. For your internship project I can implement and benchmark network models in Python, supply strong ML baselines for spike and time-series pattern detection, and run seeded, leakage-free comparisons.
 
-*662 characters.*
+*664 characters.*
 
 ## Before you submit
 

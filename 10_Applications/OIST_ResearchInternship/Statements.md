@@ -23,9 +23,9 @@ Your group's work on feature selection (HSIC Lasso) and graph learning matches m
 
 ## 2. Kenji Doya
 
-Your work on reinforcement learning and curiosity-driven robots, including the 2026 Science Advances study with Prof. Tani, connects to my IEEE-format paper on vision-based quadrotor navigation in GPS-denied settings, built as a PyBullet perception-planning-control pipeline. I would like to recast that pipeline as an RL benchmark and test whether intrinsic rewards improve data efficiency. I can contribute simulation and experiment tooling plus edge-deployment experience from my Raspberry Pi AgroEdge stack, and I am eager to learn Bayesian inference from your group.
+Your work on reinforcement learning and curiosity-driven robots, including the 2026 Science Advances study with Prof. Tani, connects to my IEEE-format paper on GPS-denied quadrotor navigation, built as a PyBullet perception-planning-control pipeline with range-sensor perception. I would like to recast that pipeline as an RL benchmark and test whether intrinsic rewards improve data efficiency. I can contribute simulation and experiment tooling plus edge-deployment experience from my Raspberry Pi AgroEdge stack, and I am eager to learn Bayesian inference from your group.
 
-*571 characters.*
+*575 characters.*
 
 ## 3. Hiroaki Kitano
 
@@ -41,9 +41,9 @@ Your work on behavior as a dynamical system, and tools like DISK for imputing mi
 
 ## 5. Tomoki Fukai
 
-Your models linking learning in single neurons to modern AI, such as simplicial Hopfield networks and few-shot temporal pattern learning, are the bridge between brain and machine learning I want to work on. My background is applied ML: a champion fraud-ranking model, deep learning pipelines, and a vision-based drone navigation paper. I can contribute clean, tested simulation code, ML baselines to compare against your biological models, and rigorous evaluation, while learning computational neuroscience from your group.
+Your models linking learning in single neurons to modern AI, such as simplicial Hopfield networks and few-shot temporal pattern learning, are the bridge between brain and machine learning I want to work on. My background is applied ML: a champion fraud-ranking model, deep learning pipelines, and a GPS-denied drone navigation paper. I can contribute clean, tested simulation code, ML baselines to compare against your biological models, and rigorous evaluation, while learning computational neuroscience from your group.
 
-*523 characters.*
+*521 characters.*
 
 ## Before you submit
 

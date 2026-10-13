@@ -34,7 +34,7 @@ Findings from matching Ahsanul's GitHub profile (24 repos, 18 public and 6 priva
 ## 2. Recommended faculty, in order of interest
 
 > [!important] Superseded
-> This was the first pass. The AI-focused re-ranking in [[#8. AI-focused re-ranking (final)]] replaces it for the form.
+> This was the first pass. The current order is in [[#10. Updated final order (2026-10-13)]]. Full roster: [[Faculty_Roster]].
 
 | # | Faculty | Unit | Slots (Oct 26 / Apr 27) | Why it matches |
 |---|---|---|---|---|
@@ -178,6 +178,106 @@ Backups if slots vanish: Fukai, Froese. Mars wildcard if you want that angle bac
 - **Stephens:** video and sensor time series, feature design, evaluation without leakage.
 - **Wang:** Python and deep learning skills applied to GNN potentials. Be honest that materials is new to you.
 
+## 9. Deep dives on the top five
+
+> [!info] How deep this goes
+> "Read all papers" is not possible in one pass: Yamada alone has 100+ papers, Doya 270+ and Kitano 300+. I pulled each person's Google Scholar profile (newest 100 entries, 2023 to 2026 in detail), OIST profile and unit pages, then read what the titles, venues and unit pages say. I have **not** read full paper texts. Treat everything below as a map of the work. Open the 3 to 5 papers marked **READ** before writing statements. Full roster of all 95 faculty: [[Faculty_Roster]].
+
+### 9.1 Makoto Yamada, Machine Learning and Data Science Unit
+- **Profile:** Associate Professor, OIST. Also listed as Team Leader at RIKEN AIP and Associate Professor at Kyoto University. PhD Statistical Science (SOKENDAI, 2010), MS Colorado State (2005), BS Computer Science, University of Aizu (2003). Earlier: Tokyo Tech postdoc, NTT CS Labs, Yahoo Labs (2013-15), Kyoto assistant professor.
+- **Metrics (Scholar):** 8,599 citations, h-index 43. Awards: Best Paper WSDM 2016, outstanding SPC awards WSDM 2019 and 2020, IEICE TC-IBISML award 2019.
+- **Themes (from 100 listed papers):**
+  1. *Optimal transport and Wasserstein distances*: tree-Wasserstein (fast 1-Wasserstein approximations, AISTATS 2024; supervised tree-Wasserstein, ICML 2021; unbalanced OT on a tree, NeurIPS 2020), keypoint-guided OT, OT kernels for neural architecture search (ICML 2021), many-to-many matching via sparsity-controlled OT (2025).
+  2. *Feature selection and kernel statistics*: HSIC Lasso, Block HSIC Lasso (Bioinformatics 2019), kernel knockoffs, selective inference (AISTATS 2020, ICML 2021), FSNet (IJCNN 2023, 80 citations).
+  3. *Graph ML*: GraphLIME (IEEE TKDE, about 790 citations), random features strengthen GNNs (SDM 2021, about 360), fairness-aware active learning for GNNs (ICLR 2024).
+  4. *LLM safety and in-context learning*: jailbreak attacks representation analysis (EMNLP 2024, about 100 citations), verbalized confidence scores (arXiv 2024, about 105), data poisoning for in-context learning (NAACL 2025 Findings), text watermarks (2023), zero-shot anomaly detection with CLIP-style prompts (ICASSP 2026).
+  5. *Optimization and decentralized/federated learning*: parameter-free clipped gradient descent (NeurIPS 2024), Byzantine-robust federated learning with delayed momentum (arXiv 2025, ICML 2026).
+  6. *Brain-inspired vision*: PhiNets and PhiNet v2 (ICLR 2025, arXiv 2025), JEPA analysis (arXiv 2026).
+  7. *Remote sensing and change detection* (see section 11): optimal transport for change detection on lidar point clouds (IGARSS 2023), implicit neural representation for change detection (WACV 2024).
+  8. *Applied bio and medical imaging*: image-activated cell sorting (Nature Protocols 2019), 2D crystal quality filtering (npj Comput. Mater. 2019).
+- **2025 to 2026 output:** ICLR 2025 (5 papers), NeurIPS 2025 (4 + 2 workshop), ICML 2026, EMNLP 2024, NeurIPS 2024 (3). Newest items (2026 arXiv): [Effects of width-dependent hyperparameters on ReLU loss landscape](https://arxiv.org/abs/2607.16720), [SiamJEPA](https://arxiv.org/abs/2607.04044).
+- **Group:** staff Mohammad Sabokrou (trustworthy ML) and Yao-Hung Hubert Tsai (deep learning and foundation models), PhD and rotation students on optimal transport and distributed learning. Collaborators at CMU, Oxford, UCL. 8 A100 GPUs for interns.
+- **Interns:** about 35 listed. Mostly PhD and Master's, but also undergraduates from Sharif University, IIT Delhi, Harvard, and Kharkiv. One alumnus now at the European Space Agency (postdoc Peter Naylor).
+- **Why it fits:** your datathon is supervised tabular ML with feature-engineering and ensembling. His feature-selection work (HSIC Lasso family) and graph ML are the nearest research analogues.
+- **READ first:** [GraphLIME](https://arxiv.org/abs/2001.06216) (high-impact, accessible), [Tree-Wasserstein distance](https://arxiv.org/abs/2206.12116) (approximating 1-Wasserstein with trees), PhiNets (ICLR 2025), the 2025 federated learning paper. Pick one that you could extend using your own data.
+
+### 9.2 Kenji Doya, Neural Computation Unit
+- **Profile:** Professor at OIST since 2011, Vice Provost for Research 2011-14. PhD, MS, BS University of Tokyo (Mathematical Engineering and Information Physics, 1984 to 1991). Earlier ATR Computational Neuroscience Labs (department head 2003-11), Salk Institute, UC San Diego.
+- **Metrics (Scholar):** about 31,670 citations, h-index 69. Awards: Hebb Award 2018 (INNS), JSPS Prize 2007, MEXT Commendation 2012, INNS Fellow 2013, Tateishi Special Prize 2026. Co-editor in chief of *Neural Networks* 2008 to 2021.
+- **Themes:**
+  1. *Reinforcement learning theory and brain*: model-free vs structure-informed decision making (bioRxiv 2026), fictive learning in model-based RL (ICONIP 2025), RL pathways models (PLoS CB 2023), *Reinforcement Learning* textbook chapter (Academic Press 2025).
+  2. *Intrinsic rewards and curiosity*: intrinsic rewards without harm from observational noise (Neural Comput 2024), information-theoretic combination of intrinsic rewards (IMOL 2025), and the **Science Advances 2026 curious robots paper** with Jun Tani's unit.
+  3. *Free-energy and planning as inference*: habits and goals with variational Bayes (Nat Commun 2024), dually flat geometry of planning as inference (arXiv 2026), extended predictive coding as free-energy minimisation (arXiv 2026).
+  4. *Evolution of rewards and social behavior*: evolution of fear and social rewards (GECCO 2026), social amplification for credit assignment (ALIFE 2025), evolution of rewards for food and motor action (2024).
+  5. *Time series and wearables ML (new in 2025 to 2026)*: RNNs with missing wearable data (AAAI student abstract), transfer learning from clinical PSG to wearables (BIOSTEC 2026), pain localization (ACII 2026), CEBRA embeddings of biosignals.
+  6. *Brain/MINDS 2.0 and data infrastructure*: marmoset connectivity resource (PLoS Biol 2023), MRI database (Sci Data 2023), graph-based in-memory workflow library (2026).
+  7. *Applied ML breadth*: exoplanet mass estimation on incomplete datasets (arXiv 2024), insect micro-CT segmentation with deep learning (2023), numerical data imputation (arXiv 2023).
+- **Unit funding projects:** Unified Theory of Prediction and Action (2023-28), Brain/MINDS 2.0 (2024-30), Fugaku Whole Brain Data Assimilation (2023-26), Optical Quantum Computing (2026-31).
+- **Why it fits:** drone navigation as perception-planning-control, edge-model deployment, and your Space Apps work as a sequential-decision problem. His recent wearable and time-series work is a 2025 to 2026 direction that matches your sensor-data projects.
+- **READ first:** [Habits and goals in synergy](https://arxiv.org/abs/2304.05008), the [curious robots preprint](https://arxiv.org/abs/2510.05013), [Intrinsic rewards without harm from observational noise](https://arxiv.org/abs/2405.07473), the exoplanet mass paper [arXiv 2410.06922](https://arxiv.org/abs/2410.06922) (space and incomplete data, a bridge to Space Apps).
+
+### 9.3 Hiroaki Kitano, Integrated Open Systems Unit
+- **Profile:** Adjunct Professor at OIST. PhD Kyoto University, BA International Christian University. Senior Executive VP and CTO of Sony Group (2022 to now), CEO Sony AI (2020 to now), President Sony Computer Science Laboratories (2012 to now), President Systems Biology Institute.
+- **Metrics (Scholar):** about 63,500 citations, h-index 99. Awards: AAAI Fellow 2021, IJCAI Computers and Thought 1993, Nature Mid-Career Mentoring Award 2009.
+- **Themes:**
+  1. *Systems biology foundations*: Systems Biology (Science 2002, about 6,000 citations), Biological Robustness (2004), Systems Biology Graphical Notation (2009), mTOR map (2010).
+  2. *Robotics and AI history*: RoboCup initiative (1997), small humanoid projects (QRIO, PINO), 2026 Nature paper on an autonomous robot outplaying elite table tennis players (Sony AI).
+  3. *AI for scientific discovery*: Nobel Turing Challenge (npj Syst Biol Appl 2021), generative closed-loop AI for fundamental science (Frontiers in AI 2026, arXiv 2023), Indo-Japan scientific discovery engine perspective (2026), Hakken: predicting future discoveries to fill knowledge gaps (arXiv 2026).
+  4. *AI ethics and safety*: International AI Safety Report 2025 and 2026, Fair human-centric image dataset (Nature 2025), Stockholm declaration on AI ethics (Nature 2024).
+  5. *Health, microbiome and toxicology AI*: gut virome, COVID-19 drug targets, DTox deep neural network for toxicogenomics.
+- **Caveat:** his leadership roles are mainly at Sony. The OIST unit's day-to-day research is run by staff and visiting collaborators (multi-omics automation lab, microbiome platform). Check the unit's members page on [its OIST site](https://www.oist.jp/research/research-units/obu) to see who actually supervises interns.
+- **Why it fits:** your LLM pipeline with deterministic validation maps onto "automated data-to-claim" pipelines. The closed-loop AI paper is the conceptual home for that.
+- **READ first:** [Nobel Turing Challenge](https://www.nature.com/articles/s41540-021-00189-3), [The future of fundamental science led by generative closed-loop AI](https://arxiv.org/abs/2307.07522), [Hakken (arXiv 2609.04494)](https://arxiv.org/abs/2609.04494).
+
+### 9.4 Greg J Stephens, Biological Physics Theory Unit
+- **Profile:** Adjunct Associate Professor at OIST (2012 to now), tenured Associate Professor at Vrije Universiteit Amsterdam. PhD Physics, University of Maryland. Postdoc at Princeton (Lewis-Sigler) and Los Alamos. APS Fellow 2022.
+- **Metrics (Scholar):** about 5,500 citations, h-index 28, 54 listed articles.
+- **Themes:**
+  1. *Behavior as dynamical system*: maximally predictive states (Chaos 2023), Markovian dynamics of *C. elegans* behavior across scales (PNAS 2024), the continuous complexity of *C. elegans* behavior (Nature Physics 2020).
+  2. *Social behavior in zebrafish*: dynamics of dominance (PRX Life 2024), the fine-grained zebrafish interaction dataset (Scientific Data 2026), decomposing predictive information in social dynamics (bioRxiv 2025).
+  3. *ML for behavioral data*: Deep Imputation for Skeleton data (DISK) (Nature Methods 2026, 10 citations), reservoir computing for ergodic properties (arXiv 2026), markerless tracking of a honey bee colony (Nat Commun 2021).
+  4. *Open teaching material*: [Physics of Behavior Tutorials](https://github.com/oist/Physics-of-Behavior-Tutorials) (GitHub), which is a concrete way to get started before applying.
+- **Why it fits:** pose and skeleton time series plus imputation is close to your drone vision and sensor work, and DISK is a good "ML engineering for science" story. His unit takes 1 intern in each window.
+- **READ first:** [Deep Imputation for Skeleton data](https://www.nature.com/articles/s41592-025-02893-y) (Nature Methods; led by the Bozek lab with Stephens and Pereira as authors, code at bozeklab/DISK), the tutorials repo, and the zebrafish dataset paper.
+
+### 9.5 Tomoki Fukai, Neural Coding and Brain Computing Unit (replaces Wang as slot 5)
+- **Profile:** Professor at OIST. BSc, MSc, PhD Physics, Waseda (1980 to 1985). Earlier Tokai, Tamagawa, RIKEN Brain Science Institute (team leader and group director 2004 to 2019), Tokyo adjunct.
+- **Metrics (Scholar):** 7,671 citations, h-index 49.
+- **Themes (more AI-flavored than the unit page suggests):**
+  1. *Associative memory and sequence models*: Simplicial Hopfield networks (arXiv 2023, 45 citations), associative memory inspires in-context learning with an attention residual stream (arXiv 2024), memory-specific EI balance mitigating catastrophic forgetting (bioRxiv 2025).
+  2. *Few-shot and self-supervised learning in neurons*: transient boosting of backpropagation for few-shot temporal pattern learning (PLOS CB 2025), self-supervised learning of sequence patterns in single neurons.
+  3. *Generative and predictive models*: generative model of the hippocampal formation with local learning rules (NeurIPS 2023), predictive learning rules and replay (eLife 2025), unified neural representation for spatial and conceptual computation (PNAS 2025).
+  4. *Methods*: convSeq for pattern detection in spike data (arXiv 2024), unsupervised detection of cell assemblies with GNNs, simulation-based inference (bioRxiv 2025).
+- **Why it fits better than Wang for an AI career:** he publishes at NeurIPS and on arXiv in ML, he has 2 slots in each window, and his non-neuro papers (Hopfield, in-context learning, GNN cell assemblies) are directly AI. The neuroscience gap is smaller than the materials gap.
+- **READ first:** [Simplicial Hopfield networks](https://arxiv.org/abs/2305.05179), the NeurIPS 2023 generative hippocampus paper, and the 2025 PNAS unified representation paper.
+
+### 9.6 Yifan Wang, Nano-Mechanics unit (moved to backup)
+- **Profile:** Assistant Professor at OIST since 2026. Stanford M.S. Petroleum Engineering (2016), M.S. and Ph.D. Mechanical Engineering (2022), Stanford Energy Postdoctoral Fellow 2023 to 2026. BS Chemical Engineering, Tsinghua (2013). Awards: Juan C. Simo Thesis Award 2022, ME Rising Stars 2020.
+- **Findable work (with Wei Cai, Stanford):** [Stress-dependent activation entropy in thermally activated cross-slip of dislocations](https://arxiv.org/abs/2303.06589) (PNAS 2023), [Activation entropy and anomalous flow stress in copper](https://arxiv.org/abs/2504.21246), jog-dragging and vacancy emission in nickel (Acta Mater. 2026, Scripta Mater. 2025), saddle-point searches in bcc iron (Phys. Rev. Materials 2022).
+- **Honest read:** his own papers are dislocation physics and molecular dynamics. Machine learning is a *method* in the internship project (MLIPs), not the core of his publications. For an AI career he is the weakest of the five.
+
+## 10. Updated final order (2026-10-13)
+
+| Slot | Faculty | Apr 2027 slots | Change |
+|---|---|---|---|
+| 1 | **Makoto Yamada** | 1 | Same |
+| 2 | **Kenji Doya** | 1 | Same |
+| 3 | **Hiroaki Kitano** | 1 | Same, with the hosting-scientist caveat |
+| 4 | **Greg Stephens** | 1 | Same |
+| 5 | **Tomoki Fukai** | 2 | Swapped in for Yifan Wang |
+
+Why: after reading the publication lists, Fukai's output (NeurIPS 2023, in-context learning, Hopfield networks, GNNs) is more AI than I credited, and Wang's published work is mechanics, with ML only in the intern project. Wang, Froese and Chakraborty (Mars angle) are the backups.
+
+## 11. Hooks to Space Apps (new evidence)
+
+<a id="Hooks"></a>
+| Faculty | Item | Link to Martian Map |
+|---|---|---|
+| Yamada | Optimal transport for change detection on lidar point clouds (IGARSS 2023), implicit neural representation for change detection (WACV 2024) | Terrain and hazard change over time from elevation data. Alumnus at ESA. |
+| Doya | Exoplanet mass estimation with ML on incomplete datasets (arXiv 2410.06922), numerical data imputation | Data with gaps, space-science framing. |
+| Stephens | Deep imputation for skeleton data (Nature Methods 2026) | Missing-data handling for rover-like time series. |
+| Kitano | Closed-loop AI for science, Hakken | AI-assisted scientific hypothesis and route planning. |
+
 ## Sources
 - [RI Faculty & Project Availability](https://www.oist.jp/admissions/research-internship/ri-faculty-project-availability)
 - [OIST research units](https://www.oist.jp/research/research-units)
@@ -196,3 +296,7 @@ Backups if slots vanish: Fukai, Froese. Mars wildcard if you want that angle bac
 - [Quantum Architecture Unit](https://www.oist.jp/research/research-units/qist)
 - [Nano-Mechanics, Kinetics and Sustainable Manufacturing Unit](https://www.oist.jp/research/research-units/nanomks)
 - [Curious robots news](https://www.oist.jp/news-center/news/2026/7/24/curious-robots-mimic-how-children-can-learn-understand-language)
+- [OIST faculty directory](https://www.oist.jp/research/faculty-members)
+- Google Scholar profiles read 2026-10-13: [Yamada](https://scholar.google.com/citations?user=1cKNu1gAAAAJ), [Doya](https://scholar.google.com/citations?user=SHufeXQAAAAJ), [Kitano](https://scholar.google.com/citations?user=027fc-oAAAAJ), [Stephens](https://scholar.google.com/citations?user=ymNE0hAAAAAJ), [Fukai](https://scholar.google.com/citations?user=iO7jHc4AAAAJ)
+- [MLDS members and intern alumni](https://www.oist.jp/research/research-units/mlds/members)
+- [MLDS summer intern call](https://oist.mlds.jp/join-us/)

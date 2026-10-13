@@ -54,24 +54,30 @@ Findings from matching Ahsanul's GitHub profile (24 repos, 18 public and 6 priva
 
 ## 3. Filling in the form
 
-**Faculty of Interest 1 to 5:** Doya, Yamada, Kitano, Fukai, Esposito (in that order).
+**Faculty of Interest 1 to 5:** Yamada, Doya, Kitano, Stephens, Fukai (in that order; see [[#10. Updated final order (2026-10-13)]]).
 
-**Core Fields (2 to 4):** pick the dropdown entries closest to:
-1. Artificial Intelligence / Machine Learning
+**Core Fields (2 to 4), exact dropdown labels:**
+1. Artificial intelligence
+2. Machine learning
+3. Deep learning
+4. Computer sciences
+
+**Minor Fields (up to 10), exact dropdown labels:**
+1. Data science
 2. Robotics
-3. Data Science / Computer Science
+3. Neuroscience
+4. Complex systems
+5. Bioinformatics
+6. Health sciences
+7. Mathematics
+8. Informatics
+9. Engineering and applied sciences
+10. Theoretical sciences
 
-**Minor Fields (up to 10):** pick whichever of these exist in the dropdown:
-- Computational Neuroscience
-- Statistics / Probability
-- Embedded Systems / Control
-- Bioinformatics or Health Informatics
-- Information Theory
-- Mathematics (applied)
-- Systems Biology
+Why these: the faculty's own OIST tags are Yamada (artificial intelligence, computer sciences, machine learning), Doya (AI, deep learning, machine learning, neuroscience, robotics), Kitano (AI, bioinformatics, biology, machine learning, robotics), Stephens (data science, machine learning, biophysics), Fukai (neuroscience, AI, machine learning, physics). Core fields mirror the labels shared by most of the five. Minors cover each person's remaining tags plus your Livora healthcare work (Health sciences).
 
-> [!caution] Check the dropdown labels
-> The field names above are my best mapping. The form's actual option list was not visible to me, so match each item to the nearest label. OIST's research specialty categories include Artificial intelligence, Robotics, Neuroscience and Mathematics.
+> [!note] Dropdown behavior
+> The form shows a single dropdown per group. If it is a multi-select, add each entry one at a time (or Ctrl-click). If it only takes one value, pick Artificial intelligence for Core and Data science for Minor.
 
 ## 4. What the next documents should say
 - **Lead with:** the datathon (methodology, blind forward split), then Drone_Project (paper and simulation), then Agro_Edge_AI.

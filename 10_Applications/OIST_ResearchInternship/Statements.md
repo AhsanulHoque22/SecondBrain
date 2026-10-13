@@ -23,9 +23,9 @@ Your group's work on feature selection (HSIC Lasso), optimal transport and graph
 
 ## 2. Kenji Doya
 
-Your work on reinforcement learning and intrinsic rewards, including curious robots that learn faster by exploring (Science Advances 2026), is the AI-meets-embodiment research I want to join. I wrote an IEEE-format paper on GPS-denied quadrotor navigation: range-sensor occupancy mapping, A* and RRT* planners and PID control in PyBullet, evaluated over 60 controlled trials with limitations reported honestly. For your internship project I can build simulation environments and RL baselines, run multi-seed comparisons of exploration or intrinsic-reward methods, and deploy lightweight models on edge hardware, as I have on Raspberry Pi and ESP32.
+Your work on reinforcement learning and intrinsic rewards, including curious robots (Science Advances 2026), connects learning algorithms to embodied agents, which is the research I want to join. I wrote an IEEE-format paper on GPS-denied quadrotor navigation: range-sensor mapping, A* and RRT* planners and PID control in PyBullet, evaluated over 60 controlled trials. For your internship project I can build simulation environments and RL baselines, test whether intrinsic rewards improve data efficiency, and run multi-seed evaluations in clean PyTorch. An ESP32 OS and a Raspberry Pi edge stack taught me to deploy models on constrained hardware.
 
-*648 characters.*
+*650 characters.*
 
 ## 3. Hiroaki Kitano
 

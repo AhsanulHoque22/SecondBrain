@@ -13,37 +13,37 @@ date: 2026-10-13
 Form prompt: *Please provide a statement under 700 characters in English explaining why you selected this faculty member and how you think you could contribute to their internship project.*
 
 > [!note] Character limit, not words
-> The field caps at 700 **characters** (spaces included), roughly 100 words. Each statement below is checked against that limit. Angles chosen from the recommendations in [[_application#9. Deep dives on the top five]].
+> The field caps at 700 **characters** (spaces included), roughly 100 words. Each statement below is checked against that limit. Rewritten 2026-10-13 after a full code review of every repo. Angles chosen from the recommendations in [[_application#9. Deep dives on the top five]].
 
 ## 1. Makoto Yamada
 
-Your group's work on feature selection (HSIC Lasso) and graph learning matches my REACT 2026 Datathon win: a fraud-ranking model on 262K blind, forward-in-time transactions with 160 engineered features, a LightGBM + ResNet ensemble, and neighbour-score propagation across same-customer and same-device records. I want to test whether principled feature selection and optimal-transport-style propagation can replace my hand-built heuristics under distribution shift. I can contribute solid Python/PyTorch engineering, careful leakage-free evaluation, and fast experiment iteration.
+Your work on feature selection (HSIC Lasso), optimal transport and graph learning is where my datathon work points next. I won REACT 2026 with a fraud-ranking pipeline: 160 behavioural features from 13 raw columns, LightGBM plus ResNet, neighbour-score propagation, and a build-failing leakage guard after I deleted my best-scoring feature (+0.024 PR-AUC) for breaking the strictly-past rule. I would test whether kernel feature selection and OT-based propagation beat my hand-built heuristics under distribution shift. I bring 34 documented experiments, careful evaluation, strong Python and PyTorch, and reproducible code.
 
-*580 characters.*
+*624 characters.*
 
 ## 2. Kenji Doya
 
-Your work on reinforcement learning and curiosity-driven robots, including the 2026 Science Advances study with Prof. Tani, connects to my IEEE-format paper on GPS-denied quadrotor navigation, built as a PyBullet perception-planning-control pipeline with range-sensor perception. I would like to recast that pipeline as an RL benchmark and test whether intrinsic rewards improve data efficiency. I can contribute simulation and experiment tooling plus edge-deployment experience from my Raspberry Pi AgroEdge stack, and I am eager to learn Bayesian inference from your group.
+Your work on reinforcement learning, intrinsic rewards and curious robots (Science Advances 2026) is what I most want to join. My IEEE-format paper builds a GPS-denied quadrotor pipeline in PyBullet: range-sensor occupancy mapping, A* and RRT* planners, PID control, and 60 controlled trials with limitations reported honestly. I would recast it as an RL benchmark and test whether intrinsic rewards improve data efficiency. I bring simulation engineering, rigorous experiment design and edge deployment experience (Raspberry Pi stack, ESP32 FreeRTOS), plus eagerness to learn Bayesian inference.
 
-*575 characters.*
+*596 characters.*
 
 ## 3. Hiroaki Kitano
 
-Your Nobel Turing Challenge and closed-loop AI for scientific discovery are why I chose this unit. I built a pipeline that uses LLMs to extract structured data from web pages, validates every field against the source text, and falls back across models, and my NASA Space Apps team built Martian Map from open NASA/USGS data. I would like to help automate data-to-hypothesis steps in your microbiome or multi-omics analysis: robust collection, validation and reproducible tooling. I am a fast, careful Python engineer who wants to learn systems biology.
+The Nobel Turing Challenge and closed-loop AI for discovery is the research I want to contribute to. I built a pipeline that extracts structured data with a five-provider LLM cascade, accepts only values grounded in the source text, and ships with its own error audit (19 of 20 sampled rows flawed, which drove fixes). I also integrated NASA, USGS and IAU data into a tested Mars atlas. I could help build and validate data-to-hypothesis steps in your microbiome or multi-omics workflows: robust ingestion, grounding checks, reproducible tooling. I am a fast, careful Python engineer eager to learn systems biology.
 
-*552 characters.*
+*615 characters.*
 
 ## 4. Greg J Stephens
 
-Your work on behavior as a dynamical system, and tools like DISK for imputing missing skeleton data, resonates with my drone-navigation project, where noisy perception had to drive control. I would like to contribute to behavioral data analysis: reproducible tracking-to-features pipelines, missing-data handling, and leakage-free evaluation, as in the forward-in-time validation I used to win a fraud datathon. I would work through your Physics of Behavior tutorials beforehand and bring solid Python, time-series and ML skills.
+Your view of behaviour as a dynamical system, and tools like DISK for missing skeleton data, match how I work: turning noisy time series into reliable features. My datathon pipeline derived 160 behavioural features from event streams, validated forward in time with an automated leakage guard, and my drone paper fused range-sensor streams into occupancy maps and control. I would contribute reproducible tracking-to-features pipelines, missing-data handling and leakage-free evaluation, and I would work through your Physics of Behavior tutorials before starting. I offer solid Python and time-series ML.
 
-*529 characters.*
+*605 characters.*
 
 ## 5. Tomoki Fukai
 
-Your models linking learning in single neurons to modern AI, such as simplicial Hopfield networks and few-shot temporal pattern learning, are the bridge between brain and machine learning I want to work on. My background is applied ML: a champion fraud-ranking model, deep learning pipelines, and a GPS-denied drone navigation paper. I can contribute clean, tested simulation code, ML baselines to compare against your biological models, and rigorous evaluation, while learning computational neuroscience from your group.
+Your models linking single-neuron learning to modern AI, such as simplicial Hopfield networks and few-shot temporal pattern learning, are the bridge I want to study. My background is applied ML: a champion fraud-ranking pipeline (LightGBM plus ResNet, 34 documented experiments), LoRA fine-tuning under tight compute, and a GPS-denied navigation paper with 60 controlled trials. I can contribute clean, tested simulation code, strong baselines to compare against your biological models, and rigorous evaluation, while learning computational neuroscience from your group.
 
-*521 characters.*
+*570 characters.*
 
 ## Before you submit
 

@@ -17,7 +17,7 @@ date: 2026-10-14
 3. Bengali medical dialogue generation (Nascenia AI Hackathon, Kaggle). Fine-tuned Qwen3-1.7B with LoRA under a 3B-parameter cap and compared TF-IDF retrieval, retrieval-generation hybrids and model soups; published an open write-up including negative results.
 4. Mars atlas for human exploration (NASA Space Apps Challenge 2026, team project). Integrated NASA, USGS and IAU data into slope-constrained route planning, rover panoramas and a terrain classifier trained on AI4Mars labels, with 182 automated tests. Code: github.com/AhsanulHoque22/Nasa-Space-Apps-Challenge-2026-Team-Protikriti
 5. Livora, AI healthcare platform (founder, Oct 2025 to present). Built a full-stack clinical platform with a retrieval-augmented assistant and ASTM, HL7, FHIR and DICOM ingestion; delivered an AI workshop for surgeons in Chittagong. Champion, JnU Brainchild 2.0.
-6. Web data extraction pipeline (AspiroWork internship, Jul 2026). Multi-provider LLM cascade with source-grounded validation and a manual accuracy audit of its own output.
+6. Web data extraction pipeline (Jul 2026). Multi-provider LLM cascade with source-grounded validation and a manual accuracy audit of its own output.
 7. AgroEdge AI (Jan to Apr 2026) and ResCris (2025). A precision-agriculture data and edge-inference stack on Raspberry Pi, and a LoRa emergency communication network on ESP32.
 
 ## Field 2: articles, books, other published material, patents
@@ -31,4 +31,4 @@ Open-source code: github.com/AhsanulHoque22 (Drone_Project, react-2026-datathon,
 - Drone paper title above is the title in `Drone_Project/paper/main.tex`. LinkedIn and the CV still call it "Vision-Based ...". Make them match.
 - The datathon was a team of four (Ahsanul Hoque, Meheer Khan, Abu Ruhan Mahamud, Sanzid Islam). Use "team" or "my team" in the faculty statements too.
 - Nascenia result was 0.524 (fine-tune) and 0.55756 (final retrieval), against 0.85 to 0.90 for top teams. The text does not quote the score.
-- Martian Map repo is public now (it was private on 2026-09-30). The scraper pipeline repo from the AspiroWork internship is still private; confirm you may describe it.
+- Martian Map repo is public now (it was private on 2026-09-30). The scraper pipeline repo is still private; confirm you may describe it.

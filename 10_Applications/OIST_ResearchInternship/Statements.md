@@ -23,27 +23,27 @@ Your group's work on feature selection (HSIC Lasso), optimal transport and graph
 
 ## 2. Kenji Doya
 
-Your work on reinforcement learning, intrinsic rewards and curious robots (Science Advances 2026) is what I most want to join. My IEEE-format paper builds a GPS-denied quadrotor pipeline in PyBullet: range-sensor occupancy mapping, A* and RRT* planners, PID control, and 60 controlled trials with limitations reported honestly. I would recast it as an RL benchmark and test whether intrinsic rewards improve data efficiency. I bring simulation engineering, rigorous experiment design and edge deployment experience (Raspberry Pi stack, ESP32 FreeRTOS), plus eagerness to learn Bayesian inference.
+Your work on reinforcement learning and intrinsic rewards, including curious robots that learn faster by exploring (Science Advances 2026), is the AI-meets-embodiment research I want to join. I wrote an IEEE-format paper on GPS-denied quadrotor navigation: range-sensor occupancy mapping, A* and RRT* planners and PID control in PyBullet, evaluated over 60 controlled trials with limitations reported honestly. For your internship project I can build simulation environments and RL baselines, run multi-seed comparisons of exploration or intrinsic-reward methods, and deploy lightweight models on edge hardware, as I have on Raspberry Pi and ESP32.
 
-*596 characters.*
+*648 characters.*
 
 ## 3. Hiroaki Kitano
 
-The Nobel Turing Challenge and closed-loop AI for discovery is the research I want to contribute to. I built a pipeline that extracts structured data with a five-provider LLM cascade, accepts only values grounded in the source text, and ships with its own error audit (19 of 20 sampled rows flawed, which drove fixes). I also integrated NASA, USGS and IAU data into a tested Mars atlas. I could help build and validate data-to-hypothesis steps in your microbiome or multi-omics workflows: robust ingestion, grounding checks, reproducible tooling. I am a fast, careful Python engineer eager to learn systems biology.
+The Nobel Turing Challenge and closed-loop AI for discovery is the question I most want to work on, and your unit's AI-driven microbiome and multi-omics automation puts it into practice. I built a pipeline that extracts structured data with a five-provider LLM cascade, accepts only values grounded in the source text, and audits its own errors (19 of 20 sampled rows flawed, which drove fixes). For your internship project I can build and validate data ingestion and analysis steps, add grounding and quality checks, and write reproducible Python tooling, while learning systems biology from your team.
 
-*615 characters.*
+*603 characters.*
 
 ## 4. Greg J Stephens
 
-Your view of behaviour as a dynamical system, and tools like DISK for missing skeleton data, match how I work: turning noisy time series into reliable features. My datathon pipeline derived 160 behavioural features from event streams, validated forward in time with an automated leakage guard, and my drone paper fused range-sensor streams into occupancy maps and control. I would contribute reproducible tracking-to-features pipelines, missing-data handling and leakage-free evaluation, and I would work through your Physics of Behavior tutorials before starting. I offer solid Python and time-series ML.
+Your view of behaviour as a dynamical system, with open tools such as DISK for missing skeleton data and public Physics of Behavior tutorials, is the data-driven biophysics I want to learn. I placed at the top of a national-level Kaggle hackathon by turning event streams into 160 time-safe behavioural features with an automated leakage guard, and my drone paper fused noisy range-sensor streams into maps and control. For your internship project I can build reproducible tracking-to-features pipelines, handle missing data, and run leakage-free evaluation of behaviour models, working through your tutorials before I start.
 
-*605 characters.*
+*625 characters.*
 
 ## 5. Tomoki Fukai
 
-Your models linking single-neuron learning to modern AI, such as simplicial Hopfield networks and few-shot temporal pattern learning, are the bridge I want to study. My background is applied ML: a champion fraud-ranking pipeline (LightGBM plus ResNet, 34 experiment runs), LoRA fine-tuning under tight compute, and a GPS-denied navigation paper with 60 controlled trials. I can contribute clean, tested simulation code, strong baselines to compare against your biological models, and rigorous evaluation, while learning computational neuroscience from your group.
+Your models that link learning in single neurons to modern AI, such as simplicial Hopfield networks and few-shot temporal pattern learning, are the brain-to-machine-learning bridge I want to study. I placed at the top of a national-level Kaggle hackathon with a LightGBM and ResNet ensemble after 34 experiments, fine-tuned LoRA models under tight compute, and wrote a GPS-denied navigation paper with 60 controlled trials. For your internship project I can implement and test network models, provide strong ML baselines to compare against your biological models, and run rigorous multi-seed evaluation, while learning computational neuroscience from your group.
 
-*563 characters.*
+*662 characters.*
 
 ## Before you submit
 

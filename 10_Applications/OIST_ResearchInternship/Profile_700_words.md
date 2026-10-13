@@ -20,7 +20,7 @@ I am an undergraduate computer scientist at the University of Chittagong who bui
 
 **Language-model systems under constraints.** For Nascenia's Bengali medical-dialogue hackathon I fine-tuned Qwen with LoRA on Kaggle's free tier and discovered that a 200-token generation cap limited outputs to 31 percent of reference length, which capped achievable Token-F1 near 0.47 whatever the model. Fixing measured defects before tuning is a habit I trust. My scraper pipeline cascades five LLM providers, validates every extracted number against the source text, and ships with a written audit of its own errors: 19 of 20 sampled rows had a fault, which directed the next iteration. Atomic writes and resume-by-default batching mean a long run survives failure without silent loss.
 
-**Production-scale engineering.** Livora, my healthcare platform (862 commits), spans 39 data models, 45 services and 100 migrations. It ingests DICOM, FHIR, HL7 and ASTM, encrypts national identifiers with AES-256-GCM, and wraps a patient-scoped retrieval assistant in input guards, output validators, an LLM judge and safety evaluation tests. It won the JnU AI and IT Fest Brainchild 2.0 and placed second at the ITBI Startup Pitch Fest.
+**Production-scale engineering.** Livora, my healthcare platform, spans 39 data models, 45 services and 100 migrations. It ingests DICOM, FHIR, HL7 and ASTM, encrypts national identifiers with AES-256-GCM, and wraps a patient-scoped retrieval assistant in input guards, output validators, an LLM judge and safety evaluation tests. It won the JnU AI and IT Fest Brainchild 2.0 and placed second at the ITBI Startup Pitch Fest.
 
 **Systems depth.** I wrote a compiler from lexer to assembly, with semantic analysis, three-address code, constant folding and dead-code elimination, benchmarked on inputs up to 50,000 terms, and a multitasking operating system for the ESP32 on FreeRTOS. My NASA Space Apps project, Martian Map, joins NASA, USGS and IAU data into slope-constrained routing, rover panoramas and a terrain classifier trained on AI4Mars labels, backed by 182 automated tests and a public disclosure of where AI tools wrote code. In every project I leave behind tests, a written rationale and a reproducible command, because I want others to be able to challenge my results. Livora alone carries more than four hundred server test cases.
 
@@ -40,7 +40,7 @@ I work this way on purpose: assumptions are tested, negative results are recorde
 | 60 trials, A* vs RRT*, limitation on statistical power | `Drone_Project/paper/main.tex` abstract, `sim/results/sweep_results.csv` |
 | 200-token cap, 31% of reference length, F1 ceiling 0.47 | `Nascenia_AI_Hackathon/TRAINING_NOTES.md` |
 | 19 of 20 rows had a fault | `scraper-pipeline/Accuracy_Audit_Manual_Verification.txt` |
-| 862 commits, 39 models, 45 services, 100 migrations, AES-256-GCM, RAG guards | `Healthcare_WebApp/server/` (models, services, migrations, tests) |
+| 39 models, 45 services, 100 migrations, AES-256-GCM, RAG guards | `Healthcare_WebApp/server/` (models, services, migrations, tests) |
 | Compiler passes and 50,000-term benchmark | `MiniCompiler/MiniCompiler/codegen.c`, `testcases/bench/results.txt` |
 | 182 tests, AI4Mars classifier, AI-use disclosure | `Nasa-Space-Apps-Challenge-2026-Team-Protikriti/README.md`, `docs/AI_USE.md` |
 

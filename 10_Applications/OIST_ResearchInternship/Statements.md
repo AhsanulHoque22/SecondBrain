@@ -17,9 +17,9 @@ Form prompt: *Please provide a statement under 700 characters in English explain
 
 ## 1. Makoto Yamada
 
-Your work on feature selection (HSIC Lasso), optimal transport and graph learning is where my datathon work points next. I won REACT 2026 with a fraud-ranking pipeline: 160 behavioural features from 13 raw columns, LightGBM plus ResNet, neighbour-score propagation, and a build-failing leakage guard after I deleted my highest-gain feature family (+0.024 PR-AUC) for breaking the strictly-past rule. I would test whether kernel feature selection and OT-based propagation beat my hand-built heuristics under distribution shift. I bring 34 documented experiments, careful evaluation, strong Python and PyTorch, and reproducible code.
+Your work on feature selection (HSIC Lasso), optimal transport and graph learning is where my datathon work points next. I won REACT 2026 with a fraud-ranking pipeline: 160 behavioural features from 13 raw columns, LightGBM plus ResNet, neighbour-score propagation, and a build-failing leakage guard after I deleted my highest-gain feature family (+0.024 PR-AUC) for breaking the strictly-past rule. I would test whether kernel feature selection and OT-based propagation beat my hand-built heuristics under distribution shift. I bring 34 experiment runs with rejected ideas logged, careful evaluation, strong Python and PyTorch, and reproducible code.
 
-*631 characters.*
+*651 characters.*
 
 ## 2. Kenji Doya
 
@@ -41,9 +41,9 @@ Your view of behaviour as a dynamical system, and tools like DISK for missing sk
 
 ## 5. Tomoki Fukai
 
-Your models linking single-neuron learning to modern AI, such as simplicial Hopfield networks and few-shot temporal pattern learning, are the bridge I want to study. My background is applied ML: a champion fraud-ranking pipeline (LightGBM plus ResNet, 34 documented experiments), LoRA fine-tuning under tight compute, and a GPS-denied navigation paper with 60 controlled trials. I can contribute clean, tested simulation code, strong baselines to compare against your biological models, and rigorous evaluation, while learning computational neuroscience from your group.
+Your models linking single-neuron learning to modern AI, such as simplicial Hopfield networks and few-shot temporal pattern learning, are the bridge I want to study. My background is applied ML: a champion fraud-ranking pipeline (LightGBM plus ResNet, 34 experiment runs), LoRA fine-tuning under tight compute, and a GPS-denied navigation paper with 60 controlled trials. I can contribute clean, tested simulation code, strong baselines to compare against your biological models, and rigorous evaluation, while learning computational neuroscience from your group.
 
-*570 characters.*
+*563 characters.*
 
 ## Before you submit
 

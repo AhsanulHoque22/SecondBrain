@@ -17,9 +17,9 @@ Form prompt: *Please provide a statement under 700 characters in English explain
 
 ## 1. Makoto Yamada
 
-Your work on feature selection (HSIC Lasso), optimal transport and graph learning is where my datathon work points next. I won REACT 2026 with a fraud-ranking pipeline: 160 behavioural features from 13 raw columns, LightGBM plus ResNet, neighbour-score propagation, and a build-failing leakage guard after I deleted my highest-gain feature family (+0.024 PR-AUC) for breaking the strictly-past rule. I would test whether kernel feature selection and OT-based propagation beat my hand-built heuristics under distribution shift. I bring 34 experiment runs with rejected ideas logged, careful evaluation, strong Python and PyTorch, and reproducible code.
+I placed at the top of a national-level Kaggle hackathon on fraud detection, ranking 262K blind, future-dated transactions. My solution: 160 time-safe behavioural features from 13 raw columns (customer, device and merchant baselines using median and MAD), a LightGBM and ResNet ensemble, and score propagation across each customer's and device's neighbouring transactions. I ran 34 experiments, and after seven false leads from single-score comparisons I re-tested with multiple time windows and seeds. Your work on feature selection and optimal transport is the rigorous toolkit I want next: I would study which features truly generalise under distribution shift.
 
-*651 characters.*
+*664 characters.*
 
 ## 2. Kenji Doya
 

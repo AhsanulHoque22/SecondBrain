@@ -17,9 +17,9 @@ Form prompt: *Please provide a statement under 700 characters in English explain
 
 ## 1. Makoto Yamada
 
-I placed at the top of a national-level Kaggle hackathon on fraud detection, ranking 262K blind, future-dated transactions. My solution: 160 time-safe behavioural features from 13 raw columns (customer, device and merchant baselines using median and MAD), a LightGBM and ResNet ensemble, and score propagation across each customer's and device's neighbouring transactions. I ran 34 experiments, and after seven false leads from single-score comparisons I re-tested with multiple time windows and seeds. Your work on feature selection and optimal transport is the rigorous toolkit I want next: I would study which features truly generalise under distribution shift.
+Your group's work on feature selection (HSIC Lasso), optimal transport and graph learning targets what decides success on messy real data, and it reaches top ML venues, which is the research culture I want to join. I placed at the top of a national-level Kaggle hackathon on fraud ranking: 160 time-safe features, a LightGBM and ResNet ensemble, and score propagation across customer and device neighbours, after 34 experiments. For your internship project I can implement and benchmark your methods on real tabular and graph data, run time-split evaluations over multiple seeds, and test OT-based or learned propagation against my heuristic, with clean PyTorch code ready for a paper.
 
-*664 characters.*
+*685 characters.*
 
 ## 2. Kenji Doya
 

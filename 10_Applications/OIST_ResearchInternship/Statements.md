@@ -35,9 +35,9 @@ Your MANTA project and the Nobel Turing Challenge aim at AI-run laboratories, wh
 
 ## 4. Greg J Stephens
 
-Your view of behaviour as a dynamical system, with open tools such as DISK for missing skeleton data and public Physics of Behavior tutorials, is the data-driven biophysics I want to learn. I placed at the top of a national-level Kaggle hackathon by turning event streams into 160 time-safe behavioural features with an automated leakage guard, and my drone paper fused noisy range-sensor streams into maps and control. For your internship project I can build reproducible tracking-to-features pipelines, handle missing data, and run leakage-free evaluation of behaviour models, working through your tutorials before I start.
+Your group measures behavior at high resolution and then explains its dynamics, from eigenposture analysis and Markov models to DISK for missing skeleton data, and that pairing of careful measurement with theory is what I want to learn. I placed at the top of a national datathon by turning raw event streams into 160 time-safe features with strictly-past validation and drift checks, and my drone paper, now under review, turned noisy range-sensor streams into maps and control. For your internship project I can build reproducible tracking-to-features pipelines, handle missing tracks, and benchmark behavior models with leakage-free, multi-seed evaluation in Python notebooks.
 
-*625 characters.*
+*679 characters.*
 
 ## 5. Tomoki Fukai
 

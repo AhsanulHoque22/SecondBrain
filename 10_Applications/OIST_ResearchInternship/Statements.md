@@ -23,15 +23,15 @@ Your group's work on feature selection (HSIC Lasso), optimal transport and graph
 
 ## 2. Kenji Doya
 
-Your work on reinforcement learning and intrinsic rewards, including curious robots (Science Advances 2026), connects learning algorithms to embodied agents, which is the research I want to join. I wrote an IEEE-format paper on GPS-denied quadrotor navigation: range-sensor mapping, A* and RRT* planners and PID control in PyBullet, evaluated over 60 controlled trials. For your internship project I can build simulation environments and RL baselines, test whether intrinsic rewards improve data efficiency, and run multi-seed evaluations in clean PyTorch. An ESP32 OS and a Raspberry Pi edge stack taught me to deploy models on constrained hardware.
+Your group's work on curiosity-driven robots and evolving reward functions (Science Advances 2026, GECCO 2026) asks how an agent should explore, which is the question I want to study. My IEEE-format drone paper built its PyBullet environment, A* and RRT* planners, PID controller and a 60-trial evaluation from scratch, and my AgroEdge models were compared version by version on one fixed validation set. For your internship project I can build simulation environments and RL baselines, benchmark intrinsic-reward methods across seeds, and keep analysis code reproducible in Python notebooks.
 
-*650 characters.*
+*592 characters.*
 
 ## 3. Hiroaki Kitano
 
-Your vision of closed-loop AI for scientific discovery, from the Nobel Turing Challenge to automated multi-omics and microbiome analysis, targets what turns data into trustworthy findings, the research culture I want to join. I built a pipeline that extracts structured data with a five-provider LLM cascade, accepts only values grounded in the source text, and audits its own errors (19 of 20 sampled rows flawed, which drove fixes). For your internship project I can build, validate and benchmark ingestion and analysis steps, add grounding and quality checks, and test models over multiple seeds, in clean Python. A C compiler and a C++ OS for ESP32 taught me to write fast, low-level code.
+Your MANTA project and the Nobel Turing Challenge aim at AI-run laboratories, where robotic sample handling, standardized data and automated analysis must work as one loop. For Livora I built the data side of that loop: an ASTM E1394 server that takes results straight from lab analyzers, HL7 ingestion, and a lab-order state machine with audit logs. My scraper pipeline adds source-grounded validation and an audit of its own errors. For your internship project I can build and test instrument-to-database pipelines, quality checks and reproducible analysis code for multi-omics and microbiome data.
 
-*693 characters.*
+*600 characters.*
 
 ## 4. Greg J Stephens
 

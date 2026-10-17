@@ -1,0 +1,140 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[margin=0.7in, top=0.45in, bottom=0.45in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{000000}
+\definecolor{rule}{HTML}{BFBFBF}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.0}\selectfont
+\sloppy
+
+\titleformat{\section}{\normalsize\bfseries}{}{0em}{}[{\color{rule}\titlerule}]
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+
+\newenvironment{tightitemize}{
+  \begin{itemize}[leftmargin=15pt, itemsep=0pt, parsep=0pt, topsep=1pt]
+}{
+  \end{itemize}
+}
+
+\newcommand{\entry}[3]{%
+  \textbf{#1} \textbar\ #2\\
+  \textit{#3}%
+}
+
+\newcommand{\entrysimple}[2]{%
+  \textbf{#1} \textbar\ \textit{#2}\\[1pt]
+}
+
+\newcommand{\entrybold}[2]{%
+  \textbf{#1 \textbar\ #2}%
+}
+
+\hypersetup{colorlinks=true, urlcolor=ink, linkcolor=ink}
+
+\begin{document}
+
+% ---------- Header ----------
+{\huge \bfseries Ahsanul Hoque}\\[2pt]
+{\bfseries Software Engineer \textbar\ AI Code Quality \textbar\ LLM Systems \textbar\ Founder, Livora}\\[5pt]
+{\small
+  Chattogram, Bangladesh \textbar\
+  \href{mailto:ahsanulhoque22701048@gmail.com}{ahsanulhoque22701048@gmail.com} \textbar\
+  \href{https://linkedin.com/in/ahsanul-hoque-a31a3235b}{linkedin.com/in/ahsanul-hoque-a31a3235b} \textbar\\
+  \href{https://github.com/AhsanulHoque22}{github.com/AhsanulHoque22} \textbar\
+  \href{https://ahsanulhoque22.github.io}{ahsanulhoque22.github.io}
+}
+
+% ---------- Summary ----------
+\section*{SUMMARY}
+Engineer with production experience building and evaluating AI systems — LLM pipelines, RAG architectures, fine-tuned models, and multi-provider LLM cascades. Evaluates code for correctness, reliability, security vulnerabilities, and performance; builds comprehensive test suites; and writes precise reference solutions. Founded Livora (Champion, JnU AI Fest Brainchild 2.0), a clinical AI platform with prompt-injection defenses and LLM observability. Deep Python and TypeScript experience across algorithm implementation, data pipelines, and production web systems. Applies the same rigor used to evaluate AI outputs in research (IEEE paper in preparation) to code quality benchmarks.
+
+% ---------- Experience ----------
+\section*{EXPERIENCE}
+
+\entry{Founder and CEO - Livora (Self-employed)}{May 2026 -- Present}{Remote / Chattogram, Bangladesh}
+\begin{tightitemize}
+  \item Designed and evaluated every component of a production AI healthcare system: RAG pipeline, LLM integration (Gemini), prompt-injection defenses, risk stratification, and AI response correctness validation using Langfuse observability
+  \item Full Python/TypeScript stack: REST APIs, authentication (JWT), PostgreSQL schema, Redis caching, WebSockets; owns correctness, reliability, performance, and security across the codebase
+  \item Won Champion at JnU AI and IT Fest Brainchild 2.0; 2nd place at ITBI Student Startup Pitch Fest 2026 (CUET)
+\end{tightitemize}
+
+% ---------- Skills ----------
+\section*{SKILLS}
+\textbf{AI / LLM Evaluation:} LLM output quality assessment, RAG evaluation (relevance, faithfulness, coverage), prompt-injection detection and defense, LLM observability (Langfuse), fine-tuning evaluation (LoRA), multi-provider LLM cascade design\\[2pt]
+\textbf{Code Quality:} Correctness analysis, security review (injection, auth, data exposure), performance analysis (algorithmic complexity, query optimization), architectural review, code readability and maintainability assessment\\[2pt]
+\textbf{Languages:} Python (advanced: async/await, type hints, dataclasses, decorators), TypeScript (strict mode, generics, utility types), JavaScript, C++, SQL\\[2pt]
+\textbf{Testing:} pytest (92-test suite), unit testing, integration testing, deterministic validation, property-based thinking, edge-case analysis\\[2pt]
+\textbf{Systems:} React, Node.js, Express, PostgreSQL, Docker, GitHub Actions, Redis, Playwright
+
+% ---------- Projects ----------
+\section*{PROJECTS}
+
+\entrysimple{Livora - AI-Powered Healthcare Platform (Production)}{Oct 2025 -- Present}
+\textit{React, TypeScript, Node.js, Python, PostgreSQL, LLM/RAG, Langfuse, Sentry}
+\begin{tightitemize}
+  \item Built and continuously evaluates a RAG-based AI health assistant: tracks retrieval quality, LLM response correctness, hallucination patterns, and clinical safety (medicine interaction checks, risk stratification)
+  \item Implemented prompt-injection defenses after identifying attack vectors in LLM input paths; evaluated multiple defense strategies for robustness vs. usability trade-off
+  \item Instrumented with Langfuse for systematic LLM quality benchmarking: traces every AI call, measures latency and cost, enables regression detection on model updates
+\end{tightitemize}
+
+\entrysimple{Scraper Pipeline - Multi-LLM Extraction System}{Jul 2026 -- Present}
+\textit{Python, Playwright, Anthropic / OpenAI / Gemini / Groq / DeepSeek, pytest}
+\begin{tightitemize}
+  \item Designed evaluation criteria for AI-generated structured data: deterministic schema validation after each extraction stage; built rubrics for output quality that trigger automatic model escalation on failure
+  \item 92-test no-network pytest suite: every pure-logic component has a test; test design prioritizes high-value edge cases over coverage theater
+  \item Multi-provider LLM cascade benchmarked across cost, speed, and accuracy; documents trade-offs for each model tier
+\end{tightitemize}
+
+\entrysimple{Bengali Medical Dialogue Generation}{Aug 2026}
+\textit{Python, PyTorch, LoRA fine-tuning, TF-IDF, semantic search, NLP}
+\begin{tightitemize}
+  \item Fine-tuned Qwen3-1.7B (LoRA); systematically evaluated TF-IDF retrieval, semantic retrieval, hybrid ranking, and model-soup ensembling on Bengali medical Q\&A benchmarks
+  \item Designed evaluation rubrics covering factual accuracy, answer relevance, and retrieval coverage; wrote comparative analysis of approach trade-offs
+\end{tightitemize}
+
+\entrysimple{Vision-Based Quadrotor Navigation Research}{Aug 2026 -- Present}
+\textit{Python, PyBullet, A*/RRT*, PID Control, IEEE LaTeX}
+\begin{tightitemize}
+  \item Implemented and benchmarked A* vs RRT* across 60 controlled trials; evaluating path quality, planning time, and obstacle avoidance rate with reproducible methodology
+  \item IEEE paper in preparation: requires precision in algorithm description, statistical reporting, and correctness of mathematical notation
+\end{tightitemize}
+
+\entrysimple{Aurora Gadgets - Full-Stack E-Commerce}{Apr 2026 -- May 2026}
+\textit{React, TypeScript, Express, Prisma, MySQL, Docker}
+\begin{tightitemize}
+  \item Production full-stack app: typed API contracts (strict TypeScript), Prisma schema with type-safe queries, Dockerized deployment
+\end{tightitemize}
+
+\entrysimple{REACT 2026 National Datathon - Fraud Detection (Champion)}{Jun 2026}
+\textit{Python, scikit-learn, XGBoost, feature engineering}
+\begin{tightitemize}
+  \item Champion: imbalanced class fraud detection on financial transaction data; applied SMOTE, feature engineering, and ensemble methods; evaluated model correctness on precision-recall trade-off
+\end{tightitemize}
+
+% ---------- Education ----------
+\section*{EDUCATION}
+\entry{University of Chittagong - B.Sc. in Computer Science and Engineering}{2022 -- 2026 (Expected)}{CGPA: 3.50/4.00 (through 6th semester)}\\[4pt]
+\entrybold{Govt. City College, Chattogram - HSC Science (GPA 5.00)}{2019 -- 2022}\\[2pt]
+\entrybold{Chittagong Collegiate School - SSC Science (GPA 5.00)}{2013 -- 2019}
+
+% ---------- Awards ----------
+\section*{AWARDS AND ACHIEVEMENTS}
+\begin{tightitemize}
+  \item Champion, JnU AI and IT Fest Brainchild 2.0, 2026 -- for Livora
+  \item 2nd Place, ITBI Student Startup Pitch Fest 2026, CUET -- for Livora (incl. incubation)
+  \item Champion, REACT 2026 National Datathon (fraud detection)
+  \item 2nd Runner-up, Intra-Department Programming Contest, 22nd Batch
+  \item Champion, ETE DecaHz 2022 -- SDG idea competition
+\end{tightitemize}
+
+\end{document}

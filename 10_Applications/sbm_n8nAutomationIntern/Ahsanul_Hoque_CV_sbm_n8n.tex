@@ -1,0 +1,126 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[margin=0.7in, top=0.45in, bottom=0.45in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{000000}
+\definecolor{rule}{HTML}{BFBFBF}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.0}\selectfont
+\sloppy
+
+\titleformat{\section}{\normalsize\bfseries}{}{0em}{}[{\color{rule}\titlerule}]
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+
+\newenvironment{tightitemize}{
+  \begin{itemize}[leftmargin=15pt, itemsep=0pt, parsep=0pt, topsep=1pt]
+}{
+  \end{itemize}
+}
+
+\newcommand{\entry}[3]{%
+  \textbf{#1} \textbar\ #2\\
+  \textit{#3}%
+}
+
+\newcommand{\entrysimple}[2]{%
+  \textbf{#1} \textbar\ \textit{#2}\\[1pt]
+}
+
+\newcommand{\entrybold}[2]{%
+  \textbf{#1 \textbar\ #2}%
+}
+
+\hypersetup{colorlinks=true, urlcolor=ink, linkcolor=ink}
+
+\begin{document}
+
+% ---------- Header ----------
+{\huge \bfseries Ahsanul Hoque}\\[2pt]
+{\bfseries AI Automation Engineer \textbar\ Workflow Design \textbar\ API Integration \textbar\ Founder, Livora}\\[5pt]
+{\small
+  Chattogram, Bangladesh \textbar\
+  \href{mailto:ahsanulhoque22701048@gmail.com}{ahsanulhoque22701048@gmail.com} \textbar\
+  \href{https://linkedin.com/in/ahsanul-hoque-a31a3235b}{linkedin.com/in/ahsanul-hoque-a31a3235b} \textbar\\
+  \href{https://github.com/AhsanulHoque22}{github.com/AhsanulHoque22} \textbar\
+  \href{https://ahsanulhoque22.github.io}{ahsanulhoque22.github.io}
+}
+
+% ---------- Summary ----------
+\section*{SUMMARY}
+AI automation engineer who designs and ships multi-step automated workflows, cron-scheduled pipelines, and AI-integrated business process systems. Built a production autonomous agent (Second Brain) running 4 scheduled pipelines — morning brief, logging nudge, nightly re-planning, and overnight task runner — using Python, Bash, Telegram Bot API, and Git. Deep experience integrating third-party APIs and AI models (Anthropic, OpenAI, Gemini, Groq, Deepgram) into end-to-end workflows. Comfortable with Webhooks, REST API integration, JavaScript/Python scripting, and writing documentation that makes automation transparent. Directly applicable to n8n AI workflow design and business process automation.
+
+% ---------- Experience ----------
+\section*{EXPERIENCE}
+
+\entry{Founder and CEO - Livora (Self-employed)}{May 2026 -- Present}{Remote / Chattogram, Bangladesh}
+\begin{tightitemize}
+  \item Built AI-integrated automation workflows: LLM/RAG health assistant pipeline (Gemini), speech-to-text prescription processing (Deepgram), Cloudinary media workflow, and Langfuse observability integration
+  \item Designed multi-step API integration workflows connecting disparate services (payment, storage, AI, real-time communication) via REST APIs and Webhooks
+  \item Won Champion at JnU AI and IT Fest Brainchild 2.0; 2nd place at ITBI Student Startup Pitch Fest 2026 (CUET)
+\end{tightitemize}
+
+% ---------- Skills ----------
+\section*{SKILLS}
+\textbf{Automation and Workflows:} n8n (workflow automation principles), cron scheduling, event-driven automation, state machine design, Webhook integration, REST API orchestration\\[2pt]
+\textbf{AI Integration:} LLM API integration (Anthropic, OpenAI, Gemini, Groq, DeepSeek), RAG pipelines, prompt engineering, AI model evaluation, speech-to-text (Deepgram), LLM observability (Langfuse)\\[2pt]
+\textbf{Languages and Scripting:} Python (async/await, Playwright, subprocess, Bash scripting), JavaScript/TypeScript (Node.js, REST client), SQL\\[2pt]
+\textbf{API and Integration:} REST API design and consumption, Webhooks, Telegram Bot API, Cloudinary API, third-party service integration, OAuth\\[2pt]
+\textbf{Tools:} Git (version-controlled automation), Docker, GitHub Actions (CI/CD), PostgreSQL, Redis, Sentry
+
+% ---------- Projects ----------
+\section*{PROJECTS}
+
+\entrysimple{Second Brain - Autonomous AI Workflow Agent}{May 2026 -- Present}
+\textit{Python, Bash, Telegram Bot API, Claude API, Git, Cron, Obsidian}
+\begin{tightitemize}
+  \item Designed and runs 4 cron-scheduled automation pipelines: morning briefing (reads state, formats, sends Telegram), evening nudge, nightly re-planning (re-reads all state files, updates plans, commits changes), and overnight task runner (reads a task queue file, executes the queued AI task)
+  \item Telegram Bot API as the mobile interface: parses user messages, routes to the correct handler, updates shared state files, and confirms via reply -- a full AI-powered chat automation workflow
+  \item Failure-tolerant: each pipeline reads the current state file on startup, handles missing/empty files gracefully, and commits all changes to git for auditability; designed to run unattended
+  \item Git-versioned state: all logs, plans, and status data live in a versioned vault, creating an audit trail for every automated action
+\end{tightitemize}
+
+\entrysimple{Scraper Pipeline - Multi-LLM Automated Extraction}{Jul 2026 -- Present}
+\textit{Python, Playwright, Anthropic / OpenAI / Gemini / Groq / DeepSeek, pytest}
+\begin{tightitemize}
+  \item Automated 4-stage workflow (discover, collect, extract, clean) with AI model integration at the extraction stage; cost-aware routing automatically selects the cheapest model tier that produces valid output
+  \item Resume-by-default batch processing: the pipeline tracks its own progress, restarts from where it stopped on failure, and writes results atomically to prevent partial data corruption
+\end{tightitemize}
+
+\entrysimple{Livora - AI-Powered Healthcare Platform}{Oct 2025 -- Present}
+\textit{React, TypeScript, Node.js, PostgreSQL, LLM/RAG, Webhooks, Deepgram, Cloudinary, Langfuse}
+\begin{tightitemize}
+  \item Integrated 6+ third-party APIs into a production workflow: Gemini (AI assistant), Deepgram (speech-to-text for prescriptions), Cloudinary (media), Razorpay (payments), Sentry (monitoring), Langfuse (LLM tracing)
+  \item Webhook-driven event handling for real-time updates; REST API integration patterns with retry logic and error handling
+\end{tightitemize}
+
+\entrysimple{Aurora Gadgets - Full-Stack E-Commerce}{Apr 2026 -- May 2026}
+\textit{React, TypeScript, Express, Prisma, MySQL, Docker, GitHub Actions}
+\begin{tightitemize}
+  \item Automated deployment pipeline via GitHub Actions; Docker Compose for reproducible multi-service setup
+\end{tightitemize}
+
+% ---------- Education ----------
+\section*{EDUCATION}
+\entry{University of Chittagong - B.Sc. in Computer Science and Engineering}{2022 -- 2026 (Expected)}{CGPA: 3.50/4.00 (through 6th semester)}\\[4pt]
+\entrybold{Govt. City College, Chattogram - HSC Science (GPA 5.00)}{2019 -- 2022}\\[2pt]
+\entrybold{Chittagong Collegiate School - SSC Science (GPA 5.00)}{2013 -- 2019}
+
+% ---------- Awards ----------
+\section*{AWARDS AND ACHIEVEMENTS}
+\begin{tightitemize}
+  \item Champion, JnU AI and IT Fest Brainchild 2.0, 2026 -- for Livora
+  \item 2nd Place, ITBI Student Startup Pitch Fest 2026, CUET -- for Livora (incl. incubation)
+  \item Champion, REACT 2026 National Datathon (fraud detection)
+  \item Champion, ETE DecaHz 2022 -- SDG idea competition
+\end{tightitemize}
+
+\end{document}

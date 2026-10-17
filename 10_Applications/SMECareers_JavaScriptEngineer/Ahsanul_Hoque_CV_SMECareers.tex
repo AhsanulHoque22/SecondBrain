@@ -1,0 +1,142 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[margin=0.7in, top=0.45in, bottom=0.45in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{000000}
+\definecolor{rule}{HTML}{BFBFBF}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.0}\selectfont
+\sloppy
+
+\titleformat{\section}{\normalsize\bfseries}{}{0em}{}[{\color{rule}\titlerule}]
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+
+\newenvironment{tightitemize}{
+  \begin{itemize}[leftmargin=15pt, itemsep=0pt, parsep=0pt, topsep=1pt]
+}{
+  \end{itemize}
+}
+
+\newcommand{\entry}[3]{%
+  \textbf{#1} \textbar\ #2\\
+  \textit{#3}%
+}
+
+\newcommand{\entrysimple}[2]{%
+  \textbf{#1} \textbar\ \textit{#2}\\[1pt]
+}
+
+\newcommand{\entrybold}[2]{%
+  \textbf{#1 \textbar\ #2}%
+}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=ink,
+  linkcolor=ink
+}
+
+\begin{document}
+
+% ---------- Header ----------
+{\huge \bfseries Ahsanul Hoque}\\[2pt]
+{\bfseries TypeScript / JavaScript Engineer \textbar\ Full-Stack Developer \textbar\ AI Systems Builder}\\[5pt]
+{\small
+  Chattogram, Bangladesh \textbar\
+  \href{mailto:ahsanulhoque22701048@gmail.com}{ahsanulhoque22701048@gmail.com} \textbar\
+  \href{https://linkedin.com/in/ahsanul-hoque-a31a3235b}{linkedin.com/in/ahsanul-hoque-a31a3235b} \textbar\\
+  \href{https://github.com/AhsanulHoque22}{github.com/AhsanulHoque22} \textbar\
+  \href{https://ahsanulhoque22.github.io}{ahsanulhoque22.github.io}
+}
+
+% ---------- Summary ----------
+\section*{SUMMARY}
+TypeScript and JavaScript engineer with production experience building full-stack web applications, REST APIs, and AI-integrated systems. Strong grasp of type modeling, architectural patterns, and code correctness. Evaluates code for logical soundness, type safety, edge cases, and clarity -- skills directly applicable to AI code review and training data generation. Founded Livora (Champion, JnU AI Fest Brainchild 2.0), a production TypeScript/Node.js healthcare platform. Comfortable writing clear technical explanations and reference solutions across the stack.
+
+% ---------- Experience ----------
+\section*{EXPERIENCE}
+
+\entry{Founder and CEO - Livora (Self-employed)}{May 2026 -- Present}{Remote / Chattogram, Bangladesh}
+\begin{tightitemize}
+  \item Designed and implemented a production TypeScript/React frontend and Node.js/Express API layer; enforced type safety across the full codebase with strict TypeScript, generics, and interface contracts
+  \item Built LLM/RAG-powered features including prompt-injection defenses, AI memory, and an instrumented LLM pipeline (Langfuse), requiring precise evaluation of AI-generated code and responses
+  \item Won Champion at JnU AI and IT Fest Brainchild 2.0; 2nd place at ITBI Student Startup Pitch Fest 2026 (CUET)
+\end{tightitemize}
+
+% ---------- Skills ----------
+\section*{SKILLS}
+\textbf{Languages:} TypeScript (strict mode, generics, utility types, decorators), JavaScript (ES2022+, async/await, closures, modules), Python, C++, SQL\\[2pt]
+\textbf{Type Modeling:} Interface design, discriminated unions, mapped types, conditional types, type guards, Zod/runtime validation\\[2pt]
+\textbf{Web and Backend:} React (hooks, context, React Query), Node.js, Express, REST API design, Socket.IO, Prisma, Sequelize\\[2pt]
+\textbf{AI / LLM:} LLM integration and evaluation, RAG (Retrieval-Augmented Generation), prompt engineering, prompt injection defense, LLM observability (Langfuse)\\[2pt]
+\textbf{Code Quality:} Code review, debugging, algorithmic correctness, test writing (pytest, 92-test suite), architectural review\\[2pt]
+\textbf{Tools:} Git, Docker, PostgreSQL, MySQL, Redis, Cloudinary, Sentry
+
+% ---------- Projects ----------
+\section*{PROJECTS}
+
+\entrysimple{Livora - AI-Powered Healthcare Platform (Production)}{Oct 2025 -- Present}
+\textit{React, TypeScript (strict), Node.js, PostgreSQL, LLM/RAG, Socket.IO, Langfuse}
+\begin{tightitemize}
+  \item Built full TypeScript-first codebase: typed API contracts (OpenAPI-adjacent), typed database models (Prisma), typed React components with strict mode; zero implicit any across frontend and backend
+  \item Implemented a RAG-based AI assistant with medicine safety checks, risk stratification, and prompt-injection defenses -- required careful analysis of LLM output for correctness and clinical safety
+  \item Integrated Langfuse for LLM observability, enabling systematic evaluation of AI response quality and cost
+\end{tightitemize}
+
+\entrysimple{Scraper Pipeline - Multi-LLM Extraction System}{Jul 2026 -- Present}
+\textit{Python, Playwright, Anthropic / OpenAI / Gemini / Groq / DeepSeek, pytest}
+\begin{tightitemize}
+  \item Built a cost-aware multi-tier LLM cascade with deterministic validation of each tier's output; required writing precise evaluation criteria for AI-generated structured data
+  \item 92-test no-network pytest suite covering all pure-logic components; enforces code correctness at the unit level
+\end{tightitemize}
+
+\entrysimple{Bengali Medical Dialogue Generation}{Aug 2026}
+\textit{Python, PyTorch, LoRA fine-tuning, NLP}
+\begin{tightitemize}
+  \item Fine-tuned Qwen3-1.7B (LoRA) for Bengali medical Q\&A; systematically evaluated TF-IDF retrieval, semantic retrieval, hybrid approaches, and model-soup ensembling for response quality
+\end{tightitemize}
+
+\entrysimple{Aurora Gadgets - Full-Stack E-Commerce}{Apr 2026 -- May 2026}
+\textit{React, TypeScript, Express, Prisma, MySQL, Docker}
+\begin{tightitemize}
+  \item Full TypeScript stack: typed API routes, Prisma schema with type-safe queries, typed React components with React Query; Dockerized deployment
+\end{tightitemize}
+
+\entrysimple{Vision-Based Quadrotor Navigation Research}{Aug 2026 -- Present}
+\textit{Python, PyBullet, A*/RRT*, PID Control, IEEE LaTeX}
+\begin{tightitemize}
+  \item Designed perception-planning-control pipeline; benchmarked A* vs RRT* across 60 trials; wrote 5-page IEEE paper documenting methodology and results
+\end{tightitemize}
+
+\entrysimple{Warehouse Management and Billing System}{Freelance}
+\textit{Node.js, MySQL}
+\begin{tightitemize}
+  \item Built inventory, billing, and sales-analytics system for a retail client
+\end{tightitemize}
+
+% ---------- Education ----------
+\section*{EDUCATION}
+\entry{University of Chittagong - B.Sc. in Computer Science and Engineering}{2022 -- 2026 (Expected)}{CGPA: 3.50/4.00 (through 6th semester)}\\[4pt]
+\entrybold{Govt. City College, Chattogram - HSC Science (GPA 5.00)}{2019 -- 2022}\\[2pt]
+\entrybold{Chittagong Collegiate School - SSC Science (GPA 5.00)}{2013 -- 2019}
+
+% ---------- Awards ----------
+\section*{AWARDS AND ACHIEVEMENTS}
+\begin{tightitemize}
+  \item Champion, JnU AI and IT Fest Brainchild 2.0, 2026 -- for Livora
+  \item 2nd Place, ITBI Student Startup Pitch Fest 2026, CUET -- for Livora (incl. incubation)
+  \item Champion, REACT 2026 National Datathon (fraud detection)
+  \item 2nd Runner-up, Intra-Department Programming Contest, 22nd Batch
+  \item Champion, ETE DecaHz 2022 -- SDG idea competition
+\end{tightitemize}
+
+\end{document}

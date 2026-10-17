@@ -1,0 +1,143 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[margin=0.7in, top=0.45in, bottom=0.45in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{000000}
+\definecolor{rule}{HTML}{BFBFBF}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.0}\selectfont
+\sloppy
+
+\titleformat{\section}{\normalsize\bfseries}{}{0em}{}[{\color{rule}\titlerule}]
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+
+\newenvironment{tightitemize}{
+  \begin{itemize}[leftmargin=15pt, itemsep=0pt, parsep=0pt, topsep=1pt]
+}{
+  \end{itemize}
+}
+
+\newcommand{\entry}[3]{%
+  \textbf{#1} \textbar\ #2\\
+  \textit{#3}%
+}
+
+\newcommand{\entrysimple}[2]{%
+  \textbf{#1} \textbar\ \textit{#2}\\[1pt]
+}
+
+\newcommand{\entrybold}[2]{%
+  \textbf{#1 \textbar\ #2}%
+}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=ink,
+  linkcolor=ink
+}
+
+\begin{document}
+
+% ---------- Header ----------
+{\huge \bfseries Ahsanul Hoque}\\[2pt]
+{\bfseries Full-Stack Engineer (React / TypeScript / Python) \textbar\ Founder, Livora}\\[5pt]
+{\small
+  Chattogram, Bangladesh \textbar\
+  \href{mailto:ahsanulhoque22701048@gmail.com}{ahsanulhoque22701048@gmail.com} \textbar\
+  \href{https://linkedin.com/in/ahsanul-hoque-a31a3235b}{linkedin.com/in/ahsanul-hoque-a31a3235b} \textbar\\
+  \href{https://github.com/AhsanulHoque22}{github.com/AhsanulHoque22} \textbar\
+  \href{https://ahsanulhoque22.github.io}{ahsanulhoque22.github.io}
+}
+
+% ---------- Summary ----------
+\section*{SUMMARY}
+Mid-level full-stack engineer shipping production web applications in React, TypeScript, Node.js, and Python. Founded Livora, a clinical AI platform (Champion, JnU AI Fest Brainchild 2.0), taking it from zero to a working product covering appointment booking, voice prescriptions, lab management, and AI health assistance with LLM/RAG integration. Builds end-to-end features independently — frontend interfaces, REST APIs, database schema, authentication, caching, and automated tests — and verifies user flows before release. Uses AI tools effectively throughout the development cycle.
+
+% ---------- Experience ----------
+\section*{EXPERIENCE}
+
+\entry{Founder and CEO - Livora (Self-employed)}{May 2026 -- Present}{Remote / Chattogram, Bangladesh}
+\begin{tightitemize}
+  \item Sole technical lead on a production React/TypeScript + Node.js/Express + PostgreSQL healthcare platform; owns the full stack from UI components to database schema design, authentication, and deployment
+  \item Implemented state management (React Context, React Query), real-time communication (Socket.IO), and caching layers; integrated AI features (RAG, LLM, speech-to-text) across the product
+  \item Won Champion at JnU AI and IT Fest Brainchild 2.0 and 2nd place at ITBI Student Startup Pitch Fest 2026 (CUET), securing 6 months incubation support
+\end{tightitemize}
+
+% ---------- Skills ----------
+\section*{SKILLS}
+\textbf{Frontend:} React, TypeScript, React Query, React Context, Socket.IO client, responsive design, component-driven development\\[2pt]
+\textbf{Backend and APIs:} Node.js, Express, Python, REST API design, WebSocket APIs, Prisma, Sequelize\\[2pt]
+\textbf{Databases:} PostgreSQL, MySQL, Redis (caching), SQL data modeling, database schema design\\[2pt]
+\textbf{AI / LLM:} LLM integration (Google Gemini), RAG, prompt injection defense, Langfuse (LLM observability), OCR, speech-to-text (Deepgram)\\[2pt]
+\textbf{Testing and Tooling:} pytest, unit testing, integration testing, Docker, Git, GitHub Actions, CI/CD pipelines\\[2pt]
+\textbf{Other:} Authentication (JWT, session management), feature development end-to-end, code review
+
+% ---------- Projects ----------
+\section*{PROJECTS}
+
+\entrysimple{Livora - AI-Powered Healthcare Platform (Production)}{Oct 2025 -- Present}
+\textit{React, TypeScript, Node.js, PostgreSQL, Redis, LLM/RAG, Socket.IO, Langfuse, Sentry}
+\begin{tightitemize}
+  \item Built a full-stack clinical platform end-to-end: appointment booking, voice-driven prescriptions, lab order/result management with payments, DICOM/FHIR/HL7 ingestion, and MDT video consultations
+  \item Implemented persistent AI memory, a RAG-based health assistant with medicine safety checks, risk stratification, and prompt-injection defenses; instrumented with Langfuse (LLM observability) and Sentry
+  \item Designed database schema, authentication flows, caching strategy (Redis), and real-time features (Socket.IO); wrote integration tests and verified all user flows before each release
+\end{tightitemize}
+
+\entrysimple{Second Brain - Autonomous AI Agent (Production)}{May 2026 -- Present}
+\textit{Claude Code, Python, Telegram Bot API, Git, Cron, Bash}
+\begin{tightitemize}
+  \item Built an autonomous AI agent that runs study, startup, and task workflows from a git-versioned Obsidian vault; operates independently, with a Telegram mobile interface for progress logging and job queuing
+  \item Designed 4 cron-scheduled pipelines (morning brief, logging nudge, nightly re-planning, overnight task runner), a compiled knowledge-caching layer, and a state machine that tracks and recovers from failures
+\end{tightitemize}
+
+\entrysimple{Scraper Pipeline - AI-Powered Web Scraping and Extraction System}{Jul 2026 -- Present}
+\textit{Python, Playwright, Multi-provider LLM cascade (Anthropic/OpenAI/Gemini/Groq), pytest}
+\begin{tightitemize}
+  \item Built a 4-stage pipeline (discover, collect, extract, clean) with cost-aware multi-tier LLM fallback; only escalates to a costlier model when deterministic validation of cheaper output fails
+  \item 92-test no-network pytest suite covering all pure-logic components; crash-safe atomic writes and resume-by-default batch processing
+\end{tightitemize}
+
+\entrysimple{Aurora Gadgets - Full-Stack E-Commerce Platform}{Apr 2026 -- May 2026}
+\textit{React, TypeScript, Express, Prisma, MySQL, Docker}
+\begin{tightitemize}
+  \item Built complete storefront and admin system: products, categories, brands, cart, checkout, category-based product attributes; Dockerized for reproducible deployment
+\end{tightitemize}
+
+\entrysimple{Bengali Medical Dialogue Generation}{Aug 2026}
+\textit{Python, PyTorch, LoRA, NLP}
+\begin{tightitemize}
+  \item Fine-tuned an LLM under 3B parameters (LoRA on Qwen3-1.7B) for Bengali medical dialogue; evaluated TF-IDF retrieval, semantic retrieval, hybrid, and model-soup ensembling approaches
+\end{tightitemize}
+
+\entrysimple{ResCris - Long-Range Emergency Network}{2025}
+\textit{ESP32, LoRa (SX1278), GPS, Embedded C++}
+\begin{tightitemize}
+  \item Built internet-independent emergency network using LoRaWAN; SOS reporting, GPS tracking, multi-gateway architecture
+\end{tightitemize}
+
+% ---------- Education ----------
+\section*{EDUCATION}
+\entry{University of Chittagong - B.Sc. in Computer Science and Engineering}{2022 -- 2026 (Expected)}{CGPA: 3.50/4.00 (through 6th semester)}\\[4pt]
+\entrybold{Govt. City College, Chattogram - Higher Secondary Certificate, Science (GPA 5.00)}{2019 -- 2022}\\[2pt]
+\entrybold{Chittagong Collegiate School - Secondary School Certificate, Science (GPA 5.00)}{2013 -- 2019}
+
+% ---------- Awards ----------
+\section*{AWARDS AND ACHIEVEMENTS}
+\begin{tightitemize}
+  \item Champion, JnU AI and IT Fest Brainchild 2.0, 2026 -- for Livora
+  \item 2nd Place, ITBI Student Startup Pitch Fest 2026, CUET -- for Livora (incl. incubation support)
+  \item Champion, REACT 2026 National Datathon (fraud detection)
+  \item Champion, ETE DecaHz 2022 -- SDG-focused idea competition
+  \item 1st Place, Robo Soccer, EEE Fest 2025, University of Chittagong
+\end{tightitemize}
+
+\end{document}

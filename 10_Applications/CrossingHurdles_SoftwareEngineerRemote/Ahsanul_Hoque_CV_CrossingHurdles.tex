@@ -1,0 +1,140 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[margin=0.7in, top=0.45in, bottom=0.45in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{000000}
+\definecolor{rule}{HTML}{BFBFBF}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.0}\selectfont
+\sloppy
+
+\titleformat{\section}{\normalsize\bfseries}{}{0em}{}[{\color{rule}\titlerule}]
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+
+\newenvironment{tightitemize}{
+  \begin{itemize}[leftmargin=15pt, itemsep=0pt, parsep=0pt, topsep=1pt]
+}{
+  \end{itemize}
+}
+
+\newcommand{\entry}[3]{%
+  \textbf{#1} \textbar\ #2\\
+  \textit{#3}%
+}
+
+\newcommand{\entrysimple}[2]{%
+  \textbf{#1} \textbar\ \textit{#2}\\[1pt]
+}
+
+\newcommand{\entrybold}[2]{%
+  \textbf{#1 \textbar\ #2}%
+}
+
+\hypersetup{colorlinks=true, urlcolor=ink, linkcolor=ink}
+
+\begin{document}
+
+% ---------- Header ----------
+{\huge \bfseries Ahsanul Hoque}\\[2pt]
+{\bfseries Software Engineer \textbar\ Python / TypeScript / AI Systems \textbar\ Founder, Livora}\\[5pt]
+{\small
+  Chattogram, Bangladesh \textbar\
+  \href{mailto:ahsanulhoque22701048@gmail.com}{ahsanulhoque22701048@gmail.com} \textbar\
+  \href{https://linkedin.com/in/ahsanul-hoque-a31a3235b}{linkedin.com/in/ahsanul-hoque-a31a3235b} \textbar\\
+  \href{https://github.com/AhsanulHoque22}{github.com/AhsanulHoque22} \textbar\
+  \href{https://ahsanulhoque22.github.io}{ahsanulhoque22.github.io}
+}
+
+% ---------- Summary ----------
+\section*{SUMMARY}
+Software engineer with production experience in Python, TypeScript, and AI systems. Writes clean, correct, well-tested code with a focus on algorithmic accuracy, data integrity, and performance. Builds complex pipelines (web scraping, LLM cascades, embedded systems) and validates them with comprehensive test suites. REACT 2026 National Datathon champion (fraud detection). Founded Livora (Champion, JnU AI Fest Brainchild 2.0). Strong technical communication: can explain algorithms, debug edge cases, and document assumptions precisely -- skills directly applicable to AI training data quality and code evaluation.
+
+% ---------- Experience ----------
+\section*{EXPERIENCE}
+
+\entry{Founder and CEO - Livora (Self-employed)}{May 2026 -- Present}{Remote / Chattogram, Bangladesh}
+\begin{tightitemize}
+  \item Sole engineer on a production Python/Node.js + React/TypeScript healthcare platform; implemented LLM/RAG pipelines, REST APIs, real-time communication, and AI-assisted clinical workflows
+  \item Built prompt-injection defenses and evaluated AI-generated responses for correctness and safety; applied algorithmic thinking to medicine safety checks and risk stratification
+  \item Won Champion at JnU AI and IT Fest Brainchild 2.0; 2nd place at ITBI Student Startup Pitch Fest 2026 (CUET)
+\end{tightitemize}
+
+% ---------- Skills ----------
+\section*{SKILLS}
+\textbf{Languages:} Python (advanced: generators, decorators, async/await, dataclasses, type hints), TypeScript (strict mode, generics), JavaScript (ES2022+), C++, SQL\\[2pt]
+\textbf{Algorithms and Data Structures:} sorting, graph algorithms, dynamic programming, search algorithms, complexity analysis, optimization, numerical methods\\[2pt]
+\textbf{AI / ML:} LLM integration and evaluation, RAG (Retrieval-Augmented Generation), fine-tuning (LoRA), NLP, prompt engineering, data pipeline design, feature engineering\\[2pt]
+\textbf{Testing and Quality:} pytest (92-test suite), unit testing, integration testing, deterministic validation, edge-case analysis, debugging complex systems\\[2pt]
+\textbf{Web and Backend:} React, Node.js, Express, REST API design, PostgreSQL, Docker, Git, GitHub Actions\\[2pt]
+\textbf{Tools:} Playwright (browser automation), PyTorch, scikit-learn, PyBullet, Langfuse, Sentry
+
+% ---------- Projects ----------
+\section*{PROJECTS}
+
+\entrysimple{Scraper Pipeline - Multi-LLM Data Extraction System}{Jul 2026 -- Present}
+\textit{Python, Playwright, Anthropic / OpenAI / Gemini / Groq / DeepSeek, pytest}
+\begin{tightitemize}
+  \item Built a 4-stage pipeline (discover, collect, extract, clean) with cost-aware multi-tier LLM cascade; deterministic schema validation after each stage rejects malformed output before escalation
+  \item 92-test no-network pytest suite covering all pure-logic components; atomic writes with crash recovery and resume-by-default batch processing ensure data integrity at scale
+  \item Performance-optimized: parallel async collection, configurable rate limiting, and model selection logic that minimizes API cost while maximizing extraction accuracy
+\end{tightitemize}
+
+\entrysimple{REACT 2026 National Datathon - Fraud Detection}{Jun 2026}
+\textit{Python, scikit-learn, feature engineering, ensemble methods}
+\begin{tightitemize}
+  \item Champion: built a fraud detection model on imbalanced financial transaction data; applied class rebalancing, feature engineering, and ensemble methods (XGBoost, Random Forest); optimized for F1 on minority class
+\end{tightitemize}
+
+\entrysimple{Bengali Medical Dialogue Generation}{Aug 2026}
+\textit{Python, PyTorch, LoRA fine-tuning, TF-IDF, semantic search, NLP}
+\begin{tightitemize}
+  \item Fine-tuned Qwen3-1.7B (LoRA) for Bengali medical Q\&A; systematically benchmarked TF-IDF retrieval, semantic retrieval (sentence transformers), hybrid ranking, and model-soup ensembling
+  \item Evaluated each approach on answer relevance, factual accuracy, and retrieval coverage; wrote technical analysis comparing trade-offs
+\end{tightitemize}
+
+\entrysimple{Vision-Based Quadrotor Navigation Research}{Aug 2026 -- Present}
+\textit{Python, PyBullet, A*/RRT*, PID Control, IEEE LaTeX}
+\begin{tightitemize}
+  \item Implemented A* and RRT* path planners in 3D simulated environments; benchmarked across 60 trials with controlled random seeds; analysis covers path length, planning time, and obstacle avoidance rate
+  \item Writing 5-page IEEE paper documenting methodology and results; requires precision in algorithmic description and statistical reporting
+\end{tightitemize}
+
+\entrysimple{Livora - AI-Powered Healthcare Platform (Production)}{Oct 2025 -- Present}
+\textit{React, TypeScript, Node.js, Python, PostgreSQL, LLM/RAG, Langfuse}
+\begin{tightitemize}
+  \item Production full-stack platform covering appointment booking, voice prescriptions, lab management, AI health assistant, DICOM/FHIR ingestion, and MDT video consultations
+  \item Implemented prompt-injection defenses and LLM observability (Langfuse); designed database schema, caching, and authentication flows
+\end{tightitemize}
+
+\entrysimple{Aurora Gadgets - Full-Stack E-Commerce}{Apr 2026 -- May 2026}
+\textit{React, TypeScript, Express, Prisma, MySQL, Docker}
+\begin{tightitemize}
+  \item Built complete storefront and admin system; Dockerized for reproducible deployment
+\end{tightitemize}
+
+% ---------- Education ----------
+\section*{EDUCATION}
+\entry{University of Chittagong - B.Sc. in Computer Science and Engineering}{2022 -- 2026 (Expected)}{CGPA: 3.50/4.00 (through 6th semester)}\\[4pt]
+\entrybold{Govt. City College, Chattogram - HSC Science (GPA 5.00)}{2019 -- 2022}\\[2pt]
+\entrybold{Chittagong Collegiate School - SSC Science (GPA 5.00)}{2013 -- 2019}
+
+% ---------- Awards ----------
+\section*{AWARDS AND ACHIEVEMENTS}
+\begin{tightitemize}
+  \item Champion, REACT 2026 National Datathon (fraud detection)
+  \item Champion, JnU AI and IT Fest Brainchild 2.0, 2026 -- for Livora
+  \item 2nd Place, ITBI Student Startup Pitch Fest 2026, CUET -- for Livora (incl. incubation)
+  \item 2nd Runner-up, Intra-Department Programming Contest, 22nd Batch
+  \item Champion, ETE DecaHz 2022 -- SDG idea competition
+\end{tightitemize}
+
+\end{document}

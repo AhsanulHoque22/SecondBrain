@@ -1,0 +1,133 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[margin=0.7in, top=0.45in, bottom=0.45in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{000000}
+\definecolor{rule}{HTML}{BFBFBF}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.0}\selectfont
+\sloppy
+
+\titleformat{\section}{\normalsize\bfseries}{}{0em}{}[{\color{rule}\titlerule}]
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+
+\newenvironment{tightitemize}{
+  \begin{itemize}[leftmargin=15pt, itemsep=0pt, parsep=0pt, topsep=1pt]
+}{
+  \end{itemize}
+}
+
+\newcommand{\entry}[3]{%
+  \textbf{#1} \textbar\ #2\\
+  \textit{#3}%
+}
+
+\newcommand{\entrysimple}[2]{%
+  \textbf{#1} \textbar\ \textit{#2}\\[1pt]
+}
+
+\newcommand{\entrybold}[2]{%
+  \textbf{#1 \textbar\ #2}%
+}
+
+\hypersetup{colorlinks=true, urlcolor=ink, linkcolor=ink}
+
+\begin{document}
+
+% ---------- Header ----------
+{\huge \bfseries Ahsanul Hoque}\\[2pt]
+{\bfseries Full-Stack Engineer \textbar\ React / TypeScript / Node.js / PostgreSQL / Docker \textbar\ Founder, Livora}\\[5pt]
+{\small
+  Chattogram, Bangladesh \textbar\
+  \href{mailto:ahsanulhoque22701048@gmail.com}{ahsanulhoque22701048@gmail.com} \textbar\
+  \href{https://linkedin.com/in/ahsanul-hoque-a31a3235b}{linkedin.com/in/ahsanul-hoque-a31a3235b} \textbar\\
+  \href{https://github.com/AhsanulHoque22}{github.com/AhsanulHoque22} \textbar\
+  \href{https://ahsanulhoque22.github.io}{ahsanulhoque22.github.io}
+}
+
+% ---------- Summary ----------
+\section*{SUMMARY}
+Full-stack engineer building production cloud-native web applications with React/TypeScript frontends, Node.js/Python REST APIs, and PostgreSQL databases. Founded Livora, a clinical AI platform (Champion, JnU AI Fest Brainchild 2.0) — owns the entire technical stack from architecture to deployment. Containerizes applications with Docker, automates deployments via GitHub Actions CI/CD, and designs for reliability. Strong grasp of REST API design, database schema modeling, real-time (WebSockets/Socket.IO), authentication, and system integration — directly applicable to a cloud-native fintech platform.
+
+% ---------- Experience ----------
+\section*{EXPERIENCE}
+
+\entry{Founder and CEO - Livora (Self-employed)}{May 2026 -- Present}{Remote / Chattogram, Bangladesh}
+\begin{tightitemize}
+  \item Sole technical lead on a production React/TypeScript + Node.js/Express + PostgreSQL healthcare platform; designs and implements the full architecture including REST APIs, WebSocket communication, Redis caching, authentication (JWT, session), and third-party integrations (Cloudinary, Deepgram, Sentry)
+  \item Architected the data model, API layer, and integration patterns for a complex multi-module system (appointments, prescriptions, lab management, payments, AI health assistant, DICOM ingestion); made all technical lead and architecture decisions independently
+  \item Won Champion at JnU AI and IT Fest Brainchild 2.0; 2nd place at ITBI Student Startup Pitch Fest 2026 (CUET), securing 6 months incubation support
+\end{tightitemize}
+
+% ---------- Skills ----------
+\section*{SKILLS}
+\textbf{Frontend:} React, TypeScript (strict mode), React Query, React Context, Socket.IO client, responsive design\\[2pt]
+\textbf{Backend and APIs:} Node.js, Express, Python, REST API design, WebSocket/Socket.IO, GraphQL-adjacent patterns, Prisma, Sequelize\\[2pt]
+\textbf{Databases:} PostgreSQL (schema design, indexing, query optimization), MySQL, Redis (caching, sessions), SQL data modeling\\[2pt]
+\textbf{Cloud and Infra:} Docker (containerization, multi-container Compose), GitHub Actions (CI/CD pipelines), cloud service integration (AWS-compatible patterns), Nginx\\[2pt]
+\textbf{Other:} Authentication (JWT, session management, OAuth), system integration (Webhooks, REST APIs), Git, Sentry (error monitoring), Langfuse (LLM observability)
+
+% ---------- Projects ----------
+\section*{PROJECTS}
+
+\entrysimple{Livora - AI-Powered Healthcare Platform (Production)}{Oct 2025 -- Present}
+\textit{React, TypeScript, Node.js, PostgreSQL, Redis, Docker, GitHub Actions, LLM/RAG, Socket.IO}
+\begin{tightitemize}
+  \item Cloud-native production platform covering appointment booking, voice-driven prescriptions, lab order/result management with payments, DICOM/FHIR/HL7 ingestion, and MDT video consultations
+  \item Designed normalized PostgreSQL schema handling complex relationships (patients, providers, appointments, lab orders, prescriptions, payments); implemented Redis caching for high-read endpoints
+  \item REST API layer with JWT authentication, role-based access control, rate limiting, input validation, and structured error responses; integrated Sentry for production error monitoring
+  \item Containerized with Docker; CI/CD pipeline via GitHub Actions for automated testing and deployment
+\end{tightitemize}
+
+\entrysimple{Aurora Gadgets - Full-Stack E-Commerce Platform}{Apr 2026 -- May 2026}
+\textit{React, TypeScript, Express, Prisma, MySQL, Docker, GitHub Actions}
+\begin{tightitemize}
+  \item Complete storefront and admin system: products, categories, brands, cart, checkout, order management, and analytics; fully Dockerized with multi-container Compose setup
+  \item CI/CD pipeline via GitHub Actions; Prisma ORM with MySQL for type-safe database operations
+\end{tightitemize}
+
+\entrysimple{Scraper Pipeline - Cloud-Native Data Extraction System}{Jul 2026 -- Present}
+\textit{Python, Playwright, Multi-provider LLM cascade, pytest, async/await}
+\begin{tightitemize}
+  \item Production data pipeline with 4 stages (discover, collect, extract, clean); async collection layer, crash-safe atomic writes, resume-by-default batch processing, and configurable rate limiting
+  \item 92-test pytest suite; cost-aware LLM routing reduces API spend while maintaining data quality
+\end{tightitemize}
+
+\entrysimple{Second Brain - Autonomous Agent System}{May 2026 -- Present}
+\textit{Python, Telegram Bot API, Git, Cron, Bash, Claude API}
+\begin{tightitemize}
+  \item Autonomous agent running 4 cron-scheduled pipelines (morning brief, nudge, nightly re-planning, overnight task runner); Telegram bot API as mobile interface for remote task queuing and status updates
+  \item Git-versioned state machine with failure recovery; demonstrates cloud-like always-on infrastructure design on a single machine
+\end{tightitemize}
+
+\entrysimple{Warehouse Management and Billing System}{Freelance}
+\textit{Node.js, MySQL}
+\begin{tightitemize}
+  \item Inventory, billing, and sales-analytics system for a retail client; REST API backend with role-based access
+\end{tightitemize}
+
+% ---------- Education ----------
+\section*{EDUCATION}
+\entry{University of Chittagong - B.Sc. in Computer Science and Engineering}{2022 -- 2026 (Expected)}{CGPA: 3.50/4.00 (through 6th semester)}\\[4pt]
+\entrybold{Govt. City College, Chattogram - HSC Science (GPA 5.00)}{2019 -- 2022}\\[2pt]
+\entrybold{Chittagong Collegiate School - SSC Science (GPA 5.00)}{2013 -- 2019}
+
+% ---------- Awards ----------
+\section*{AWARDS AND ACHIEVEMENTS}
+\begin{tightitemize}
+  \item Champion, JnU AI and IT Fest Brainchild 2.0, 2026 -- for Livora
+  \item 2nd Place, ITBI Student Startup Pitch Fest 2026, CUET -- for Livora (incl. incubation)
+  \item Champion, REACT 2026 National Datathon (fraud detection)
+  \item Champion, ETE DecaHz 2022 -- SDG idea competition
+\end{tightitemize}
+
+\end{document}

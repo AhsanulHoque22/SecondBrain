@@ -37,33 +37,6 @@ Today's date is whatever the system clock says — always anchor plans to it.
 
 First exam (AI) gets a 12-day runway — see `01_Master_Plan.md`.
 
-## System map
-```
-SecondBrain/
-├── CLAUDE.md               ← mentor rules (this file)
-├── 00_Dashboard.md         ← live status board (human-readable)
-├── 01_Master_Plan.md       ← 7-week exam season map
-├── 02_Courses/             ← 6 courses, past papers, topic trackers
-│   └── [course]/
-│       ├── wiki/           ← LLM-owned compiled knowledge (see LLM Wiki rules)
-│       │   ├── _index.md   ← course overview + links to all topic pages
-│       │   └── [topic].md  ← one page per topic: key facts, algorithm, exam pattern
-│       ├── _Topics.md      ← status/confidence tracker (source of truth for spaced rep)
-│       └── _TopicQuestionMap.md ← raw past-paper links (read only during block start)
-├── 03_Daily_Logs/          ← one file per day
-├── 04_Livora/              ← startup (2h/day cap)
-├── 05_Skills/              ← public speaking log
-├── 06_Relationships/       ← daily connection strategy
-├── 07_Daily_Routine/       ← prayer-anchored schedule template
-├── 08_LinkedIn/            ← continuous LinkedIn content series (see LinkedInPosts protocol)
-│   ├── _index.md           ← all series + standalone posts, status
-│   └── Series_[Name]/      ← one folder per series: _series.md tracker + numbered post files
-└── scripts/                ← automation (Telegram bot, cron, Drive)
-    └── data/
-        ├── wiki_state.md   ← compiled state cache (updated nightly by rollover)
-        └── protocols.md    ← FULL protocol steps (load only when triggered)
-```
-
 ## Telegram Bot (mobile agent)
 Common Telegram commands:
 - "What's my plan today?" → read `scripts/data/wiki_state.md` + today's log
@@ -137,6 +110,29 @@ Never create, edit, or delete Google Calendar events unless the user explicitly 
 → Read `scripts/data/protocols/linkedin_posts.md` and execute all steps:
   classify request (new series / next post / standalone / brainstorm / research) → set up series if new → brainstorm angles → research vault-first then external → draft post in `08_LinkedIn/` with obsidian-markdown → link back to sources + update series/index trackers → append to the protocol's own Evolution Log if a new pattern emerged → git commit.
   This is independent of exam tracking — runs regardless of exam-season pause state.
+
+## LinkedIn Agent Skills — mandatory for ALL LinkedIn work
+
+11 skills from `avi691/linkedin-agent-skill` are installed at `~/.claude/skills/li-*/`. They MUST be invoked for every LinkedIn-related task. Match task to skill:
+
+| Task | Skill to invoke |
+|---|---|
+| Write / draft a LinkedIn post | `li-post` |
+| Humanize / de-AI any LinkedIn text | `li-human` |
+| Write a LinkedIn comment | `li-comment` |
+| Reply to comments on a post | `li-reply` |
+| Write a DM or connection request | `li-dm` |
+| Build a weekly content plan | `li-plan` |
+| Repurpose long content into posts | `li-repurpose` |
+| Build a carousel / document post | `li-carousel` |
+| Audit past performance / analytics | `li-audit` |
+| Optimize / score a LinkedIn profile | `li-profile` |
+| Triage LinkedIn inbox / DMs | `li-inbox` |
+
+**Rules:**
+- Always invoke the matching skill(s) via `Skill("li-*")` BEFORE writing any LinkedIn content.
+- Every post, comment, DM, and reply MUST pass through `li-human` before being shown to the user.
+- Multiple skills may apply to one task (e.g. `li-post` then `li-human`); invoke all of them.
 
 ---
 
@@ -230,16 +226,13 @@ Check `02_Courses/[active course]/wiki/` for:
 
 ## Obsidian Skills — standing rule
 
-This vault is an Obsidian vault (`.obsidian/` config present). 5 skills from
+This vault is an Obsidian vault (`.obsidian/` config present). 2 skills from
 `kepano/obsidian-skills` are installed globally at `~/.claude/skills/`. Invoke
 them automatically — never wait for the user to ask:
 
 | Task | Skill |
 |---|---|
 | Editing/creating any `.md` file (wikilinks, callouts, frontmatter, embeds, tags) | `obsidian-markdown` |
-| Creating/editing `.canvas` files | `json-canvas` |
-| Creating/editing `.base` files (database-like views) | `obsidian-bases` |
-| Interacting with the *running* Obsidian app (vault search, reload plugins, run JS, screenshots) | `obsidian-cli` |
 | Reading an external web page/article/doc (not a `.md` URL) | `defuddle` (instead of WebFetch) |
 
 Since virtually every file this mentor creates or edits is a `.md` file in this

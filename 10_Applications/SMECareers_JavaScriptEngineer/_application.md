@@ -3,7 +3,7 @@ title: SME Careers — JavaScript Engineer
 tags:
   - applications/remote
   - applications/active
-status: applying
+status: blocked
 date: 2026-10-17
 ---
 
@@ -39,5 +39,5 @@ Same type as TypeScript Engineer at SME Careers — review AI-generated JavaScri
 
 - [x] Folder created
 - [x] CV written
-- [ ] Applied
+- [ ] Applied — NEEDS MANUAL ACTION: requires sme.careers account login to apply
 - [ ] Follow-up

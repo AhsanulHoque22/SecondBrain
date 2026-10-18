@@ -3,7 +3,7 @@ title: sbm (Tecklyne) — n8n Automation & AI Workflow Developer Intern
 tags:
   - applications/hybrid
   - applications/active
-status: applying
+status: closed
 date: 2026-10-17
 ---
 
@@ -46,5 +46,5 @@ Design AI-powered automated workflows using n8n. Integrate third-party APIs, web
 
 - [x] Folder created
 - [x] CV written
-- [ ] Applied (APPLY TODAY — only 5 applicants)
+- [ ] Applied — NO LONGER ACCEPTING APPLICATIONS (checked 2026-10-18)
 - [ ] Follow-up

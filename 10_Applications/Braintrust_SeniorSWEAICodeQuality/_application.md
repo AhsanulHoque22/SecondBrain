@@ -3,7 +3,7 @@ title: Braintrust — Senior Software Engineer, AI Code Quality
 tags:
   - applications/remote
   - applications/active
-status: applying
+status: blocked
 date: 2026-10-17
 ---
 
@@ -40,5 +40,5 @@ Evaluate AI-generated code for correctness, reliability, security, performance, 
 
 - [x] Folder created
 - [x] CV written
-- [ ] Applied
+- [ ] Applied — NEEDS MANUAL ACTION: requires braintrust.app account login to apply
 - [ ] Follow-up

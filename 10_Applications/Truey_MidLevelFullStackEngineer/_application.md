@@ -3,8 +3,9 @@ title: Truey — Mid-level Full-Stack Engineer
 tags:
   - applications/remote
   - applications/active
-status: applying
+status: applied
 date: 2026-10-17
+applied_date: 2026-10-18
 ---
 
 # Truey — Mid-level Full-Stack Engineer
@@ -41,5 +42,5 @@ Truey helps people turn goals into action via tasks, scheduling, and an AI assis
 
 - [x] Folder created
 - [x] CV written
-- [ ] Applied
+- [x] Applied (LinkedIn Easy Apply, 2026-10-18)
 - [ ] Follow-up

@@ -3,8 +3,9 @@ title: Crossing Hurdles — Software Engineer | Remote
 tags:
   - applications/remote
   - applications/active
-status: applying
+status: applied
 date: 2026-10-17
+applied_date: 2026-10-18
 ---
 
 # Crossing Hurdles — Software Engineer | Remote
@@ -43,5 +44,5 @@ Contribute expert-level code samples, debugging strategies, and development insi
 
 - [x] Folder created
 - [x] CV written
-- [ ] Applied
+- [x] Applied (LinkedIn Easy Apply, 2026-10-18)
 - [ ] Follow-up

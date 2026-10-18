@@ -3,7 +3,7 @@ title: SME Careers — TypeScript Engineer
 tags:
   - applications/remote
   - applications/active
-status: applying
+status: blocked
 date: 2026-10-17
 ---
 
@@ -41,5 +41,5 @@ SME Careers (subsidiary of SuperAnnotate) hires TypeScript engineers to review A
 
 - [x] Folder created
 - [x] CV written
-- [ ] Applied
+- [ ] Applied — NEEDS MANUAL ACTION: requires sme.careers account login to apply
 - [ ] Follow-up

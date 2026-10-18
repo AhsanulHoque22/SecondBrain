@@ -1,0 +1,150 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[margin=0.75in, top=0.6in, bottom=0.6in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{000000}
+\definecolor{rule}{HTML}{BFBFBF}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.06}\selectfont
+\sloppy
+
+% Section formatting: ALL CAPS, bold, thin rule underneath
+\titleformat{\section}{\normalsize\bfseries}{}{0em}{}[{\color{rule}\titlerule}]
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+
+% Tight lists for bullet points
+\newenvironment{tightitemize}{
+  \begin{itemize}[leftmargin=15pt, itemsep=1pt, parsep=0pt, topsep=2pt]
+}{
+  \end{itemize}
+}
+
+% Entry: "Bold Title | Date" on one line, italic location/stack below
+\newcommand{\entry}[3]{%
+  \textbf{#1} \textbar\ #2\\
+  \textit{#3}%
+}
+
+\newcommand{\entrysimple}[2]{%
+  \textbf{#1} \textbar\ \textit{#2}\\[1pt]
+}
+
+\newcommand{\entrybold}[2]{%
+  \textbf{#1 \textbar\ #2}%
+}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=ink,
+  linkcolor=ink
+}
+
+\begin{document}
+
+% ---------- Header ----------
+{\huge \bfseries Ahsanul Hoque}\\[2pt]
+{\bfseries Full-Stack Developer \textbar\ Founder and CEO, Livora}\\[5pt]
+{\small
+  Chattogram, Bangladesh \textbar\
+  \href{mailto:ahsanulhoque22701048@gmail.com}{ahsanulhoque22701048@gmail.com} \textbar\
+  \href{https://linkedin.com/in/ahsanul-hoque-a31a3235b}{linkedin.com/in/ahsanul-hoque-a31a3235b} \textbar\\
+  \href{https://github.com/AhsanulHoque22}{github.com/AhsanulHoque22} \textbar\
+  \href{https://ahsanulhoque22.github.io}{ahsanulhoque22.github.io}
+}
+
+% ---------- Summary ----------
+\section*{SUMMARY}
+Computer Science undergraduate (University of Chittagong, expected 2026) and Founder/CEO of Livora, an AI-powered healthcare platform that won Champion at JnU AI and IT Fest Brainchild 2.0 and 2nd place with an incubation package at ITBI Student Startup Pitch Fest 2026 (CUET). Builds and ships production-grade full-stack systems end to end using React, Node.js, and cloud-backend architecture. Deep experience in HIPAA-equivalent security (PHI encryption, audit logs, access control), production LLM API routing across Anthropic, OpenAI, Gemini, and Groq, and AI-native development with Claude Code. Treats clean data models, secure-by-default design, and maintainable code as baseline requirements. Available 9~AM -- 5~PM EST.
+
+% ---------- Experience ----------
+\section*{EXPERIENCE}
+
+\entry{Founder and CEO - Livora (Self-employed)}{May 2026 - Present}{Chattogram, Bangladesh (Remote-capable)}
+\begin{tightitemize}
+  \item Lead all engineering and product for Livora, a multi-role clinical platform (patients, doctors, lab techs, org-admins) covering appointments, voice-driven prescriptions, lab order/result management with payments, MDT video consultations, and a RAG-based health assistant
+  \item Built HIPAA-equivalent security from scratch: AES-256 PHI encryption at rest, role-based access control, comprehensive audit logging, signed URLs for private files, JWT with rotating refresh tokens, rate limiting, and account lockout
+  \item Integrated Anthropic Claude API for persistent AI memory, clinical decision support, drug-interaction checks, and a research assistant with prompt-injection defenses; instrumented with Langfuse and Sentry
+  \item Ran three internal security audits and resolved all 26 findings (critical through medium) covering XSS, SQL injection, CSRF, and PHI data leakage
+  \item Won Champion at JnU AI and IT Fest Brainchild 2.0 (2026) and 2nd place + incubation package at ITBI Startup Pitch Fest 2026, CUET (BDT 100,000 support)
+\end{tightitemize}
+
+% ---------- Skills ----------
+\section*{SKILLS}
+\textbf{Full-Stack:} React, TypeScript, Node.js, Express, REST APIs, Socket.IO, Prisma, Sequelize\\[2pt]
+\textbf{Cloud / Database:} Supabase (cloud DB, auth, storage, hosting -- Firebase-equivalent architecture), PostgreSQL, MySQL, Redis; data modeling, query optimization, pgvector\\[2pt]
+\textbf{AI Dev Tools:} Claude Code, GitHub Copilot, Cursor; autonomous agent orchestration\\[2pt]
+\textbf{LLM APIs:} Anthropic Claude, OpenAI, Google Gemini, Groq, DeepSeek; OpenRouter-style production routing with cost-aware cascades and cross-provider fallback\\[2pt]
+\textbf{Security:} HIPAA-equivalent: AES-256 PHI encryption, RBAC, audit logging, signed URLs, input validation, SQL-injection/XSS prevention, rate limiting, account lockout\\[2pt]
+\textbf{Languages:} TypeScript, JavaScript, Python, SQL, C++\\[2pt]
+\textbf{Infra:} Docker, Cloudinary, PM2, Render, Vercel, Sentry, Pino structured logging
+
+% ---------- Projects ----------
+\section*{PROJECTS}
+
+\entrysimple{Livora - AI-Powered Healthcare Platform}{Oct 2025 - Present}
+\textit{React, TypeScript, Node.js, PostgreSQL, Supabase, LLM/RAG, Socket.IO}
+\begin{tightitemize}
+  \item Full-stack clinical platform in production: appointment booking, voice-driven prescriptions, lab order/result management with SSLCommerz payments, DICOM/FHIR and HL7 ingestion, and MDT video consultations via Jitsi
+  \item Persistent AI memory system and RAG-based health assistant with medicine safety checks, risk stratification, and prompt-injection defenses; Langfuse + Sentry instrumentation throughout
+\end{tightitemize}
+
+\entrysimple{Scraper Pipeline - Multi-Provider LLM Extraction System}{Jul 2026 - Present}
+\textit{Python, Playwright, Anthropic / OpenAI / Gemini / Groq / DeepSeek, pytest}
+\begin{tightitemize}
+  \item 4-stage pipeline (discover, collect, extract, clean) with a cost-aware LLM cascade: cheaper model runs first; deterministic validation gates each tier before escalating -- same production routing logic as OpenRouter, implemented from scratch
+  \item Cross-provider fallback chain covering 5 providers; Cloudflare/WAF bypass via headless-browser fallback; 92-test no-network suite covering every pure-logic component
+\end{tightitemize}
+
+\entrysimple{Second Brain - Autonomous AI Agent (Claude Code)}{May 2026 - Present}
+\textit{Claude Code, Python, Telegram Bot API, Git, Cron}
+\begin{tightitemize}
+  \item Autonomous productivity agent built on Claude Code; runs study, startup, and task workflows from a git-versioned Obsidian vault with a Telegram bot as mobile interface
+  \item 4 scheduled cron jobs (morning briefing, logging nudge, nightly re-planning, overnight task runner) on a compiled knowledge-cache layer
+\end{tightitemize}
+
+\entrysimple{Aurora Gadgets - Full-Stack E-Commerce Platform}{Apr 2026 - May 2026}
+\textit{React, TypeScript, Express, Prisma, MySQL, Docker}
+\begin{tightitemize}
+  \item Complete storefront and admin system: products, categories, brands, cart, and checkout with category-based product attributes; containerized with Docker for reproducible deployment
+\end{tightitemize}
+
+\entrysimple{Bengali Medical Dialogue Generation - Nascenia AI Hackathon}{Aug 2026}
+\textit{Python, PyTorch, LoRA, Qwen3-1.7B, NLP}
+\begin{tightitemize}
+  \item Fine-tuned a sub-3B LLM (LoRA on Qwen3-1.7B) for doctor-style Bengali medical dialogue; benchmarked TF-IDF retrieval, hybrid retrieval-generation, semantic retrieval, and model-soup ensembling
+\end{tightitemize}
+
+\entrysimple{Warehouse Management and Billing System}{Freelance}
+\textit{Node.js, MySQL}
+\begin{tightitemize}
+  \item Built an inventory, billing, and sales-analytics system for a retail client, handling both front-end reporting screens and back-end business logic
+\end{tightitemize}
+
+% ---------- Education ----------
+\section*{EDUCATION}
+\entry{University of Chittagong - B.Sc. in Computer Science and Engineering}{2022 - 2026 (Expected)}{CGPA: 3.50/4.00 (through 6th semester)}\\[4pt]
+\entrybold{Govt. City College, Chattogram - Higher Secondary Certificate, Science (GPA 5.00)}{2019 - 2022}\\[2pt]
+\entrybold{Chittagong Collegiate School - Secondary School Certificate, Science (GPA 5.00)}{2013 - 2019}
+
+% ---------- Awards ----------
+\section*{AWARDS AND ACHIEVEMENTS}
+\begin{tightitemize}
+  \item Champion, JnU AI and IT Fest Brainchild 2.0, 2026 -- for Livora
+  \item 2nd Place, ITBI Student Startup Pitch Fest 2026, CUET -- for Livora (incl. BDT 100,000 incubation support)
+  \item Runner-up, Project Showcasing Segment, CUCSU Innovation Fair 2026 (organized by CUCSU and CURI), University of Chittagong
+  \item 1st Place, Robo Soccer, EEE Fest 2025, University of Chittagong
+  \item Runner-up, Hackathon Segment, Chittagong Science Carnival (hosted by CUSS)
+  \item 1st Runner-up, Robo Soccer, Bangabandhu Innovation Fair 2024, Premier University
+  \item Finalist, Bangabandhu Innovation Grant (BIG), 2023
+\end{tightitemize}
+
+\end{document}

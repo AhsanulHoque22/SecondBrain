@@ -3,7 +3,7 @@ title: DataLendly — Senior Full-Stack AWS Engineer / Technical Lead
 tags:
   - applications/remote
   - applications/active
-status: applying
+status: closed
 date: 2026-10-17
 ---
 
@@ -41,5 +41,5 @@ Remote contract. Architect and maintain a cloud-native fintech lending platform.
 
 - [x] Folder created
 - [x] CV written
-- [ ] Applied (APPLY FAST — 12 hours old)
+- [ ] Applied — NOT ACCEPTING APPLICATIONS (checked 2026-10-18, listing paused)
 - [ ] Follow-up

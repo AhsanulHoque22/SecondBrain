@@ -23,7 +23,7 @@ date: 2026-10-14
 ## Field 2: articles, books, other published material, patents
 
 No peer-reviewed publications or patents yet.
-Under review: A. Hoque, "Multi-Sensor Autonomous Navigation and Obstacle Avoidance for a Quadrotor in GPS-Denied Environments", IEEE-format conference paper, 2026.
+In preparation: A. Hoque, "Multi-Sensor Autonomous Navigation and Obstacle Avoidance for a Quadrotor in GPS-Denied Environments", IEEE-format conference paper, 2026.
 Reports and open write-ups: REACT 2026 Datathon method summary (report, Sep 2026); Nascenia AI Hackathon write-up with code and negative results (github.com/AhsanulHoque22/Nascenia_AI_Hackathon, 2026); "Second Brain" article series on LinkedIn (2026).
 Open-source code: github.com/AhsanulHoque22 (Drone_Project, react-2026-datathon, Agro_Edge_AI, WaifOS, MiniCompiler).
 

@@ -38,3 +38,10 @@ Source: `Ahsanul_Hoque_CV_GenAILabs.tex` — forked from the [[../Ahsanul_Hoque_
 
 - Method: LinkedIn Easy Apply.
 - Status: **applied** — LinkedIn shows "Application submitted" (checked 2026-09-03, dated ~1 week prior, so around 2026-08-27). This tracker had been left at "preparing" with a stale note about no cover letter; LinkedIn's own status is the source of truth here. Posting is now closed ("No longer accepting applications").
+
+## Second Application (New Posting)
+
+- **Job ID:** 4478228736 — new posting, 1 day ago (2026-10-20), 100+ applicants
+- **CV used:** `Ahsanul_Hoque_CV_GenAILabs.pdf` (same tailored CV from August)
+- **Applied:** 2026-10-20 via LinkedIn Easy Apply
+- **Status:** Application submitted

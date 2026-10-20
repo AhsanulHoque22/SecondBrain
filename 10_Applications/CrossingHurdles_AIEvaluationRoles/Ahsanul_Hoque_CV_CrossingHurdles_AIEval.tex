@@ -1,0 +1,134 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[margin=0.7in, top=0.45in, bottom=0.45in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{000000}
+\definecolor{rule}{HTML}{BFBFBF}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.0}\selectfont
+\sloppy
+
+\titleformat{\section}{\normalsize\bfseries}{}{0em}{}[{\color{rule}\titlerule}]
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+
+\newenvironment{tightitemize}{
+  \begin{itemize}[leftmargin=15pt, itemsep=0pt, parsep=0pt, topsep=1pt]
+}{
+  \end{itemize}
+}
+
+\newcommand{\entry}[3]{%
+  \textbf{#1} \textbar\ #2\\
+  \textit{#3}%
+}
+
+\newcommand{\entrysimple}[2]{%
+  \textbf{#1} \textbar\ \textit{#2}\\[1pt]
+}
+
+\newcommand{\entrybold}[2]{%
+  \textbf{#1 \textbar\ #2}%
+}
+
+\hypersetup{colorlinks=true, urlcolor=ink, linkcolor=ink}
+
+\begin{document}
+
+% ---------- Header ----------
+{\huge \bfseries Ahsanul Hoque}\\[2pt]
+{\bfseries AI Evaluation Specialist \textbar\ Research, Red-Teaming \& Benchmark Design \textbar\ Founder, Livora}\\[5pt]
+{\small
+  Chattogram, Bangladesh \textbar\
+  \href{mailto:ahsanulhoque22701048@gmail.com}{ahsanulhoque22701048@gmail.com} \textbar\
+  \href{https://linkedin.com/in/ahsanul-hoque-a31a3235b}{linkedin.com/in/ahsanul-hoque-a31a3235b} \textbar\\
+  \href{https://github.com/AhsanulHoque22}{github.com/AhsanulHoque22} \textbar\
+  \href{https://ahsanulhoque22.github.io}{ahsanulhoque22.github.io}
+}
+
+% ---------- Summary ----------
+\section*{SUMMARY}
+AI systems engineer with hands-on experience evaluating, probing, and stress-testing large language models. Built production LLM pipelines where verifying model output correctness, detecting failure modes, and designing adversarial test cases were core engineering tasks. REACT 2026 National Datathon champion (fraud detection). Writes IEEE-standard research with precise algorithmic documentation. Strong OSINT and web research skills from building multi-stage scraper pipelines. Naturally thinks in failure scenarios: ``what should this model do, and how can I prove it failed?''
+
+% ---------- Experience ----------
+\section*{EXPERIENCE}
+
+\entry{Founder and CEO - Livora (Self-employed)}{May 2026 -- Present}{Remote / Chattogram, Bangladesh}
+\begin{tightitemize}
+  \item Designed and deployed LLM-powered clinical features (voice prescription, AI health assistant, drug interaction checks); systematically evaluated model outputs for factual correctness, hallucination, and safety
+  \item Built prompt-injection defenses and adversarial test cases to identify failure modes before deployment; wrote clear documentation of model behavior and edge cases
+  \item Implemented LLM observability (Langfuse) to trace model reasoning steps, monitor response quality, and flag systematic failures across thousands of production calls
+  \item Won Champion at JnU AI and IT Fest Brainchild 2.0; 2nd place ITBI Student Startup Pitch Fest 2026 (CUET)
+\end{tightitemize}
+
+% ---------- Skills ----------
+\section*{SKILLS}
+\textbf{AI Evaluation:} LLM output validation, hallucination detection, failure-mode analysis, adversarial prompt design, red-teaming, model trajectory analysis, benchmark prompt writing\\[2pt]
+\textbf{Research and Writing:} IEEE paper authoring, technical documentation, benchmark task design, primary-source fact verification, structured argument construction\\[2pt]
+\textbf{Web Research / OSINT:} multi-stage web scraping, structured data extraction from unstructured sources, academic archive navigation, cross-source verification\\[2pt]
+\textbf{Languages:} Python (advanced), TypeScript (strict mode), JavaScript (ES2022+), SQL\\[2pt]
+\textbf{AI / ML:} RAG, LoRA fine-tuning, NLP, prompt engineering, feature engineering, ensemble methods, model evaluation metrics (F1, precision/recall, BLEU)\\[2pt]
+\textbf{Tools:} Langfuse, Playwright, pytest, PyTorch, scikit-learn, LLM APIs (Anthropic, OpenAI, Gemini, Groq)
+
+% ---------- Projects ----------
+\section*{PROJECTS}
+
+\entrysimple{Scraper Pipeline - Agentic Data Extraction and Verification}{Jul 2026 -- Present}
+\textit{Python, Playwright, Anthropic / OpenAI / Gemini / Groq / DeepSeek, pytest}
+\begin{tightitemize}
+  \item Built a 4-stage pipeline with cost-aware multi-tier LLM cascade; validated each model's output against a deterministic schema before accepting -- the same process as grading a benchmark response
+  \item Analyzed model-specific failure patterns across 5+ LLM providers: identified which models hallucinate field names, skip structured output constraints, or confidently produce wrong values
+  \item 92-test no-network pytest suite covering all validation logic; enables regression testing when model behavior changes
+\end{tightitemize}
+
+\entrysimple{REACT 2026 National Datathon - Fraud Detection}{Jun 2026}
+\textit{Python, scikit-learn, feature engineering, ensemble methods}
+\begin{tightitemize}
+  \item Champion: designed adversarial test scenarios for imbalanced financial data; stress-tested model behavior on rare fraud patterns; wrote rigorous evaluation methodology comparing class-rebalancing strategies
+\end{tightitemize}
+
+\entrysimple{Bengali Medical Dialogue Evaluation}{Aug 2026}
+\textit{Python, PyTorch, LoRA, TF-IDF, sentence transformers, NLP}
+\begin{tightitemize}
+  \item Systematically benchmarked 4 retrieval strategies (TF-IDF, semantic, hybrid, model-soup) for Bengali medical Q\&A; evaluated each on answer relevance, factual accuracy, and coverage -- a controlled evaluation study
+  \item Identified failure modes specific to low-resource Bengali medical text: retrieval drift, hallucinated drug names, and overly confident wrong answers
+\end{tightitemize}
+
+\entrysimple{Vision-Based Quadrotor Navigation Research (in preparation)}{Aug 2026 -- Present}
+\textit{Python, PyBullet, A*/RRT*, IEEE LaTeX, statistical analysis}
+\begin{tightitemize}
+  \item Benchmarked A* and RRT* path planners across 60 controlled trials; analysis covers path length, planning time, and failure rate under obstacle density variations
+  \item Writing 5-page IEEE paper; requires precision benchmark design (controlled seeds, reproducible environments) and clear statistical reporting -- directly applicable to AI benchmark authoring
+\end{tightitemize}
+
+\entrysimple{Livora - LLM-Powered Healthcare Platform (Production)}{Oct 2025 -- Present}
+\textit{React, TypeScript, Node.js, Python, PostgreSQL, LLM/RAG, Langfuse}
+\begin{tightitemize}
+  \item Production platform with voice prescriptions, AI health assistant, and DICOM/FHIR ingestion; designed and evaluated AI features end-to-end from prompt to production output quality monitoring
+\end{tightitemize}
+
+% ---------- Education ----------
+\section*{EDUCATION}
+\entry{University of Chittagong - B.Sc. in Computer Science and Engineering}{2022 -- 2026 (Expected)}{CGPA: 3.50/4.00 (through 6th semester)}\\[4pt]
+\entrybold{Govt. City College, Chattogram - HSC Science (GPA 5.00)}{2019 -- 2022}\\[2pt]
+\entrybold{Chittagong Collegiate School - SSC Science (GPA 5.00)}{2013 -- 2019}
+
+% ---------- Awards ----------
+\section*{AWARDS AND ACHIEVEMENTS}
+\begin{tightitemize}
+  \item Champion, REACT 2026 National Datathon (fraud detection)
+  \item Champion, JnU AI and IT Fest Brainchild 2.0, 2026 -- for Livora (AI healthcare platform)
+  \item 2nd Place, ITBI Student Startup Pitch Fest 2026, CUET -- for Livora (incl. incubation)
+  \item Champion, ETE DecaHz 2022 -- national SDG idea competition
+  \item 2nd Runner-up, Intra-Department Programming Contest, 22nd Batch
+\end{tightitemize}
+
+\end{document}

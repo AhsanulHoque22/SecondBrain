@@ -1,0 +1,133 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[margin=0.7in, top=0.45in, bottom=0.45in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{000000}
+\definecolor{rule}{HTML}{BFBFBF}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.0}\selectfont
+\sloppy
+
+\titleformat{\section}{\normalsize\bfseries}{}{0em}{}[{\color{rule}\titlerule}]
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+
+\newenvironment{tightitemize}{
+  \begin{itemize}[leftmargin=15pt, itemsep=0pt, parsep=0pt, topsep=1pt]
+}{
+  \end{itemize}
+}
+
+\newcommand{\entry}[3]{%
+  \textbf{#1} \textbar\ #2\\
+  \textit{#3}%
+}
+
+\newcommand{\entrysimple}[2]{%
+  \textbf{#1} \textbar\ \textit{#2}\\[1pt]
+}
+
+\newcommand{\entrybold}[2]{%
+  \textbf{#1 \textbar\ #2}%
+}
+
+\hypersetup{colorlinks=true, urlcolor=ink, linkcolor=ink}
+
+\begin{document}
+
+% ---------- Header ----------
+{\huge \bfseries Ahsanul Hoque}\\[2pt]
+{\bfseries AI Red-Teaming Specialist \textbar\ LLM Failure Analysis \& Adversarial Testing \textbar\ Founder, Livora}\\[5pt]
+{\small
+  Chattogram, Bangladesh \textbar\
+  \href{mailto:ahsanulhoque22701048@gmail.com}{ahsanulhoque22701048@gmail.com} \textbar\
+  \href{https://linkedin.com/in/ahsanul-hoque-a31a3235b}{linkedin.com/in/ahsanul-hoque-a31a3235b} \textbar\\
+  \href{https://github.com/AhsanulHoque22}{github.com/AhsanulHoque22} \textbar\
+  \href{https://ahsanulhoque22.github.io}{ahsanulhoque22.github.io}
+}
+
+% ---------- Summary ----------
+\section*{SUMMARY}
+AI systems engineer who red-teams language models as part of production work. Built a healthcare LLM platform and systematically stress-tested its outputs for hallucination, prompt injection, and unsafe completions before each release. Led fraud detection research (REACT 2026 National Datathon champion) requiring adversarial thinking about where a model misclassifies. Designed multi-LLM evaluation pipelines and documented model failure modes across 5+ providers. Naturally asks: ``what can this model be tricked into doing wrong, and how can I measure it?''
+
+% ---------- Experience ----------
+\section*{EXPERIENCE}
+
+\entry{Founder and CEO - Livora (Self-employed)}{May 2026 -- Present}{Remote / Chattogram, Bangladesh}
+\begin{tightitemize}
+  \item Red-teamed LLM clinical features before deployment: designed adversarial prompts targeting hallucination (invented drug names, impossible dosages), jailbreaks, and prompt-injection via patient-supplied text
+  \item Identified and documented systematic failure modes in AI health assistant: topic drift, over-confident wrong answers, and retrieval failures; used findings to improve guardrails
+  \item Built LLM observability (Langfuse) to trace model reasoning steps and surface failure patterns across production calls -- real-world model trajectory analysis
+  \item Won Champion at JnU AI and IT Fest Brainchild 2.0; 2nd place ITBI Student Startup Pitch Fest 2026 (CUET)
+\end{tightitemize}
+
+% ---------- Skills ----------
+\section*{SKILLS}
+\textbf{Red-Teaming and Adversarial Testing:} prompt injection attack design, jailbreak testing, hallucination probing, failure-mode taxonomy, model trajectory analysis, systematic edge-case enumeration\\[2pt]
+\textbf{LLM Evaluation:} output validation, reasoning failure analysis, source attribution checking, nondeterministic behavior characterization, multi-provider model comparison\\[2pt]
+\textbf{Research and OSINT:} structured fact verification, multi-source cross-checking, academic archive navigation, web scraping, primary source identification\\[2pt]
+\textbf{Languages:} Python (advanced), TypeScript (strict mode), JavaScript (ES2022+), SQL\\[2pt]
+\textbf{AI / ML:} RAG, LoRA fine-tuning, NLP, prompt engineering, feature engineering, ensemble methods\\[2pt]
+\textbf{Tools:} Langfuse, Playwright, pytest, PyTorch, scikit-learn, LLM APIs (Anthropic, OpenAI, Gemini, Groq, DeepSeek)
+
+% ---------- Projects ----------
+\section*{PROJECTS}
+
+\entrysimple{Scraper Pipeline - Multi-LLM Failure Analysis}{Jul 2026 -- Present}
+\textit{Python, Playwright, Anthropic / OpenAI / Gemini / Groq / DeepSeek, pytest}
+\begin{tightitemize}
+  \item Built a cost-aware multi-tier LLM cascade and systematically logged failure patterns across 5+ providers: hallucinated field names, schema violations, confident wrong extractions, and silent data loss
+  \item Designed deterministic validators that flag model output failures before they propagate through the pipeline -- adversarial test design applied to production AI systems
+  \item 92-test pytest suite enables regression detection when model behavior changes between API versions
+\end{tightitemize}
+
+\entrysimple{REACT 2026 National Datathon - Fraud Detection}{Jun 2026}
+\textit{Python, scikit-learn, feature engineering, ensemble methods}
+\begin{tightitemize}
+  \item Champion: built adversarial fraud detection methodology on imbalanced financial data; stress-tested model behavior against rare attack patterns and class imbalance; optimized F1 on hardest minority cases
+\end{tightitemize}
+
+\entrysimple{Bengali Medical Dialogue - Systematic Model Failure Analysis}{Aug 2026}
+\textit{Python, PyTorch, LoRA, TF-IDF, sentence transformers, NLP}
+\begin{tightitemize}
+  \item Designed a controlled experiment comparing 4 retrieval methods for Bengali medical Q\&A; identified failure modes specific to low-resource language: retrieval drift, hallucinated drug names, false confidence
+  \item Documented each failure type with concrete examples and root cause -- the same workflow as writing failure-mode reports for AI red-teaming
+\end{tightitemize}
+
+\entrysimple{Livora - LLM-Powered Healthcare Platform (Production)}{Oct 2025 -- Present}
+\textit{React, TypeScript, Node.js, Python, PostgreSQL, LLM/RAG, Langfuse}
+\begin{tightitemize}
+  \item Designed and red-teamed AI features end-to-end: voice prescriptions, AI health assistant, and FHIR/DICOM ingestion; evaluated model outputs in adversarial conditions before production deployment
+\end{tightitemize}
+
+\entrysimple{Vision-Based Quadrotor Navigation Research (in preparation)}{Aug 2026 -- Present}
+\textit{Python, PyBullet, A*/RRT*, IEEE LaTeX, statistical analysis}
+\begin{tightitemize}
+  \item Benchmarked A* and RRT* path planners across 60 controlled trials with reproducible random seeds; quantified failure rates, analyzed edge cases, and documented systematic weaknesses of each algorithm
+\end{tightitemize}
+
+% ---------- Education ----------
+\section*{EDUCATION}
+\entry{University of Chittagong - B.Sc. in Computer Science and Engineering}{2022 -- 2026 (Expected)}{CGPA: 3.50/4.00 (through 6th semester)}\\[4pt]
+\entrybold{Govt. City College, Chattogram - HSC Science (GPA 5.00)}{2019 -- 2022}\\[2pt]
+\entrybold{Chittagong Collegiate School - SSC Science (GPA 5.00)}{2013 -- 2019}
+
+% ---------- Awards ----------
+\section*{AWARDS AND ACHIEVEMENTS}
+\begin{tightitemize}
+  \item Champion, REACT 2026 National Datathon (fraud detection -- adversarial model evaluation)
+  \item Champion, JnU AI and IT Fest Brainchild 2.0, 2026 -- for Livora (AI healthcare platform)
+  \item 2nd Place, ITBI Student Startup Pitch Fest 2026, CUET -- for Livora (incl. incubation)
+  \item Champion, ETE DecaHz 2022 -- national SDG idea competition
+  \item 2nd Runner-up, Intra-Department Programming Contest, 22nd Batch
+\end{tightitemize}
+
+\end{document}

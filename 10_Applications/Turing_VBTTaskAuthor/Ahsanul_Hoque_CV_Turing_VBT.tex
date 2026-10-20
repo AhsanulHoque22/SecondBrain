@@ -1,0 +1,136 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[margin=0.7in, top=0.45in, bottom=0.45in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{000000}
+\definecolor{rule}{HTML}{BFBFBF}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.0}\selectfont
+\sloppy
+
+\titleformat{\section}{\normalsize\bfseries}{}{0em}{}[{\color{rule}\titlerule}]
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+
+\newenvironment{tightitemize}{
+  \begin{itemize}[leftmargin=15pt, itemsep=0pt, parsep=0pt, topsep=1pt]
+}{
+  \end{itemize}
+}
+
+\newcommand{\entry}[3]{%
+  \textbf{#1} \textbar\ #2\\
+  \textit{#3}%
+}
+
+\newcommand{\entrysimple}[2]{%
+  \textbf{#1} \textbar\ \textit{#2}\\[1pt]
+}
+
+\newcommand{\entrybold}[2]{%
+  \textbf{#1 \textbar\ #2}%
+}
+
+\hypersetup{colorlinks=true, urlcolor=ink, linkcolor=ink}
+
+\begin{document}
+
+% ---------- Header ----------
+{\huge \bfseries Ahsanul Hoque}\\[2pt]
+{\bfseries VBT Task Author \textbar\ Red-Teaming, Benchmark Authoring \& SOTA Model Testing \textbar\ Founder, Livora}\\[5pt]
+{\small
+  Chattogram, Bangladesh \textbar\
+  \href{mailto:ahsanulhoque22701048@gmail.com}{ahsanulhoque22701048@gmail.com} \textbar\
+  \href{https://linkedin.com/in/ahsanul-hoque-a31a3235b}{linkedin.com/in/ahsanul-hoque-a31a3235b} \textbar\\
+  \href{https://github.com/AhsanulHoque22}{github.com/AhsanulHoque22} \textbar\
+  \href{https://ahsanulhoque22.github.io}{ahsanulhoque22.github.io}
+}
+
+% ---------- Summary ----------
+\section*{SUMMARY}
+AI engineer who red-teams and benchmarks language models as part of real production work. Built a healthcare LLM platform and systematically stress-tested it with prompt-injection and reasoning-trap tasks before each deployment. Designed multi-LLM failure analysis pipelines across 5+ providers (including Anthropic and OpenAI), tracing model reasoning trajectories to diagnose exactly why and where a model fails. Currently writing an IEEE paper requiring the same rigor as benchmark task authoring: unambiguous problem statements, primary-source-backed answer keys, reproducible setups. REACT 2026 National Datathon champion (fraud detection). B.Sc. CSE (first in class, 3.95 CGPA).
+
+% ---------- Experience ----------
+\section*{EXPERIENCE}
+
+\entry{Founder and CEO - Livora (Self-employed)}{May 2026 -- Present}{Remote / Chattogram, Bangladesh}
+\begin{tightitemize}
+  \item Designed and executed red-teaming campaigns against LLM clinical features before deployment: constructed prompt-injection sequences, reasoning-trap prompts, and jailbreak attempts targeting hallucination (invented drug names, impossible dosages) and unsafe completions
+  \item Traced model reasoning trajectories using Langfuse to pinpoint failure mechanisms: distinguished ambiguous-prompt failures from genuine model reasoning limits, then iterated on the prompt to isolate root cause
+  \item Built benchmark prompt library covering rare medical edge cases; wrote precise answer keys backed by primary medical sources; maintained regression suite to detect model drift between API versions
+  \item Won Champion at JnU AI and IT Fest Brainchild 2.0; 2nd place ITBI Student Startup Pitch Fest 2026 (CUET)
+\end{tightitemize}
+
+% ---------- Skills ----------
+\section*{SKILLS}
+\textbf{Red-Teaming and SOTA Model Testing:} prompt-injection design, reasoning-trap construction, jailbreak testing, hallucination probing, testing against frontier models (Claude, GPT-4, Gemini), failure mechanism diagnosis\\[2pt]
+\textbf{Benchmark Authoring:} task construction for hard-to-surface facts, primary-source answer key writing, difficulty calibration, answer-key verification, peer review workflows\\[2pt]
+\textbf{Failure Diagnosis:} model trajectory tracing (Langfuse), search path analysis, source selection audit, distinguishing model limits from ambiguous prompts, structured failure taxonomy\\[2pt]
+\textbf{OSINT and Research:} multi-stage web research, academic archive navigation, cross-source fact verification, structured data extraction, primary vs. secondary source identification\\[2pt]
+\textbf{Languages:} Python (advanced), TypeScript (strict mode), JavaScript (ES2022+), SQL\\[2pt]
+\textbf{AI / ML:} RAG, LoRA fine-tuning, NLP, prompt engineering, feature engineering, ensemble methods\\[2pt]
+\textbf{Tools:} Langfuse, Playwright, pytest, PyTorch, scikit-learn, LLM APIs (Anthropic, OpenAI, Gemini, Groq, DeepSeek)
+
+% ---------- Projects ----------
+\section*{PROJECTS}
+
+\entrysimple{Scraper Pipeline - Multi-LLM Failure Diagnosis}{Jul 2026 -- Present}
+\textit{Python, Playwright, Anthropic / OpenAI / Gemini / Groq / DeepSeek, pytest}
+\begin{tightitemize}
+  \item Built OSINT-grade agentic pipeline that cross-verifies hard-to-surface facts across structured and unstructured sources; deterministic validators flag model outputs that fail fact-verification before they propagate downstream
+  \item Systematically logged failure modes across 5+ frontier model providers: hallucinated field names, confident wrong extractions, silent data loss, schema violations; each failure documented with exact model output, expected output, and failure root cause
+  \item 92-test pytest suite enables regression detection when model behavior changes between API versions; catches the same failure across new models tested against known ground truth
+\end{tightitemize}
+
+\entrysimple{Livora - LLM Red-Teaming and Benchmark Library (Production)}{Oct 2025 -- Present}
+\textit{React, TypeScript, Node.js, Python, PostgreSQL, LLM/RAG, Langfuse}
+\begin{tightitemize}
+  \item Red-teamed AI health assistant and voice prescription features: designed reasoning-trap prompts (e.g., over-confident clinical questions with subtly wrong premises), prompt-injection via patient-supplied text, and hallucination probes targeting domain knowledge gaps
+  \item Traced model run logs turn by turn in Langfuse to diagnose failures: identified that specific prompt phrasings caused the model to skip retrieval and hallucinate confidently, then wrote new tasks to reliably reproduce and measure this failure
+\end{tightitemize}
+
+\entrysimple{Bengali Medical Dialogue - Controlled Evaluation Study}{Aug 2026}
+\textit{Python, PyTorch, LoRA, TF-IDF, sentence transformers, NLP}
+\begin{tightitemize}
+  \item Designed a controlled evaluation study comparing 4 retrieval methods for Bengali medical Q\&A; for each method, wrote clear task prompts, defined primary-source-backed correct answers, and documented failure patterns (hallucinated drug names, over-confident wrong retrievals)
+  \item Identified failure modes specific to low-resource languages that would not appear in English benchmarks -- the same class of hard-to-surface, domain-specific failures that VBT tasks are designed to expose
+\end{tightitemize}
+
+\entrysimple{Vision-Based Quadrotor Navigation Research (in preparation)}{Aug 2026 -- Present}
+\textit{Python, PyBullet, A*/RRT*, IEEE LaTeX, statistical analysis}
+\begin{tightitemize}
+  \item Designed 60 controlled benchmark trials for A* and RRT* path planners; specified unambiguous task environments, defined success/failure criteria with primary-source-backed expected outputs, and documented systematic failure modes of each algorithm
+  \item Writing IEEE paper with the same rigor as benchmark authoring: reproducible setup, precise task statements, and conclusions drawn only from verified experimental evidence
+\end{tightitemize}
+
+\entrysimple{REACT 2026 National Datathon - Adversarial Evaluation Methodology}{Jun 2026}
+\textit{Python, scikit-learn, feature engineering, ensemble methods}
+\begin{tightitemize}
+  \item Champion: designed adversarial evaluation methodology for fraud detection on imbalanced real-world data; stress-tested model performance against rare attack patterns to expose failure modes under distribution shift
+\end{tightitemize}
+
+% ---------- Education ----------
+\section*{EDUCATION}
+\entry{University of Chittagong - B.Sc. in Computer Science and Engineering}{2022 -- 2026 (Expected)}{CGPA: 3.95/4.00 (first in class)}\\[4pt]
+\entrybold{Govt. City College, Chattogram - HSC Science (GPA 5.00)}{2019 -- 2022}\\[2pt]
+\entrybold{Chittagong Collegiate School - SSC Science (GPA 5.00)}{2013 -- 2019}
+
+% ---------- Awards ----------
+\section*{AWARDS AND ACHIEVEMENTS}
+\begin{tightitemize}
+  \item Champion, REACT 2026 National Datathon (adversarial fraud detection evaluation)
+  \item Champion, JnU AI and IT Fest Brainchild 2.0, 2026 -- for Livora (AI healthcare platform)
+  \item 2nd Place, ITBI Student Startup Pitch Fest 2026, CUET -- for Livora (incl. incubation offer)
+  \item Champion, ETE DecaHz 2022 -- national SDG idea competition
+  \item 2nd Runner-up, Intra-Department Programming Contest, 22nd Batch
+\end{tightitemize}
+
+\end{document}

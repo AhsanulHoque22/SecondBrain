@@ -109,6 +109,9 @@ svg text{font-family:Inter,sans-serif}
 .def{background:color-mix(in srgb,var(--c) 10%,#fff);padding:10px 16px 8px;margin:0 0 12px}
 .def>span{display:inline-block;background:var(--c);color:#fff;font-weight:700;font-size:12px;padding:1px 8px;margin-bottom:4px}
 .def p{margin:.3em 0}
+.why{background:#fff4d6;padding:10px 16px 8px;margin:0 0 12px}
+.why>span{display:inline-block;background:#7a4a00;color:#fff;font-weight:700;font-size:12px;padding:1px 8px;margin-bottom:4px}
+.why p{margin:.3em 0}
 footer{background:var(--ink);color:#c9ccd3;padding:34px 0;margin-top:60px;font-size:14px}
 footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 
@@ -324,6 +327,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 
     <div class="q"><div class="qh"><span class="yr">2024 4(a)</span><span class="yr">2023 A-3(a)</span><span class="qt">Write the general equation of log transformation. Why do we use it?</span></div><div class="qb">
       <div class="def"><span>Definition</span><p>The <b>log transformation</b> $s=c\log(1+r)$ maps a narrow range of low input gray levels into a wider range of output levels, and a wide range of high input levels into a narrower range.</p></div>
+      <div class="why"><span>Why</span><p>We use the log transformation because some images have a dynamic range far larger than a screen can show. A Fourier spectrum, for example, has values from 0 to about $1.5\times10^6$, but a display has only 256 levels. If we scale it linearly, only the few brightest values become visible and everything else turns black. The log grows fast for small values and slowly for large ones, so it lifts the dark values and squeezes the bright ones into the 0 to 255 range. As a result, the hidden low-value detail becomes visible.</p></div>
       <p><span class="ans">$s=c\log(1+r)$</span>, $c$ constant, $r\ge0$.</p>
       <p>It spreads out dark pixel values and squeezes bright ones, so it <b>compresses a very large dynamic range</b> into the displayable range. A Fourier spectrum (0 to $1.5\times10^6$) looks almost black; after log its details show.</p>
       <p><b>Worked example</b> (8-bit, base 10):</p>
@@ -421,6 +425,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
     <div class="viz"><div id="v-planes" style="display:flex;flex-wrap:wrap;gap:18px"></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2023 A-3(b)</span><span class="qt">Bit plane to binarize at 128? For 75% compression, which planes to discard and why?</span></div><div class="qb">
+      <div class="why"><span>Why</span><p>We discard the lower planes because each bit has a different weight in the pixel value. Bit 7 adds 128 to the value and bit 6 adds 64, so they decide the overall shape and brightness of the image. Bits 0 to 5 together change a value by at most 63. Their planes look like random noise and carry only fine detail. Keeping planes 7 and 6 therefore saves 75% of the data while the main structure of the image stays visible.</p></div>
       <ul><li><span class="ans">Bit plane 7 (MSB)</span>. Its bit is 1 exactly when the pixel is $\ge128$.</li>
       <li>75% compression: keep $8\times0.25=2$ planes. Keep <b>7 and 6</b>, discard <b>0 to 5</b>.</li>
       <li>Why: low planes hold only fine detail that looks like noise. High planes hold the visible structure, so the image still looks similar.</li></ul></div></div>
@@ -479,6 +484,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 
     <div class="q"><div class="qh"><span class="yr">2020 4(a)</span><span class="yr">2019 4(b)</span><span class="yr">2021/2017 4(d)</span><span class="qt">What is a histogram? Explain histogram equalization, its steps and how it helps</span></div><div class="qb">
       <div class="def"><span>Definition</span><p>The <b>histogram</b> of a digital image with gray levels in $[0,L-1]$ is the discrete function $h(r_k)=n_k$, where $r_k$ is the $k$th gray level and $n_k$ is the number of pixels having that level.</p><p><b>Histogram equalization</b> is a gray-level transformation $s_k=(L-1)\sum_{j=0}^{k}p_r(r_j)$ that uses the cumulative distribution of the input levels, so that the output levels spread over the full range with an approximately uniform histogram.</p></div>
+      <div class="why"><span>How it helps</span><p>Histogram equalization helps because a poor image uses only part of the gray-level range. The cumulative mapping gives a big jump to the levels where many pixels are crowded together, so those levels get pulled apart. Levels with few pixels are squeezed together, and they lose little. The output then spreads over the whole range, which raises contrast. It does this automatically for dark, bright or washed-out images, with no parameters to choose.</p></div>
             <ol class="steps">
         <li>Count pixels of each level: $n_k$.</li>
         <li>Normalize: $p_r(r_k)=n_k/MN$ <span class="ref">F6</span></li>
@@ -526,7 +532,8 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <div class="viz"><figure id="v-16a"></figure><span class="arrow">→</span><figure id="v-16b"></figure><figure id="v-16h"></figure></div>
       <p>New histogram: levels 1, 3, 4, 5 have 3 pixels each, levels 6, 7 have 2, levels 0 and 2 are empty. 75% of pixels were crowded at 0 to 3; now they spread over 1 to 5.</p></div></div>
 
-    <div class="q"><div class="qh"><span class="yr">2016 2(a)</span><span class="qt">Why does discrete histogram equalization not, in general, give a flat histogram?</span></div><div class="qb"><ol class="steps">
+    <div class="q"><div class="qh"><span class="yr">2016 2(a)</span><span class="qt">Why does discrete histogram equalization not, in general, give a flat histogram?</span></div><div class="qb">
+      <div class="why"><span>Why</span><p>The result is not flat because a digital image has only a fixed set of discrete gray levels. Equalization moves all pixels of one input level together to one output level; it can never split them across several levels. Rounding also makes some different input levels land on the same output level, so their counts add up into one tall bar while other levels get no pixels at all. A perfectly uniform histogram is only possible in the continuous case. So the discrete result is spread out but uneven.</p></div><ol class="steps">
       <li>In the continuous case the CDF mapping gives a perfectly uniform PDF.</li>
       <li>Digital images have <b>discrete levels</b>. HE maps all pixels of one input level to <b>one</b> output level. It can never split them across several levels.</li>
       <li>After <b>rounding</b>, several input levels can land on the <b>same</b> output level, so their counts stack into one tall bar, and some output levels stay empty (gaps).</li>
@@ -651,6 +658,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <div class="viz"><figure id="v-padz"></figure><figure id="v-padr"></figure><figure id="v-padm"></figure></div></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2016 3(c)</span><span class="qt">Why pad 0s before correlation/convolution?</span></div><div class="qb">
+      <div class="why"><span>Why</span><p>We pad because the mask must be centered on every pixel, including the ones at the edges. At a border pixel, part of the mask falls outside the image, where there are no values to multiply. Adding zeros gives those positions a defined value, so the sum of products can still be computed. It also lets every value of $f$ meet every value of $w$, so the full result has all $N+M-1$ outputs. Without padding we would have to skip the border pixels, and the output would shrink.</p></div>
       <p>So the mask can be placed on <b>every</b> pixel, including the first and last, and every value of $f$ meets every value of $w$. For mask size $m$: pad $m-1$ zeros each side for the full result, or $(m-1)/2$ for a same-size result.</p></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2016 3(a)</span><span class="yr">2020 6(e)</span><span class="yr">2017 5(a)</span><span class="yr">2022 4(c)</span><span class="qt">Differentiate correlation and convolution</span></div><div class="qb">
@@ -721,6 +729,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
     <h3>Linear smoothing filters (3.6.1)</h3>
 
     <div class="q"><div class="qh"><span class="yr">2016 4(a)</span><span class="qt">How does an averaging / low-pass filter reduce random noise?</span></div><div class="qb">
+      <div class="why"><span>How</span><p>Averaging reduces random noise because noise values are random and have zero average. At any pixel some neighbors have noise pushing them up and others pushing them down. When the filter adds them and divides by their number, these opposite errors largely cancel, while the true image value, which is about the same for all neighbors, stays. The noise variance drops roughly in proportion to the number of pixels averaged. The cost is that real edges are also averaged, so the image becomes slightly blurred.</p></div>
       <p>Random noise makes sudden random jumps up and down. The averaging filter replaces each pixel with the mean of its neighbors, so the positive and negative noise values <b>cancel out</b> (noise has zero average). The noise variance shrinks; averaging $K$ independent values cuts it to $\sigma^2/K$ <span class="ref">F23</span>. The cost: edges, also sharp jumps, get blurred.</p></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2016 4(b)</span><span class="qt">Which coefficient makes this a smoothing filter? (4 4 4 / 1 1 1 / 2 2 2)</span></div><div class="qb">
@@ -760,6 +769,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 
     <div class="q"><div class="qh"><span class="yr">2019 6(b)</span><span class="qt">What is smoothing? Which filter is best for salt-and-pepper noise and why?</span></div><div class="qb">
       <div class="def"><span>Definition</span><p><b>Smoothing</b> is a spatial filtering operation used for blurring and noise reduction, in which each pixel is replaced by the average (linear filter) or by a ranked value such as the median (nonlinear filter) of the pixels in its neighborhood.</p></div>
+      <div class="why"><span>Why</span><p>The median filter works best because salt-and-pepper noise consists of a few extreme pixels (0 or 255) among normal ones. When the neighborhood values are sorted, these extremes always go to the two ends of the list. The middle value is therefore always a normal pixel value, so the noise is removed completely. An averaging filter cannot do this: it mixes the 255 into all its neighbors and leaves a gray smudge. The median also outputs a value that already exists nearby, so edges stay sharp.</p></div>
             <p><span class="ans">Median filter</span>, because:</p>
       <ol class="steps"><li>Salt and pepper pixels are extremes (0 or 255). Sorting pushes them to the ends; the median picks a normal value from the middle. Noise removed completely.</li>
       <li>The mean cannot remove them; it spreads the 255 into a gray blob (see the visual example above).</li>
@@ -833,6 +843,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 
     <div class="q"><div class="qh"><span class="yr">2022 3(c)</span><span class="qt">What is sharpening? Why is it used?</span></div><div class="qb">
       <div class="def"><span>Definition</span><p><b>Sharpening</b> is a spatial filtering operation that highlights fine detail in an image or enhances detail that has been blurred. It is accomplished by spatial differentiation.</p></div>
+      <div class="why"><span>Why</span><p>Sharpening is needed because images often lose fine detail: the camera lens, motion, or an earlier smoothing step blurs edges and small features. Many tasks depend on exactly that detail, such as reading a medical scan, inspecting products for defects, or printing a crisp photo. Sharpening boosts the places where brightness changes quickly, so edges and thin lines stand out again. This makes the image easier for a person to read and easier for a machine to analyze.</p></div>
       <p>It boosts sudden intensity changes using derivative filters such as the Laplacian or Sobel. Used to (1) highlight fine detail, (2) recover detail blurred by the camera or by smoothing, (3) help printing, medical imaging, industrial inspection and military target guidance.</p></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2016 4(d)</span><span class="qt">Differentiate 1st and 2nd order derivatives (at least three properties)</span></div><div class="qb">
@@ -919,6 +930,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 
     <div class="q"><div class="qh"><span class="yr">2020 4(c)</span><span class="qt">Why use sharpening filters? Explain the Laplacian filter with math</span></div><div class="qb">
       <div class="def"><span>Definition</span><p>The <b>Laplacian</b> is the simplest isotropic second-order derivative operator, defined for an image $f(x,y)$ as $\nabla^2 f=\dfrac{\partial^2 f}{\partial x^2}+\dfrac{\partial^2 f}{\partial y^2}$. Isotropic means its response does not depend on the direction of the edge.</p></div>
+      <div class="why"><span>Why</span><p>We use sharpening filters to make edges and fine details stand out, and to recover detail that was lost to blurring. Smoothing averages pixels together, which is like integration, and it washes out sudden changes. Sharpening does the opposite: it takes differences between neighbors, which is like differentiation, so sudden changes give large values while flat areas give zero. When this result is added back to the original image, the background stays the same but the edges become stronger and clearer.</p></div>
       <p><b>Why:</b> to highlight edges and fine detail and recover blurred detail (see T8).</p>
       <p><b>Laplacian:</b> $\nabla^2 f=\frac{\partial^2 f}{\partial x^2}+\frac{\partial^2 f}{\partial y^2}$, discrete <span class="ref">F15</span> $\nabla^2 f=f(x+1,y)+f(x-1,y)+f(x,y+1)+f(x,y-1)-4f(x,y)$, mask 0 1 0 / 1 −4 1 / 0 1 0. Isotropic; zero in flat areas, large at edges and points. Adding it to the original <span class="ref">F16</span> keeps the background and adds sharp edges.</p>
       <ol class="steps"><li>Patch 10 10 10 / 10 50 10 / 10 10 10: $\nabla^2 f=10+10+10+10-4(50)=40-200=-160$ <span class="ref">F15</span></li>

@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIP Ch 3 Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#fbfaf7; --ink:#15171c; --soft:#4a4f5a; --panel:#f0eee8; --panel2:#e7e4dc; --white:#fff;
+  --t1:#1f4fd1; --t2:#0e7c6b; --t3:#9c4a08; --t4:#c0264b; --t5:#4f6b0f;
+  --t6:#0a6fa8; --t7:#2f8a3a; --t8:#b53a12; --t9:#a3207a; --t10:#8a3b12;
+  --ok:#2f8a3a; --warn:#b4540a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{line-height:1.12;letter-spacing:-.02em;margin:0}
+p{margin:.5em 0}
+ul,ol{margin:.4em 0;padding-left:1.3em}
+li{margin:.18em 0}
+b,strong{font-weight:700}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em}
+
+/* cover */
+.cover{background:var(--ink);color:#fff;padding:72px 0 56px}
+.cover h1{font-size:clamp(40px,7vw,84px);font-weight:800;letter-spacing:-.04em}
+.cover p.lead{font-size:20px;max-width:640px;color:#d9dbe0;margin-top:18px}
+.cover .facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.cover .facts div{background:#262932;padding:14px 18px;min-width:150px}
+.cover .facts b{display:block;font-size:30px;letter-spacing:-.03em}
+.cover .facts span{color:#c3c6cf;font-size:14px}
+
+/* toc */
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:28px 0 0}
+.toc a{display:block;padding:12px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;background:var(--c)}
+.toc a span{display:block;font-weight:400;font-size:13px;opacity:.9}
+.toc a:hover,.toc a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+
+/* sections */
+section{margin:0 0 56px}
+.band{background:var(--c);color:#fff;padding:40px 0 30px;margin-bottom:28px}
+.band h2{font-size:clamp(30px,4.4vw,48px);font-weight:800}
+.band p{color:#fff;opacity:.92;max-width:720px;font-size:17px;margin-top:10px}
+.plain h2{font-size:34px;font-weight:800;margin:44px 0 16px}
+h3{font-size:22px;font-weight:700;margin:30px 0 10px;color:var(--c,var(--ink))}
+
+/* cards */
+.know{background:color-mix(in srgb,var(--c) 9%,var(--white));padding:18px 22px;margin:12px 0 18px}
+.know h4{font-size:15px;font-weight:700;color:var(--c);margin-bottom:6px}
+.tip{background:#fff4d6;padding:12px 18px;margin:12px 0;font-size:15.5px}
+.tip b{color:#7a4a00}
+.q{background:var(--white);margin:18px 0 22px;break-inside:avoid-page}
+.qh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;padding:14px 20px;background:color-mix(in srgb,var(--c) 14%,var(--white))}
+.qh .yr{background:var(--c);color:#fff;font-weight:700;font-size:13px;padding:3px 9px;white-space:nowrap}
+.qh .qt{font-weight:700;font-size:17px;flex:1 1 300px}
+.qb{padding:14px 20px 18px}
+.ans{font-weight:700;background:color-mix(in srgb,var(--c) 12%,var(--white));padding:2px 8px}
+.ref{display:inline-block;background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;padding-left:34px;position:relative;margin:.45em 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;background:var(--c);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+
+/* tables */
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px;background:var(--white)}
+table.t th{background:var(--panel2);text-align:left;font-weight:700;padding:8px 10px}
+table.t td{padding:7px 10px;border-top:1px solid #e4e1d9;vertical-align:top}
+table.t tr:nth-child(even) td{background:#faf9f5}
+.scroll{overflow-x:auto}
+
+/* visuals */
+.viz{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-start;margin:14px 0;padding:16px;background:var(--panel)}
+figure{margin:0}
+figcaption{font-size:13.5px;color:var(--soft);margin-top:6px;max-width:360px}
+table.px{border-collapse:collapse;font-family:"JetBrains Mono",monospace;font-size:13px}
+table.px td{width:38px;height:34px;text-align:center;border:1px solid rgba(0,0,0,.12)}
+table.px.sm td{width:28px;height:26px;font-size:11.5px}
+table.px td.hl{outline:3px solid var(--c);outline-offset:-3px;font-weight:700}
+table.px td.ctr{outline:3px solid #e8a400;outline-offset:-3px;font-weight:800}
+svg text{font-family:Inter,sans-serif}
+.arrow{font-size:26px;font-weight:700;color:var(--c);align-self:center}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:6px}
+.legend i{display:inline-block;width:14px;height:4px;vertical-align:middle;margin-right:5px}
+
+/* formulas */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
+.f{background:var(--white);padding:12px 14px;break-inside:avoid}
+.f .id{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:12px;padding:1px 7px;margin-right:6px}
+.f .nm{font-weight:700;font-size:14.5px}
+.f .ex{margin-top:6px;overflow-x:auto}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 7px;margin:2px 3px 2px 0;color:#fff;background:var(--c)}
+
+.bits{display:flex;gap:4px;margin:8px 0}
+.bits div{width:44px;text-align:center;background:var(--white)}
+.bits div b{display:block;font-size:22px;padding:6px 0}
+.bits div.on b{background:var(--t3);color:#fff}
+.bits div span{font-size:11.5px;color:var(--soft)}
+
+footer{background:var(--ink);color:#c9ccd3;padding:34px 0;margin-top:60px;font-size:14px}
+footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .qh,.qb{padding-left:14px;padding-right:14px}
+  table.px td{width:30px;height:28px;font-size:11.5px}
+}
+@media print{
+  @page{size:A4;margin:11mm 10mm}
+  body{background:#fff;font-size:12.5px}
+  .wrap{max-width:none;padding:0 4px}
+  .cover{padding:40px 0 30px}
+  .band{padding:22px 0 16px;break-after:avoid}
+  section.topic{break-before:page}
+  h3{break-after:avoid}
+  .viz,.f,figure,table.t tr{break-inside:avoid}
+  .toc a{color:#fff}
+  .viz{background:#f3f1ec}
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <h1>Image Enhancement<br>in the Spatial Domain</h1>
+    <p class="lead">CSE 811 Digital Image Processing, Chapter 3. Every Chapter 3 past question from 2016 to 2024 answered, grouped by topic, with worked math and visual examples.</p>
+    <div class="facts">
+      <div><b>71</b><span>past questions answered</span></div>
+      <div><b>9</b><span>exam papers checked</span></div>
+      <div><b>10</b><span>topics</span></div>
+      <div><b>24</b><span>formulas, F1 to F24</span></div>
+    </div>
+    <nav class="toc" aria-label="Topics">
+      <a href="#idx" style="--c:#3a3f4b">Question index<span>by year</span></a>
+      <a href="#fs" style="--c:#3a3f4b">Formula sheet<span>F1 to F24</span></a>
+      <a href="#t1" style="--c:var(--t1)">T1 Basics<span>g = T[f], enhancement</span></a>
+      <a href="#t2" style="--c:var(--t2)">T2 Negative, log, gamma<span>7 questions</span></a>
+      <a href="#t3" style="--c:var(--t3)">T3 Stretching and slicing<span>8 questions</span></a>
+      <a href="#t4" style="--c:var(--t4)">T4 Histograms<span>10 questions</span></a>
+      <a href="#t5" style="--c:var(--t5)">T5 Arithmetic and histograms<span>1 question</span></a>
+      <a href="#t6" style="--c:var(--t6)">T6 Filtering, correlation<span>11 questions</span></a>
+      <a href="#t7" style="--c:var(--t7)">T7 Smoothing filters<span>9 questions</span></a>
+      <a href="#t8" style="--c:var(--t8)">T8 Derivatives<span>7 questions</span></a>
+      <a href="#t9" style="--c:var(--t9)">T9 Laplacian, unsharp<span>4 questions</span></a>
+      <a href="#t10" style="--c:var(--t10)">T10 Gradient, Sobel<span>10 questions</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= INDEX ================= -->
+<section id="idx" class="wrap plain" style="--c:#3a3f4b">
+  <h2>Question index</h2>
+  <p>Every Chapter 3 question in the past papers, with marks. Each one is answered in the topic shown.</p>
+  <div class="scroll"><table class="t">
+    <tr><th>Year</th><th>Questions (marks)</th></tr>
+    <tr><td><b>2024</b></td><td>4(a) log transform [2] <span class="chip" style="--c:var(--t2)">T2</span> 4(b) bit plane at 64, 50% compression [2] <span class="chip" style="--c:var(--t3)">T3</span> 4(c) identify histogram [2] <span class="chip" style="--c:var(--t4)">T4</span> 4(d) averaging filter on 5x5 [2] <span class="chip" style="--c:var(--t7)">T7</span> 4(e) border pixels [1] <span class="chip" style="--c:var(--t6)">T6</span> 6(c) max and min filter [2] <span class="chip" style="--c:var(--t7)">T7</span></td></tr>
+    <tr><td><b>2023</b></td><td>A-3(a) log transform [2] <span class="chip" style="--c:var(--t2)">T2</span> A-3(b) bit plane at 128, 75% compression [2] <span class="chip" style="--c:var(--t3)">T3</span> A-3(c) identify histogram [2] <span class="chip" style="--c:var(--t4)">T4</span> A-3(d) spatial filtering, 3x3 response [2] <span class="chip" style="--c:var(--t6)">T6</span> A-3(e) border pixels [1] <span class="chip" style="--c:var(--t6)">T6</span></td></tr>
+    <tr><td><b>2022</b></td><td>3(a) negative [2] <span class="chip" style="--c:var(--t2)">T2</span> 3(b) gamma correction [2] <span class="chip" style="--c:var(--t2)">T2</span> 3(c) sharpening [2] <span class="chip" style="--c:var(--t8)">T8</span> 4(a) bit planes and histogram [2.5] <span class="chip" style="--c:var(--t3)">T3</span> 4(b) histogram matching, table [4] <span class="chip" style="--c:var(--t4)">T4</span> 4(c) correlation/convolution [2.5] <span class="chip" style="--c:var(--t6)">T6</span> 5(b) scan line derivatives [4] <span class="chip" style="--c:var(--t8)">T8</span> 6(d) mean, max, min, median <span class="chip" style="--c:var(--t7)">T7</span> 7(c) gradient [2] <span class="chip" style="--c:var(--t10)">T10</span> 7(d) Prewitt and Sobel [2.5] <span class="chip" style="--c:var(--t10)">T10</span></td></tr>
+    <tr><td><b>2021</b></td><td>2(c) explain g = T[f] [2.75] <span class="chip" style="--c:var(--t1)">T1</span> 4(a) intensity transform, spatial filtering [1.5] <span class="chip" style="--c:var(--t1)">T1</span> 4(b) negative, log, power-law [1.5] <span class="chip" style="--c:var(--t2)">T2</span> 4(c) bit-plane slicing [1.25] <span class="chip" style="--c:var(--t3)">T3</span> 4(d) equalization table [4.5] <span class="chip" style="--c:var(--t4)">T4</span> 8(b) gradient [2] <span class="chip" style="--c:var(--t10)">T10</span> 8(c) Prewitt and Sobel [2] <span class="chip" style="--c:var(--t10)">T10</span> 8(d) scan line [2.5] <span class="chip" style="--c:var(--t8)">T8</span></td></tr>
+    <tr><td><b>2020</b></td><td>3(a) enhancement, contrast stretching [3.75] <span class="chip" style="--c:var(--t3)">T3</span> 3(b) negative from power law [3] <span class="chip" style="--c:var(--t2)">T2</span> 4(a) histogram, equalization [3] <span class="chip" style="--c:var(--t4)">T4</span> 4(b) median filter [2] <span class="chip" style="--c:var(--t7)">T7</span> 4(c) Laplacian [2] <span class="chip" style="--c:var(--t9)">T9</span> 4(d) unsharp mask [1.75] <span class="chip" style="--c:var(--t9)">T9</span> 6(d) high-boost mask [1.5] <span class="chip" style="--c:var(--t9)">T9</span> 6(e) correlation and convolution [2] <span class="chip" style="--c:var(--t6)">T6</span></td></tr>
+    <tr><td><b>2019</b></td><td>4(a) stretching vs thresholding, slicing [2] <span class="chip" style="--c:var(--t3)">T3</span> 4(b) equalization steps [2.75] <span class="chip" style="--c:var(--t4)">T4</span> 4(c) histograms of f+g, f−g, f×g, f÷g [4] <span class="chip" style="--c:var(--t5)">T5</span> 5(a) repeated mean vs median [2.75] <span class="chip" style="--c:var(--t7)">T7</span> 5(c) Prewitt and Sobel at (1,1) [4] <span class="chip" style="--c:var(--t10)">T10</span> 6(b) salt and pepper [3] <span class="chip" style="--c:var(--t7)">T7</span></td></tr>
+    <tr><td><b>2018</b></td><td>1(a) bit planes and histogram [2.25] <span class="chip" style="--c:var(--t3)">T3</span> 1(b) matching, table [4] <span class="chip" style="--c:var(--t4)">T4</span> 1(c) correlation/convolution [2.5] <span class="chip" style="--c:var(--t6)">T6</span> 5(a) intensity transform, filtering [2] <span class="chip" style="--c:var(--t1)">T1</span> 5(c) gradient [2] <span class="chip" style="--c:var(--t10)">T10</span> 5(d) Prewitt and Sobel [2.5] <span class="chip" style="--c:var(--t10)">T10</span> 6(b) scan line [2] <span class="chip" style="--c:var(--t8)">T8</span> 8(a) smoothing vs curve fitting [2] <span class="chip" style="--c:var(--t7)">T7</span></td></tr>
+    <tr><td><b>2017</b></td><td>4(a) intensity transform, filtering [1.5] <span class="chip" style="--c:var(--t1)">T1</span> 4(b) negative, log, power-law [1.5] <span class="chip" style="--c:var(--t2)">T2</span> 4(c) bit-plane slicing [1.25] <span class="chip" style="--c:var(--t3)">T3</span> 4(d) equalization table [4.5] <span class="chip" style="--c:var(--t4)">T4</span> 5(a) correlation/convolution [2.5] <span class="chip" style="--c:var(--t6)">T6</span> 8(b) gradient [2] <span class="chip" style="--c:var(--t10)">T10</span> 8(c) Prewitt and Sobel [2] <span class="chip" style="--c:var(--t10)">T10</span> 8(d) scan line [2.5] <span class="chip" style="--c:var(--t8)">T8</span></td></tr>
+    <tr><td><b>2016</b></td><td>2(a) why HE is not flat [2.75] <span class="chip" style="--c:var(--t4)">T4</span> 2(b) HE on 4x4 image [6] <span class="chip" style="--c:var(--t4)">T4</span> 3(a) correlation vs convolution [2] <span class="chip" style="--c:var(--t6)">T6</span> 3(b) w: 8 7 6 5 4 [4] <span class="chip" style="--c:var(--t6)">T6</span> 3(c) why pad zeros [1] <span class="chip" style="--c:var(--t6)">T6</span> 3(d) 180° = two flips [1.75] <span class="chip" style="--c:var(--t6)">T6</span> 4(a) averaging and noise [1] <span class="chip" style="--c:var(--t7)">T7</span> 4(b) smoothing coefficient [1] <span class="chip" style="--c:var(--t7)">T7</span> 4(c) ramp, step, derivatives [5] <span class="chip" style="--c:var(--t8)">T8</span> 4(d) 1st vs 2nd derivative [1.75] <span class="chip" style="--c:var(--t8)">T8</span> 6(a) Prewitt and Sobel at (1,1) [4] <span class="chip" style="--c:var(--t10)">T10</span> 7(c) Laplacian mask [1] <span class="chip" style="--c:var(--t9)">T9</span></td></tr>
+  </table></div>
+
+  <h3>Learn these first (most repeated)</h3>
+  <div class="viz" style="--c:#3a3f4b"><figure id="v-rep"></figure></div>
+  <div class="tip"><b>Left out (other chapters):</b> Canny and non-maximum suppression, LoG, thresholding for segmentation (Ch 10). Frequency-domain filters (Ch 4). Noise models (Ch 5). False contouring (Ch 2). The top of the 2023 Section B page is cut off in the scan, so B-1 and B-2(a, b) could not be read.</div>
+</section>
+
+<!-- ================= FORMULAS ================= -->
+<section id="fs" class="wrap plain">
+  <h2>Formula sheet</h2>
+  <p>Math answers cite these IDs. Mask positions and axes (x goes <b>down</b> the rows, y goes <b>across</b>, as in Gonzalez):</p>
+  <div class="viz" style="--c:#3a3f4b">
+    <figure id="v-z"></figure>
+    <figure id="v-xy"></figure>
+  </div>
+  <div class="fgrid">
+    <div class="f"><span class="id">F1</span><span class="nm">Spatial processing</span><div class="ex">$g(x,y)=T[f(x,y)]$, point: $s=T(r)$</div></div>
+    <div class="f"><span class="id">F2</span><span class="nm">Negative</span><div class="ex">$s=L-1-r$</div></div>
+    <div class="f"><span class="id">F3</span><span class="nm">Log</span><div class="ex">$s=c\log(1+r),\ r\ge 0$</div></div>
+    <div class="f"><span class="id">F4</span><span class="nm">Power-law (gamma)</span><div class="ex">$s=c\,r^{\gamma}$</div></div>
+    <div class="f"><span class="id">F5</span><span class="nm">Linear contrast stretch</span><div class="ex">$s=\dfrac{(r-r_{min})(L-1)}{r_{max}-r_{min}}$</div></div>
+    <div class="f"><span class="id">F6</span><span class="nm">Normalized histogram</span><div class="ex">$p_r(r_k)=\dfrac{n_k}{MN},\ \sum p_r=1$</div></div>
+    <div class="f"><span class="id">F7</span><span class="nm">Histogram equalization</span><div class="ex">$s_k=(L-1)\sum_{j=0}^{k}p_r(r_j)$</div></div>
+    <div class="f"><span class="id">F8</span><span class="nm">Histogram matching</span><div class="ex">$G(z_q)=(L-1)\sum_{i=0}^{q}p_z(z_i)$, $z_q=G^{-1}(s_k)$</div></div>
+    <div class="f"><span class="id">F9</span><span class="nm">Linear filter (correlation)</span><div class="ex">$g(x,y)=\sum_{s}\sum_{t}w(s,t)f(x+s,y+t)$, $R=\sum_{i=1}^{9}w_iz_i$</div></div>
+    <div class="f"><span class="id">F10</span><span class="nm">Convolution</span><div class="ex">$g(x,y)=\sum_{s}\sum_{t}w(s,t)f(x-s,y-t)$</div></div>
+    <div class="f"><span class="id">F11</span><span class="nm">Weighted average</span><div class="ex">$g=\dfrac{\sum\sum w(s,t)f(x+s,y+t)}{\sum\sum w(s,t)}$</div></div>
+    <div class="f"><span class="id">F12</span><span class="nm">Order-statistic</span><div class="ex">median, max, min of the neighborhood</div></div>
+    <div class="f"><span class="id">F13</span><span class="nm">1st derivative</span><div class="ex">$\dfrac{\partial f}{\partial x}=f(x+1)-f(x)$</div></div>
+    <div class="f"><span class="id">F14</span><span class="nm">2nd derivative</span><div class="ex">$\dfrac{\partial^2 f}{\partial x^2}=f(x+1)+f(x-1)-2f(x)$</div></div>
+    <div class="f"><span class="id">F15</span><span class="nm">Laplacian</span><div class="ex">$\nabla^2 f=f(x\!+\!1,y)+f(x\!-\!1,y)+f(x,y\!+\!1)+f(x,y\!-\!1)-4f(x,y)$</div></div>
+    <div class="f"><span class="id">F16</span><span class="nm">Laplacian sharpening</span><div class="ex">$g=f-\nabla^2 f$ (center −), $g=f+\nabla^2 f$ (center +)</div></div>
+    <div class="f"><span class="id">F17</span><span class="nm">Unsharp masking</span><div class="ex">$\text{mask}=f-\bar f$, $g=f+k\cdot\text{mask}$</div></div>
+    <div class="f"><span class="id">F18</span><span class="nm">High-boost</span><div class="ex">$f_{hb}=Af-\bar f=(A-1)f+f_s,\ A\ge1$</div></div>
+    <div class="f"><span class="id">F19</span><span class="nm">Gradient</span><div class="ex">$M=\sqrt{g_x^2+g_y^2}\approx|g_x|+|g_y|$, $\alpha=\tan^{-1}\frac{g_y}{g_x}$</div></div>
+    <div class="f"><span class="id">F20</span><span class="nm">Prewitt</span><div class="ex">$g_x=(z_7+z_8+z_9)-(z_1+z_2+z_3)$<br>$g_y=(z_3+z_6+z_9)-(z_1+z_4+z_7)$</div></div>
+    <div class="f"><span class="id">F21</span><span class="nm">Sobel</span><div class="ex">$g_x=(z_7+2z_8+z_9)-(z_1+2z_2+z_3)$<br>$g_y=(z_3+2z_6+z_9)-(z_1+2z_4+z_7)$</div></div>
+    <div class="f"><span class="id">F22</span><span class="nm">Roberts</span><div class="ex">$g_x=z_9-z_5,\ g_y=z_8-z_6$</div></div>
+    <div class="f"><span class="id">F23</span><span class="nm">Image averaging</span><div class="ex">$\bar g=\frac1K\sum g_i$, $\sigma^2_{\bar g}=\frac1K\sigma^2_\eta$</div></div>
+    <div class="f"><span class="id">F24</span><span class="nm">Bit n of pixel r</span><div class="ex">$b_n=\lfloor r/2^n\rfloor \bmod 2$</div></div>
+  </div>
+</section>
+
+<!-- ================= T1 ================= -->
+<section id="t1" class="topic" style="--c:var(--t1)">
+  <div class="band"><div class="wrap"><h2>T1. Spatial domain basics</h2><p>What "spatial domain" means and the one equation behind the whole chapter.</p></div></div>
+  <div class="wrap">
+    <div class="know"><h4>Must know</h4><ul>
+      <li><b>Spatial domain</b> = the image plane itself. We change pixel values directly. <b>Frequency domain</b> = we change the Fourier transform (Ch 4).</li>
+      <li><b>Image enhancement</b>: make an image more useful than the original <b>for a specific job</b>.</li>
+      <li><b>Neighborhood</b>: a small square (3x3, 5x5) centered at (x, y). Its weight matrix is the <b>mask</b> (filter, kernel, template, window).</li>
+      <li><b>Point processing</b>: neighborhood is 1x1, so $s=T(r)$.</li></ul></div>
+    <div class="viz">
+      <figure id="v-nbr"></figure>
+      <figcaption style="align-self:center;max-width:420px"><b>How $g=T[f]$ works:</b> center the 3x3 neighborhood on pixel (x, y) (yellow), apply T to the 9 pixels (blue), write the result to g(x, y). Then move to the next pixel. With a 1x1 neighborhood, only the yellow pixel is used: that is point processing.</figcaption>
+    </div>
+
+    <div class="q"><div class="qh"><span class="yr">2021 2(c)</span><span class="qt">Elucidate g(x, y) = T[f(x, y)]</span></div><div class="qb"><ul>
+      <li>$f(x,y)$: input image. $g(x,y)$: output image. $T$: an operator on $f$, defined over a <b>neighborhood</b> of $(x,y)$.</li>
+      <li>Put the neighborhood center on $(x,y)$, apply $T$ to the pixels inside, store the answer in $g(x,y)$. Repeat for every pixel.</li>
+      <li>1x1 neighborhood: $T$ becomes a <b>gray-level transformation</b> $s=T(r)$ ($r$ input level, $s$ output level). Examples: contrast stretching, thresholding.</li>
+      <li>Bigger neighborhood: <b>mask processing / spatial filtering</b>. Examples: smoothing, sharpening.</li>
+      <li>$T$ can also work on a set of images, for example averaging $K$ noisy images.</li></ul></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2017 4(a)</span><span class="yr">2018 5(a)</span><span class="yr">2021 4(a)</span><span class="qt">What are intensity transformations and spatial filtering?</span></div><div class="qb">
+      <table class="t"><tr><th></th><th>Intensity transformation</th><th>Spatial filtering</th></tr>
+      <tr><td>Works on</td><td>one pixel (1x1)</td><td>a neighborhood around each pixel</td></tr>
+      <tr><td>Form</td><td>$s=T(r)$</td><td>$g=\sum\sum w(s,t)f(x+s,y+t)$</td></tr>
+      <tr><td>Output depends on</td><td>only that pixel's value</td><td>the pixel and its neighbors</td></tr>
+      <tr><td>Examples</td><td>negative, log, gamma, stretching, thresholding</td><td>averaging, median, Laplacian, Sobel</td></tr>
+      <tr><td>Used for</td><td>contrast and brightness</td><td>noise removal, blurring, sharpening</td></tr></table></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2020 3(a)</span><span class="qt">What is image enhancement? (first part)</span></div><div class="qb">
+      <p>Making an image more suitable than the original for a given application: brighter, higher contrast, sharper or less noisy. Two groups: <b>spatial domain</b> methods (work on pixels) and <b>frequency domain</b> methods (work on the Fourier transform). Contrast stretching part: see T3.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= T2 ================= -->
+<section id="t2" class="topic" style="--c:var(--t2)">
+  <div class="band"><div class="wrap"><h2>T2. Negative, log and power-law</h2><p>Three basic transformations: linear (negative, identity), logarithmic (log, inverse log), power-law (nth power, nth root).</p></div></div>
+  <div class="wrap">
+    <div class="viz">
+      <figure id="v-curves"></figure>
+      <div>
+        <figure id="v-strip"></figure>
+      </div>
+    </div>
+    <div class="know"><h4>Must know</h4><ul>
+      <li><b>Negative</b> (F2): $s=L-1-r$. Reverses levels. Shows white or gray detail in big dark areas (mammograms). Example: $r=50\Rightarrow s=255-50=205$.</li>
+      <li><b>Log</b> (F3): $s=c\log(1+r)$. Expands dark, compresses bright. Compresses a huge dynamic range (Fourier spectrum 0 to $1.5\times10^6$ into 0 to 255). The +1 avoids $\log 0$. Inverse log does the opposite.</li>
+      <li><b>Power-law</b> (F4): $s=cr^\gamma$. $\gamma\lt1$ brightens, $\gamma\gt1$ darkens, $\gamma=1$ identity.</li></ul></div>
+
+    <div class="q"><div class="qh"><span class="yr">2024 4(a)</span><span class="yr">2023 A-3(a)</span><span class="qt">Write the general equation of log transformation. Why do we use it?</span></div><div class="qb">
+      <p><span class="ans">$s=c\log(1+r)$</span>, $c$ constant, $r\ge0$.</p>
+      <p>It spreads out dark pixel values and squeezes bright ones, so it <b>compresses a very large dynamic range</b> into the displayable range. A Fourier spectrum (0 to $1.5\times10^6$) looks almost black; after log its details show.</p>
+      <p><b>Worked example</b> (8-bit, base 10):</p>
+      <ol class="steps">
+        <li>$c=\dfrac{255}{\log_{10}(1+255)}=\dfrac{255}{2.408}=105.9$ <span class="ref">F3, r = 255 gives s = 255</span></li>
+        <li>$r=10$: $s=105.9\times\log_{10}11=105.9\times1.041=110$ <span class="ref">F3</span> (dark pixel lifted a lot)</li>
+        <li>$r=200$: $s=105.9\times\log_{10}201=105.9\times2.303=244$ <span class="ref">F3</span> (bright pixel moved a little)</li></ol></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2022 3(a)</span><span class="qt">What is an image negative? Equation?</span></div><div class="qb">
+      <p>It reverses gray levels: dark becomes light and light becomes dark, like a photo negative. <span class="ans">$s=L-1-r$</span> (8-bit: $s=255-r$). Useful to see white or gray detail in mostly dark images.</p></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2022 3(b)</span><span class="qt">Explain the method of gamma correction</span></div><div class="qb">
+      <div class="viz" style="margin-top:0"><figure id="v-gamma"></figure></div>
+      <ol class="steps">
+        <li>Devices (CRT, printers, cameras) follow a power law: shown intensity = (input)$^\gamma$. CRT: $\gamma\approx1.8$ to $2.5$.</li>
+        <li>With $\gamma=2.5$ the shown image is <b>too dark</b> (red curve).</li>
+        <li>Gamma correction: pre-process with the inverse power $s=r^{1/\gamma}$. For $\gamma=2.5$: $s=r^{0.4}$ (green curve). <span class="ref">F4</span></li>
+        <li>Device output $=(r^{0.4})^{2.5}=r$: the correct image (blue line).</li>
+        <li>Also needed to show images correctly on the web, where monitors differ.</li></ol></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2017 4(b)</span><span class="yr">2021 4(b)</span><span class="qt">Short notes on (i) negatives, (ii) log, (iii) power-law</span></div><div class="qb"><ul>
+      <li><b>(i) Negative:</b> $s=L-1-r$. Reverses levels. Shows detail in dark regions.</li>
+      <li><b>(ii) Log:</b> $s=c\log(1+r)$. Expands dark, compresses bright. Used to display a Fourier spectrum.</li>
+      <li><b>(iii) Power-law:</b> $s=cr^\gamma$. $\gamma\lt1$ brightens, $\gamma\gt1$ darkens. Used for gamma correction. More flexible than log because any $\gamma$ can be chosen.</li></ul></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2020 3(b)</span><span class="qt">Deduce negative image generation from power-law transformation</span></div><div class="qb">
+      <ol class="steps">
+        <li>Power law: $s=c\,r^\gamma$ <span class="ref">F4</span></li>
+        <li>Put $\gamma=1$: $s=c\,r$, a straight line.</li>
+        <li>Put $c=1$: $s=r$, the identity line from $(0,0)$ to $(L-1,L-1)$.</li>
+        <li>The negative is that line <b>reversed</b>: feed the reversed level $(L-1-r)$ as input: $s=c\,(L-1-r)^\gamma$ with $c=1,\gamma=1$.</li>
+        <li>So <span class="ans">$s=L-1-r$</span>, the negative <span class="ref">F2</span></li>
+        <li>Normalized levels: $s=(1-r)^1=1-r$. Keeping $\gamma\ne1$ gives a negative that also brightens or darkens.</li></ol></div></div>
+  </div>
+</section>
+
+<!-- ================= T3 ================= -->
+<section id="t3" class="topic" style="--c:var(--t3)">
+  <div class="band"><div class="wrap"><h2>T3. Contrast stretching, thresholding, slicing</h2><p>Piecewise-linear transformations and bit planes.</p></div></div>
+  <div class="wrap">
+    <div class="viz">
+      <figure id="v-stretch"></figure>
+      <figure id="v-thresh"></figure>
+      <figure id="v-slice"></figure>
+    </div>
+    <div class="know"><h4>Must know</h4><ul>
+      <li><b>Contrast stretching</b> increases the range of gray levels used. Controlled by $(r_1,s_1)$, $(r_2,s_2)$. $r_1=s_1, r_2=s_2$: identity. $r_1=r_2, s_1=0, s_2=L-1$: thresholding. Normally $r_1\le r_2$, $s_1\le s_2$ (single-valued, increasing).</li>
+      <li><b>Thresholding</b>: $s=0$ if $r\lt m$, else $s=L-1$. Binary output.</li>
+      <li><b>Gray-level slicing</b>: highlight range $[A,B]$. Approach 1: range high, rest low. Approach 2: range bright, rest unchanged. Use: blood vessels in angiograms, water in satellite images.</li>
+      <li><b>Bit-plane slicing</b>: an 8-bit image = 8 binary images, plane 0 (LSB) to plane 7 (MSB). High planes hold most visual data; low planes look like noise. Plane 7 = threshold at 128.</li></ul></div>
+
+    <h3>Visual example: bit planes</h3>
+    <p>Pixel <b>194</b> = 128 + 64 + 2 = <code>11000010</code> <span class="ref">F24</span></p>
+    <div class="bits" id="v-bits"></div>
+    <div class="viz"><div id="v-planes" style="display:flex;flex-wrap:wrap;gap:18px"></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2020 3(a)</span><span class="qt">What is contrast stretching? Give two examples</span></div><div class="qb">
+      <p>It increases the dynamic range of gray levels so a low-contrast image uses the full range $[0,L-1]$.</p>
+      <p><b>Example 1, full linear stretch.</b> An 8-bit image uses only 50 to 100.</p>
+      <ol class="steps">
+        <li>$r=75$: $s=\dfrac{(75-50)\times255}{100-50}=\dfrac{25\times255}{50}=127.5\approx128$ <span class="ref">F5</span></li>
+        <li>$r=100$: $s=\dfrac{50\times255}{50}=255$ <span class="ref">F5</span></li></ol>
+      <div class="viz"><figure id="v-lowc"></figure></div>
+      <p><b>Example 2, thresholding (limiting case):</b> $r_1=r_2=m$, $s_1=0$, $s_2=L-1$. Below $m$ becomes black, the rest white.</p></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2019 4(a)</span><span class="qt">Differences: (i) contrast stretching vs thresholding, (ii) gray-level vs bit-plane slicing</span></div><div class="qb">
+      <table class="t"><tr><th>Contrast stretching</th><th>Thresholding</th></tr>
+      <tr><td>Many gray levels in output</td><td>Only 2 levels (binary)</td></tr>
+      <tr><td>Gentle slope in the middle</td><td>Vertical jump at one value m</td></tr>
+      <tr><td>Keeps detail, improves contrast</td><td>Separates object from background</td></tr>
+      <tr><td>General case</td><td>Limiting case of stretching</td></tr></table>
+      <table class="t"><tr><th>Gray-level slicing</th><th>Bit-plane slicing</th></tr>
+      <tr><td>Highlights a range of gray values</td><td>Highlights one bit position of the values</td></tr>
+      <tr><td>Result: one image of the chosen range</td><td>Result: 8 binary images</td></tr>
+      <tr><td>Finds features with a known gray range</td><td>Judges bit importance, compression</td></tr></table></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2023 A-3(b)</span><span class="qt">Bit plane to binarize at 128? For 75% compression, which planes to discard and why?</span></div><div class="qb">
+      <ul><li><span class="ans">Bit plane 7 (MSB)</span>. Its bit is 1 exactly when the pixel is $\ge128$.</li>
+      <li>75% compression: keep $8\times0.25=2$ planes. Keep <b>7 and 6</b>, discard <b>0 to 5</b>.</li>
+      <li>Why: low planes hold only fine detail that looks like noise. High planes hold the visible structure, so the image still looks similar.</li></ul></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2024 4(b)</span><span class="qt">Bit plane to binarize at 64? For 50% compression, which planes to discard?</span></div><div class="qb">
+      <ul><li><span class="ans">Bit plane 6</span> (weight $2^6=64$). For values below 128 it is the top bit, so it is 1 exactly when the pixel is $\ge64$.</li>
+      <li>Add one line: for a full 8-bit image, "$\ge64$" exactly = plane 7 OR plane 6, since 128 to 191 have bit 6 = 0.</li>
+      <li>50% compression: keep $8\times0.5=4$ planes: <b>7, 6, 5, 4</b>. Discard <b>0, 1, 2, 3</b>.</li></ul></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2017 4(c)</span><span class="yr">2021 4(c)</span><span class="qt">What is bit-plane slicing? Explain with example</span></div><div class="qb">
+      <p>Bit-plane slicing splits an image into its bit planes. An 8-bit image has 8 planes, plane 0 (LSB) to plane 7 (MSB), each a binary image. Example: pixel 194 = 11000010 puts a 1 in planes 7, 6 and 1 (see the boxes above). Doing this for every pixel gives 8 binary images. Planes 7 to 4 show the main shapes, planes 3 to 0 look like noise, so storing only the top planes compresses the image.</p></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2018 1(a)</span><span class="yr">2022 4(a)</span><span class="qt">Effect on the histogram of zeroing lower-order planes? Higher-order planes?</span></div><div class="qb">
+      <div class="viz" style="margin-top:0"><figure id="v-bph0"></figure><figure id="v-bph1"></figure><figure id="v-bph2"></figure></div>
+      <ul><li><b>Lower planes (0 to 3) set to 0:</b> every value becomes a multiple of 16 (37 → 32). Fewer distinct levels. The histogram becomes <b>tall spikes with gaps</b>. Overall shape and position stay about the same, and the image looks nearly the same (maybe slight false contouring).</li>
+      <li><b>Higher planes (4 to 7) set to 0:</b> every value falls into 0 to 15. The image turns very dark. The histogram is <b>squeezed to the far left</b>. Big change in appearance because the important data is gone.</li></ul></div></div>
+  </div>
+</section>
+
+<!-- ================= T4 ================= -->
+<section id="t4" class="topic" style="--c:var(--t4)">
+  <div class="band"><div class="wrap"><h2>T4. Histogram processing</h2><p>Reading histograms, equalization and matching. The 790/1023 table is the most repeated numeric question in the course.</p></div></div>
+  <div class="wrap">
+    <div class="know"><h4>Must know</h4><ul>
+      <li><b>Histogram</b>: $h(r_k)=n_k$, number of pixels with level $r_k$. <b>Normalized</b> (F6): $p(r_k)=n_k/MN$, adds up to 1.</li>
+      <li><b>Equalization</b> uses the cumulative histogram as the mapping (F7). Conditions on $T(r)$: (a) single-valued and increasing; (b) $0\le T(r)\le L-1$.</li></ul></div>
+
+    <div class="q"><div class="qh"><span class="yr">2024 4(c)</span><span class="yr">2023 A-3(c)</span><span class="qt">How do you identify a dark, bright, low-contrast or high-contrast image from its histogram?</span></div><div class="qb">
+      <div class="viz" style="margin-top:0" id="v-shapes"></div>
+      <table class="t"><tr><th>Image</th><th>Histogram looks like</th></tr>
+      <tr><td>Dark</td><td>bars bunched on the <b>left</b> (low levels)</td></tr>
+      <tr><td>Bright</td><td>bars bunched on the <b>right</b> (high levels)</td></tr>
+      <tr><td>Low contrast</td><td><b>narrow</b>, in a small range (often the middle)</td></tr>
+      <tr><td>High contrast</td><td><b>spread over the whole range</b>, fairly even</td></tr></table></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2020 4(a)</span><span class="yr">2019 4(b)</span><span class="yr">2021/2017 4(d)</span><span class="qt">What is a histogram? Explain histogram equalization, its steps and how it helps</span></div><div class="qb">
+      <p><b>Histogram:</b> a plot of how many pixels have each gray level. <b>Histogram equalization:</b> a transformation that uses the cumulative histogram to spread the levels over the full range, so the output histogram is close to uniform.</p>
+      <ol class="steps">
+        <li>Count pixels of each level: $n_k$.</li>
+        <li>Normalize: $p_r(r_k)=n_k/MN$ <span class="ref">F6</span></li>
+        <li>Running (cumulative) sum $\sum_{j=0}^{k}p_r(r_j)$.</li>
+        <li>$s_k=(L-1)\times$ cumulative sum <span class="ref">F7</span></li>
+        <li>Round $s_k$ to the nearest integer.</li>
+        <li>Replace every pixel of level $r_k$ by $s_k$.</li>
+        <li>Build the new histogram (levels mapped to the same $s_k$ add up).</li></ol>
+      <p><b>How it helps:</b> crowded levels are pulled apart and the full range is used, so dark, bright or washed-out images get better contrast. Fully automatic.</p></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2017 4(d)</span><span class="yr">2018 1(b)</span><span class="yr">2021 4(d)</span><span class="yr">2022 4(b)</span><span class="qt">3-bit 64x64 image (MN = 4096): draw histogram, find HE transformation, draw equalized histogram</span></div><div class="qb">
+      <p>$L=8$, $MN=4096$, so $s_k=7\sum_{j=0}^{k}p_r(r_j)$ <span class="ref">F7</span></p>
+      <div class="scroll"><table class="t"><tr><th>$r_k$</th><th>$n_k$</th><th>$p_r$ (F6)</th><th>Cumulative</th><th>$s_k=7\times$cum (F7)</th><th>Rounded</th></tr>
+      <tr><td>0</td><td>790</td><td>0.19</td><td>0.19</td><td>7(0.19) = 1.33</td><td><b>1</b></td></tr>
+      <tr><td>1</td><td>1023</td><td>0.25</td><td>0.19+0.25 = 0.44</td><td>7(0.44) = 3.08</td><td><b>3</b></td></tr>
+      <tr><td>2</td><td>850</td><td>0.21</td><td>0.44+0.21 = 0.65</td><td>7(0.65) = 4.55</td><td><b>5</b></td></tr>
+      <tr><td>3</td><td>656</td><td>0.16</td><td>0.65+0.16 = 0.81</td><td>7(0.81) = 5.67</td><td><b>6</b></td></tr>
+      <tr><td>4</td><td>329</td><td>0.08</td><td>0.81+0.08 = 0.89</td><td>7(0.89) = 6.23</td><td><b>6</b></td></tr>
+      <tr><td>5</td><td>245</td><td>0.06</td><td>0.89+0.06 = 0.95</td><td>7(0.95) = 6.65</td><td><b>7</b></td></tr>
+      <tr><td>6</td><td>122</td><td>0.03</td><td>0.95+0.03 = 0.98</td><td>7(0.98) = 6.86</td><td><b>7</b></td></tr>
+      <tr><td>7</td><td>81</td><td>0.02</td><td>0.98+0.02 = 1.00</td><td>7(1.00) = 7.00</td><td><b>7</b></td></tr></table></div>
+      <p>Mapping: <span class="ans">0→1, 1→3, 2→5, 3→6, 4→6, 5→7, 6→7, 7→7</span></p>
+      <div class="scroll"><table class="t"><tr><th>$s_k$</th><th>from $r_k$</th><th>$n$</th><th>$p_s=n/4096$</th></tr>
+      <tr><td>0, 2, 4</td><td>none</td><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>0</td><td>790</td><td>0.19</td></tr>
+      <tr><td>3</td><td>1</td><td>1023</td><td>0.25</td></tr>
+      <tr><td>5</td><td>2</td><td>850</td><td>0.21</td></tr>
+      <tr><td>6</td><td>3, 4</td><td>656+329 = 985</td><td>0.24</td></tr>
+      <tr><td>7</td><td>5, 6, 7</td><td>245+122+81 = 448</td><td>0.11</td></tr></table></div>
+      <div class="viz"><figure id="v-he-orig"></figure><figure id="v-he-map"></figure><figure id="v-he-eq"></figure></div>
+      <p>The histogram now covers 1 to 7 and is more spread out, but not perfectly flat (see 2016 2(a)).</p></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2018 1(b)</span><span class="yr">2022 4(b)</span><span class="qt">What is histogram matching (specification)?</span></div><div class="qb">
+      <p><b>Definition:</b> instead of a uniform histogram, we <b>choose the histogram shape</b> we want and transform the image to match it. Used when HE gives a poor result (e.g. a very dark image with a spike near 0 turns washed out after HE).</p>
+      <ol class="steps">
+        <li>Equalize the input: $s_k=(L-1)\sum p_r$, round <span class="ref">F7</span></li>
+        <li>From the wanted $p_z$: $G(z_q)=(L-1)\sum p_z$, round <span class="ref">F8</span></li>
+        <li>For each $s_k$, find the $z_q$ whose $G(z_q)$ is closest: $z=G^{-1}(s)$ <span class="ref">F8</span></li>
+        <li>Map every $r_k$ to that $z_q$.</li></ol>
+      <p>Then do the equalization table above (that is what the table in the question asks). <b>If a specified histogram is also given</b>, use this worked example (Gonzalez's standard one): $p_z$ = 0, 0, 0, 0.15, 0.20, 0.30, 0.20, 0.15.</p>
+      <div class="scroll"><table class="t"><tr><th>$z_q$</th><th>$p_z$</th><th>cum</th><th>$G=7\times$cum (F8)</th><th>rounded</th></tr>
+      <tr><td>0, 1, 2</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>3</td><td>0.15</td><td>0.15</td><td>1.05</td><td>1</td></tr>
+      <tr><td>4</td><td>0.20</td><td>0.35</td><td>2.45</td><td>2</td></tr>
+      <tr><td>5</td><td>0.30</td><td>0.65</td><td>4.55</td><td>5</td></tr>
+      <tr><td>6</td><td>0.20</td><td>0.85</td><td>5.95</td><td>6</td></tr>
+      <tr><td>7</td><td>0.15</td><td>1.00</td><td>7.00</td><td>7</td></tr></table></div>
+      <ul><li>$s_0=1\to G=1\to z=3$; $s_1=3\to$ closest $G=2\to z=4$; $s_2=5\to z=5$; $s_3=s_4=6\to z=6$; $s_5=s_6=s_7=7\to z=7$.</li>
+      <li>Final map <span class="ans">r: 0..7 → z: 3, 4, 5, 6, 6, 7, 7, 7</span></li></ul>
+      <div class="viz"><figure id="v-m-spec"></figure><figure id="v-m-res"></figure></div></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2016 2(b)</span><span class="qt">Apply HE to the 4x4 3-bit image to spread its contrast</span></div><div class="qb">
+      <p>$L=8$, $MN=16$.</p>
+      <div class="scroll"><table class="t"><tr><th>$r_k$</th><th>$n_k$</th><th>$p_r=n_k/16$ (F6)</th><th>Cumulative</th><th>$s_k$ (F7)</th><th>Rounded</th></tr>
+      <tr><td>0</td><td>3</td><td>0.1875</td><td>3/16 = 0.1875</td><td>7×3/16 = 1.3125</td><td><b>1</b></td></tr>
+      <tr><td>1</td><td>3</td><td>0.1875</td><td>6/16 = 0.375</td><td>7×6/16 = 2.625</td><td><b>3</b></td></tr>
+      <tr><td>2</td><td>3</td><td>0.1875</td><td>9/16 = 0.5625</td><td>7×9/16 = 3.9375</td><td><b>4</b></td></tr>
+      <tr><td>3</td><td>3</td><td>0.1875</td><td>12/16 = 0.75</td><td>7×12/16 = 5.25</td><td><b>5</b></td></tr>
+      <tr><td>4</td><td>1</td><td>0.0625</td><td>13/16 = 0.8125</td><td>7×13/16 = 5.6875</td><td><b>6</b></td></tr>
+      <tr><td>5</td><td>1</td><td>0.0625</td><td>14/16 = 0.875</td><td>7×14/16 = 6.125</td><td><b>6</b></td></tr>
+      <tr><td>6</td><td>1</td><td>0.0625</td><td>15/16 = 0.9375</td><td>7×15/16 = 6.5625</td><td><b>7</b></td></tr>
+      <tr><td>7</td><td>1</td><td>0.0625</td><td>16/16 = 1</td><td>7×1 = 7</td><td><b>7</b></td></tr></table></div>
+      <p>Mapping: <span class="ans">0→1, 1→3, 2→4, 3→5, 4→6, 5→6, 6→7, 7→7</span></p>
+      <div class="viz"><figure id="v-16a"></figure><span class="arrow">→</span><figure id="v-16b"></figure><figure id="v-16h"></figure></div>
+      <p>New histogram: levels 1, 3, 4, 5 have 3 pixels each, levels 6, 7 have 2, levels 0 and 2 are empty. 75% of pixels were crowded at 0 to 3; now they spread over 1 to 5.</p></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2016 2(a)</span><span class="qt">Why does discrete histogram equalization not, in general, give a flat histogram?</span></div><div class="qb"><ol class="steps">
+      <li>In the continuous case the CDF mapping gives a perfectly uniform PDF.</li>
+      <li>Digital images have <b>discrete levels</b>. HE maps all pixels of one input level to <b>one</b> output level. It can never split them across several levels.</li>
+      <li>After <b>rounding</b>, several input levels can land on the <b>same</b> output level, so their counts stack into one tall bar, and some output levels stay empty (gaps).</li>
+      <li>So the result is only <b>spread out</b>, not flat. Example: 2016 2(b) above gives 3, 3, 3, 3, 2, 2 with gaps at 0 and 2.</li></ol></div></div>
+  </div>
+</section>
+
+<!-- ================= T5 ================= -->
+<section id="t5" class="topic" style="--c:var(--t5)">
+  <div class="band"><div class="wrap"><h2>T5. Arithmetic operations and histograms</h2><p>Pixel-by-pixel operations between two images.</p></div></div>
+  <div class="wrap">
+    <div class="know"><h4>Must know</h4><ul>
+      <li><b>Subtraction</b> $g=f-h$: shows differences (angiography, change detection). Range −255 to 255, so rescale: add 255 then divide by 2, or $(g-\min)\times255/\max$.</li>
+      <li><b>Averaging $K$ noisy images</b> (F23): noise variance drops to $\sigma^2/K$. Used in astronomy.</li>
+      <li><b>AND / OR</b>: masking a region of interest. <b>NOT</b>: same as negative.</li></ul></div>
+
+    <div class="q"><div class="qh"><span class="yr">2019 4(c)</span><span class="qt">f and g have histograms h_f and h_g. When can you find the histograms of f+g, f−g, f×g, f÷g? How?</span></div><div class="qb">
+      <p><b>Key idea:</b> a histogram only counts values and throws away <b>where</b> they are. The value of $f+g$ at a pixel depends on which $f$ value meets which $g$ value at that same pixel. So in general it <b>cannot</b> be found from $h_f$ and $h_g$ alone. Only in these cases:</p>
+      <p><b>Condition 1: one image is constant</b>, $g(x,y)=c$.</p>
+      <ol class="steps">
+        <li>$f+c$: every bar moves <b>right</b> by $c$: $h(r)=h_f(r-c)$.</li>
+        <li>$f-c$: every bar moves <b>left</b> by $c$: $h(r)=h_f(r+c)$.</li>
+        <li>$f\times c$: bar at $r$ moves to $cr$ (spread out): $h(r)=h_f(r/c)$.</li>
+        <li>$f\div c$: bar at $r$ moves to $r/c$ (squeezed): $h(r)=h_f(cr)$, $c\ne0$. (Clip and round to $[0,L-1]$.)</li></ol>
+      <div class="viz"><figure id="v-t5a"></figure><figure id="v-t5b"></figure><figure id="v-t5c"></figure></div>
+      <p><b>Condition 2: f and g are statistically independent.</b> Treat normalized histograms as probabilities:</p>
+      <ol class="steps">
+        <li>$f+g$: $p(z)=\sum_r p_f(r)\,p_g(z-r)$ (convolution of the histograms).</li>
+        <li>$f-g$: $p(z)=\sum_r p_f(r)\,p_g(r-z)$ (correlation of the histograms).</li>
+        <li>$f\times g$: $p(z)=\sum_{r\cdot q=z}p_f(r)\,p_g(q)$.</li>
+        <li>$f\div g$: $p(z)=\sum_{r/q=z}p_f(r)\,p_g(q)$, $q\ne0$.</li></ol>
+      <p>Example for $f+g$: both have levels {0, 1}, each 0.5. $p(0)=0.5\times0.5=0.25$; $p(1)=0.5\times0.5+0.5\times0.5=0.5$; $p(2)=0.25$.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= T6 ================= -->
+<section id="t6" class="topic" style="--c:var(--t6)">
+  <div class="band"><div class="wrap"><h2>T6. Spatial filtering, correlation, convolution</h2><p>How a mask slides, what happens at the borders, and the impulse questions asked five times.</p></div></div>
+  <div class="wrap">
+    <div class="know"><h4>Must know</h4><ul>
+      <li><b>Spatial filtering</b>: slide a mask over the image; at each pixel compute sum of products (linear) or a rule like median (nonlinear). The result is the new center value.</li>
+      <li>Mask $m\times n$, odd sizes, $a=(m-1)/2$, $b=(n-1)/2$.</li>
+      <li><b>Correlation</b>: mask used as it is (F9). <b>Convolution</b>: rotate the mask 180° first (F10).</li>
+      <li>With a unit impulse: correlation gives a <b>rotated copy</b> of $w$, convolution gives an <b>exact copy</b>.</li></ul></div>
+
+    <div class="q"><div class="qh"><span class="yr">2023 A-3(d)</span><span class="qt">Define spatial filtering. Give the response of linear filtering with a 3x3 mask w at (x, y)</span></div><div class="qb">
+      <p>Spatial filtering means moving a mask from pixel to pixel and computing a new value for the center pixel from its neighborhood. Response <span class="ref">F9</span>:</p>
+      <p>$$\begin{aligned}R=g(x,y)&=w(-1,-1)f(x-1,y-1)+w(-1,0)f(x-1,y)+w(-1,1)f(x-1,y+1)\\&+w(0,-1)f(x,y-1)+w(0,0)f(x,y)+w(0,1)f(x,y+1)\\&+w(1,-1)f(x+1,y-1)+w(1,0)f(x+1,y)+w(1,1)f(x+1,y+1)\end{aligned}$$</p>
+      <p>Short form: $R=\sum_{s=-1}^{1}\sum_{t=-1}^{1}w(s,t)f(x+s,y+t)=\sum_{i=1}^{9}w_iz_i$. The center weight $w(0,0)$ sits on $f(x,y)$.</p>
+      <div class="viz"><figure id="v-wgrid"></figure><span class="arrow">×</span><figure id="v-fgrid"></figure><span class="arrow">→</span><figcaption style="align-self:center">multiply matching cells, add all 9 products, write into g(x, y)</figcaption></div></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2024 4(e)</span><span class="yr">2023 A-3(e)</span><span class="qt">What can we do to filter the border pixels?</span></div><div class="qb">
+      <ol class="steps">
+        <li><b>Do not process</b> pixels closer than $(n-1)/2$ to the border. Output is smaller.</li>
+        <li><b>Zero padding</b>: add rows and columns of 0s. (Can darken borders.)</li>
+        <li><b>Replicate padding</b>: copy the border values outward.</li>
+        <li><b>Mirror padding</b>: reflect the image at the border.</li>
+        <li>Use only the part of the mask that lies inside the image.</li></ol>
+      <div class="viz"><figure id="v-padz"></figure><figure id="v-padr"></figure><figure id="v-padm"></figure></div></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2016 3(c)</span><span class="qt">Why pad 0s before correlation/convolution?</span></div><div class="qb">
+      <p>So the mask can be placed on <b>every</b> pixel, including the first and last, and every value of $f$ meets every value of $w$. For mask size $m$: pad $m-1$ zeros each side for the full result, or $(m-1)/2$ for a same-size result.</p></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2016 3(a)</span><span class="yr">2020 6(e)</span><span class="yr">2017 5(a)</span><span class="yr">2022 4(c)</span><span class="qt">Differentiate correlation and convolution</span></div><div class="qb">
+      <table class="t"><tr><th>Correlation</th><th>Convolution</th></tr>
+      <tr><td>Mask used as it is</td><td>Mask rotated 180° first</td></tr>
+      <tr><td>$\sum\sum w(s,t)f(x+s,y+t)$</td><td>$\sum\sum w(s,t)f(x-s,y-t)$</td></tr>
+      <tr><td>Impulse gives rotated copy of w</td><td>Impulse gives exact copy of w</td></tr>
+      <tr><td>Template matching</td><td>Linear filtering, system response</td></tr>
+      <tr><td>Not commutative</td><td>Commutative</td></tr>
+      <tr><td colspan="2">Both give the same result when the mask is symmetric.</td></tr></table></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2017 5(a)</span><span class="yr">2018 1(c)</span><span class="yr">2022 4(c)</span><span class="qt">Correlation and convolution: f = 0 0 0 1 0 0 0 0, w = 1 2 3 2 8</span></div><div class="qb">
+      <p>$m=5$, so pad $m-1=4$ zeros each side. The 1 sits at padded index 7. At position $k$ the mask covers $k$ to $k+4$, so the output = the mask value that lands on the 1 <span class="ref">F9</span></p>
+      <h4 style="margin:10px 0 4px">Correlation (mask as it is: 1 2 3 2 8)</h4>
+      <div class="scroll" id="v-c1"></div>
+      <ul><li>Full: <code>0 0 0 8 2 3 2 1 0 0 0 0</code></li>
+      <li>Same-size (crop 2 each end): <span class="ans"><code>0 8 2 3 2 1 0 0</code></span> = $w$ rotated 180°</li></ul>
+      <h4 style="margin:10px 0 4px">Convolution (rotate first: 8 2 3 2 1) <span class="ref">F10</span></h4>
+      <div class="scroll" id="v-c2"></div>
+      <ul><li>Full: <code>0 0 0 1 2 3 2 8 0 0 0 0</code></li>
+      <li>Same-size: <span class="ans"><code>0 1 2 3 2 8 0 0</code></span> = exact copy of $w$ at the impulse</li></ul>
+      <div class="viz"><figure id="v-c1p"></figure><figure id="v-c2p"></figure></div></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2016 3(b)</span><span class="qt">Correlation and convolution: f = 0 0 0 0 1 0 0 0, w = 8 7 6 5 4</span></div><div class="qb">
+      <p>Pad 4 zeros each side. The 1 sits at padded index 8. <span class="ref">F9</span> <span class="ref">F10</span></p>
+      <h4 style="margin:10px 0 4px">Correlation (8 7 6 5 4)</h4>
+      <div class="scroll" id="v-c3"></div>
+      <ul><li>Full: <code>0 0 0 0 4 5 6 7 8 0 0 0</code>; same-size: <span class="ans"><code>0 0 4 5 6 7 8 0</code></span></li></ul>
+      <h4 style="margin:10px 0 4px">Convolution (rotated: 4 5 6 7 8)</h4>
+      <div class="scroll" id="v-c4"></div>
+      <ul><li>Full: <code>0 0 0 0 8 7 6 5 4 0 0 0</code>; same-size: <span class="ans"><code>0 0 8 7 6 5 4 0</code></span></li></ul></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2016 3(d)</span><span class="qt">In 2-D convolution, rotating 180° = flipping along one axis and then the other. How?</span></div><div class="qb">
+      <ul><li>Rotate 180°: $w(s,t)\to w(-s,-t)$.</li>
+      <li>Flip up-down: $w(s,t)\to w(-s,t)$. Then flip left-right: $w(-s,t)\to w(-s,-t)$.</li>
+      <li>Both flips give $w(-s,-t)$, which is the 180° rotation.</li></ul>
+      <div class="viz"><figure id="v-r0"></figure><span class="arrow">→</span><figure id="v-r1"></figure><span class="arrow">→</span><figure id="v-r2"></figure></div></div></div>
+  </div>
+</section>
+
+<!-- ================= T7 ================= -->
+<section id="t7" class="topic" style="--c:var(--t7)">
+  <div class="band"><div class="wrap"><h2>T7. Smoothing filters</h2><p>Linear (averaging) and order-statistic (median, max, min) filters.</p></div></div>
+  <div class="wrap">
+    <div class="know"><h4>Must know</h4><ul>
+      <li><b>Smoothing</b> = blurring + noise reduction. Side effect: edges blur.</li>
+      <li><b>Box filter</b> $\frac19[1\,1\,1;1\,1\,1;1\,1\,1]$. <b>Weighted average</b> $\frac1{16}[1\,2\,1;2\,4\,2;1\,2\,1]$ blurs less. Divide by the sum of weights (F11).</li>
+      <li><b>Order-statistic</b> (F12): sort, then <b>median</b> (salt and pepper), <b>max</b> (removes pepper), <b>min</b> (removes salt).</li></ul></div>
+
+    <h3>Visual example: salt-and-pepper noise, mean vs median</h3>
+    <div class="viz"><figure id="v-sp0"></figure><figure id="v-sp1"></figure><figure id="v-sp2"></figure></div>
+    <p>Same 3x3 window, borders replicated. The mean smears each impulse into gray patches and softens the edge. The median removes every impulse and keeps the edge sharp.</p>
+
+    <div class="q"><div class="qh"><span class="yr">2022 6(d)</span><span class="qt">Define mean, max, min and median filters</span></div><div class="qb"><ul>
+      <li><b>Mean:</b> pixel = <b>average</b> of its neighborhood. Reduces random noise, blurs edges.</li>
+      <li><b>Max:</b> pixel = <b>largest</b> value. Brightens, removes pepper (black) noise.</li>
+      <li><b>Min:</b> pixel = <b>smallest</b> value. Darkens, removes salt (white) noise.</li>
+      <li><b>Median:</b> pixel = <b>middle</b> value after sorting. Removes salt and pepper, keeps edges sharp.</li></ul></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2024 4(d)</span><span class="qt">Averaging filter h (3x3, 1/9) on the 5x5 patch: output at the center</span></div><div class="qb">
+      <div class="viz" style="margin-top:0"><figure id="v-avg"></figure></div>
+      <ol class="steps">
+        <li>Center pixel: row 2, column 2, value 40. Its 3x3 neighborhood is outlined.</li>
+        <li>$g=\frac19(25+35+45+30+40+50+35+45+55)$ <span class="ref">F9</span></li>
+        <li>Row sums: $25+35+45=105$; $30+40+50=120$; $35+45+55=135$</li>
+        <li>Total: $105+120+135=360$</li>
+        <li>$g=360/9=$ <span class="ans">40</span> <span class="ref">F11</span></li></ol></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2024 6(c)</span><span class="qt">New value of the center pixel after 3x3 max and min filters</span></div><div class="qb">
+      <div class="viz" style="margin-top:0"><figure id="v-mm"></figure></div>
+      <ol class="steps">
+        <li>Center = 150. Neighborhood: 124 126 127 / 120 150 125 / 115 119 123.</li>
+        <li>Sort <span class="ref">F12</span>: 115, 119, 120, 123, 124, 125, 126, 127, 150</li>
+        <li><b>Max</b> = <span class="ans">150</span> (unchanged)</li>
+        <li><b>Min</b> = <span class="ans">115</span></li>
+        <li>(Extra) median = 5th value = 124, so the median filter removes the bright spike.</li></ol></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2020 4(b)</span><span class="qt">Apply a median filter to the 3x3 image</span></div><div class="qb">
+      <ol class="steps">
+        <li>Center neighborhood: 1, 2, 3, 6, 5, 4, 7, 3, 1</li>
+        <li>Sort <span class="ref">F12</span>: 1, 1, 2, 3, 3, 4, 5, 6, 7</li>
+        <li>Median = 5th = <span class="ans">3</span>, so the center 5 becomes 3.</li></ol>
+      <p>Whole image with zero padding:</p>
+      <div class="scroll"><table class="t"><tr><th>Pixel</th><th>3x3 values</th><th>Sorted</th><th>Median</th></tr>
+      <tr><td>(0,0)</td><td>0 0 0 0 1 2 0 6 5</td><td>0 0 0 0 0 1 2 5 6</td><td>0</td></tr>
+      <tr><td>(0,1)</td><td>0 0 0 1 2 3 6 5 4</td><td>0 0 0 1 2 3 4 5 6</td><td>2</td></tr>
+      <tr><td>(0,2)</td><td>0 0 0 2 3 0 5 4 0</td><td>0 0 0 0 0 2 3 4 5</td><td>0</td></tr>
+      <tr><td>(1,0)</td><td>0 1 2 0 6 5 0 7 3</td><td>0 0 0 1 2 3 5 6 7</td><td>2</td></tr>
+      <tr><td>(1,1)</td><td>1 2 3 6 5 4 7 3 1</td><td>1 1 2 3 3 4 5 6 7</td><td>3</td></tr>
+      <tr><td>(1,2)</td><td>2 3 0 5 4 0 3 1 0</td><td>0 0 0 1 2 3 3 4 5</td><td>2</td></tr>
+      <tr><td>(2,0)</td><td>0 6 5 0 7 3 0 0 0</td><td>0 0 0 0 0 3 5 6 7</td><td>0</td></tr>
+      <tr><td>(2,1)</td><td>6 5 4 7 3 1 0 0 0</td><td>0 0 0 1 3 4 5 6 7</td><td>3</td></tr>
+      <tr><td>(2,2)</td><td>5 4 0 3 1 0 0 0 0</td><td>0 0 0 0 0 1 3 4 5</td><td>0</td></tr></table></div>
+      <div class="viz"><figure id="v-md0"></figure><span class="arrow">→</span><figure id="v-md1"></figure></div>
+      <p>If borders are left unprocessed instead: 1 2 3 / 6 3 4 / 7 3 1.</p></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2016 4(a)</span><span class="qt">How does an averaging / low-pass filter reduce random noise?</span></div><div class="qb">
+      <p>Random noise makes sudden random jumps up and down. The averaging filter replaces each pixel with the mean of its neighbors, so the positive and negative noise values <b>cancel out</b> (noise has zero average). The noise variance shrinks; averaging $K$ independent values cuts it to $\sigma^2/K$ <span class="ref">F23</span>. The cost: edges, also sharp jumps, get blurred.</p></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2016 4(b)</span><span class="qt">Which coefficient makes this a smoothing filter? (4 4 4 / 1 1 1 / 2 2 2)</span></div><div class="qb">
+      <ol class="steps"><li>Weights of a smoothing mask must add up to 1 <span class="ref">F11</span></li>
+      <li>Sum $=(4+4+4)+(1+1+1)+(2+2+2)=12+3+6=21$</li>
+      <li>Multiply by <span class="ans">1/21</span></li></ol></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2019 5(a)</span><span class="qt">Mean filter applied again and again? Median instead? Show on a 1-D image</span></div><div class="qb">
+      <ul><li><b>Mean, repeated:</b> each pass blurs more; in the end the signal tends to a <b>constant</b>. All detail is lost.</li>
+      <li><b>Median, repeated:</b> after one or a few passes it <b>stops changing</b> (a "root" signal). Spikes gone, edges sharp.</li></ul>
+      <p>3-point window, borders repeated, $f$ = <code>0 0 9 0 0 6 6 6</code> (spike 9, step 0 to 6).</p>
+      <p><b>Mean pass 1</b> <span class="ref">F11</span>: $x_0=0$; $x_1=(0+0+9)/3=3$; $x_2=(0+9+0)/3=3$; $x_3=(9+0+0)/3=3$; $x_4=(0+0+6)/3=2$; $x_5=(0+6+6)/3=4$; $x_6=6$; $x_7=6$ → <code>0 3 3 3 2 4 6 6</code></p>
+      <p><b>Mean pass 2</b>: $x_0=(0+0+3)/3=1$; $x_1=(0+3+3)/3=2$; $x_2=3$; $x_3=(3+3+2)/3=2.67$; $x_4=(3+2+4)/3=3$; $x_5=(2+4+6)/3=4$; $x_6=(4+6+6)/3=5.33$; $x_7=6$ → <code>1 2 3 2.67 3 4 5.33 6</code></p>
+      <p><b>Median pass 1</b> <span class="ref">F12</span>: med(0,0,0)=0; med(0,0,9)=0; med(0,9,0)=0; med(9,0,0)=0; med(0,0,6)=0; med(0,6,6)=6; 6; 6 → <code>0 0 0 0 0 6 6 6</code></p>
+      <p><b>Median pass 2</b>: <code>0 0 0 0 0 6 6 6</code>, <b>no change any more</b>.</p>
+      <div class="viz"><figure id="v-rep1"></figure></div></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2019 6(b)</span><span class="qt">What is smoothing? Which filter is best for salt-and-pepper noise and why?</span></div><div class="qb">
+      <p><b>Smoothing</b> reduces noise and small details by replacing each pixel with a value from its neighbors (e.g. the average). It blurs slightly.</p>
+      <p><span class="ans">Median filter</span>, because:</p>
+      <ol class="steps"><li>Salt and pepper pixels are extremes (0 or 255). Sorting pushes them to the ends; the median picks a normal value from the middle. Noise removed completely.</li>
+      <li>The mean cannot remove them; it spreads the 255 into a gray blob (see the visual example above).</li>
+      <li>The median outputs a value that really exists in the neighborhood, so it blurs edges much less.</li></ol></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2018 8(a)</span><span class="qt">Differentiate image smoothing and curve fitting</span></div><div class="qb">
+      <table class="t"><tr><th>Image smoothing</th><th>Curve fitting</th></tr>
+      <tr><td><b>Local</b>: each output uses its small neighborhood</td><td><b>Global</b>: one function fits all points</td></tr>
+      <tr><td>Output: new pixel values, no equation</td><td>Output: an equation (e.g. least-squares polynomial)</td></tr>
+      <tr><td>Goal: remove noise, blur detail</td><td>Goal: model the data trend</td></tr>
+      <tr><td>Done with masks (average, median)</td><td>Done by minimizing error between curve and data</td></tr>
+      <tr><td>Cannot predict outside the data</td><td>Can interpolate and extrapolate</td></tr></table></div></div>
+  </div>
+</section>
+
+<!-- ================= T8 ================= -->
+<section id="t8" class="topic" style="--c:var(--t8)">
+  <div class="band"><div class="wrap"><h2>T8. Sharpening with derivatives</h2><p>First and second derivatives on scan lines. Asked five times.</p></div></div>
+  <div class="wrap">
+    <div class="know"><h4>Must know</h4><ul>
+      <li><b>Sharpening</b> highlights fine detail and edges, or recovers blurred detail. Done by <b>spatial differentiation</b>. (Smoothing is like integration; sharpening is differencing.)</li>
+      <li>Applications: electronic printing, medical imaging, industrial inspection, military autonomous guidance.</li>
+      <li>1st (F13): $f(x+1)-f(x)$. 2nd (F14): $f(x+1)+f(x-1)-2f(x)$.</li></ul></div>
+
+    <div class="q"><div class="qh"><span class="yr">2022 3(c)</span><span class="qt">What is sharpening? Why is it used?</span></div><div class="qb">
+      <p>Sharpening makes edges and fine details stand out by boosting sudden intensity changes, using derivative filters such as the Laplacian or Sobel. Used to (1) highlight fine detail, (2) recover detail blurred by the camera or by smoothing, (3) help printing, medical imaging, industrial inspection and military target guidance.</p></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2016 4(d)</span><span class="qt">Differentiate 1st and 2nd order derivatives (at least three properties)</span></div><div class="qb">
+      <table class="t"><tr><th>Property</th><th>1st derivative</th><th>2nd derivative</th></tr>
+      <tr><td>Flat area</td><td>zero</td><td>zero</td></tr>
+      <tr><td>Onset of ramp or step</td><td>nonzero</td><td>nonzero</td></tr>
+      <tr><td>Along a ramp</td><td><b>nonzero</b></td><td><b>zero</b></td></tr>
+      <tr><td>Edges</td><td><b>thick</b></td><td><b>thin</b></td></tr>
+      <tr><td>Step response</td><td>one strong response</td><td><b>double</b> (+ and −), zero crossing marks the edge</td></tr>
+      <tr><td>Fine detail (lines, points)</td><td>weaker</td><td><b>stronger</b></td></tr>
+      <tr><td>Noise</td><td>less sensitive</td><td>more sensitive</td></tr>
+      <tr><td>Operator</td><td>gradient (Sobel, Prewitt)</td><td>Laplacian</td></tr></table></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2017 8(d)</span><span class="yr">2018 6(b)</span><span class="yr">2021 8(d)</span><span class="yr">2022 5(b)</span><span class="qt">Scan line 6 6 6 6 5 4 3 2 1 1 1 1 1 1 6 6 6 6 6: 1st and 2nd derivatives, visualize</span></div><div class="qb">
+      <div class="scroll"><table class="t"><tr><th>x</th><th>f(x)</th><th>1st: f(x+1)−f(x) (F13)</th><th>2nd: f(x+1)+f(x−1)−2f(x) (F14)</th></tr>
+      <tr><td>0</td><td>6</td><td>6−6 = 0</td><td>no left neighbor</td></tr>
+      <tr><td>1</td><td>6</td><td>6−6 = 0</td><td>6+6−12 = 0</td></tr>
+      <tr><td>2</td><td>6</td><td>6−6 = 0</td><td>6+6−12 = 0</td></tr>
+      <tr><td>3</td><td>6</td><td>5−6 = <b>−1</b></td><td>5+6−12 = <b>−1</b></td></tr>
+      <tr><td>4</td><td>5</td><td>4−5 = −1</td><td>4+6−10 = 0</td></tr>
+      <tr><td>5</td><td>4</td><td>3−4 = −1</td><td>3+5−8 = 0</td></tr>
+      <tr><td>6</td><td>3</td><td>2−3 = −1</td><td>2+4−6 = 0</td></tr>
+      <tr><td>7</td><td>2</td><td>1−2 = −1</td><td>1+3−4 = 0</td></tr>
+      <tr><td>8</td><td>1</td><td>1−1 = 0</td><td>1+2−2 = <b>+1</b></td></tr>
+      <tr><td>9 to 12</td><td>1</td><td>0</td><td>1+1−2 = 0</td></tr>
+      <tr><td>13</td><td>1</td><td>6−1 = <b>+5</b></td><td>6+1−2 = <b>+5</b></td></tr>
+      <tr><td>14</td><td>6</td><td>6−6 = 0</td><td>6+1−12 = <b>−5</b></td></tr>
+      <tr><td>15 to 17</td><td>6</td><td>0</td><td>6+6−12 = 0</td></tr>
+      <tr><td>18</td><td>6</td><td>no right neighbor</td><td>no right neighbor</td></tr></table></div>
+      <ul><li>1st: <code>0 0 0 -1 -1 -1 -1 -1 0 0 0 0 0 5 0 0 0 0</code></li>
+      <li>2nd (x = 1 to 17): <code>0 0 -1 0 0 0 0 1 0 0 0 0 5 -5 0 0 0</code></li></ul>
+      <div class="viz"><figure id="v-sl0"></figure><figure id="v-sl1"></figure><figure id="v-sl2"></figure></div>
+      <ol class="steps"><li>Constant parts: both derivatives 0.</li>
+      <li>Ramp: 1st is nonzero along the whole ramp (thick edge). 2nd is nonzero only at its start (−1) and end (+1) (thin edges).</li>
+      <li>Step: 1st gives one value (+5). 2nd gives a <b>double response</b> (+5, −5); the <b>zero crossing</b> between them marks the exact edge.</li>
+      <li>So the 2nd derivative gives finer detail, which is why it is used for sharpening.</li></ol></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2016 4(c)</span><span class="qt">Profile 6 6 6 5 4 3 3 3 7 7: find ramp, step and constant; 1st and 2nd derivatives, zero crossing</span></div><div class="qb">
+      <ul><li><b>Constant:</b> x = 0..2 (6), x = 5..7 (3), x = 8..9 (7)</li>
+      <li><b>Ramp:</b> x = 2..5 (6 → 5 → 4 → 3)</li>
+      <li><b>Step:</b> between x = 7 and x = 8 (3 → 7)</li></ul>
+      <div class="scroll"><table class="t"><tr><th>x</th><th>f(x)</th><th>1st (F13)</th><th>2nd (F14)</th></tr>
+      <tr><td>0</td><td>6</td><td>6−6 = 0</td><td>none</td></tr>
+      <tr><td>1</td><td>6</td><td>6−6 = 0</td><td>6+6−12 = 0</td></tr>
+      <tr><td>2</td><td>6</td><td>5−6 = −1</td><td>5+6−12 = <b>−1</b></td></tr>
+      <tr><td>3</td><td>5</td><td>4−5 = −1</td><td>4+6−10 = 0</td></tr>
+      <tr><td>4</td><td>4</td><td>3−4 = −1</td><td>3+5−8 = 0</td></tr>
+      <tr><td>5</td><td>3</td><td>3−3 = 0</td><td>3+4−6 = <b>+1</b></td></tr>
+      <tr><td>6</td><td>3</td><td>3−3 = 0</td><td>3+3−6 = 0</td></tr>
+      <tr><td>7</td><td>3</td><td>7−3 = <b>+4</b></td><td>7+3−6 = <b>+4</b></td></tr>
+      <tr><td>8</td><td>7</td><td>7−7 = 0</td><td>7+3−14 = <b>−4</b></td></tr>
+      <tr><td>9</td><td>7</td><td>none</td><td>none</td></tr></table></div>
+      <ul><li>1st: <code>0 0 -1 -1 -1 0 0 4 0</code>; 2nd (x = 1..8): <code>0 -1 0 0 1 0 4 -4</code></li></ul>
+      <div class="viz"><figure id="v-p0"></figure><figure id="v-p1"></figure><figure id="v-p2"></figure></div>
+      <p><b>Zero crossing:</b> the 2nd derivative goes from +4 at x = 7 to −4 at x = 8, so <span class="ans">the step edge lies between x = 7 and x = 8</span>. The ramp gives −1 at its start and +1 at its end, a weak sign change. The 1st derivative is nonzero along the ramp and peaks (+4) at the step.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= T9 ================= -->
+<section id="t9" class="topic" style="--c:var(--t9)">
+  <div class="band"><div class="wrap"><h2>T9. Laplacian, unsharp masking, high-boost</h2><p>Second-derivative sharpening and its practical versions.</p></div></div>
+  <div class="wrap">
+    <div class="know"><h4>Must know</h4><ul>
+      <li>Laplacian: simplest <b>isotropic</b> (rotation invariant), linear derivative. $\nabla^2 f=\frac{\partial^2 f}{\partial x^2}+\frac{\partial^2 f}{\partial y^2}$.</li>
+      <li>x part $f(x+1,y)+f(x-1,y)-2f(x,y)$, y part $f(x,y+1)+f(x,y-1)-2f(x,y)$ (F14); sum gives F15.</li>
+      <li>Sharpen (F16): $g=f-\nabla^2 f$ if the center is negative, $g=f+\nabla^2 f$ if positive. One-step mask: $g=5f-[\text{4 neighbors}]$.</li></ul></div>
+    <div class="viz" id="v-lap"></div>
+
+    <div class="q"><div class="qh"><span class="yr">2020 4(c)</span><span class="qt">Why use sharpening filters? Explain the Laplacian filter with math</span></div><div class="qb">
+      <p><b>Why:</b> to highlight edges and fine detail and recover blurred detail (see T8).</p>
+      <p><b>Laplacian:</b> $\nabla^2 f=\frac{\partial^2 f}{\partial x^2}+\frac{\partial^2 f}{\partial y^2}$, discrete <span class="ref">F15</span> $\nabla^2 f=f(x+1,y)+f(x-1,y)+f(x,y+1)+f(x,y-1)-4f(x,y)$, mask 0 1 0 / 1 −4 1 / 0 1 0. Isotropic; zero in flat areas, large at edges and points. Adding it to the original <span class="ref">F16</span> keeps the background and adds sharp edges.</p>
+      <ol class="steps"><li>Patch 10 10 10 / 10 50 10 / 10 10 10: $\nabla^2 f=10+10+10+10-4(50)=40-200=-160$ <span class="ref">F15</span></li>
+      <li>$g=f-\nabla^2 f=50-(-160)=$ <span class="ans">210</span> <span class="ref">F16, center negative</span></li>
+      <li>The bright point jumps from 50 to 210, so it stands out more.</li></ol>
+      <div class="viz"><figure id="v-lp0"></figure><span class="arrow">→</span><figure id="v-lp1"></figure></div></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2016 7(c)</span><span class="qt">Express the mask −1 −1 −1 / −1 8 −1 / −1 −1 −1 as a 2nd-derivative Laplacian</span></div><div class="qb">
+      <p>Laplacian with diagonal terms, <b>positive center</b>:</p>
+      <p>$$\nabla^2 f=8f(x,y)-\big[f(x\!-\!1,y\!-\!1)+f(x\!-\!1,y)+f(x\!-\!1,y\!+\!1)+f(x,y\!-\!1)+f(x,y\!+\!1)+f(x\!+\!1,y\!-\!1)+f(x\!+\!1,y)+f(x\!+\!1,y\!+\!1)\big]$$</p>
+      <p>Center positive, so sharpening is $g=f+\nabla^2 f$ <span class="ref">F16</span>, mask −1 −1 −1 / −1 9 −1 / −1 −1 −1.</p></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2020 4(d)</span><span class="qt">Explain the procedure for implementing an unsharp mask</span></div><div class="qb">
+      <ol class="steps"><li><b>Blur</b> the original: $\bar f$ (e.g. 3x3 average).</li>
+      <li><b>Make the mask</b>: $\text{mask}=f-\bar f$, which keeps only edges and detail <span class="ref">F17</span></li>
+      <li><b>Add it back</b>: $g=f+k\cdot\text{mask}$. $k=1$ unsharp masking, $k\gt1$ high-boost <span class="ref">F17</span></li></ol>
+      <p>(The slide writes $f_s=f-\bar f$.) Long used in the printing industry.</p>
+      <p>1-D example, $f$ = <code>10 10 10 50 50 50</code>, 3-point average, borders repeated:</p>
+      <ol class="steps"><li>$\bar f$: 10, 10, (10+10+50)/3 = 23.3, (10+50+50)/3 = 36.7, 50, 50</li>
+      <li>mask = $f-\bar f$: 0, 0, −13.3, 13.3, 0, 0 <span class="ref">F17</span></li>
+      <li>$g=f+\text{mask}$: 10, 10, −3.3, 63.3, 50, 50 → clip: 10, 10, 0, 63, 50, 50 <span class="ref">F17</span></li>
+      <li>A dark dip and a bright overshoot appear at the edge, so it looks sharper.</li></ol>
+      <div class="viz"><figure id="v-um"></figure></div></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2020 6(d)</span><span class="qt">Give the mask used for high-boost filtering</span></div><div class="qb">
+      <p>$f_{hb}=Af-\bar f=(A-1)f+f_s$, $A\ge1$ <span class="ref">F18</span>. With the Laplacian as $f_s$: $f_{hb}=Af-\nabla^2 f$ (center negative) or $Af+\nabla^2 f$ (center positive).</p>
+      <div class="viz"><figure id="v-hb1"></figure><figure id="v-hb2"></figure></div>
+      <ul><li>$A=1$: ordinary Laplacian sharpening.</li><li>$A\gt1$: more of the original is kept, so the image is sharper <b>and brighter</b>. Good for dark images.</li></ul></div></div>
+  </div>
+</section>
+
+<!-- ================= T10 ================= -->
+<section id="t10" class="topic" style="--c:var(--t10)">
+  <div class="band"><div class="wrap"><h2>T10. Gradient, Roberts, Prewitt, Sobel</h2><p>First-derivative edge operators. Asked in almost every year.</p></div></div>
+  <div class="wrap">
+    <div class="viz" id="v-ops"></div>
+
+    <div class="q"><div class="qh"><span class="yr">2017 8(b)</span><span class="yr">2018 5(c)</span><span class="yr">2021 8(b)</span><span class="yr">2022 7(c)</span><span class="qt">Describe the image gradient and its properties</span></div><div class="qb">
+      <p>$$\nabla f=\begin{bmatrix}g_x\\g_y\end{bmatrix}=\begin{bmatrix}\partial f/\partial x\\\partial f/\partial y\end{bmatrix},\quad M=\sqrt{g_x^2+g_y^2}\approx|g_x|+|g_y|,\quad \alpha=\tan^{-1}\frac{g_y}{g_x}$$ <span class="ref">F19</span></p>
+      <ol class="steps"><li>Points in the direction of the <b>greatest rate of change</b> of intensity.</li>
+      <li>Magnitude = <b>size of that change</b> (edge strength).</li>
+      <li>Direction is <b>perpendicular (90°) to the edge</b>.</li>
+      <li>Zero in flat areas, nonzero along ramps and steps (thick edges).</li>
+      <li>$\sqrt{g_x^2+g_y^2}$ is <b>isotropic</b>; $|g_x|+|g_y|$ is faster but not fully isotropic.</li>
+      <li>Magnitude is <b>nonlinear</b>, though $g_x$ and $g_y$ are linear.</li></ol>
+      <p>Uses: edge detection, industrial inspection (defects), preprocessing for automatic inspection.</p></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2017 8(c)</span><span class="yr">2018 5(d)</span><span class="yr">2021 8(c)</span><span class="yr">2022 7(d)</span><span class="qt">Purposes of Prewitt and Sobel operators, with examples</span></div><div class="qb">
+      <p><b>Purpose:</b> 3x3 masks that <b>approximate the gradient</b> ($g_x$, $g_y$) to <b>detect edges</b>. Bigger than Roberts (2x2), so they are symmetric about the center and handle noise better.</p>
+      <ul><li>$g_x$ masks find <b>horizontal</b> edges (change down rows); $g_y$ masks find <b>vertical</b> edges.</li>
+      <li><b>Sobel</b> weights the middle by 2, which gives a <b>smoothing effect</b> and better noise suppression. Prewitt is simpler.</li>
+      <li>Weights sum to 0, so flat areas give 0.</li>
+      <li>Roberts <span class="ref">F22</span>: $g_x=z_9-z_5$, $g_y=z_8-z_6$.</li></ul>
+      <p><b>Example:</b> vertical edge patch.</p>
+      <div class="viz"><figure id="v-ve"></figure></div>
+      <ol class="steps"><li>Prewitt $g_x=(10+10+50)-(10+10+50)=0$ <span class="ref">F20</span></li>
+      <li>Prewitt $g_y=(50+50+50)-(10+10+10)=150-30=120$ <span class="ref">F20</span></li>
+      <li>Sobel $g_x=(10+20+50)-(10+20+50)=0$ <span class="ref">F21</span></li>
+      <li>Sobel $g_y=(50+2\times50+50)-(10+2\times10+10)=200-40=160$ <span class="ref">F21</span></li>
+      <li>Both: strong $g_y$, zero $g_x$, so a vertical edge is found. Sobel responds more because of the 2.</li></ol></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2016 6(a)</span><span class="yr">2019 5(c)</span><span class="qt">Gradient magnitude and direction at (1,1) using Prewitt and Sobel</span></div><div class="qb">
+      <div class="tip"><b>Assumption:</b> the paper says 3x3 but shows a 4x4 grid. Take (1,1) as row 1, column 1 counting from 0. Its neighborhood is the top-left 3x3 block (outlined).</div>
+      <div class="viz"><figure id="v-g16"></figure><figure id="v-dir"></figure></div>
+      <p><b>Neighborhood:</b> $z_1..z_9$ = 0 1 0 / 0 1 1 / 1 0 0</p>
+      <h4 style="margin:8px 0 2px">Prewitt <span class="ref">F20</span></h4>
+      <ol class="steps"><li>$g_x=(z_7+z_8+z_9)-(z_1+z_2+z_3)=(1+0+0)-(0+1+0)=0$</li>
+      <li>$g_y=(z_3+z_6+z_9)-(z_1+z_4+z_7)=(0+1+0)-(0+0+1)=0$</li>
+      <li>$M=\sqrt{0^2+0^2}=$ <span class="ans">0</span> <span class="ref">F19</span></li>
+      <li>$\alpha=\tan^{-1}(0/0)$: <b>undefined</b> (Prewitt finds no edge here)</li></ol>
+      <h4 style="margin:8px 0 2px">Sobel <span class="ref">F21</span></h4>
+      <ol class="steps"><li>$g_x=(z_7+2z_8+z_9)-(z_1+2z_2+z_3)=(1+0+0)-(0+2+0)=-1$</li>
+      <li>$g_y=(z_3+2z_6+z_9)-(z_1+2z_4+z_7)=(0+2+0)-(0+0+1)=1$</li>
+      <li>$M=\sqrt{(-1)^2+1^2}=\sqrt2=$ <span class="ans">1.414</span> (approx. $|g_x|+|g_y|=2$) <span class="ref">F19</span></li>
+      <li>$\alpha=\tan^{-1}\frac{1}{-1}$; $g_x\lt0$, $g_y\gt0$ puts it in the 2nd quadrant: <span class="ans">α = 135°</span> (−45° if quadrant is ignored) <span class="ref">F19</span></li>
+      <li>Edge direction is perpendicular: $135°-90°=45°$.</li></ol>
+      <p>Comment: Sobel responds where Prewitt gives 0, because Sobel weights the center row and column by 2.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= T11 ================= -->
+<section id="t11" class="wrap plain" style="--c:#3a3f4b">
+  <h2>Never asked so far (one-line revision)</h2>
+  <table class="t">
+    <tr><td><b>Inverse log</b></td><td>Opposite of log: expands bright, compresses dark.</td></tr>
+    <tr><td><b>Image subtraction</b></td><td>$g=f-h$ shows changes (angiography). Rescale result to 0 to 255.</td></tr>
+    <tr><td><b>Image averaging</b></td><td>Average $K$ noisy shots: mean stays $f$, variance becomes $\sigma^2/K$ (F23).</td></tr>
+    <tr><td><b>Logic ops</b></td><td>AND/OR mask a region of interest; NOT = negative.</td></tr>
+    <tr><td><b>Local histogram processing</b></td><td>HE or matching inside a moving neighborhood shows small hidden details. Non-overlapping blocks give a checkerboard effect.</td></tr>
+    <tr><td><b>Histogram statistics</b></td><td>Mean $m=\sum r_ip(r_i)$ (brightness), variance $\sigma^2=\sum(r_i-m)^2p(r_i)$ (contrast). Local rule: $g=E\cdot f$ if $m_{S}\le k_0m_G$ and $k_1\sigma_G\le\sigma_S\le k_2\sigma_G$, else $g=f$ ($k_0=0.4$, $k_1=0.02$, $k_2=0.4$, $E=4$).</td></tr>
+    <tr><td><b>Combining methods</b></td><td>Bone scan: Laplacian → Sobel gradient → 5x5 smooth the gradient → multiply Laplacian-sharpened image by smoothed gradient → add to original → power-law (γ = 0.5).</td></tr>
+  </table>
+</section>
+</main>
+
+<footer><div class="wrap"><b>Image Enhancement in the Spatial Domain</b>CSE 811, Chapter 3. Built from the course slides and the 2016 to 2024 University of Chittagong past papers. Visuals are drawn from the same numbers used in the worked answers.</div></footer>
+
+<script>
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt=v=>Number.isInteger(v)?v:(Math.round(v*100)/100);
+function fig(el,inner,cap){el.innerHTML=inner+(cap?`<figcaption>${cap}</figcaption>`:'');}
+
+/* grayscale pixel grid. o: max, min, hl [[r,c]], ctr [r,c], mask (signed colors), cap, sm, bin */
+function grid(id,M,o={}){
+  const el=$(id); if(!el) return;
+  const flat=M.flat(), max=o.max??Math.max(...flat), min=o.min??0;
+  let h=`<table class="px${o.sm?' sm':''}">`;
+  M.forEach((row,r)=>{h+='<tr>';row.forEach((v,c)=>{
+    let bg,fg;
+    if(o.mask){bg=v>0?'#d8e6fb':v<0?'#f8d9d9':'#fff';fg='#111';if(o.mask==='text'){bg='#fff'}}
+    else{const g=Math.round(255*((v-min)/((max-min)||1)));bg=`rgb(${g},${g},${g})`;fg=g>135?'#111':'#fff';}
+    let cl='';
+    if(o.ctr&&o.ctr[0]===r&&o.ctr[1]===c)cl='ctr';
+    else if(o.hl&&o.hl.some(([a,b])=>a===r&&b===c))cl='hl';
+    const txt=o.labels?o.labels[r][c]:(o.hide?'':fmt(v));
+    h+=`<td class="${cl}" style="background:${bg};color:${fg}">${txt}</td>`;});h+='</tr>';});
+  fig(el,h+'</table>',o.cap);
+}
+const box=(r0,c0,r1,c1)=>{const a=[];for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)a.push([r,c]);return a;};
+
+/* bar chart */
+function bars(id,vals,o={}){
+  const el=$(id); if(!el) return;
+  const W=o.w||300,H=o.h||170,pl=34,pb=26,pt=14,n=vals.length,max=o.max||Math.max(...vals)*1.1;
+  const bw=(W-pl-8)/n, col=o.color||css('--c')||'#333';
+  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.title||'bar chart'}">`;
+  s+=`<line x1="${pl}" y1="${H-pb}" x2="${W-4}" y2="${H-pb}" stroke="#555"/>`;
+  [0,.5,1].forEach(t=>{const y=H-pb-(H-pb-pt)*t;s+=`<text x="${pl-5}" y="${y+4}" font-size="10" text-anchor="end" fill="#666">${fmt(max*t)}</text>`});
+  vals.forEach((v,i)=>{const h=(H-pb-pt)*v/max,x=pl+i*bw+bw*.12;
+    s+=`<rect x="${x}" y="${H-pb-h}" width="${bw*.76}" height="${h}" fill="${o.colors?o.colors[i]:col}"/>`;
+    if(o.vl!==false&&v>0&&n<=16)s+=`<text x="${x+bw*.38}" y="${H-pb-h-3}" font-size="10" text-anchor="middle" fill="#222">${fmt(v)}</text>`;
+    if(!o.skipx||i%o.skipx===0)s+=`<text x="${x+bw*.38}" y="${H-pb+14}" font-size="10.5" text-anchor="middle" fill="#333">${o.labels?o.labels[i]:i}</text>`;});
+  if(o.title)s+=`<text x="${pl}" y="10" font-size="11.5" font-weight="700" fill="#222">${o.title}</text>`;
+  fig(el,s+'</svg>',o.cap);
+}
+
+/* line / stem plot. series: {pts,color,label,stem,dash,dots,width} */
+function plot(id,o){
+  const el=$(id); if(!el) return;
+  const W=o.w||340,H=o.h||220,pl=38,pr=10,pt=18,pb=28;
+  const X=x=>pl+(x-o.x0)/(o.x1-o.x0)*(W-pl-pr), Y=y=>H-pb-(y-o.y0)/(o.y1-o.y0)*(H-pt-pb);
+  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.title||'plot'}">`;
+  s+=`<rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}" fill="#fff"/>`;
+  if(o.y0<0&&o.y1>0)s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="#999"/>`;
+  s+=`<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="#555"/><line x1="${pl}" x2="${pl}" y1="${pt}" y2="${H-pb}" stroke="#555"/>`;
+  (o.yt||[o.y0,o.y1]).forEach(v=>s+=`<text x="${pl-5}" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="#666">${v}</text>`);
+  (o.xt||[o.x0,o.x1]).forEach(v=>s+=`<text x="${X(v)}" y="${H-pb+14}" font-size="10" text-anchor="middle" fill="#666">${v}</text>`);
+  o.series.forEach(se=>{
+    const c=se.color||'#333';
+    if(se.stem){se.pts.forEach(([x,y])=>{s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(0)}" y2="${Y(y)}" stroke="${c}" stroke-width="2.5"/><circle cx="${X(x)}" cy="${Y(y)}" r="3.4" fill="${c}"/>`;if(y!==0&&se.vl!==false)s+=`<text x="${X(x)}" y="${Y(y)+(y>0?-6:13)}" font-size="10" text-anchor="middle" fill="${c}" font-weight="700">${y}</text>`});}
+    else{s+=`<polyline fill="none" stroke="${c}" stroke-width="${se.width||2.4}" ${se.dash?'stroke-dasharray="6 4"':''} points="${se.pts.map(([x,y])=>X(x)+','+Y(y)).join(' ')}"/>`;
+      if(se.dots)se.pts.forEach(([x,y])=>s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="3" fill="${c}"/>`);}
+  });
+  if(o.title)s+=`<text x="${pl}" y="12" font-size="11.5" font-weight="700" fill="#222">${o.title}</text>`;
+  s+='</svg>';
+  let lg='';if(o.series.some(x=>x.label))lg='<div class="legend">'+o.series.filter(x=>x.label).map(x=>`<span><i style="background:${x.color}"></i>${x.label}</span>`).join('')+'</div>';
+  fig(el,s+lg,o.cap);
+}
+const fn=(f,a=0,b=255,n=64)=>Array.from({length:n+1},(_,i)=>{const x=a+(b-a)*i/n;return[x,f(x)]});
+const idx=a=>a.map((y,i)=>[i,y]);
+
+/* correlation sliding table */
+function slide(id,f,w,ks){
+  const m=w.length,P=[...Array(m-1).fill(0),...f,...Array(m-1).fill(0)],one=P.indexOf(1),col=css('--t6');
+  let h='<table class="t" style="width:auto;font-family:JetBrains Mono,monospace;font-size:12.5px"><tr><th>k</th>'+P.map((_,i)=>`<th style="text-align:center;padding:4px 6px">${i}</th>`).join('')+'<th>out</th></tr>';
+  h+='<tr><td><b>f</b></td>'+P.map((v,i)=>`<td style="text-align:center;padding:4px 6px;${i===one?'background:#ffe08a;font-weight:800':''}">${v}</td>`).join('')+'<td></td></tr>';
+  ks.forEach(k=>{let out=0;h+=`<tr><td>${k}</td>`+P.map((_,i)=>{const j=i-k;if(j>=0&&j<m){if(i===one)out=w[j];return `<td style="text-align:center;padding:4px 6px;background:${i===one?col:'#d9ecf7'};color:${i===one?'#fff':'#111'};font-weight:700">${w[j]}</td>`}return '<td></td>'}).join('')+`<td><b>${out}</b></td></tr>`;});
+  $(id).innerHTML=h+'</table><figcaption>Blue = mask position. Yellow = the impulse. Output at k = mask value on the impulse (positions not shown give 0).</figcaption>';
+}
+
+/* filters on a 2D array, replicate border */
+function filt(M,fn){const R=M.length,C=M[0].length,g=(r,c)=>M[Math.min(R-1,Math.max(0,r))][Math.min(C-1,Math.max(0,c))];
+  return M.map((row,r)=>row.map((_,c)=>{const v=[];for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)v.push(g(r+i,c+j));return fn(v)}));}
+const mean=v=>Math.round(v.reduce((a,b)=>a+b,0)/v.length), med=v=>[...v].sort((a,b)=>a-b)[4];
+
+function build(){
+  const C={t1:css('--t1'),t2:css('--t2'),t3:css('--t3'),t4:css('--t4'),t5:css('--t5'),t6:css('--t6'),t7:css('--t7'),t8:css('--t8'),t9:css('--t9'),t10:css('--t10')};
+  const ink='#15171c';
+
+  /* index: repeat counts */
+  bars('v-rep',[6,6,6,5,5,4],{w:560,h:200,max:7,labels:['Bit planes','Neg/log/γ','Gradient+ops','Correl/conv','Scan line','HE table'],colors:[C.t3,C.t2,C.t10,C.t6,C.t8,C.t4],title:'Times asked, 2016 to 2024'});
+
+  /* formula figure */
+  grid('v-z',[[1,2,3],[4,5,6],[7,8,9]],{mask:'text',labels:[['z1','z2','z3'],['z4','z5','z6'],['z7','z8','z9']],ctr:[1,1],cap:'Mask positions z1 to z9, z5 = center pixel (x, y).'});
+  $('v-xy').innerHTML=`<svg width="200" height="140" role="img" aria-label="axes"><line x1="30" y1="25" x2="170" y2="25" stroke="${ink}" stroke-width="2"/><polygon points="170,20 182,25 170,30" fill="${ink}"/><text x="186" y="29" font-size="14" font-weight="700">y</text><line x1="30" y1="25" x2="30" y2="120" stroke="${ink}" stroke-width="2"/><polygon points="25,120 30,132 35,120" fill="${ink}"/><text x="38" y="132" font-size="14" font-weight="700">x</text><text x="40" y="60" font-size="12" fill="#555">x = row (down)</text><text x="40" y="78" font-size="12" fill="#555">y = column (across)</text></svg><figcaption>Gonzalez axes.</figcaption>`;
+
+  /* T1 */
+  const N=[[30,60,90,120,150],[40,80,120,160,200],[50,100,150,200,250],[40,80,120,160,200],[30,60,90,120,150]];
+  grid('v-nbr',N,{max:255,hl:box(1,1,3,3),ctr:[2,2],cap:'5x5 image, 3x3 neighborhood of the center pixel.'});
+
+  /* T2 curves */
+  const c=255/Math.log10(256);
+  plot('v-curves',{x0:0,x1:255,y0:0,y1:255,w:360,h:260,xt:[0,128,255],yt:[0,128,255],title:'Transformation curves s = T(r)',series:[
+    {pts:fn(r=>255-r),color:C.t4,label:'negative'},{pts:fn(r=>r),color:'#888',dash:1,label:'identity'},
+    {pts:fn(r=>c*Math.log10(1+r)),color:C.t2,label:'log'},{pts:fn(r=>255*Math.pow(r/255,.4)),color:C.t1,label:'γ = 0.4'},
+    {pts:fn(r=>255*Math.pow(r/255,2.5)),color:C.t8,label:'γ = 2.5'}],cap:'Curves above the identity brighten; below it darken.'});
+  const rs=Array.from({length:12},(_,i)=>Math.round(i*255/11));
+  const rows=[['input r',rs],['negative',rs.map(r=>255-r)],['log',rs.map(r=>Math.round(c*Math.log10(1+r)))],['γ = 0.4',rs.map(r=>Math.round(255*Math.pow(r/255,.4)))],['γ = 2.5',rs.map(r=>Math.round(255*Math.pow(r/255,2.5)))]];
+  let sh='<div style="display:grid;grid-template-columns:auto auto;gap:6px 10px;align-items:center">';
+  rows.forEach(([n,v],i)=>{sh+=`<b style="font-size:13px">${n}</b><div id="strip${i}"></div>`});
+  $('v-strip').innerHTML=sh+'</div><figcaption>A gray ramp (0 to 255) after each transformation. Log and γ = 0.4 lift the dark end; γ = 2.5 crushes it.</figcaption>';
+  rows.forEach(([n,v],i)=>grid('strip'+i,[v],{max:255,sm:1}));
+  plot('v-gamma',{x0:0,x1:1,y0:0,y1:1,w:330,h:230,xt:[0,.5,1],yt:[0,.5,1],title:'Gamma correction, γ = 2.5',series:[
+    {pts:fn(r=>Math.pow(r,2.5),0,1),color:C.t4,label:'monitor alone: r^2.5 (too dark)'},
+    {pts:fn(r=>Math.pow(r,.4),0,1),color:C.t7,label:'corrected input: r^0.4'},
+    {pts:fn(r=>r,0,1),color:C.t1,label:'final on screen: (r^0.4)^2.5 = r'}]});
+
+  /* T3 */
+  plot('v-stretch',{x0:0,x1:255,y0:0,y1:255,w:250,h:220,xt:[0,80,170,255],yt:[0,30,220,255],title:'Contrast stretching',series:[{pts:[[0,0],[80,30],[170,220],[255,255]],color:C.t3,dots:1},{pts:[[0,0],[255,255]],color:'#999',dash:1}],cap:'(r1, s1) = (80, 30), (r2, s2) = (170, 220). Steep middle = more contrast.'});
+  plot('v-thresh',{x0:0,x1:255,y0:0,y1:255,w:250,h:220,xt:[0,128,255],yt:[0,255],title:'Thresholding (m = 128)',series:[{pts:[[0,0],[128,0],[128,255],[255,255]],color:C.t3}],cap:'Limiting case: r1 = r2 = m, s1 = 0, s2 = L − 1.'});
+  plot('v-slice',{x0:0,x1:255,y0:0,y1:255,w:250,h:220,xt:[0,100,160,255],yt:[0,255],title:'Gray-level slicing [100, 160]',series:[{pts:[[0,30],[100,30],[100,230],[160,230],[160,30],[255,30]],color:C.t3,label:'approach 1'},{pts:[[0,0],[100,100],[100,230],[160,230],[160,160],[255,255]],color:C.t6,dash:1,label:'approach 2'}]});
+  $('v-bits').innerHTML=[1,1,0,0,0,0,1,0].map((b,i)=>`<div class="${b?'on':''}"><b>${b}</b><span>plane ${7-i}<br>${2**(7-i)}</span></div>`).join('');
+  const BI=[[194,30,255,128],[100,60,200,12],[150,90,64,240],[5,170,220,127]];
+  const pl=$('v-planes');pl.innerHTML='<figure id="bp-i"></figure><figure id="bp-7"></figure><figure id="bp-6"></figure><figure id="bp-0"></figure>';
+  grid('bp-i',BI,{max:255,cap:'Image (8-bit)'});
+  [7,6,0].forEach(n=>grid('bp-'+n,BI.map(r=>r.map(v=>(v>>n)&1)),{max:1,cap:`Plane ${n}${n===7?' (= threshold 128)':n===0?' (looks random)':''}`}));
+  const lo=[50,57,64,71,79,86,93,100];
+  $('v-lowc').innerHTML='<div id="lc1"></div><div id="lc2" style="margin-top:6px"></div><figcaption>Top: low-contrast pixels 50 to 100. Bottom: after stretching to 0 to 255 (F5).</figcaption>';
+  grid('lc1',[lo],{max:255,min:0});grid('lc2',[lo.map(r=>Math.round((r-50)*255/50))],{max:255});
+  // bit-plane histogram effect
+  const H0=[];for(let i=0;i<64;i++)H0.push(Math.round(30*Math.exp(-((i*4-120)**2)/(2*45**2)))+2);
+  const vals=[];H0.forEach((n,i)=>{for(let k=0;k<n;k++)vals.push(i*4)});
+  const hist=a=>{const h=Array(16).fill(0);a.forEach(v=>h[Math.min(15,v>>4)]++);return h};
+  const hfine=a=>{const h=Array(64).fill(0);a.forEach(v=>h[v>>2]++);return h};
+  bars('v-bph0',hfine(vals),{w:250,h:150,vl:false,skipx:16,labels:Array.from({length:64},(_,i)=>i*4),title:'Original',color:C.t3});
+  bars('v-bph1',hfine(vals.map(v=>v&0xF0)),{w:250,h:150,vl:false,skipx:16,labels:Array.from({length:64},(_,i)=>i*4),title:'Planes 0 to 3 set to 0',color:C.t3,cap:'Same position, fewer and taller spikes with gaps.'});
+  bars('v-bph2',hfine(vals.map(v=>v&0x0F)),{w:250,h:150,vl:false,skipx:16,labels:Array.from({length:64},(_,i)=>i*4),title:'Planes 4 to 7 set to 0',color:C.t3,cap:'Everything squeezed into 0 to 15 (far left).'});
+
+  /* T4 shapes */
+  const g=(m,s)=>Array.from({length:16},(_,i)=>Math.exp(-((i-m)**2)/(2*s*s)));
+  const sh4=[['Dark',g(2.5,1.8)],['Bright',g(12.5,1.8)],['Low contrast',g(7.5,1.1)],['High contrast',Array.from({length:16},(_,i)=>.55+.35*Math.abs(Math.sin(i*1.3)))]];
+  $('v-shapes').innerHTML=sh4.map((_,i)=>`<figure id="sh${i}"></figure>`).join('');
+  sh4.forEach(([n,v],i)=>bars('sh'+i,v,{w:200,h:120,vl:false,skipx:15,labels:Array.from({length:16},(_,k)=>k?'L−1':'0'),title:n,max:1.1,color:C.t4}));
+  const pr=[.19,.25,.21,.16,.08,.06,.03,.02], pe=[0,.19,0,.25,0,.21,.24,.11];
+  bars('v-he-orig',pr,{max:.3,title:'Original p_r(r_k)',color:'#7d8190',cap:'Crowded at the dark end (0 to 3).'});
+  plot('v-he-map',{x0:0,x1:7,y0:0,y1:7,w:250,h:200,xt:[0,1,2,3,4,5,6,7],yt:[0,1,3,5,6,7],title:'Transformation s_k = T(r_k)',series:[{pts:[[0,1],[1,3],[2,5],[3,6],[4,6],[5,7],[6,7],[7,7]],color:C.t4,dots:1},{pts:[[0,0],[7,7]],color:'#aaa',dash:1}],cap:'Steep where the histogram was tall: those levels get pulled apart.'});
+  bars('v-he-eq',pe,{max:.3,title:'Equalized p_s(s_k)',color:C.t4,cap:'Spread over 1 to 7.'});
+  bars('v-m-spec',[0,0,0,.15,.2,.3,.2,.15],{max:.35,title:'Specified p_z(z)',color:'#7d8190'});
+  bars('v-m-res',[0,0,0,.19,.25,.21,.24,.11],{max:.35,title:'Result after matching',color:C.t4,cap:'Close to the specified shape.'});
+  const A16=[[0,0,0,4],[1,1,1,5],[2,2,2,6],[3,3,3,7]],mp=[1,3,4,5,6,6,7,7];
+  grid('v-16a',A16,{max:7,cap:'Input (crowded at 0 to 3)'});
+  grid('v-16b',A16.map(r=>r.map(v=>mp[v])),{max:7,cap:'After HE (brighter, more contrast)'});
+  bars('v-16h',[0,3,0,3,3,3,2,2],{w:230,h:150,max:4,title:'New histogram',color:C.t4,cap:'Not flat: gaps at 0 and 2.'});
+
+  /* T5 */
+  const hf=[0,2,5,8,5,2,0,0,0,0,0,0];
+  bars('v-t5a',hf,{w:220,h:130,max:9,vl:false,title:'h_f',color:'#7d8190'});
+  bars('v-t5b',[0,0,0,0,0,2,5,8,5,2,0,0],{w:220,h:130,max:9,vl:false,title:'h of f + 3 (shift right)',color:C.t5});
+  bars('v-t5c',[0,0,2,0,5,0,8,0,5,0,2,0],{w:220,h:130,max:9,vl:false,title:'h of f × 2 (spread out)',color:C.t5});
+
+  /* T6 */
+  grid('v-wgrid',[[1,2,3],[4,5,6],[7,8,9]],{mask:'text',labels:[['w(−1,−1)','w(−1,0)','w(−1,1)'],['w(0,−1)','w(0,0)','w(0,1)'],['w(1,−1)','w(1,0)','w(1,1)']],ctr:[1,1],cap:'Mask w'});
+  grid('v-fgrid',[[1,2,3],[4,5,6],[7,8,9]],{mask:'text',labels:[['f(x−1,y−1)','f(x−1,y)','f(x−1,y+1)'],['f(x,y−1)','f(x,y)','f(x,y+1)'],['f(x+1,y−1)','f(x+1,y)','f(x+1,y+1)']],ctr:[1,1],cap:'Image under the mask'});
+  document.querySelectorAll('#v-wgrid td,#v-fgrid td').forEach(t=>{t.style.width='84px';t.style.fontSize='11.5px'});
+  const S=[[20,40,60],[80,100,120],[140,160,180]];
+  const pad=(M,k)=>{const R=M.length,Cc=M[0].length;return Array.from({length:R+2},(_,r)=>Array.from({length:Cc+2},(_,c)=>{let rr=r-1,cc=c-1;if(rr>=0&&rr<R&&cc>=0&&cc<Cc)return M[rr][cc];if(k==='z')return 0;if(k==='r'){rr=Math.min(R-1,Math.max(0,rr));cc=Math.min(Cc-1,Math.max(0,cc));return M[rr][cc]}rr=rr<0?-rr-1:rr>=R?2*R-rr-1:rr;cc=cc<0?-cc-1:cc>=Cc?2*Cc-cc-1:cc;return M[rr][cc]}))};
+  grid('v-padz',pad(S,'z'),{max:200,hl:box(1,1,3,3),sm:1,cap:'Zero padding'});
+  grid('v-padr',pad(S,'r'),{max:200,hl:box(1,1,3,3),sm:1,cap:'Replicate padding'});
+  grid('v-padm',pad(S,'m'),{max:200,hl:box(1,1,3,3),sm:1,cap:'Mirror padding (outline = original image)'});
+  slide('v-c1',[0,0,0,1,0,0,0,0],[1,2,3,2,8],[2,3,4,5,6,7,8]);
+  slide('v-c2',[0,0,0,1,0,0,0,0],[8,2,3,2,1],[2,3,4,5,6,7,8]);
+  slide('v-c3',[0,0,0,0,1,0,0,0],[8,7,6,5,4],[3,4,5,6,7,8,9]);
+  slide('v-c4',[0,0,0,0,1,0,0,0],[4,5,6,7,8],[3,4,5,6,7,8,9]);
+  plot('v-c1p',{x0:0,x1:7,y0:0,y1:9,w:280,h:170,xt:[0,1,2,3,4,5,6,7],yt:[0,8],title:'Correlation (same size)',series:[{pts:idx([0,8,2,3,2,1,0,0]),stem:1,color:C.t6}]});
+  plot('v-c2p',{x0:0,x1:7,y0:0,y1:9,w:280,h:170,xt:[0,1,2,3,4,5,6,7],yt:[0,8],title:'Convolution (same size)',series:[{pts:idx([0,1,2,3,2,8,0,0]),stem:1,color:C.t9}],cap:'Convolution reproduces w = 1 2 3 2 8.'});
+  const R0=[[1,2,3],[4,5,6],[7,8,9]];
+  grid('v-r0',R0,{max:9,min:-2,cap:'Original'});grid('v-r1',[...R0].reverse(),{max:9,min:-2,cap:'Flip up-down'});grid('v-r2',[...R0].reverse().map(r=>[...r].reverse()),{max:9,min:-2,cap:'Then left-right = 180°'});
+
+  /* T7 */
+  const SP=[[60,60,60,200,200,200,200],[60,255,60,200,200,0,200],[60,60,60,200,200,200,200],[60,60,0,200,255,200,200],[60,60,60,200,200,200,200],[255,60,60,200,200,200,0],[60,60,60,200,200,200,200]];
+  grid('v-sp0',SP,{max:255,cap:'Noisy: edge 60 | 200 with salt (255) and pepper (0)'});
+  grid('v-sp1',filt(SP,mean),{max:255,cap:'3x3 mean: impulses smeared, edge softened'});
+  grid('v-sp2',filt(SP,med),{max:255,cap:'3x3 median: impulses gone, edge sharp'});
+  grid('v-avg',[[10,20,30,40,40],[15,25,35,45,45],[20,30,40,50,50],[25,35,45,55,55],[25,35,45,55,55]],{max:60,hl:box(1,1,3,3),ctr:[2,2],cap:'5x5 patch f, center 40 (yellow), its 3x3 neighborhood (outlined).'});
+  grid('v-mm',[[123,125,126,130,140],[122,124,126,127,135],[118,120,150,125,134],[119,115,119,123,133],[111,116,110,120,130]],{min:100,max:155,hl:box(1,1,3,3),ctr:[2,2],cap:'Center 150 is a bright spike.'});
+  grid('v-md0',[[1,2,3],[6,5,4],[7,3,1]],{max:7,ctr:[1,1],cap:'Input'});
+  grid('v-md1',[[0,2,0],[2,3,2],[0,3,0]],{max:7,ctr:[1,1],cap:'Median, zero padding'});
+  plot('v-rep1',{x0:0,x1:7,y0:0,y1:9.5,w:440,h:240,xt:[0,1,2,3,4,5,6,7],yt:[0,3,6,9],title:'Repeated mean vs median',series:[
+    {pts:idx([0,0,9,0,0,6,6,6]),color:'#9a9ea8',dots:1,label:'f'},{pts:idx([0,3,3,3,2,4,6,6]),color:C.t8,dots:1,label:'mean ×1'},
+    {pts:idx([1,2,3,2.67,3,4,5.33,6]),color:C.t4,dots:1,dash:1,label:'mean ×2'},{pts:idx([0,0,0,0,0,6,6,6]),color:C.t7,dots:1,width:3.5,label:'median ×1 and ×2'}]});
+
+  /* T8 */
+  const s1=[6,6,6,6,5,4,3,2,1,1,1,1,1,1,6,6,6,6,6],d1=s1.slice(0,-1).map((v,i)=>s1[i+1]-v),d2=s1.slice(1,-1).map((v,i)=>s1[i+2]+s1[i]-2*v);
+  const xt=[0,3,8,13,14,18];
+  plot('v-sl0',{x0:0,x1:18,y0:0,y1:7,w:320,h:180,xt,yt:[0,3,6],title:'Scan line f(x)',series:[{pts:idx(s1),color:ink,dots:1}],cap:'Constant, ramp (x = 3 to 8), constant, step (x = 13 to 14), constant.'});
+  plot('v-sl1',{x0:0,x1:18,y0:-2,y1:6,w:320,h:180,xt,yt:[-1,0,5],title:'1st derivative',series:[{pts:idx(d1),stem:1,color:C.t8}],cap:'Nonzero along the whole ramp.'});
+  plot('v-sl2',{x0:0,x1:18,y0:-6,y1:6,w:320,h:180,xt,yt:[-5,0,5],title:'2nd derivative',series:[{pts:d2.map((y,i)=>[i+1,y]),stem:1,color:C.t9}],cap:'Only at ramp ends; +5, −5 at the step (zero crossing).'});
+  const s2=[6,6,6,5,4,3,3,3,7,7],e1=s2.slice(0,-1).map((v,i)=>s2[i+1]-v),e2=s2.slice(1,-1).map((v,i)=>s2[i+2]+s2[i]-2*v);
+  plot('v-p0',{x0:0,x1:9,y0:0,y1:8,w:280,h:170,xt:[0,2,5,7,8,9],yt:[0,3,6,7],title:'Profile',series:[{pts:idx(s2),color:ink,dots:1}]});
+  plot('v-p1',{x0:0,x1:9,y0:-2,y1:5,w:280,h:170,xt:[0,2,5,7,9],yt:[-1,0,4],title:'1st derivative',series:[{pts:idx(e1),stem:1,color:C.t8}]});
+  plot('v-p2',{x0:0,x1:9,y0:-5,y1:5,w:280,h:170,xt:[0,2,5,7,8,9],yt:[-4,0,4],title:'2nd derivative',series:[{pts:e2.map((y,i)=>[i+1,y]),stem:1,color:C.t9}],cap:'+4 to −4 between x = 7 and 8: zero crossing at the step.'});
+
+  /* T9 */
+  const L=[[[0,1,0],[1,-4,1],[0,1,0]],[[1,1,1],[1,-8,1],[1,1,1]],[[0,-1,0],[-1,4,-1],[0,-1,0]],[[-1,-1,-1],[-1,8,-1],[-1,-1,-1]],[[0,-1,0],[-1,5,-1],[0,-1,0]],[[-1,-1,-1],[-1,9,-1],[-1,-1,-1]]];
+  const Lc=['Basic Laplacian','With diagonals','Negative of basic','Negative, diagonals','Sharpen in one step: f − ∇²f','Same, with diagonals'];
+  $('v-lap').innerHTML=L.map((_,i)=>`<figure id="lap${i}"></figure>`).join('');
+  L.forEach((m,i)=>grid('lap'+i,m,{mask:1,cap:Lc[i]}));
+  grid('v-lp0',[[10,10,10],[10,50,10],[10,10,10]],{max:255,ctr:[1,1],cap:'Before'});
+  grid('v-lp1',[[10,10,10],[10,210,10],[10,10,10]],{max:255,ctr:[1,1],cap:'Center after f − ∇²f'});
+  plot('v-um',{x0:0,x1:5,y0:-5,y1:70,w:440,h:240,xt:[0,1,2,3,4,5],yt:[0,10,50,63],title:'Unsharp masking on an edge',series:[
+    {pts:idx([10,10,10,50,50,50]),color:'#9a9ea8',dots:1,label:'f'},{pts:idx([10,10,23.3,36.7,50,50]),color:C.t6,dash:1,dots:1,label:'blurred f̄'},
+    {pts:idx([0,0,-13.3,13.3,0,0]),color:C.t8,dots:1,label:'mask = f − f̄'},{pts:idx([10,10,0,63.3,50,50]),color:C.t9,width:3.5,dots:1,label:'g = f + mask (clipped)'}],cap:'Dip before the edge and overshoot after it: the edge looks crisper.'});
+  grid('v-hb1',[[0,-1,0],[-1,1,-1],[0,-1,0]],{mask:1,labels:[['0','−1','0'],['−1','A+4','−1'],['0','−1','0']],cap:'High-boost, 4 neighbors'});
+  grid('v-hb2',[[-1,-1,-1],[-1,1,-1],[-1,-1,-1]],{mask:1,labels:[['−1','−1','−1'],['−1','A+8','−1'],['−1','−1','−1']],cap:'High-boost, 8 neighbors'});
+  document.querySelectorAll('#v-hb1 td,#v-hb2 td').forEach(t=>t.style.width='46px');
+
+  /* T10 */
+  const ops=[['Roberts g_x',[[-1,0],[0,1]]],['Roberts g_y',[[0,-1],[1,0]]],['Prewitt g_x',[[-1,-1,-1],[0,0,0],[1,1,1]]],['Prewitt g_y',[[-1,0,1],[-1,0,1],[-1,0,1]]],['Sobel g_x',[[-1,-2,-1],[0,0,0],[1,2,1]]],['Sobel g_y',[[-1,0,1],[-2,0,2],[-1,0,1]]]];
+  $('v-ops').innerHTML=ops.map((_,i)=>`<figure id="op${i}"></figure>`).join('');
+  ops.forEach(([n,m],i)=>grid('op'+i,m,{mask:1,cap:n}));
+  grid('v-ve',[[10,10,50],[10,10,50],[10,10,50]],{max:60,ctr:[1,1],cap:'Dark | bright vertical edge'});
+  grid('v-g16',[[0,1,0,1],[0,1,1,0],[1,0,0,1],[0,1,0,1]],{max:1,hl:box(0,0,2,2),ctr:[1,1],cap:'Pixel (1,1) in yellow, its 3x3 neighborhood outlined.'});
+  $('v-dir').innerHTML=`<svg width="230" height="200" role="img" aria-label="gradient direction"><rect x="0" y="0" width="230" height="200" fill="#fff"/>
+   <line x1="115" y1="100" x2="210" y2="100" stroke="#999" stroke-width="1.5"/><text x="196" y="94" font-size="12" fill="#555">+y</text>
+   <line x1="115" y1="100" x2="115" y2="190" stroke="#999" stroke-width="1.5"/><text x="121" y="188" font-size="12" fill="#555">+x</text>
+   <line x1="45" y1="30" x2="185" y2="170" stroke="${C.t9}" stroke-width="3" stroke-dasharray="7 5"/>
+   <line x1="115" y1="100" x2="175" y2="40" stroke="${C.t10}" stroke-width="4"/><polygon points="175,40 160,46 169,55" fill="${C.t10}"/>
+   <text x="138" y="36" font-size="12.5" font-weight="700" fill="${C.t10}">∇f, α = 135°</text>
+   <text x="10" y="22" font-size="12.5" font-weight="700" fill="${C.t9}">edge, 45°</text></svg>
+   <figcaption>Sobel: g_x = −1 (up), g_y = +1 (right). The gradient points up-right; the edge runs across it at 90°.</figcaption>`;
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  build();
+  const go=()=>window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+  if(window.renderMathInElement)go();else window.addEventListener('load',go);
+});
+</script>
+</body>
+</html>

@@ -101,6 +101,11 @@ svg text{font-family:Inter,sans-serif}
 .bits div.on b{background:var(--t3);color:#fff}
 .bits div span{font-size:11.5px;color:var(--soft)}
 
+
+.theory{background:var(--white);padding:18px 24px 20px;margin:16px 0 24px}
+.theory>h3{margin-top:0}
+.theory h4{color:var(--c);font-size:17px;margin:16px 0 4px}
+.theory .eg{background:color-mix(in srgb,var(--c) 7%,#f3f1ec);padding:10px 14px;margin:8px 0;font-size:15.5px}
 footer{background:var(--ink);color:#c9ccd3;padding:34px 0;margin-top:60px;font-size:14px}
 footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 
@@ -121,6 +126,8 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
   .viz,.f,figure,table.t tr{break-inside:avoid}
   .toc a{color:#fff}
   .viz{background:#f3f1ec}
+  .theory .eg{font-size:12.5px}
+  .theory h4{font-size:14px}
 }
 </style>
 </head>
@@ -227,6 +234,21 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <figcaption style="align-self:center;max-width:420px"><b>How $g=T[f]$ works:</b> center the 3x3 neighborhood on pixel (x, y) (yellow), apply T to the 9 pixels (blue), write the result to g(x, y). Then move to the next pixel. With a 1x1 neighborhood, only the yellow pixel is used: that is point processing.</figcaption>
     </div>
 
+    <div class="theory"><h3>Theory explained</h3>
+<h4>1. What the computer sees</h4>
+<p>To a computer an image is just a grid of numbers $f(x,y)$. Each number is the brightness of one pixel. In an 8-bit image the numbers go from 0 (black) to 255 (white), so there are $L=256$ gray levels.</p>
+<h4>2. Why we need enhancement</h4>
+<p>Real images often come out badly: too dark (poor light), washed out (too much light), low contrast (cheap sensor), noisy (electronic noise) or blurred (motion, lens). Enhancement changes the numbers so the result is easier to look at or easier for a machine to use.</p>
+<p>Enhancement is <b>subjective</b>: there is no single correct answer. A doctor reading an X-ray wants sharp bone edges; a photographer wants nice brightness. The method is chosen for the job.</p>
+<h4>3. Two ways to enhance</h4>
+<ul><li><b>Spatial domain</b>: work on the pixel numbers directly. Simple, fast, easy to understand. This chapter.</li>
+<li><b>Frequency domain</b>: take the Fourier transform, change some frequencies, transform back. Chapter 4.</li></ul>
+<h4>4. The operator T and the neighborhood</h4>
+<p>Think of a small window (say 3x3) sliding over the image like a magnifying glass. At every position, $T$ looks at the pixels inside the window and produces one new number for the center pixel. The new numbers go into a <b>new</b> image $g$, so the original values are never overwritten while we are still using them.</p>
+<div class="eg"><b>Point processing example:</b> "add 50 to every pixel" uses only the pixel itself, so the window is 1x1. A pixel of 100 becomes 150, whatever its neighbors are.<br><b>Mask processing example:</b> "replace each pixel by the average of its 3x3 neighborhood" uses 9 pixels. A pixel of 100 surrounded by 10s becomes about 20.</div>
+<p>Point processing changes <b>brightness and contrast</b>. Mask processing can also change <b>detail</b>: it can blur (remove detail) or sharpen (boost detail), because it can see how a pixel differs from its neighbors.</p>
+    </div>
+
     <div class="q"><div class="qh"><span class="yr">2021 2(c)</span><span class="qt">Elucidate g(x, y) = T[f(x, y)]</span></div><div class="qb"><ul>
       <li>$f(x,y)$: input image. $g(x,y)$: output image. $T$: an operator on $f$, defined over a <b>neighborhood</b> of $(x,y)$.</li>
       <li>Put the neighborhood center on $(x,y)$, apply $T$ to the pixels inside, store the answer in $g(x,y)$. Repeat for every pixel.</li>
@@ -261,6 +283,31 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <li><b>Negative</b> (F2): $s=L-1-r$. Reverses levels. Shows white or gray detail in big dark areas (mammograms). Example: $r=50\Rightarrow s=255-50=205$.</li>
       <li><b>Log</b> (F3): $s=c\log(1+r)$. Expands dark, compresses bright. Compresses a huge dynamic range (Fourier spectrum 0 to $1.5\times10^6$ into 0 to 255). The +1 avoids $\log 0$. Inverse log does the opposite.</li>
       <li><b>Power-law</b> (F4): $s=cr^\gamma$. $\gamma\lt1$ brightens, $\gamma\gt1$ darkens, $\gamma=1$ identity.</li></ul></div>
+
+    <div class="theory"><h3>Theory explained</h3>
+<h4>1. A transformation is a lookup table</h4>
+<p>A gray-level transformation $s=T(r)$ is a rule that says "every pixel of value $r$ becomes $s$". For an 8-bit image there are only 256 possible inputs, so we compute $T$ once for each value, store the answers in a table, and then just look up every pixel. This is why these methods are very fast.</p>
+<h4>2. How to read a transformation curve</h4>
+<p>Plot $s$ (output) against $r$ (input). The <b>slope</b> of the curve tells you what happens to contrast:</p>
+<ul><li>Slope greater than 1 in a range: that range is <b>stretched</b>, so differences there become bigger (more contrast).</li>
+<li>Slope less than 1: that range is <b>squeezed</b> (less contrast).</li>
+<li>Curve above the diagonal: image gets <b>brighter</b>. Below the diagonal: <b>darker</b>.</li></ul>
+<h4>3. Negative: why it helps</h4>
+<p>The negative flips the curve: slope −1. Our eyes find it easier to see white or gray detail on a mostly light background than tiny gray detail in a huge black area. So for images where black dominates (for example a mammogram showing a small lesion), the negative makes the detail easier to analyze. No information is lost; it is only shown differently.</p>
+<h4>4. Log: why it compresses the range</h4>
+<p>The log grows fast at first and then slowly. Look at $\log_{10}(1+r)$:</p>
+<div class="eg">$r=0\to0$, $r=9\to1$, $r=99\to2$, $r=999\to3$, $r=999999\to6$. Every <b>tenfold</b> increase in $r$ adds only 1 to $s$.</div>
+<p><b>Dynamic range</b> = the spread between the darkest and brightest values. A Fourier spectrum can range from 0 to about $1.5\times10^6$. A screen shows only 256 levels, so if we scale it linearly, only the few brightest values are visible and everything else is black. After the log, the range becomes about 0 to 6.2, which we then scale to 0 to 255, and all the detail shows. The constant $c$ is just that scaling factor.</p>
+<p><b>Inverse log</b> does the opposite: it squeezes dark values and stretches bright ones.</p>
+<h4>5. Power-law: a whole family of curves</h4>
+<p>$s=cr^\gamma$ gives a different curve for every $\gamma$, so it is more flexible than log, which has only one shape.</p>
+<ul><li>$\gamma\lt1$ (like 0.6, 0.4, 0.3): curve bends <b>up</b>, dark areas get brighter. Good for <b>dark</b> images, for example an MRI of a spine where detail hides in dark regions.</li>
+<li>$\gamma\gt1$ (like 3, 4, 5): curve bends <b>down</b>, bright areas get spread out. Good for <b>washed-out</b> images, for example a bright aerial photo.</li>
+<li>Too small or too large $\gamma$ overdoes it: the image loses contrast or looks too dark. Choose by trying values.</li></ul>
+<div class="eg">Normalized $r=0.2$: with $\gamma=0.4$, $s=0.2^{0.4}=0.53$ (much brighter). With $\gamma=2.5$, $s=0.2^{2.5}=0.018$ (almost black).</div>
+<h4>6. Gamma correction in one line</h4>
+<p>Screens, cameras and printers already apply a power law of their own. We apply the opposite power first, so the two cancel and the viewer sees the true image.</p>
+    </div>
 
     <div class="q"><div class="qh"><span class="yr">2022 3(a)</span><span class="qt">What is an image negative? Equation?</span></div><div class="qb">
       <p>It reverses gray levels: dark becomes light and light becomes dark, like a photo negative. <span class="ans">$s=L-1-r$</span> (8-bit: $s=255-r$). Useful to see white or gray detail in mostly dark images.</p></div></div>
@@ -314,6 +361,26 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <li><b>Gray-level slicing</b>: highlight range $[A,B]$. Approach 1: range high, rest low. Approach 2: range bright, rest unchanged. Use: blood vessels in angiograms, water in satellite images.</li>
       <li><b>Bit-plane slicing</b>: an 8-bit image = 8 binary images, plane 0 (LSB) to plane 7 (MSB). High planes hold most visual data; low planes look like noise. Plane 7 = threshold at 128.</li></ul></div>
 
+    <div class="theory"><h3>Theory explained</h3>
+<h4>1. What contrast means</h4>
+<p><b>Contrast</b> = how different the dark and bright parts are. In a low-contrast image all pixel values sit in a small range (say 90 to 140), so everything looks flat and gray. Increasing contrast means spreading those values apart.</p>
+<h4>2. Piecewise-linear functions</h4>
+<p>Instead of one formula, we build the curve from straight pieces joined at chosen points. <b>Advantage:</b> the shape can be as complex as we want. <b>Drawback:</b> the user must choose the points, so it needs more input than log or gamma.</p>
+<h4>3. How contrast stretching works</h4>
+<p>The curve has three pieces: $(0,0)$ to $(r_1,s_1)$, $(r_1,s_1)$ to $(r_2,s_2)$, and $(r_2,s_2)$ to $(L-1,L-1)$. The middle piece is where the action is. Its slope is $\dfrac{s_2-s_1}{r_2-r_1}$.</p>
+<div class="eg">With $(r_1,s_1)=(80,30)$ and $(r_2,s_2)=(170,220)$: slope $=\dfrac{220-30}{170-80}=\dfrac{190}{90}=2.1$. So two pixels that differ by 10 in the range 80 to 170 will differ by about 21 after the transform: contrast doubled there. Outside that range the slope is small, so contrast is reduced.</div>
+<p>The rule $r_1\le r_2$, $s_1\le s_2$ keeps the curve <b>increasing</b>, so a darker pixel never becomes brighter than a lighter one. Breaking this would create strange false patterns.</p>
+<h4>4. Thresholding</h4>
+<p>Push the middle slope to infinity ($r_1=r_2$): every pixel jumps to either 0 or $L-1$. The result is a binary image. Useful to separate an object from its background when they have clearly different brightness.</p>
+<h4>5. Gray-level slicing</h4>
+<p>Sometimes we care about only one band of gray values, for example the brightness of blood vessels filled with dye. Slicing lights up that band. Approach 1 throws away the rest (binary result). Approach 2 keeps the rest as it was, so we still see context around the highlighted band.</p>
+<h4>6. Bit-plane slicing: why high bits matter more</h4>
+<p>Every 8-bit value is a sum of powers of two: $r=b_7\cdot128+b_6\cdot64+\dots+b_1\cdot2+b_0\cdot1$. Flipping bit 7 changes the value by 128 (a huge, visible change). Flipping bit 0 changes it by 1 (invisible). So:</p>
+<ul><li>Plane 7 alone already shows the main shapes (it is the image thresholded at 128).</li>
+<li>Planes 3 to 0 change values by at most 15, which looks like random noise.</li>
+<li>To <b>rebuild</b> the image from some planes, multiply plane $n$ by $2^n$ and add. Using only planes 7 to 4 gives an image that looks almost the same with half the data. That is the compression idea.</li></ul>
+    </div>
+
     <div class="q"><div class="qh"><span class="yr">2020 3(a)</span><span class="qt">What is contrast stretching? Give two examples</span></div><div class="qb">
       <p>It increases the dynamic range of gray levels so a low-contrast image uses the full range $[0,L-1]$.</p>
       <p><b>Example 1, full linear stretch.</b> An 8-bit image uses only 50 to 100.</p>
@@ -366,6 +433,26 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
     <div class="know"><h4>Must know</h4><ul>
       <li><b>Histogram</b>: $h(r_k)=n_k$, number of pixels with level $r_k$. <b>Normalized</b> (F6): $p(r_k)=n_k/MN$, adds up to 1.</li>
       <li><b>Equalization</b> uses the cumulative histogram as the mapping (F7). Conditions on $T(r)$: (a) single-valued and increasing; (b) $0\le T(r)\le L-1$.</li></ul></div>
+
+    <div class="theory"><h3>Theory explained</h3>
+<h4>1. What a histogram tells you, and what it does not</h4>
+<p>A histogram is a count: how many pixels have value 0, how many have 1, and so on. At a glance it shows <b>brightness</b> (where the bars sit) and <b>contrast</b> (how wide they spread). It does <b>not</b> tell where those pixels are. Two very different images (a checkerboard and a half-black half-white picture) can have exactly the same histogram.</p>
+<p>Dividing by the number of pixels gives the <b>normalized</b> histogram $p(r_k)$. It is the probability that a randomly picked pixel has value $r_k$, so all bars add up to 1.</p>
+<h4>2. The idea of equalization</h4>
+<p>A high-contrast image uses all gray levels about equally. Equalization tries to make any image like that, automatically. The trick is the <b>cumulative</b> histogram (running total):</p>
+<div class="eg"><b>Think of percentiles.</b> If 44% of all pixels are at level 1 or darker, then level 1 is at the 44th percentile. Equalization sends it to 44% of the full range: $0.44\times7=3.08\to3$. A level at the 95th percentile goes to $0.95\times7=6.65\to7$. So each pixel's new value says "how bright am I compared with everyone else".</div>
+<p>Where the histogram is tall (many pixels crowded together), the running total jumps quickly, so those levels get pulled far apart. Where it is low, levels get squeezed. That is exactly what increases contrast.</p>
+<h4>3. Why the two conditions on T(r)</h4>
+<ul><li><b>Single-valued and increasing:</b> keeps the order of gray levels, so dark stays darker than light. Otherwise the image could partly turn into a negative.</li>
+<li><b>Output inside [0, L−1]:</b> the result must be a valid gray level. The cumulative sum is always between 0 and 1, so multiplying by $L-1$ guarantees this.</li></ul>
+<h4>4. Strengths and limits of HE</h4>
+<ul><li>Strength: fully automatic, no parameters, one pass.</li>
+<li>Limit: it can also boost noise, and for images with a huge spike near 0 (a very dark background) it pushes everything up and gives a washed-out look. This is when matching is used.</li></ul>
+<h4>5. Histogram matching: the bridge idea</h4>
+<p>We want the output to have a histogram <b>we choose</b>. Equalizing the input gives a uniform histogram. Equalizing the target shape would also give a uniform histogram. Since both meet at "uniform", we can go <b>input → uniform → target</b>: first equalize the input ($r\to s$), then run the target's equalization backwards ($s\to z$). That is $z=G^{-1}(T(r))$.</p>
+<h4>6. Global vs local</h4>
+<p>Normal HE uses the histogram of the <b>whole</b> image, so a tiny region with hidden detail has almost no effect on it and stays hidden. Local enhancement uses the histogram of a small window around each pixel, so small details get their own treatment.</p>
+    </div>
 
     <div class="q"><div class="qh"><span class="yr">2024 4(c)</span><span class="yr">2023 A-3(c)</span><span class="qt">How do you identify a dark, bright, low-contrast or high-contrast image from its histogram?</span></div><div class="qb">
       <div class="viz" style="margin-top:0" id="v-shapes"></div>
@@ -466,6 +553,22 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <li><b>Averaging $K$ noisy images</b> (F23): noise variance drops to $\sigma^2/K$. Used in astronomy.</li>
       <li><b>AND / OR</b>: masking a region of interest. <b>NOT</b>: same as negative.</li></ul></div>
 
+    <div class="theory"><h3>Theory explained</h3>
+<h4>1. Pixel-by-pixel means "same position"</h4>
+<p>For two images $f$ and $h$ of the same size, the operation is done between the pixels at the <b>same</b> $(x,y)$: $g(x,y)=f(x,y)\,\text{op}\,h(x,y)$. The images must be aligned, or the result is meaningless.</p>
+<h4>2. Subtraction: show only what changed</h4>
+<p>Wherever the two images are equal, the difference is 0 (black). Only the changes remain. In <b>mask mode radiography</b>, an X-ray is taken before a dye is injected (the mask) and again after. Subtracting removes bones and tissue, which are the same in both, and leaves only the blood vessels carrying the dye.</p>
+<p>The difference can be negative (−255 to 255), so it must be rescaled to 0 to 255 for display.</p>
+<h4>3. Averaging: noise cancels, the scene stays</h4>
+<p>Take $K$ photos of the same still scene. The scene is identical in all of them; the noise is random and different each time, sometimes positive, sometimes negative. When we average, the scene stays the same but the random parts cancel. The noise spread (standard deviation) drops by $\sqrt K$:</p>
+<div class="eg">$K=4$: noise halves. $K=16$: noise is a quarter. $K=100$: noise is a tenth. Used in astronomy, where the camera can take many shots of the same sky.</div>
+<div class="viz" style="margin:8px 0"><figure id="v-avgK1"></figure><figure id="v-avgK8"></figure><figure id="v-avgK32"></figure></div>
+<h4>4. Multiplication, division and logic</h4>
+<ul><li><b>Multiply</b> by a 0/1 mask: keeps a region of interest, blacks out the rest.</li>
+<li><b>Divide</b> by a known shading pattern: removes uneven lighting (shading correction).</li>
+<li><b>AND / OR</b> with a binary mask: select a region (masking). <b>NOT</b> = negative.</li></ul>
+    </div>
+
     <div class="q"><div class="qh"><span class="yr">2019 4(c)</span><span class="qt">f and g have histograms h_f and h_g. When can you find the histograms of f+g, f−g, f×g, f÷g? How?</span></div><div class="qb">
       <p><b>Key idea:</b> a histogram only counts values and throws away <b>where</b> they are. The value of $f+g$ at a pixel depends on which $f$ value meets which $g$ value at that same pixel. So in general it <b>cannot</b> be found from $h_f$ and $h_g$ alone. Only in these cases:</p>
       <p><b>Condition 1: one image is constant</b>, $g(x,y)=c$.</p>
@@ -494,6 +597,26 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <li>Mask $m\times n$, odd sizes, $a=(m-1)/2$, $b=(n-1)/2$.</li>
       <li><b>Correlation</b>: mask used as it is (F9). <b>Convolution</b>: rotate the mask 180° first (F10).</li>
       <li>With a unit impulse: correlation gives a <b>rotated copy</b> of $w$, convolution gives an <b>exact copy</b>.</li></ul></div>
+
+    <div class="theory"><h3>Theory explained</h3>
+<h4>1. The sliding mask, slowly</h4>
+<ol class="steps"><li>Place the mask center on a pixel.</li>
+<li>Multiply each mask weight by the image pixel under it.</li>
+<li>Add all the products. That sum is the new value of the center pixel.</li>
+<li>Write it into a <b>new</b> image (never overwrite the input while you still need it).</li>
+<li>Move one pixel and repeat until every pixel is done.</li></ol>
+<p>A 3x3 mask needs 9 multiplications per pixel; a bigger mask gives a stronger effect but costs more work.</p>
+<h4>2. Linear vs nonlinear filters</h4>
+<p><b>Linear</b> = output is a weighted sum (averaging, Laplacian, Sobel). <b>Nonlinear</b> = output comes from a rule such as sorting and picking (median, max, min). Nonlinear filters can do things a weighted sum cannot, like removing a single extreme pixel completely.</p>
+<h4>3. Correlation: a similarity meter</h4>
+<p>Correlation gives a big output where the image patch <b>looks like</b> the mask, so it is used to find a pattern (template matching).</p>
+<h4>4. Convolution and the impulse</h4>
+<p>An <b>impulse</b> is an image that is 0 everywhere except one pixel of value 1, like a single bright star. If you filter it, the output shows the filter's own pattern. With correlation that pattern comes out <b>upside down</b> (rotated 180°). Convolution rotates the mask first, so the pattern comes out the <b>right way round</b>. That is why convolution is the standard in linear system theory. It is also commutative and associative, so several filters can be merged into one.</p>
+<p>For a <b>symmetric</b> mask (averaging, Laplacian), rotating changes nothing, so correlation and convolution give the same result. That is why the difference rarely matters for the usual masks.</p>
+<h4>5. Output size and padding</h4>
+<p>For a 1-D signal of length $N$ and a mask of length $M$: pad $M-1$ zeros each side. The <b>full</b> result has length $N+M-1$ (every partial overlap). The <b>same-size</b> result has length $N$ (cut $(M-1)/2$ from each end).</p>
+<div class="eg">$N=8$, $M=5$: full result has $8+5-1=12$ values; same-size has 8. That is why the full answers above have 12 numbers.</div>
+    </div>
 
     <div class="q"><div class="qh"><span class="yr">2023 A-3(d)</span><span class="qt">Define spatial filtering. Give the response of linear filtering with a 3x3 mask w at (x, y)</span></div><div class="qb">
       <p>Spatial filtering means moving a mask from pixel to pixel and computing a new value for the center pixel from its neighborhood. Response <span class="ref">F9</span>:</p>
@@ -559,6 +682,23 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <li><b>Smoothing</b> = blurring + noise reduction. Side effect: edges blur.</li>
       <li><b>Box filter</b> $\frac19[1\,1\,1;1\,1\,1;1\,1\,1]$. <b>Weighted average</b> $\frac1{16}[1\,2\,1;2\,4\,2;1\,2\,1]$ blurs less. Divide by the sum of weights (F11).</li>
       <li><b>Order-statistic</b> (F12): sort, then <b>median</b> (salt and pepper), <b>max</b> (removes pepper), <b>min</b> (removes salt).</li></ul></div>
+
+    <div class="theory"><h3>Theory explained</h3>
+<h4>1. Why blurring removes noise</h4>
+<p>Noise shows up as sudden random jumps between neighboring pixels. Averaging replaces each pixel by the mean of its neighbors, so sudden jumps get flattened. In frequency terms, noise is high frequency and averaging is a <b>lowpass</b> filter: it lets slow changes through and blocks fast ones.</p>
+<h4>2. Box vs weighted average</h4>
+<p>The box filter treats all 9 pixels equally. The weighted filter $\frac1{16}[1\,2\,1;2\,4\,2;1\,2\,1]$ trusts the center most and the corners least, because closer pixels are more likely to belong to the same object. So it blurs less. Weights are powers of 2 (sum 16) so the computer can divide quickly.</p>
+<h4>3. Why divide by the sum of weights</h4>
+<p>In a flat area where all pixels are 100, the output should stay 100. With weights adding to 1 it does: $\frac19(9\times100)=100$. Without dividing, the output would be 900 and the image would get brighter.</p>
+<h4>4. Effect of mask size</h4>
+<p>A 3x3 mask removes tiny noise; 5x5, 9x9, 15x15, 35x35 blur more and more. Objects smaller than the mask merge into the background. This is used on purpose: <b>blur, then threshold</b>, and only the big objects survive (for example, finding the largest bright regions in a space telescope image).</p>
+<h4>5. Order-statistic filters: sort, then pick</h4>
+<p>These do not add anything. They <b>sort</b> the values in the window and pick one by its rank:</p>
+<ul><li><b>Median</b> (middle rank, 50th percentile): forces each pixel to look like most of its neighbors. A bright or dark cluster smaller than half the window (fewer than $n^2/2$ pixels) is removed.</li>
+<li><b>Max</b> (top rank, 100th percentile): finds the brightest point; removes dark (pepper) dots.</li>
+<li><b>Min</b> (bottom rank, 0th percentile): finds the darkest point; removes bright (salt) dots.</li></ul>
+<div class="eg">Window values 10, 12, 11, 255, 13, 10, 12, 11, 12. Mean $=346/9=38$ (the 255 spike pulls it up, a gray smudge appears). Sorted: 10 10 11 11 <b>12</b> 12 12 13 255, so median $=12$ (spike gone, value looks like its neighbors).</div>
+    </div>
 
     <h3>Linear smoothing filters (3.6.1)</h3>
 
@@ -655,6 +795,23 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <li>Applications: electronic printing, medical imaging, industrial inspection, military autonomous guidance.</li>
       <li>1st (F13): $f(x+1)-f(x)$. 2nd (F14): $f(x+1)+f(x-1)-2f(x)$.</li></ul></div>
 
+    <div class="theory"><h3>Theory explained</h3>
+<h4>1. Edges are changes</h4>
+<p>An edge is where brightness changes quickly. The derivative measures <b>how fast</b> something changes, so derivatives find edges. In a digital image the smallest step is one pixel, so the derivative becomes a simple <b>difference</b> of neighboring values.</p>
+<h4>2. Sharpening is the opposite of smoothing</h4>
+<p>Smoothing averages (adds up) values, which is like integration, and it hides detail. Sharpening takes differences, which is like differentiation, and it boosts detail.</p>
+<h4>3. The three profile shapes</h4>
+<ul><li><b>Constant (flat):</b> no change, so both derivatives are 0.</li>
+<li><b>Ramp:</b> a slow, steady slope (a blurry edge). 1st derivative = the slope (nonzero all along). 2nd derivative = change of slope, so it is nonzero only where the ramp starts and ends.</li>
+<li><b>Step:</b> a sudden jump (a sharp edge). 1st derivative: one big value. 2nd derivative: a big positive then a big negative value.</li></ul>
+<h4>4. Why the 2nd derivative is preferred for sharpening</h4>
+<ul><li>It marks the <b>start and end</b> of a ramp, so it gives thin, crisp edges instead of thick ones.</li>
+<li>It responds strongly to <b>fine detail</b>: thin lines and isolated points.</li>
+<li>Its <b>double response</b> at a step crosses zero exactly at the edge (the zero crossing), so the edge can be located precisely. The sign also tells the direction: going dark to light gives + then − (see the step 1 → 6 above: +5, −5).</li></ul>
+<h4>5. The catch: noise</h4>
+<p>Derivatives react to every sudden change, and noise is made of sudden changes. The 2nd derivative reacts the most. So images are often smoothed a little before sharpening.</p>
+    </div>
+
     <div class="q"><div class="qh"><span class="yr">2022 3(c)</span><span class="qt">What is sharpening? Why is it used?</span></div><div class="qb">
       <p>Sharpening makes edges and fine details stand out by boosting sudden intensity changes, using derivative filters such as the Laplacian or Sobel. Used to (1) highlight fine detail, (2) recover detail blurred by the camera or by smoothing, (3) help printing, medical imaging, industrial inspection and military target guidance.</p></div></div>
 
@@ -724,6 +881,21 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <li>Sharpen (F16): $g=f-\nabla^2 f$ if the center is negative, $g=f+\nabla^2 f$ if positive. One-step mask: $g=5f-[\text{4 neighbors}]$.</li></ul></div>
     <div class="viz" id="v-lap"></div>
 
+    <div class="theory"><h3>Theory explained</h3>
+<h4>1. Isotropic means "same in every direction"</h4>
+<p>If you rotate the image and then apply the Laplacian, you get the same result as applying it and then rotating. So an edge is enhanced the same way whether it is horizontal, vertical or slanted. The basic mask is isotropic for 90° turns; adding the diagonal neighbors (center −8) makes it isotropic for 45° turns too.</p>
+<h4>2. Where the mask comes from</h4>
+<p>Second difference across (x direction) plus second difference down (y direction): each gives "neighbor + neighbor − 2 × center". Adding both gives "four neighbors − 4 × center". That is the mask 0 1 0 / 1 −4 1 / 0 1 0.</p>
+<h4>3. Why add the Laplacian back to the original</h4>
+<p>The Laplacian alone is zero in flat areas, so it shows only bright edge lines on a dark, featureless background. Adding it to the original puts the background back while keeping the boosted edges.</p>
+<p><b>Sign rule:</b> with a negative-center mask, the Laplacian is negative on the bright side of an edge, so we <b>subtract</b> it ($f-\nabla^2f$). With a positive-center mask we <b>add</b> it. Both give the same sharpened image.</p>
+<div class="eg">Edge row 10 10 50 50. Laplacian (1-D, center −2) at the 10 next to the edge: $50+10-20=40$; at the 50 next to the edge: $10+50-100=-40$. Then $f-\nabla^2f$: $10-40=-30\to0$ and $50+40=90$. Dark side goes darker, bright side goes brighter: the edge looks sharper.</div>
+<h4>4. Unsharp masking, in plain words</h4>
+<p>A blurred copy has everything <b>except</b> the fine detail. So "original − blurred" is <b>only the detail</b> (the mask). Adding that detail back on top of the original makes the detail twice as strong. The name comes from old darkroom printing, where a blurred ("unsharp") negative was used as a mask.</p>
+<h4>5. High-boost: how much original to keep</h4>
+<p>$f_{hb}=(A-1)f+f_s$. $A=1$ gives plain sharpening. $A\gt1$ adds extra copies of the original, so the image gets brighter as well as sharper. Very large $A$ means mostly the original with a little sharpening. Good for images that are both dark and blurred.</p>
+    </div>
+
     <div class="q"><div class="qh"><span class="yr">2020 4(c)</span><span class="qt">Why use sharpening filters? Explain the Laplacian filter with math</span></div><div class="qb">
       <p><b>Why:</b> to highlight edges and fine detail and recover blurred detail (see T8).</p>
       <p><b>Laplacian:</b> $\nabla^2 f=\frac{\partial^2 f}{\partial x^2}+\frac{\partial^2 f}{\partial y^2}$, discrete <span class="ref">F15</span> $\nabla^2 f=f(x+1,y)+f(x-1,y)+f(x,y+1)+f(x,y-1)-4f(x,y)$, mask 0 1 0 / 1 −4 1 / 0 1 0. Isotropic; zero in flat areas, large at edges and points. Adding it to the original <span class="ref">F16</span> keeps the background and adds sharp edges.</p>
@@ -761,6 +933,22 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
   <div class="band"><div class="wrap"><h2>T10. Gradient, Roberts, Prewitt, Sobel</h2><p>Slides 3.7.3. First-derivative edge operators. Asked in almost every year.</p></div></div>
   <div class="wrap">
     <div class="viz" id="v-ops"></div>
+
+    <div class="theory"><h3>Theory explained</h3>
+<h4>1. The gradient as a hill</h4>
+<p>Imagine the image as a landscape where brightness is height. At any point the <b>gradient</b> is an arrow pointing in the direction of the <b>steepest climb</b>. Its <b>length</b> (magnitude) says how steep it is. On flat ground the arrow has zero length. At a cliff (an edge) it is long and points across the cliff, so the edge runs <b>at 90°</b> to the arrow.</p>
+<h4>2. Two parts</h4>
+<p>$g_x$ = change going down the rows, $g_y$ = change going across the columns. The magnitude combines them like the sides of a right triangle: $\sqrt{g_x^2+g_y^2}$. Using $|g_x|+|g_y|$ avoids squares and roots, so it is faster, but slightly direction-dependent.</p>
+<div class="eg">$g_x=3$, $g_y=4$: exact $M=\sqrt{9+16}=5$; quick $M=3+4=7$. Direction $\alpha=\tan^{-1}(4/3)=53.1°$.</div>
+<h4>3. Why masks approximate it</h4>
+<p>A derivative is a difference between neighbors. <b>Roberts</b> takes diagonal differences in a 2x2 window. It is tiny and has no center pixel, so it is awkward and sensitive to noise. <b>Prewitt</b> and <b>Sobel</b> take the difference between the row below and the row above (for $g_x$), across a 3x3 window. That window has a clear center and averages over 3 pixels, so noise is reduced.</p>
+<h4>4. Why Sobel uses a 2</h4>
+<p>The middle row/column is closest to the center pixel, so Sobel gives it double weight. This adds a little smoothing in the direction along the edge, which suppresses noise better than Prewitt.</p>
+<h4>5. Why weights add up to 0</h4>
+<p>In a flat area all pixels are equal, so +1s and −1s cancel and the output is 0. Only real changes produce a response. That is exactly what an edge detector should do.</p>
+<h4>6. Where it is used</h4>
+<p>Edge detection, industrial inspection (finding defects such as scratches on a contact lens), and as a first step in automatic inspection and segmentation.</p>
+    </div>
 
     <div class="q"><div class="qh"><span class="yr">2017 8(b)</span><span class="yr">2018 5(c)</span><span class="yr">2021 8(b)</span><span class="yr">2022 7(c)</span><span class="qt">Describe the image gradient and its properties</span></div><div class="qb">
       <p>$$\nabla f=\begin{bmatrix}g_x\\g_y\end{bmatrix}=\begin{bmatrix}\partial f/\partial x\\\partial f/\partial y\end{bmatrix},\quad M=\sqrt{g_x^2+g_y^2}\approx|g_x|+|g_y|,\quad \alpha=\tan^{-1}\frac{g_y}{g_x}$$ <span class="ref">F19</span></p>
@@ -981,6 +1169,13 @@ function build(){
   bars('v-t5b',[0,0,0,0,0,2,5,8,5,2,0,0],{w:220,h:130,max:9,vl:false,title:'h of f + 3 (shift right)',color:C.t5});
   bars('v-t5c',[0,0,2,0,5,0,8,0,5,0,2,0],{w:220,h:130,max:9,vl:false,title:'h of f × 2 (spread out)',color:C.t5});
 
+
+  /* T5 averaging demo */
+  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  const gauss=()=>{let s=0;for(let i=0;i<6;i++)s+=rnd();return (s-3)*1.4};
+  const base=Array.from({length:6},(_,r)=>Array.from({length:6},(_,c)=>(r>=1&&r<=4&&c>=1&&c<=4)?180:60));
+  const avgK=K=>base.map(row=>row.map(v=>{let s=0;for(let k=0;k<K;k++)s+=v+40*gauss();return Math.max(0,Math.min(255,Math.round(s/K)))}));
+  [[1,'1 image: very noisy'],[8,'average of 8: noise ÷ 2.8'],[32,'average of 32: noise ÷ 5.7']].forEach(([K,t])=>grid('v-avgK'+K,avgK(K),{max:255,sm:1,cap:t}));
   /* T6 */
   grid('v-wgrid',[[1,2,3],[4,5,6],[7,8,9]],{mask:'text',labels:[['w(−1,−1)','w(−1,0)','w(−1,1)'],['w(0,−1)','w(0,0)','w(0,1)'],['w(1,−1)','w(1,0)','w(1,1)']],ctr:[1,1],cap:'Mask w'});
   grid('v-fgrid',[[1,2,3],[4,5,6],[7,8,9]],{mask:'text',labels:[['f(x−1,y−1)','f(x−1,y)','f(x−1,y+1)'],['f(x,y−1)','f(x,y)','f(x,y+1)'],['f(x+1,y−1)','f(x+1,y)','f(x+1,y+1)']],ctr:[1,1],cap:'Image under the mask'});

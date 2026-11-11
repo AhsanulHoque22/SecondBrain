@@ -257,6 +257,9 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <li>$T$ can also work on a set of images, for example averaging $K$ noisy images.</li></ul></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2017 4(a)</span><span class="yr">2018 5(a)</span><span class="yr">2021 4(a)</span><span class="qt">What are intensity transformations and spatial filtering?</span></div><div class="qb">
+      <p><b>Intensity transformation:</b> an operation that changes each pixel's gray level using only that pixel's own value, $s=T(r)$, where $r$ is the input level and $s$ the output level (neighborhood of size 1x1).</p>
+      <p><b>Spatial filtering:</b> an operation that computes each output pixel from a neighborhood of input pixels, by sliding a mask (filter, kernel, template, window) over the image and combining the pixels under it, for example $g(x,y)=\sum_s\sum_t w(s,t)f(x+s,y+t)$.</p>
+      <p><b>Mask terms:</b> <b>mask</b> = small weight matrix placed over each neighborhood; <b>filter</b> = the mask named by its effect (smoothing, sharpening); <b>kernel</b> = the mask used in convolution; <b>template</b> = the mask used to find a matching pattern (correlation); <b>window</b> = the neighborhood area the mask covers.</p>
       <table class="t"><tr><th></th><th>Intensity transformation</th><th>Spatial filtering</th></tr>
       <tr><td>Works on</td><td>one pixel (1x1)</td><td>a neighborhood around each pixel</td></tr>
       <tr><td>Form</td><td>$s=T(r)$</td><td>$g=\sum\sum w(s,t)f(x+s,y+t)$</td></tr>

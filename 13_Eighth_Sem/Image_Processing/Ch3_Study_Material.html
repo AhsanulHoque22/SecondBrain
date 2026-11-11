@@ -268,7 +268,9 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <tr><td>Used for</td><td>contrast and brightness</td><td>noise removal, blurring, sharpening</td></tr></table></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2020 3(a)</span><span class="qt">What is image enhancement? (first part)</span></div><div class="qb">
-      <p>Making an image more suitable than the original for a given application: brighter, higher contrast, sharper or less noisy. Two groups: <b>spatial domain</b> methods (work on pixels) and <b>frequency domain</b> methods (work on the Fourier transform). Contrast stretching part: see T3.</p></div></div>
+      <p>Making an image more suitable than the original for a given application: brighter, higher contrast, sharper or less noisy. Two groups: <b>spatial domain</b> methods (work on pixels) and <b>frequency domain</b> methods (work on the Fourier transform). Contrast stretching part: see T3.</p>
+      <p><b>Spatial domain:</b> the image plane itself, the set of pixels $f(x,y)$. Spatial domain methods work by direct manipulation of the pixels, $g(x,y)=T[f(x,y)]$.</p>
+      <p><b>Frequency domain:</b> the representation of the image by its Fourier transform $F(u,v)$, where $(u,v)$ are frequency variables. Frequency domain methods modify the Fourier transform and then take the inverse transform: $g(x,y)=\mathcal{F}^{-1}[H(u,v)F(u,v)]$, with $H(u,v)$ the filter.</p></div></div>
   </div>
 </section>
 

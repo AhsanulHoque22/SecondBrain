@@ -13,7 +13,7 @@
 :root{
   --bg:#fbfaf7; --ink:#15171c; --soft:#4a4f5a; --panel:#f0eee8; --panel2:#e7e4dc; --white:#fff;
   --t1:#1f4fd1; --t2:#0e7c6b; --t3:#9c4a08; --t4:#c0264b; --t5:#4f6b0f;
-  --t6:#0a6fa8; --t7:#2f8a3a; --t8:#b53a12; --t9:#a3207a; --t10:#8a3b12;
+  --t6:#0a6fa8; --t7:#2f8a3a; --t8:#b53a12; --t9:#a3207a; --t10:#8a3b12; --t11:#3d5068;
   --ok:#2f8a3a; --warn:#b4540a;
 }
 *{box-sizing:border-box}
@@ -133,22 +133,23 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
     <div class="facts">
       <div><b>71</b><span>past questions answered</span></div>
       <div><b>9</b><span>exam papers checked</span></div>
-      <div><b>10</b><span>topics</span></div>
+      <div><b>11</b><span>topics, in slide order</span></div>
       <div><b>24</b><span>formulas, F1 to F24</span></div>
     </div>
     <nav class="toc" aria-label="Topics">
       <a href="#idx" style="--c:#3a3f4b">Question index<span>by year</span></a>
       <a href="#fs" style="--c:#3a3f4b">Formula sheet<span>F1 to F24</span></a>
-      <a href="#t1" style="--c:var(--t1)">T1 Basics<span>g = T[f], enhancement</span></a>
-      <a href="#t2" style="--c:var(--t2)">T2 Negative, log, gamma<span>7 questions</span></a>
-      <a href="#t3" style="--c:var(--t3)">T3 Stretching and slicing<span>8 questions</span></a>
-      <a href="#t4" style="--c:var(--t4)">T4 Histograms<span>10 questions</span></a>
-      <a href="#t5" style="--c:var(--t5)">T5 Arithmetic and histograms<span>1 question</span></a>
-      <a href="#t6" style="--c:var(--t6)">T6 Filtering, correlation<span>11 questions</span></a>
-      <a href="#t7" style="--c:var(--t7)">T7 Smoothing filters<span>9 questions</span></a>
-      <a href="#t8" style="--c:var(--t8)">T8 Derivatives<span>7 questions</span></a>
-      <a href="#t9" style="--c:var(--t9)">T9 Laplacian, unsharp<span>4 questions</span></a>
-      <a href="#t10" style="--c:var(--t10)">T10 Gradient, Sobel<span>10 questions</span></a>
+      <a href="#t1" style="--c:var(--t1)">T1 Basics<span>3.1, g = T[f], enhancement</span></a>
+      <a href="#t2" style="--c:var(--t2)">T2 Negative, log, gamma<span>3.2 (part 1), 7 questions</span></a>
+      <a href="#t3" style="--c:var(--t3)">T3 Stretching and slicing<span>3.2 (part 2), 8 questions</span></a>
+      <a href="#t4" style="--c:var(--t4)">T4 Histograms<span>3.3, 10 questions</span></a>
+      <a href="#t5" style="--c:var(--t5)">T5 Arithmetic and histograms<span>3.4, 1 question</span></a>
+      <a href="#t6" style="--c:var(--t6)">T6 Filtering, correlation<span>3.5, 11 questions</span></a>
+      <a href="#t7" style="--c:var(--t7)">T7 Smoothing filters<span>3.6, 9 questions</span></a>
+      <a href="#t8" style="--c:var(--t8)">T8 Derivatives<span>3.7.1, 7 questions</span></a>
+      <a href="#t9" style="--c:var(--t9)">T9 Laplacian, unsharp<span>3.7.2, 4 questions</span></a>
+      <a href="#t10" style="--c:var(--t10)">T10 Gradient, Sobel<span>3.7.3, 10 questions</span></a>
+      <a href="#t11" style="--c:var(--t11)">T11 Combining methods<span>3.8, not asked</span></a>
     </nav>
   </div>
 </header>
@@ -214,7 +215,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 
 <!-- ================= T1 ================= -->
 <section id="t1" class="topic" style="--c:var(--t1)">
-  <div class="band"><div class="wrap"><h2>T1. Spatial domain basics</h2><p>What "spatial domain" means and the one equation behind the whole chapter.</p></div></div>
+  <div class="band"><div class="wrap"><h2>T1. Spatial domain basics</h2><p>Slides 3.1. What "spatial domain" means and the one equation behind the whole chapter.</p></div></div>
   <div class="wrap">
     <div class="know"><h4>Must know</h4><ul>
       <li><b>Spatial domain</b> = the image plane itself. We change pixel values directly. <b>Frequency domain</b> = we change the Fourier transform (Ch 4).</li>
@@ -248,7 +249,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 
 <!-- ================= T2 ================= -->
 <section id="t2" class="topic" style="--c:var(--t2)">
-  <div class="band"><div class="wrap"><h2>T2. Negative, log and power-law</h2><p>Three basic transformations: linear (negative, identity), logarithmic (log, inverse log), power-law (nth power, nth root).</p></div></div>
+  <div class="band"><div class="wrap"><h2>T2. Negative, log and power-law</h2><p>Slides 3.2 (part 1). Three basic transformations: linear (negative, identity), logarithmic (log, inverse log), power-law (nth power, nth root).</p></div></div>
   <div class="wrap">
     <div class="viz">
       <figure id="v-curves"></figure>
@@ -261,6 +262,9 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <li><b>Log</b> (F3): $s=c\log(1+r)$. Expands dark, compresses bright. Compresses a huge dynamic range (Fourier spectrum 0 to $1.5\times10^6$ into 0 to 255). The +1 avoids $\log 0$. Inverse log does the opposite.</li>
       <li><b>Power-law</b> (F4): $s=cr^\gamma$. $\gamma\lt1$ brightens, $\gamma\gt1$ darkens, $\gamma=1$ identity.</li></ul></div>
 
+    <div class="q"><div class="qh"><span class="yr">2022 3(a)</span><span class="qt">What is an image negative? Equation?</span></div><div class="qb">
+      <p>It reverses gray levels: dark becomes light and light becomes dark, like a photo negative. <span class="ans">$s=L-1-r$</span> (8-bit: $s=255-r$). Useful to see white or gray detail in mostly dark images.</p></div></div>
+
     <div class="q"><div class="qh"><span class="yr">2024 4(a)</span><span class="yr">2023 A-3(a)</span><span class="qt">Write the general equation of log transformation. Why do we use it?</span></div><div class="qb">
       <p><span class="ans">$s=c\log(1+r)$</span>, $c$ constant, $r\ge0$.</p>
       <p>It spreads out dark pixel values and squeezes bright ones, so it <b>compresses a very large dynamic range</b> into the displayable range. A Fourier spectrum (0 to $1.5\times10^6$) looks almost black; after log its details show.</p>
@@ -269,9 +273,6 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
         <li>$c=\dfrac{255}{\log_{10}(1+255)}=\dfrac{255}{2.408}=105.9$ <span class="ref">F3, r = 255 gives s = 255</span></li>
         <li>$r=10$: $s=105.9\times\log_{10}11=105.9\times1.041=110$ <span class="ref">F3</span> (dark pixel lifted a lot)</li>
         <li>$r=200$: $s=105.9\times\log_{10}201=105.9\times2.303=244$ <span class="ref">F3</span> (bright pixel moved a little)</li></ol></div></div>
-
-    <div class="q"><div class="qh"><span class="yr">2022 3(a)</span><span class="qt">What is an image negative? Equation?</span></div><div class="qb">
-      <p>It reverses gray levels: dark becomes light and light becomes dark, like a photo negative. <span class="ans">$s=L-1-r$</span> (8-bit: $s=255-r$). Useful to see white or gray detail in mostly dark images.</p></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2022 3(b)</span><span class="qt">Explain the method of gamma correction</span></div><div class="qb">
       <div class="viz" style="margin-top:0"><figure id="v-gamma"></figure></div>
@@ -300,7 +301,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 
 <!-- ================= T3 ================= -->
 <section id="t3" class="topic" style="--c:var(--t3)">
-  <div class="band"><div class="wrap"><h2>T3. Contrast stretching, thresholding, slicing</h2><p>Piecewise-linear transformations and bit planes.</p></div></div>
+  <div class="band"><div class="wrap"><h2>T3. Contrast stretching, thresholding, slicing</h2><p>Slides 3.2 (part 2). Piecewise-linear transformations and bit planes.</p></div></div>
   <div class="wrap">
     <div class="viz">
       <figure id="v-stretch"></figure>
@@ -312,11 +313,6 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <li><b>Thresholding</b>: $s=0$ if $r\lt m$, else $s=L-1$. Binary output.</li>
       <li><b>Gray-level slicing</b>: highlight range $[A,B]$. Approach 1: range high, rest low. Approach 2: range bright, rest unchanged. Use: blood vessels in angiograms, water in satellite images.</li>
       <li><b>Bit-plane slicing</b>: an 8-bit image = 8 binary images, plane 0 (LSB) to plane 7 (MSB). High planes hold most visual data; low planes look like noise. Plane 7 = threshold at 128.</li></ul></div>
-
-    <h3>Visual example: bit planes</h3>
-    <p>Pixel <b>194</b> = 128 + 64 + 2 = <code>11000010</code> <span class="ref">F24</span></p>
-    <div class="bits" id="v-bits"></div>
-    <div class="viz"><div id="v-planes" style="display:flex;flex-wrap:wrap;gap:18px"></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2020 3(a)</span><span class="qt">What is contrast stretching? Give two examples</span></div><div class="qb">
       <p>It increases the dynamic range of gray levels so a low-contrast image uses the full range $[0,L-1]$.</p>
@@ -337,6 +333,11 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <tr><td>Highlights a range of gray values</td><td>Highlights one bit position of the values</td></tr>
       <tr><td>Result: one image of the chosen range</td><td>Result: 8 binary images</td></tr>
       <tr><td>Finds features with a known gray range</td><td>Judges bit importance, compression</td></tr></table></div></div>
+
+    <h3>Visual example: bit planes</h3>
+    <p>Pixel <b>194</b> = 128 + 64 + 2 = <code>11000010</code> <span class="ref">F24</span></p>
+    <div class="bits" id="v-bits"></div>
+    <div class="viz"><div id="v-planes" style="display:flex;flex-wrap:wrap;gap:18px"></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2023 A-3(b)</span><span class="qt">Bit plane to binarize at 128? For 75% compression, which planes to discard and why?</span></div><div class="qb">
       <ul><li><span class="ans">Bit plane 7 (MSB)</span>. Its bit is 1 exactly when the pixel is $\ge128$.</li>
@@ -360,7 +361,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 
 <!-- ================= T4 ================= -->
 <section id="t4" class="topic" style="--c:var(--t4)">
-  <div class="band"><div class="wrap"><h2>T4. Histogram processing</h2><p>Reading histograms, equalization and matching. The 790/1023 table is the most repeated numeric question in the course.</p></div></div>
+  <div class="band"><div class="wrap"><h2>T4. Histogram processing</h2><p>Slides 3.3. Reading histograms, equalization and matching. The 790/1023 table is the most repeated numeric question in the course.</p></div></div>
   <div class="wrap">
     <div class="know"><h4>Must know</h4><ul>
       <li><b>Histogram</b>: $h(r_k)=n_k$, number of pixels with level $r_k$. <b>Normalized</b> (F6): $p(r_k)=n_k/MN$, adds up to 1.</li>
@@ -408,25 +409,6 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <div class="viz"><figure id="v-he-orig"></figure><figure id="v-he-map"></figure><figure id="v-he-eq"></figure></div>
       <p>The histogram now covers 1 to 7 and is more spread out, but not perfectly flat (see 2016 2(a)).</p></div></div>
 
-    <div class="q"><div class="qh"><span class="yr">2018 1(b)</span><span class="yr">2022 4(b)</span><span class="qt">What is histogram matching (specification)?</span></div><div class="qb">
-      <p><b>Definition:</b> instead of a uniform histogram, we <b>choose the histogram shape</b> we want and transform the image to match it. Used when HE gives a poor result (e.g. a very dark image with a spike near 0 turns washed out after HE).</p>
-      <ol class="steps">
-        <li>Equalize the input: $s_k=(L-1)\sum p_r$, round <span class="ref">F7</span></li>
-        <li>From the wanted $p_z$: $G(z_q)=(L-1)\sum p_z$, round <span class="ref">F8</span></li>
-        <li>For each $s_k$, find the $z_q$ whose $G(z_q)$ is closest: $z=G^{-1}(s)$ <span class="ref">F8</span></li>
-        <li>Map every $r_k$ to that $z_q$.</li></ol>
-      <p>Then do the equalization table above (that is what the table in the question asks). <b>If a specified histogram is also given</b>, use this worked example (Gonzalez's standard one): $p_z$ = 0, 0, 0, 0.15, 0.20, 0.30, 0.20, 0.15.</p>
-      <div class="scroll"><table class="t"><tr><th>$z_q$</th><th>$p_z$</th><th>cum</th><th>$G=7\times$cum (F8)</th><th>rounded</th></tr>
-      <tr><td>0, 1, 2</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-      <tr><td>3</td><td>0.15</td><td>0.15</td><td>1.05</td><td>1</td></tr>
-      <tr><td>4</td><td>0.20</td><td>0.35</td><td>2.45</td><td>2</td></tr>
-      <tr><td>5</td><td>0.30</td><td>0.65</td><td>4.55</td><td>5</td></tr>
-      <tr><td>6</td><td>0.20</td><td>0.85</td><td>5.95</td><td>6</td></tr>
-      <tr><td>7</td><td>0.15</td><td>1.00</td><td>7.00</td><td>7</td></tr></table></div>
-      <ul><li>$s_0=1\to G=1\to z=3$; $s_1=3\to$ closest $G=2\to z=4$; $s_2=5\to z=5$; $s_3=s_4=6\to z=6$; $s_5=s_6=s_7=7\to z=7$.</li>
-      <li>Final map <span class="ans">r: 0..7 → z: 3, 4, 5, 6, 6, 7, 7, 7</span></li></ul>
-      <div class="viz"><figure id="v-m-spec"></figure><figure id="v-m-res"></figure></div></div></div>
-
     <div class="q"><div class="qh"><span class="yr">2016 2(b)</span><span class="qt">Apply HE to the 4x4 3-bit image to spread its contrast</span></div><div class="qb">
       <p>$L=8$, $MN=16$.</p>
       <div class="scroll"><table class="t"><tr><th>$r_k$</th><th>$n_k$</th><th>$p_r=n_k/16$ (F6)</th><th>Cumulative</th><th>$s_k$ (F7)</th><th>Rounded</th></tr>
@@ -447,12 +429,37 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <li>Digital images have <b>discrete levels</b>. HE maps all pixels of one input level to <b>one</b> output level. It can never split them across several levels.</li>
       <li>After <b>rounding</b>, several input levels can land on the <b>same</b> output level, so their counts stack into one tall bar, and some output levels stay empty (gaps).</li>
       <li>So the result is only <b>spread out</b>, not flat. Example: 2016 2(b) above gives 3, 3, 3, 3, 2, 2 with gaps at 0 and 2.</li></ol></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2018 1(b)</span><span class="yr">2022 4(b)</span><span class="qt">What is histogram matching (specification)?</span></div><div class="qb">
+      <p><b>Definition:</b> instead of a uniform histogram, we <b>choose the histogram shape</b> we want and transform the image to match it. Used when HE gives a poor result (e.g. a very dark image with a spike near 0 turns washed out after HE).</p>
+      <ol class="steps">
+        <li>Equalize the input: $s_k=(L-1)\sum p_r$, round <span class="ref">F7</span></li>
+        <li>From the wanted $p_z$: $G(z_q)=(L-1)\sum p_z$, round <span class="ref">F8</span></li>
+        <li>For each $s_k$, find the $z_q$ whose $G(z_q)$ is closest: $z=G^{-1}(s)$ <span class="ref">F8</span></li>
+        <li>Map every $r_k$ to that $z_q$.</li></ol>
+      <p>Then do the equalization table above (that is what the table in the question asks). <b>If a specified histogram is also given</b>, use this worked example (Gonzalez's standard one): $p_z$ = 0, 0, 0, 0.15, 0.20, 0.30, 0.20, 0.15.</p>
+      <div class="scroll"><table class="t"><tr><th>$z_q$</th><th>$p_z$</th><th>cum</th><th>$G=7\times$cum (F8)</th><th>rounded</th></tr>
+      <tr><td>0, 1, 2</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>3</td><td>0.15</td><td>0.15</td><td>1.05</td><td>1</td></tr>
+      <tr><td>4</td><td>0.20</td><td>0.35</td><td>2.45</td><td>2</td></tr>
+      <tr><td>5</td><td>0.30</td><td>0.65</td><td>4.55</td><td>5</td></tr>
+      <tr><td>6</td><td>0.20</td><td>0.85</td><td>5.95</td><td>6</td></tr>
+      <tr><td>7</td><td>0.15</td><td>1.00</td><td>7.00</td><td>7</td></tr></table></div>
+      <ul><li>$s_0=1\to G=1\to z=3$; $s_1=3\to$ closest $G=2\to z=4$; $s_2=5\to z=5$; $s_3=s_4=6\to z=6$; $s_5=s_6=s_7=7\to z=7$.</li>
+      <li>Final map <span class="ans">r: 0..7 → z: 3, 4, 5, 6, 6, 7, 7, 7</span></li></ul>
+      <div class="viz"><figure id="v-m-spec"></figure><figure id="v-m-res"></figure></div></div></div>
+
+    <h3>Local enhancement and histogram statistics (3.3.3, 3.3.4). Not asked yet</h3>
+    <div class="know"><h4>One-line revision</h4><ul>
+      <li><b>Local histogram processing:</b> do HE or matching inside a neighborhood that moves pixel by pixel. Shows small hidden details. Non-overlapping blocks give a checkerboard effect.</li>
+      <li><b>Mean</b> $m=\sum r_ip(r_i)$ = average brightness. <b>Variance</b> $\sigma^2=\sum(r_i-m)^2p(r_i)$ = average contrast.</li>
+      <li><b>Local rule:</b> $g=E\cdot f$ if $m_{S}\le k_0m_G$ and $k_1\sigma_G\le\sigma_S\le k_2\sigma_G$, else $g=f$. Brightens dark areas that have some detail ($k_0=0.4$, $k_1=0.02$, $k_2=0.4$, $E=4$).</li></ul></div>
   </div>
 </section>
 
 <!-- ================= T5 ================= -->
 <section id="t5" class="topic" style="--c:var(--t5)">
-  <div class="band"><div class="wrap"><h2>T5. Arithmetic operations and histograms</h2><p>Pixel-by-pixel operations between two images.</p></div></div>
+  <div class="band"><div class="wrap"><h2>T5. Arithmetic operations and histograms</h2><p>Slides 3.4. Pixel-by-pixel operations between two images. Subtraction, image averaging and logic operations have not been asked yet; their one-line notes are in the box below.</p></div></div>
   <div class="wrap">
     <div class="know"><h4>Must know</h4><ul>
       <li><b>Subtraction</b> $g=f-h$: shows differences (angiography, change detection). Range −255 to 255, so rescale: add 255 then divide by 2, or $(g-\min)\times255/\max$.</li>
@@ -480,7 +487,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 
 <!-- ================= T6 ================= -->
 <section id="t6" class="topic" style="--c:var(--t6)">
-  <div class="band"><div class="wrap"><h2>T6. Spatial filtering, correlation, convolution</h2><p>How a mask slides, what happens at the borders, and the impulse questions asked five times.</p></div></div>
+  <div class="band"><div class="wrap"><h2>T6. Spatial filtering, correlation, convolution</h2><p>Slides 3.5. How a mask slides, what happens at the borders, and the impulse questions asked five times.</p></div></div>
   <div class="wrap">
     <div class="know"><h4>Must know</h4><ul>
       <li><b>Spatial filtering</b>: slide a mask over the image; at each pixel compute sum of products (linear) or a rule like median (nonlinear). The result is the new center value.</li>
@@ -546,22 +553,22 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 
 <!-- ================= T7 ================= -->
 <section id="t7" class="topic" style="--c:var(--t7)">
-  <div class="band"><div class="wrap"><h2>T7. Smoothing filters</h2><p>Linear (averaging) and order-statistic (median, max, min) filters.</p></div></div>
+  <div class="band"><div class="wrap"><h2>T7. Smoothing filters</h2><p>Slides 3.6. Linear (averaging) and order-statistic (median, max, min) filters.</p></div></div>
   <div class="wrap">
     <div class="know"><h4>Must know</h4><ul>
       <li><b>Smoothing</b> = blurring + noise reduction. Side effect: edges blur.</li>
       <li><b>Box filter</b> $\frac19[1\,1\,1;1\,1\,1;1\,1\,1]$. <b>Weighted average</b> $\frac1{16}[1\,2\,1;2\,4\,2;1\,2\,1]$ blurs less. Divide by the sum of weights (F11).</li>
       <li><b>Order-statistic</b> (F12): sort, then <b>median</b> (salt and pepper), <b>max</b> (removes pepper), <b>min</b> (removes salt).</li></ul></div>
 
-    <h3>Visual example: salt-and-pepper noise, mean vs median</h3>
-    <div class="viz"><figure id="v-sp0"></figure><figure id="v-sp1"></figure><figure id="v-sp2"></figure></div>
-    <p>Same 3x3 window, borders replicated. The mean smears each impulse into gray patches and softens the edge. The median removes every impulse and keeps the edge sharp.</p>
+    <h3>Linear smoothing filters (3.6.1)</h3>
 
-    <div class="q"><div class="qh"><span class="yr">2022 6(d)</span><span class="qt">Define mean, max, min and median filters</span></div><div class="qb"><ul>
-      <li><b>Mean:</b> pixel = <b>average</b> of its neighborhood. Reduces random noise, blurs edges.</li>
-      <li><b>Max:</b> pixel = <b>largest</b> value. Brightens, removes pepper (black) noise.</li>
-      <li><b>Min:</b> pixel = <b>smallest</b> value. Darkens, removes salt (white) noise.</li>
-      <li><b>Median:</b> pixel = <b>middle</b> value after sorting. Removes salt and pepper, keeps edges sharp.</li></ul></div></div>
+    <div class="q"><div class="qh"><span class="yr">2016 4(a)</span><span class="qt">How does an averaging / low-pass filter reduce random noise?</span></div><div class="qb">
+      <p>Random noise makes sudden random jumps up and down. The averaging filter replaces each pixel with the mean of its neighbors, so the positive and negative noise values <b>cancel out</b> (noise has zero average). The noise variance shrinks; averaging $K$ independent values cuts it to $\sigma^2/K$ <span class="ref">F23</span>. The cost: edges, also sharp jumps, get blurred.</p></div></div>
+
+    <div class="q"><div class="qh"><span class="yr">2016 4(b)</span><span class="qt">Which coefficient makes this a smoothing filter? (4 4 4 / 1 1 1 / 2 2 2)</span></div><div class="qb">
+      <ol class="steps"><li>Weights of a smoothing mask must add up to 1 <span class="ref">F11</span></li>
+      <li>Sum $=(4+4+4)+(1+1+1)+(2+2+2)=12+3+6=21$</li>
+      <li>Multiply by <span class="ans">1/21</span></li></ol></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2024 4(d)</span><span class="qt">Averaging filter h (3x3, 1/9) on the 5x5 patch: output at the center</span></div><div class="qb">
       <div class="viz" style="margin-top:0"><figure id="v-avg"></figure></div>
@@ -572,14 +579,32 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
         <li>Total: $105+120+135=360$</li>
         <li>$g=360/9=$ <span class="ans">40</span> <span class="ref">F11</span></li></ol></div></div>
 
-    <div class="q"><div class="qh"><span class="yr">2024 6(c)</span><span class="qt">New value of the center pixel after 3x3 max and min filters</span></div><div class="qb">
-      <div class="viz" style="margin-top:0"><figure id="v-mm"></figure></div>
-      <ol class="steps">
-        <li>Center = 150. Neighborhood: 124 126 127 / 120 150 125 / 115 119 123.</li>
-        <li>Sort <span class="ref">F12</span>: 115, 119, 120, 123, 124, 125, 126, 127, 150</li>
-        <li><b>Max</b> = <span class="ans">150</span> (unchanged)</li>
-        <li><b>Min</b> = <span class="ans">115</span></li>
-        <li>(Extra) median = 5th value = 124, so the median filter removes the bright spike.</li></ol></div></div>
+    <div class="q"><div class="qh"><span class="yr">2018 8(a)</span><span class="qt">Differentiate image smoothing and curve fitting</span></div><div class="qb">
+      <table class="t"><tr><th>Image smoothing</th><th>Curve fitting</th></tr>
+      <tr><td><b>Local</b>: each output uses its small neighborhood</td><td><b>Global</b>: one function fits all points</td></tr>
+      <tr><td>Output: new pixel values, no equation</td><td>Output: an equation (e.g. least-squares polynomial)</td></tr>
+      <tr><td>Goal: remove noise, blur detail</td><td>Goal: model the data trend</td></tr>
+      <tr><td>Done with masks (average, median)</td><td>Done by minimizing error between curve and data</td></tr>
+      <tr><td>Cannot predict outside the data</td><td>Can interpolate and extrapolate</td></tr></table></div></div>
+
+    <h3>Order-statistic filters (3.6.2)</h3>
+
+    <div class="q"><div class="qh"><span class="yr">2022 6(d)</span><span class="qt">Define mean, max, min and median filters</span></div><div class="qb"><ul>
+      <li><b>Mean:</b> pixel = <b>average</b> of its neighborhood. Reduces random noise, blurs edges.</li>
+      <li><b>Max:</b> pixel = <b>largest</b> value. Brightens, removes pepper (black) noise.</li>
+      <li><b>Min:</b> pixel = <b>smallest</b> value. Darkens, removes salt (white) noise.</li>
+      <li><b>Median:</b> pixel = <b>middle</b> value after sorting. Removes salt and pepper, keeps edges sharp.</li></ul></div></div>
+
+    <h3>Visual example: salt-and-pepper noise, mean vs median</h3>
+    <div class="viz"><figure id="v-sp0"></figure><figure id="v-sp1"></figure><figure id="v-sp2"></figure></div>
+    <p>Same 3x3 window, borders replicated. The mean smears each impulse into gray patches and softens the edge. The median removes every impulse and keeps the edge sharp.</p>
+
+    <div class="q"><div class="qh"><span class="yr">2019 6(b)</span><span class="qt">What is smoothing? Which filter is best for salt-and-pepper noise and why?</span></div><div class="qb">
+      <p><b>Smoothing</b> reduces noise and small details by replacing each pixel with a value from its neighbors (e.g. the average). It blurs slightly.</p>
+      <p><span class="ans">Median filter</span>, because:</p>
+      <ol class="steps"><li>Salt and pepper pixels are extremes (0 or 255). Sorting pushes them to the ends; the median picks a normal value from the middle. Noise removed completely.</li>
+      <li>The mean cannot remove them; it spreads the 255 into a gray blob (see the visual example above).</li>
+      <li>The median outputs a value that really exists in the neighborhood, so it blurs edges much less.</li></ol></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2020 4(b)</span><span class="qt">Apply a median filter to the 3x3 image</span></div><div class="qb">
       <ol class="steps">
@@ -600,13 +625,14 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <div class="viz"><figure id="v-md0"></figure><span class="arrow">→</span><figure id="v-md1"></figure></div>
       <p>If borders are left unprocessed instead: 1 2 3 / 6 3 4 / 7 3 1.</p></div></div>
 
-    <div class="q"><div class="qh"><span class="yr">2016 4(a)</span><span class="qt">How does an averaging / low-pass filter reduce random noise?</span></div><div class="qb">
-      <p>Random noise makes sudden random jumps up and down. The averaging filter replaces each pixel with the mean of its neighbors, so the positive and negative noise values <b>cancel out</b> (noise has zero average). The noise variance shrinks; averaging $K$ independent values cuts it to $\sigma^2/K$ <span class="ref">F23</span>. The cost: edges, also sharp jumps, get blurred.</p></div></div>
-
-    <div class="q"><div class="qh"><span class="yr">2016 4(b)</span><span class="qt">Which coefficient makes this a smoothing filter? (4 4 4 / 1 1 1 / 2 2 2)</span></div><div class="qb">
-      <ol class="steps"><li>Weights of a smoothing mask must add up to 1 <span class="ref">F11</span></li>
-      <li>Sum $=(4+4+4)+(1+1+1)+(2+2+2)=12+3+6=21$</li>
-      <li>Multiply by <span class="ans">1/21</span></li></ol></div></div>
+    <div class="q"><div class="qh"><span class="yr">2024 6(c)</span><span class="qt">New value of the center pixel after 3x3 max and min filters</span></div><div class="qb">
+      <div class="viz" style="margin-top:0"><figure id="v-mm"></figure></div>
+      <ol class="steps">
+        <li>Center = 150. Neighborhood: 124 126 127 / 120 150 125 / 115 119 123.</li>
+        <li>Sort <span class="ref">F12</span>: 115, 119, 120, 123, 124, 125, 126, 127, 150</li>
+        <li><b>Max</b> = <span class="ans">150</span> (unchanged)</li>
+        <li><b>Min</b> = <span class="ans">115</span></li>
+        <li>(Extra) median = 5th value = 124, so the median filter removes the bright spike.</li></ol></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2019 5(a)</span><span class="qt">Mean filter applied again and again? Median instead? Show on a 1-D image</span></div><div class="qb">
       <ul><li><b>Mean, repeated:</b> each pass blurs more; in the end the signal tends to a <b>constant</b>. All detail is lost.</li>
@@ -617,27 +643,12 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <p><b>Median pass 1</b> <span class="ref">F12</span>: med(0,0,0)=0; med(0,0,9)=0; med(0,9,0)=0; med(9,0,0)=0; med(0,0,6)=0; med(0,6,6)=6; 6; 6 → <code>0 0 0 0 0 6 6 6</code></p>
       <p><b>Median pass 2</b>: <code>0 0 0 0 0 6 6 6</code>, <b>no change any more</b>.</p>
       <div class="viz"><figure id="v-rep1"></figure></div></div></div>
-
-    <div class="q"><div class="qh"><span class="yr">2019 6(b)</span><span class="qt">What is smoothing? Which filter is best for salt-and-pepper noise and why?</span></div><div class="qb">
-      <p><b>Smoothing</b> reduces noise and small details by replacing each pixel with a value from its neighbors (e.g. the average). It blurs slightly.</p>
-      <p><span class="ans">Median filter</span>, because:</p>
-      <ol class="steps"><li>Salt and pepper pixels are extremes (0 or 255). Sorting pushes them to the ends; the median picks a normal value from the middle. Noise removed completely.</li>
-      <li>The mean cannot remove them; it spreads the 255 into a gray blob (see the visual example above).</li>
-      <li>The median outputs a value that really exists in the neighborhood, so it blurs edges much less.</li></ol></div></div>
-
-    <div class="q"><div class="qh"><span class="yr">2018 8(a)</span><span class="qt">Differentiate image smoothing and curve fitting</span></div><div class="qb">
-      <table class="t"><tr><th>Image smoothing</th><th>Curve fitting</th></tr>
-      <tr><td><b>Local</b>: each output uses its small neighborhood</td><td><b>Global</b>: one function fits all points</td></tr>
-      <tr><td>Output: new pixel values, no equation</td><td>Output: an equation (e.g. least-squares polynomial)</td></tr>
-      <tr><td>Goal: remove noise, blur detail</td><td>Goal: model the data trend</td></tr>
-      <tr><td>Done with masks (average, median)</td><td>Done by minimizing error between curve and data</td></tr>
-      <tr><td>Cannot predict outside the data</td><td>Can interpolate and extrapolate</td></tr></table></div></div>
   </div>
 </section>
 
 <!-- ================= T8 ================= -->
 <section id="t8" class="topic" style="--c:var(--t8)">
-  <div class="band"><div class="wrap"><h2>T8. Sharpening with derivatives</h2><p>First and second derivatives on scan lines. Asked five times.</p></div></div>
+  <div class="band"><div class="wrap"><h2>T8. Sharpening with derivatives</h2><p>Slides 3.7.1. First and second derivatives on scan lines. Asked five times.</p></div></div>
   <div class="wrap">
     <div class="know"><h4>Must know</h4><ul>
       <li><b>Sharpening</b> highlights fine detail and edges, or recovers blurred detail. Done by <b>spatial differentiation</b>. (Smoothing is like integration; sharpening is differencing.)</li>
@@ -705,7 +716,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 
 <!-- ================= T9 ================= -->
 <section id="t9" class="topic" style="--c:var(--t9)">
-  <div class="band"><div class="wrap"><h2>T9. Laplacian, unsharp masking, high-boost</h2><p>Second-derivative sharpening and its practical versions.</p></div></div>
+  <div class="band"><div class="wrap"><h2>T9. Laplacian, unsharp masking, high-boost</h2><p>Slides 3.7.2. Second-derivative sharpening and its practical versions.</p></div></div>
   <div class="wrap">
     <div class="know"><h4>Must know</h4><ul>
       <li>Laplacian: simplest <b>isotropic</b> (rotation invariant), linear derivative. $\nabla^2 f=\frac{\partial^2 f}{\partial x^2}+\frac{\partial^2 f}{\partial y^2}$.</li>
@@ -747,7 +758,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 
 <!-- ================= T10 ================= -->
 <section id="t10" class="topic" style="--c:var(--t10)">
-  <div class="band"><div class="wrap"><h2>T10. Gradient, Roberts, Prewitt, Sobel</h2><p>First-derivative edge operators. Asked in almost every year.</p></div></div>
+  <div class="band"><div class="wrap"><h2>T10. Gradient, Roberts, Prewitt, Sobel</h2><p>Slides 3.7.3. First-derivative edge operators. Asked in almost every year.</p></div></div>
   <div class="wrap">
     <div class="viz" id="v-ops"></div>
 
@@ -795,17 +806,21 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 </section>
 
 <!-- ================= T11 ================= -->
-<section id="t11" class="wrap plain" style="--c:#3a3f4b">
-  <h2>Never asked so far (one-line revision)</h2>
-  <table class="t">
-    <tr><td><b>Inverse log</b></td><td>Opposite of log: expands bright, compresses dark.</td></tr>
-    <tr><td><b>Image subtraction</b></td><td>$g=f-h$ shows changes (angiography). Rescale result to 0 to 255.</td></tr>
-    <tr><td><b>Image averaging</b></td><td>Average $K$ noisy shots: mean stays $f$, variance becomes $\sigma^2/K$ (F23).</td></tr>
-    <tr><td><b>Logic ops</b></td><td>AND/OR mask a region of interest; NOT = negative.</td></tr>
-    <tr><td><b>Local histogram processing</b></td><td>HE or matching inside a moving neighborhood shows small hidden details. Non-overlapping blocks give a checkerboard effect.</td></tr>
-    <tr><td><b>Histogram statistics</b></td><td>Mean $m=\sum r_ip(r_i)$ (brightness), variance $\sigma^2=\sum(r_i-m)^2p(r_i)$ (contrast). Local rule: $g=E\cdot f$ if $m_{S}\le k_0m_G$ and $k_1\sigma_G\le\sigma_S\le k_2\sigma_G$, else $g=f$ ($k_0=0.4$, $k_1=0.02$, $k_2=0.4$, $E=4$).</td></tr>
-    <tr><td><b>Combining methods</b></td><td>Bone scan: Laplacian → Sobel gradient → 5x5 smooth the gradient → multiply Laplacian-sharpened image by smoothed gradient → add to original → power-law (γ = 0.5).</td></tr>
-  </table>
+<section id="t11" class="topic" style="--c:var(--t11)">
+  <div class="band"><div class="wrap"><h2>T11. Combining spatial enhancement methods</h2><p>Slides 3.8. Not asked yet. The bone-scan example that chains everything above.</p></div></div>
+  <div class="wrap">
+    <div class="know"><h4>Goal: sharpen a whole-body bone scan and bring out more skeletal detail</h4>
+    <ol class="steps">
+      <li>(a) Original image.</li>
+      <li>(b) Laplacian of (a): finds fine detail, but is noisy.</li>
+      <li>(c) (a) + (b): sharpened, but noise is boosted too.</li>
+      <li>(d) Sobel gradient of (a): strong response on real edges, weaker on noise.</li>
+      <li>(e) Smooth (d) with a 5x5 averaging filter.</li>
+      <li>(f) (c) × (e): keeps sharpening where edges are strong, cuts it in noisy flat areas.</li>
+      <li>(g) (a) + (f): sharpened image, still dark.</li>
+      <li>(h) Power-law with γ = 0.5 on (g): widens the dynamic range, final result.</li></ol></div>
+    <div class="tip"><b>Why combine:</b> the Laplacian is good at detail but amplifies noise; the smoothed gradient acts as a mask that tells where real edges are. Multiplying them keeps the best of both.</div>
+  </div>
 </section>
 </main>
 

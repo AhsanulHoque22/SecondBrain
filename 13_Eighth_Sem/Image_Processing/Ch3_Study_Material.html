@@ -106,6 +106,9 @@ svg text{font-family:Inter,sans-serif}
 .theory>h3{margin-top:0}
 .theory h4{color:var(--c);font-size:17px;margin:16px 0 4px}
 .theory .eg{background:color-mix(in srgb,var(--c) 7%,#f3f1ec);padding:10px 14px;margin:8px 0;font-size:15.5px}
+.def{background:color-mix(in srgb,var(--c) 10%,#fff);padding:10px 16px 8px;margin:0 0 12px}
+.def>span{display:inline-block;background:var(--c);color:#fff;font-weight:700;font-size:12px;padding:1px 8px;margin-bottom:4px}
+.def p{margin:.3em 0}
 footer{background:var(--ink);color:#c9ccd3;padding:34px 0;margin-top:60px;font-size:14px}
 footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 
@@ -257,8 +260,8 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <li>$T$ can also work on a set of images, for example averaging $K$ noisy images.</li></ul></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2017 4(a)</span><span class="yr">2018 5(a)</span><span class="yr">2021 4(a)</span><span class="qt">What are intensity transformations and spatial filtering?</span></div><div class="qb">
-      <p><b>Intensity transformation:</b> an operation that changes each pixel's gray level using only that pixel's own value, $s=T(r)$, where $r$ is the input level and $s$ the output level (neighborhood of size 1x1).</p>
-      <p><b>Spatial filtering:</b> an operation that computes each output pixel from a neighborhood of input pixels, by sliding a mask (filter, kernel, template, window) over the image and combining the pixels under it, for example $g(x,y)=\sum_s\sum_t w(s,t)f(x+s,y+t)$.</p>
+      <div class="def"><span>Definition</span><p><b>Intensity (gray-level) transformation</b> is an operation $s=T(r)$ that maps each input gray level $r$ to an output gray level $s$, using only the value of the pixel itself.</p><p><b>Spatial filtering</b> is the process of moving a mask from pixel to pixel over an image and computing, at each pixel, a response from the pixels in its neighborhood.</p></div>
+      <p>In simple words: an intensity transformation looks at <b>one pixel</b> (1x1 neighborhood); spatial filtering looks at <b>a neighborhood</b>, e.g. $g(x,y)=\sum_s\sum_t w(s,t)f(x+s,y+t)$.</p>
       <p><b>Mask terms:</b> <b>mask</b> = small weight matrix placed over each neighborhood; <b>filter</b> = the mask named by its effect (smoothing, sharpening); <b>kernel</b> = the mask used in convolution; <b>template</b> = the mask used to find a matching pattern (correlation); <b>window</b> = the neighborhood area the mask covers.</p>
       <table class="t"><tr><th></th><th>Intensity transformation</th><th>Spatial filtering</th></tr>
       <tr><td>Works on</td><td>one pixel (1x1)</td><td>a neighborhood around each pixel</td></tr>
@@ -268,7 +271,8 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <tr><td>Used for</td><td>contrast and brightness</td><td>noise removal, blurring, sharpening</td></tr></table></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2020 3(a)</span><span class="qt">What is image enhancement? (first part)</span></div><div class="qb">
-      <p>Making an image more suitable than the original for a given application: brighter, higher contrast, sharper or less noisy. Two groups: <b>spatial domain</b> methods (work on pixels) and <b>frequency domain</b> methods (work on the Fourier transform). Contrast stretching part: see T3.</p>
+      <div class="def"><span>Definition</span><p><b>Image enhancement</b> is the process of manipulating an image so that the result is more suitable than the original for a specific application.</p></div>
+      <p>For example: brighter, higher contrast, sharper or less noisy. Two groups: <b>spatial domain</b> methods (work on pixels) and <b>frequency domain</b> methods (work on the Fourier transform). Contrast stretching part: see T3.</p>
       <p><b>Spatial domain:</b> the image plane itself, the set of pixels $f(x,y)$. Spatial domain methods work by direct manipulation of the pixels, $g(x,y)=T[f(x,y)]$.</p>
       <p><b>Frequency domain:</b> the representation of the image by its Fourier transform $F(u,v)$, where $(u,v)$ are frequency variables. Frequency domain methods modify the Fourier transform and then take the inverse transform: $g(x,y)=\mathcal{F}^{-1}[H(u,v)F(u,v)]$, with $H(u,v)$ the filter.</p></div></div>
   </div>
@@ -315,9 +319,11 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
     </div>
 
     <div class="q"><div class="qh"><span class="yr">2022 3(a)</span><span class="qt">What is an image negative? Equation?</span></div><div class="qb">
-      <p>It reverses gray levels: dark becomes light and light becomes dark, like a photo negative. <span class="ans">$s=L-1-r$</span> (8-bit: $s=255-r$). Useful to see white or gray detail in mostly dark images.</p></div></div>
+      <div class="def"><span>Definition</span><p>The <b>negative</b> of an image with gray levels in $[0,L-1]$ is obtained by the transformation $s=L-1-r$, which reverses the intensity levels so that dark areas become light and light areas become dark.</p></div>
+      <p>Like a photo negative. <span class="ans">$s=L-1-r$</span> (8-bit: $s=255-r$). Useful to see white or gray detail in mostly dark images.</p></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2024 4(a)</span><span class="yr">2023 A-3(a)</span><span class="qt">Write the general equation of log transformation. Why do we use it?</span></div><div class="qb">
+      <div class="def"><span>Definition</span><p>The <b>log transformation</b> $s=c\log(1+r)$ maps a narrow range of low input gray levels into a wider range of output levels, and a wide range of high input levels into a narrower range.</p></div>
       <p><span class="ans">$s=c\log(1+r)$</span>, $c$ constant, $r\ge0$.</p>
       <p>It spreads out dark pixel values and squeezes bright ones, so it <b>compresses a very large dynamic range</b> into the displayable range. A Fourier spectrum (0 to $1.5\times10^6$) looks almost black; after log its details show.</p>
       <p><b>Worked example</b> (8-bit, base 10):</p>
@@ -327,6 +333,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
         <li>$r=200$: $s=105.9\times\log_{10}201=105.9\times2.303=244$ <span class="ref">F3</span> (bright pixel moved a little)</li></ol></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2022 3(b)</span><span class="qt">Explain the method of gamma correction</span></div><div class="qb">
+      <div class="def"><span>Definition</span><p><b>Gamma correction</b> is the process of pre-processing an image with the power-law transformation $s=r^{1/\gamma}$ to cancel the power-law response (output $=$ input$^{\gamma}$) of a display, camera or printer, so that the image is reproduced correctly.</p></div>
       <div class="viz" style="margin-top:0"><figure id="v-gamma"></figure></div>
       <ol class="steps">
         <li>Devices (CRT, printers, cameras) follow a power law: shown intensity = (input)$^\gamma$. CRT: $\gamma\approx1.8$ to $2.5$.</li>
@@ -335,7 +342,8 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
         <li>Device output $=(r^{0.4})^{2.5}=r$: the correct image (blue line).</li>
         <li>Also needed to show images correctly on the web, where monitors differ.</li></ol></div></div>
 
-    <div class="q"><div class="qh"><span class="yr">2017 4(b)</span><span class="yr">2021 4(b)</span><span class="qt">Short notes on (i) negatives, (ii) log, (iii) power-law</span></div><div class="qb"><ul>
+    <div class="q"><div class="qh"><span class="yr">2017 4(b)</span><span class="yr">2021 4(b)</span><span class="qt">Short notes on (i) negatives, (ii) log, (iii) power-law</span></div><div class="qb">
+      <div class="def"><span>Definition</span><p><b>Negative</b>: $s=L-1-r$, reverses gray levels. <b>Log</b>: $s=c\log(1+r)$, expands dark levels and compresses bright ones. <b>Power-law</b>: $s=cr^\gamma$, maps levels by a power curve whose shape is set by $\gamma$.</p></div><ul>
       <li><b>(i) Negative:</b> $s=L-1-r$. Reverses levels. Shows detail in dark regions.</li>
       <li><b>(ii) Log:</b> $s=c\log(1+r)$. Expands dark, compresses bright. Used to display a Fourier spectrum.</li>
       <li><b>(iii) Power-law:</b> $s=cr^\gamma$. $\gamma\lt1$ brightens, $\gamma\gt1$ darkens. Used for gamma correction. More flexible than log because any $\gamma$ can be chosen.</li></ul></div></div>
@@ -387,8 +395,8 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
     </div>
 
     <div class="q"><div class="qh"><span class="yr">2020 3(a)</span><span class="qt">What is contrast stretching? Give two examples</span></div><div class="qb">
-      <p>It increases the dynamic range of gray levels so a low-contrast image uses the full range $[0,L-1]$.</p>
-      <p><b>Example 1, full linear stretch.</b> An 8-bit image uses only 50 to 100.</p>
+      <div class="def"><span>Definition</span><p><b>Contrast stretching</b> is a piecewise-linear gray-level transformation that expands the range of intensity levels in an image so that it spans the full intensity range of the display or recording medium.</p></div>
+            <p><b>Example 1, full linear stretch.</b> An 8-bit image uses only 50 to 100.</p>
       <ol class="steps">
         <li>$r=75$: $s=\dfrac{(75-50)\times255}{100-50}=\dfrac{25\times255}{50}=127.5\approx128$ <span class="ref">F5</span></li>
         <li>$r=100$: $s=\dfrac{50\times255}{50}=255$ <span class="ref">F5</span></li></ol>
@@ -396,6 +404,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <p><b>Example 2, thresholding (limiting case):</b> $r_1=r_2=m$, $s_1=0$, $s_2=L-1$. Below $m$ becomes black, the rest white.</p></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2019 4(a)</span><span class="qt">Differences: (i) contrast stretching vs thresholding, (ii) gray-level vs bit-plane slicing</span></div><div class="qb">
+      <div class="def"><span>Definition</span><p><b>Contrast stretching</b>: piecewise-linear transformation that expands the range of gray levels. <b>Thresholding</b>: transformation that sets $s=0$ for $r\lt m$ and $s=L-1$ for $r\ge m$, giving a binary image.</p><p><b>Gray-level slicing</b>: highlighting a specific range of gray levels in an image. <b>Bit-plane slicing</b>: separating an image into its bit planes to highlight the contribution of each bit.</p></div>
       <table class="t"><tr><th>Contrast stretching</th><th>Thresholding</th></tr>
       <tr><td>Many gray levels in output</td><td>Only 2 levels (binary)</td></tr>
       <tr><td>Gentle slope in the middle</td><td>Vertical jump at one value m</td></tr>
@@ -422,7 +431,8 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <li>50% compression: keep $8\times0.5=4$ planes: <b>7, 6, 5, 4</b>. Discard <b>0, 1, 2, 3</b>.</li></ul></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2017 4(c)</span><span class="yr">2021 4(c)</span><span class="qt">What is bit-plane slicing? Explain with example</span></div><div class="qb">
-      <p>Bit-plane slicing splits an image into its bit planes. An 8-bit image has 8 planes, plane 0 (LSB) to plane 7 (MSB), each a binary image. Example: pixel 194 = 11000010 puts a 1 in planes 7, 6 and 1 (see the boxes above). Doing this for every pixel gives 8 binary images. Planes 7 to 4 show the main shapes, planes 3 to 0 look like noise, so storing only the top planes compresses the image.</p></div></div>
+      <div class="def"><span>Definition</span><p><b>Bit-plane slicing</b> is the technique of separating an image into its individual bit planes, where bit plane $n$ is the binary image formed by bit $n$ of every pixel. It shows how much each bit contributes to the appearance of the image.</p></div>
+      <p>An 8-bit image has 8 planes, plane 0 (LSB) to plane 7 (MSB), each a binary image. Example: pixel 194 = 11000010 puts a 1 in planes 7, 6 and 1 (see the boxes above). Doing this for every pixel gives 8 binary images. Planes 7 to 4 show the main shapes, planes 3 to 0 look like noise, so storing only the top planes compresses the image.</p></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2018 1(a)</span><span class="yr">2022 4(a)</span><span class="qt">Effect on the histogram of zeroing lower-order planes? Higher-order planes?</span></div><div class="qb">
       <div class="viz" style="margin-top:0"><figure id="v-bph0"></figure><figure id="v-bph1"></figure><figure id="v-bph2"></figure></div>
@@ -468,8 +478,8 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <tr><td>High contrast</td><td><b>spread over the whole range</b>, fairly even</td></tr></table></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2020 4(a)</span><span class="yr">2019 4(b)</span><span class="yr">2021/2017 4(d)</span><span class="qt">What is a histogram? Explain histogram equalization, its steps and how it helps</span></div><div class="qb">
-      <p><b>Histogram:</b> a plot of how many pixels have each gray level. <b>Histogram equalization:</b> a transformation that uses the cumulative histogram to spread the levels over the full range, so the output histogram is close to uniform.</p>
-      <ol class="steps">
+      <div class="def"><span>Definition</span><p>The <b>histogram</b> of a digital image with gray levels in $[0,L-1]$ is the discrete function $h(r_k)=n_k$, where $r_k$ is the $k$th gray level and $n_k$ is the number of pixels having that level.</p><p><b>Histogram equalization</b> is a gray-level transformation $s_k=(L-1)\sum_{j=0}^{k}p_r(r_j)$ that uses the cumulative distribution of the input levels, so that the output levels spread over the full range with an approximately uniform histogram.</p></div>
+            <ol class="steps">
         <li>Count pixels of each level: $n_k$.</li>
         <li>Normalize: $p_r(r_k)=n_k/MN$ <span class="ref">F6</span></li>
         <li>Running (cumulative) sum $\sum_{j=0}^{k}p_r(r_j)$.</li>
@@ -523,7 +533,8 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <li>So the result is only <b>spread out</b>, not flat. Example: 2016 2(b) above gives 3, 3, 3, 3, 2, 2 with gaps at 0 and 2.</li></ol></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2018 1(b)</span><span class="yr">2022 4(b)</span><span class="qt">What is histogram matching (specification)?</span></div><div class="qb">
-      <p><b>Definition:</b> instead of a uniform histogram, we <b>choose the histogram shape</b> we want and transform the image to match it. Used when HE gives a poor result (e.g. a very dark image with a spike near 0 turns washed out after HE).</p>
+      <div class="def"><span>Definition</span><p><b>Histogram matching (specification)</b> is the method of transforming an image so that its histogram has a specified shape, using $z=G^{-1}(T(r))$, where $T$ equalizes the input histogram and $G$ equalizes the specified histogram.</p></div>
+      <p><b>In simple words:</b> instead of a uniform histogram, we <b>choose the histogram shape</b> we want and transform the image to match it. Used when HE gives a poor result (e.g. a very dark image with a spike near 0 turns washed out after HE).</p>
       <ol class="steps">
         <li>Equalize the input: $s_k=(L-1)\sum p_r$, round <span class="ref">F7</span></li>
         <li>From the wanted $p_z$: $G(z_q)=(L-1)\sum p_z$, round <span class="ref">F8</span></li>
@@ -624,7 +635,8 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
     </div>
 
     <div class="q"><div class="qh"><span class="yr">2023 A-3(d)</span><span class="qt">Define spatial filtering. Give the response of linear filtering with a 3x3 mask w at (x, y)</span></div><div class="qb">
-      <p>Spatial filtering means moving a mask from pixel to pixel and computing a new value for the center pixel from its neighborhood. Response <span class="ref">F9</span>:</p>
+      <div class="def"><span>Definition</span><p><b>Spatial filtering</b> is the process of moving a filter mask from point to point in an image and, at each point $(x,y)$, computing the response from the pixels under the mask using a predefined relationship. For a <b>linear</b> filter the response is the sum of products of the mask coefficients and the pixels under them.</p></div>
+      <p>Response of a 3x3 linear filter <span class="ref">F9</span>:</p>
       <p>$$\begin{aligned}R=g(x,y)&=w(-1,-1)f(x-1,y-1)+w(-1,0)f(x-1,y)+w(-1,1)f(x-1,y+1)\\&+w(0,-1)f(x,y-1)+w(0,0)f(x,y)+w(0,1)f(x,y+1)\\&+w(1,-1)f(x+1,y-1)+w(1,0)f(x+1,y)+w(1,1)f(x+1,y+1)\end{aligned}$$</p>
       <p>Short form: $R=\sum_{s=-1}^{1}\sum_{t=-1}^{1}w(s,t)f(x+s,y+t)=\sum_{i=1}^{9}w_iz_i$. The center weight $w(0,0)$ sits on $f(x,y)$.</p>
       <div class="viz"><figure id="v-wgrid"></figure><span class="arrow">×</span><figure id="v-fgrid"></figure><span class="arrow">→</span><figcaption style="align-self:center">multiply matching cells, add all 9 products, write into g(x, y)</figcaption></div></div></div>
@@ -642,6 +654,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <p>So the mask can be placed on <b>every</b> pixel, including the first and last, and every value of $f$ meets every value of $w$. For mask size $m$: pad $m-1$ zeros each side for the full result, or $(m-1)/2$ for a same-size result.</p></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2016 3(a)</span><span class="yr">2020 6(e)</span><span class="yr">2017 5(a)</span><span class="yr">2022 4(c)</span><span class="qt">Differentiate correlation and convolution</span></div><div class="qb">
+      <div class="def"><span>Definition</span><p><b>Correlation</b> is the process of moving a mask over an image and computing the sum of products at each location. <b>Convolution</b> is the same process, but with the mask first rotated by 180°.</p></div>
       <table class="t"><tr><th>Correlation</th><th>Convolution</th></tr>
       <tr><td>Mask used as it is</td><td>Mask rotated 180° first</td></tr>
       <tr><td>$\sum\sum w(s,t)f(x+s,y+t)$</td><td>$\sum\sum w(s,t)f(x-s,y-t)$</td></tr>
@@ -734,7 +747,8 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 
     <h3>Order-statistic filters (3.6.2)</h3>
 
-    <div class="q"><div class="qh"><span class="yr">2022 6(d)</span><span class="qt">Define mean, max, min and median filters</span></div><div class="qb"><ul>
+    <div class="q"><div class="qh"><span class="yr">2022 6(d)</span><span class="qt">Define mean, max, min and median filters</span></div><div class="qb">
+      <div class="def"><span>Definition</span><p>A <b>smoothing linear (mean) filter</b> replaces each pixel by the average of the gray levels in its neighborhood. An <b>order-statistic filter</b> is a nonlinear filter whose response is based on ranking the pixels in the neighborhood and replacing the center pixel by the value of a chosen rank: median (middle), max (highest), min (lowest).</p></div><ul>
       <li><b>Mean:</b> pixel = <b>average</b> of its neighborhood. Reduces random noise, blurs edges.</li>
       <li><b>Max:</b> pixel = <b>largest</b> value. Brightens, removes pepper (black) noise.</li>
       <li><b>Min:</b> pixel = <b>smallest</b> value. Darkens, removes salt (white) noise.</li>
@@ -745,8 +759,8 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
     <p>Same 3x3 window, borders replicated. The mean smears each impulse into gray patches and softens the edge. The median removes every impulse and keeps the edge sharp.</p>
 
     <div class="q"><div class="qh"><span class="yr">2019 6(b)</span><span class="qt">What is smoothing? Which filter is best for salt-and-pepper noise and why?</span></div><div class="qb">
-      <p><b>Smoothing</b> reduces noise and small details by replacing each pixel with a value from its neighbors (e.g. the average). It blurs slightly.</p>
-      <p><span class="ans">Median filter</span>, because:</p>
+      <div class="def"><span>Definition</span><p><b>Smoothing</b> is a spatial filtering operation used for blurring and noise reduction, in which each pixel is replaced by the average (linear filter) or by a ranked value such as the median (nonlinear filter) of the pixels in its neighborhood.</p></div>
+            <p><span class="ans">Median filter</span>, because:</p>
       <ol class="steps"><li>Salt and pepper pixels are extremes (0 or 255). Sorting pushes them to the ends; the median picks a normal value from the middle. Noise removed completely.</li>
       <li>The mean cannot remove them; it spreads the 255 into a gray blob (see the visual example above).</li>
       <li>The median outputs a value that really exists in the neighborhood, so it blurs edges much less.</li></ol></div></div>
@@ -818,9 +832,11 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
     </div>
 
     <div class="q"><div class="qh"><span class="yr">2022 3(c)</span><span class="qt">What is sharpening? Why is it used?</span></div><div class="qb">
-      <p>Sharpening makes edges and fine details stand out by boosting sudden intensity changes, using derivative filters such as the Laplacian or Sobel. Used to (1) highlight fine detail, (2) recover detail blurred by the camera or by smoothing, (3) help printing, medical imaging, industrial inspection and military target guidance.</p></div></div>
+      <div class="def"><span>Definition</span><p><b>Sharpening</b> is a spatial filtering operation that highlights fine detail in an image or enhances detail that has been blurred. It is accomplished by spatial differentiation.</p></div>
+      <p>It boosts sudden intensity changes using derivative filters such as the Laplacian or Sobel. Used to (1) highlight fine detail, (2) recover detail blurred by the camera or by smoothing, (3) help printing, medical imaging, industrial inspection and military target guidance.</p></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2016 4(d)</span><span class="qt">Differentiate 1st and 2nd order derivatives (at least three properties)</span></div><div class="qb">
+      <div class="def"><span>Definition</span><p>The <b>first-order derivative</b> of a digital function is $\partial f/\partial x=f(x+1)-f(x)$. The <b>second-order derivative</b> is $\partial^2 f/\partial x^2=f(x+1)+f(x-1)-2f(x)$.</p></div>
       <table class="t"><tr><th>Property</th><th>1st derivative</th><th>2nd derivative</th></tr>
       <tr><td>Flat area</td><td>zero</td><td>zero</td></tr>
       <tr><td>Onset of ramp or step</td><td>nonzero</td><td>nonzero</td></tr>
@@ -902,6 +918,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
     </div>
 
     <div class="q"><div class="qh"><span class="yr">2020 4(c)</span><span class="qt">Why use sharpening filters? Explain the Laplacian filter with math</span></div><div class="qb">
+      <div class="def"><span>Definition</span><p>The <b>Laplacian</b> is the simplest isotropic second-order derivative operator, defined for an image $f(x,y)$ as $\nabla^2 f=\dfrac{\partial^2 f}{\partial x^2}+\dfrac{\partial^2 f}{\partial y^2}$. Isotropic means its response does not depend on the direction of the edge.</p></div>
       <p><b>Why:</b> to highlight edges and fine detail and recover blurred detail (see T8).</p>
       <p><b>Laplacian:</b> $\nabla^2 f=\frac{\partial^2 f}{\partial x^2}+\frac{\partial^2 f}{\partial y^2}$, discrete <span class="ref">F15</span> $\nabla^2 f=f(x+1,y)+f(x-1,y)+f(x,y+1)+f(x,y-1)-4f(x,y)$, mask 0 1 0 / 1 −4 1 / 0 1 0. Isotropic; zero in flat areas, large at edges and points. Adding it to the original <span class="ref">F16</span> keeps the background and adds sharp edges.</p>
       <ol class="steps"><li>Patch 10 10 10 / 10 50 10 / 10 10 10: $\nabla^2 f=10+10+10+10-4(50)=40-200=-160$ <span class="ref">F15</span></li>
@@ -915,6 +932,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <p>Center positive, so sharpening is $g=f+\nabla^2 f$ <span class="ref">F16</span>, mask −1 −1 −1 / −1 9 −1 / −1 −1 −1.</p></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2020 4(d)</span><span class="qt">Explain the procedure for implementing an unsharp mask</span></div><div class="qb">
+      <div class="def"><span>Definition</span><p><b>Unsharp masking</b> is a sharpening method that subtracts a blurred (unsharp) version of an image from the original to obtain a mask of edge detail, and then adds this mask back to the original: $g=f+k(f-\bar f)$.</p></div>
       <ol class="steps"><li><b>Blur</b> the original: $\bar f$ (e.g. 3x3 average).</li>
       <li><b>Make the mask</b>: $\text{mask}=f-\bar f$, which keeps only edges and detail <span class="ref">F17</span></li>
       <li><b>Add it back</b>: $g=f+k\cdot\text{mask}$. $k=1$ unsharp masking, $k\gt1$ high-boost <span class="ref">F17</span></li></ol>
@@ -927,6 +945,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <div class="viz"><figure id="v-um"></figure></div></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2020 6(d)</span><span class="qt">Give the mask used for high-boost filtering</span></div><div class="qb">
+      <div class="def"><span>Definition</span><p><b>High-boost filtering</b> is a generalization of unsharp masking, $f_{hb}=Af-\bar f$ with $A\ge1$, that adds $(A-1)$ extra copies of the original image to the sharpened image.</p></div>
       <p>$f_{hb}=Af-\bar f=(A-1)f+f_s$, $A\ge1$ <span class="ref">F18</span>. With the Laplacian as $f_s$: $f_{hb}=Af-\nabla^2 f$ (center negative) or $Af+\nabla^2 f$ (center positive).</p>
       <div class="viz"><figure id="v-hb1"></figure><figure id="v-hb2"></figure></div>
       <ul><li>$A=1$: ordinary Laplacian sharpening.</li><li>$A\gt1$: more of the original is kept, so the image is sharper <b>and brighter</b>. Good for dark images.</li></ul></div></div>
@@ -956,6 +975,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
     </div>
 
     <div class="q"><div class="qh"><span class="yr">2017 8(b)</span><span class="yr">2018 5(c)</span><span class="yr">2021 8(b)</span><span class="yr">2022 7(c)</span><span class="qt">Describe the image gradient and its properties</span></div><div class="qb">
+      <div class="def"><span>Definition</span><p>The <b>gradient</b> of an image $f$ at $(x,y)$ is the vector of its first partial derivatives, $\nabla f=[g_x,\ g_y]^T$. It points in the direction of the greatest rate of change of $f$, and its magnitude gives the strength of that change.</p></div>
       <p>$$\nabla f=\begin{bmatrix}g_x\\g_y\end{bmatrix}=\begin{bmatrix}\partial f/\partial x\\\partial f/\partial y\end{bmatrix},\quad M=\sqrt{g_x^2+g_y^2}\approx|g_x|+|g_y|,\quad \alpha=\tan^{-1}\frac{g_y}{g_x}$$ <span class="ref">F19</span></p>
       <ol class="steps"><li>Points in the direction of the <b>greatest rate of change</b> of intensity.</li>
       <li>Magnitude = <b>size of that change</b> (edge strength).</li>
@@ -966,6 +986,7 @@ footer b{color:#fff;font-size:22px;display:block;margin-bottom:6px}
       <p>Uses: edge detection, industrial inspection (defects), preprocessing for automatic inspection.</p></div></div>
 
     <div class="q"><div class="qh"><span class="yr">2017 8(c)</span><span class="yr">2018 5(d)</span><span class="yr">2021 8(c)</span><span class="yr">2022 7(d)</span><span class="qt">Purposes of Prewitt and Sobel operators, with examples</span></div><div class="qb">
+      <div class="def"><span>Definition</span><p><b>Prewitt</b> and <b>Sobel</b> operators are 3x3 first-derivative masks that approximate the gradient components $g_x$ and $g_y$ of an image. Sobel uses a weight of 2 in the center row or column to add smoothing.</p></div>
       <p><b>Purpose:</b> 3x3 masks that <b>approximate the gradient</b> ($g_x$, $g_y$) to <b>detect edges</b>. Bigger than Roberts (2x2), so they are symmetric about the center and handle noise better.</p>
       <ul><li>$g_x$ masks find <b>horizontal</b> edges (change down rows); $g_y$ masks find <b>vertical</b> edges.</li>
       <li><b>Sobel</b> weights the middle by 2, which gives a <b>smoothing effect</b> and better noise suppression. Prewitt is simpler.</li>

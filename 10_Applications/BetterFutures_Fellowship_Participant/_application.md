@@ -4,7 +4,8 @@ tags:
   - applications
 company: AI Safety Collab by ENAIS (European Network for AI Safety)
 role: Participant, Better Futures Fellowship
-status: prepared
+status: applied
+applied: 2026-11-21
 ---
 
 # Better Futures Fellowship, Winter 2026/27 (Participant)
@@ -48,6 +49,14 @@ The participant form (https://lnkd.in/dcZBQX4U) was not opened. Its questions de
 - [x] Company research
 - [x] Eligibility checked
 - [x] Tailored CV written and compiled (3 pages)
-- [ ] Form questions reviewed
-- [ ] Application submitted
-- [ ] Commit after applying
+- [x] Form questions reviewed
+- [x] Application submitted (2026-11-21, Airtable participant form). Confirmation email expected from ENAIS; check the inbox.
+- [x] Commit after applying
+
+## Submitted answers
+
+- Commitment: 5 stars. Familiarity: 10 to 100 hours. Heard about it: ENAIS LinkedIn post.
+- Facilitator question: "Slight preference for being a participant, but facilitator is fine".
+- Motivation (combined, under 150 words): AGI preparedness view, Livora grounding result, career plan.
+- Anything else: ResCris, NASA Space Apps 2026 Sylhet Regional, REACT 2026 National Datathon.
+- Previous engagement (optional): left blank.

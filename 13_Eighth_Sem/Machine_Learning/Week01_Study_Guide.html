@@ -282,6 +282,10 @@
       </div>
       <div class="panel">
         <h3>Fit by hand, or let gradient descent fit it</h3>
+        <div class="readout" aria-label="Formulas used">
+          <b>Formulas used in this lab</b>
+          <ul style="margin:6px 0 0;padding-left:20px;font-size:16px"><li>Prediction: $\hat{y} = w x + b$; residual $e = \hat{y} - y$</li><li>Cost: $J(w,b) = \frac{1}{2m}\sum e^{2}$</li><li>Slopes: $\frac{\partial J}{\partial w} = \frac{1}{m}\sum e\,x$, $\quad \frac{\partial J}{\partial b} = \frac{1}{m}\sum e$</li><li>Step: $w := w - \alpha\frac{\partial J}{\partial w}$, $\quad b := b - \alpha\frac{\partial J}{\partial b}$</li><li>Closed form (button): $w = \frac{m\sum xy - \sum x\sum y}{m\sum x^2 - (\sum x)^2}$, $\quad b = \frac{\sum y - w\sum x}{m}$</li></ul>
+        </div>
         <div class="ctl">
           <label for="sw">Slope w <output id="ow">0.20</output></label>
           <input id="sw" type="range" min="-1" max="3" step="0.01" value="0.2">
@@ -339,6 +343,10 @@
       <div class="panel">
         <h3>Worked example with three points</h3>
         <p class="small">Data (1,1), (2,2), (3,3). Model f(x) = w x, so b = 0 and m = 3.</p>
+        <div class="readout" aria-label="Formulas used">
+          <b>Formulas used in this example</b>
+          <ul style="margin:6px 0 0;padding-left:20px;font-size:16px"><li>Prediction: $f(x) = w x$</li><li>Residual (error): $e = f(x) - y$</li><li>Cost: $J = \frac{1}{2m}\sum e^{2}$</li><li>Slope: $\frac{\partial J}{\partial w} = \frac{1}{m}\sum e\,x$</li></ul>
+        </div>
         <div class="ctl">
           <label for="cw">Choose w <output id="ocw">0.00</output></label>
           <input id="cw" type="range" min="-0.5" max="2.5" step="0.01" value="0">
@@ -377,6 +385,10 @@
       </div>
       <div class="panel">
         <h3>Run it yourself</h3>
+        <div class="readout" aria-label="Formulas used">
+          <b>Formulas used in this lab</b>
+          <ul style="margin:6px 0 0;padding-left:20px;font-size:16px"><li>Cost (same data as the worked example): $J(w) = \frac{1}{2m}\sum (w x - y)^{2}$</li><li>Slope: $\frac{\partial J}{\partial w} = \frac{1}{m}\sum (w x - y)\,x$</li><li>Update: $w_{new} = w - \alpha\frac{\partial J}{\partial w}$</li></ul>
+        </div>
         <div class="ctl">
           <label for="g0">Start w <output id="og0">2.20</output></label>
           <input id="g0" type="range" min="-0.5" max="2.5" step="0.01" value="2.2">

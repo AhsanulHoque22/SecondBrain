@@ -646,7 +646,26 @@
     <p class="small">How it works: ask a doubt in the chat, and it appears below as a question with a full answer. Open an entry to read it again.</p>
     <div id="doubtlist">
 
-      <p class="small" id="doubt-empty">No doubts yet.</p>
+      <details class="pyq" open>
+        <summary>Explain the cost, the gradient, and why alpha = 0.2 makes the cost explode <span class="meta">Lab: line fit</span></summary>
+        <div class="body">
+          <p class="qtext">The cost is J(w, b) = 1/(2m) times the sum of squared residuals. Its gradient gives the steps: dJ/dw is the average of residual times x, and dJ/db is the average of residual. Try alpha = 0.2 to see the cost explode. Explain this.</p>
+          <p><b>1. The cost.</b> A residual is the error for one point, $\hat{y}^{(i)} - y^{(i)}$. Squaring and summing them gives the total error. Dividing by $2m$ gives the average, and the 2 cancels later. $J(w,b) = \frac{1}{2m}\sum_{i=1}^{m}(w x^{(i)} + b - y^{(i)})^2$.</p>
+          <p><b>2. The gradient.</b> These are the slopes of $J$, and they give the step direction.</p>
+          <ul>
+            <li>$\frac{\partial J}{\partial w} = \frac{1}{m}\sum (\hat{y}^{(i)} - y^{(i)})\,x^{(i)}$: the average of residual times $x$.</li>
+            <li>$\frac{\partial J}{\partial b} = \frac{1}{m}\sum (\hat{y}^{(i)} - y^{(i)})$: the average of the residual.</li>
+          </ul>
+          <p><b>3. The step.</b> $w := w - \alpha \frac{\partial J}{\partial w}$ and $b := b - \alpha \frac{\partial J}{\partial b}$. Alpha is the size of each step.</p>
+          <p><b>4. Why alpha = 0.2 explodes.</b> Near the bottom, each step multiplies the error in each direction by $(1 - \alpha\lambda)$, where $\lambda$ is a curvature value of $J$ (an eigenvalue of its second-derivative matrix). For this lab's five points, $\frac{1}{m}\begin{pmatrix}\sum x^2 & \sum x\\ \sum x & m\end{pmatrix} = \begin{pmatrix}11 & 3\\ 3 & 1\end{pmatrix}$. Its largest eigenvalue is $\lambda_{max} = 6 + \sqrt{34} \approx 11.83$.</p>
+          <ul>
+            <li>Stability needs $\alpha < 2/\lambda_{max} = 2/11.83 \approx 0.17$.</li>
+            <li>At $\alpha = 0.2$, the factor is $|1 - 0.2 \times 11.83| = 1.37$. The error grows by about 37% per step and flips sign each time, so the line swings wildly. Each step makes it worse.</li>
+            <li>After 60 steps the cost is about $1.37^{60} \approx 10^{8}$ times larger than it started, which matches the lab's huge value.</li>
+          </ul>
+          <p><b>5. What to do.</b> Use alpha below about 0.17. The default 0.02 converges, and the lab message shows "alpha is too large" when the cost rises.</p>
+        </div>
+      </details>
 
     </div>
   </div>

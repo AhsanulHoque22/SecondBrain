@@ -647,6 +647,35 @@
     <div id="doubtlist">
 
       <details class="pyq" open>
+        <summary>What is a gradient? <span class="meta">Concept</span></summary>
+        <div class="body">
+          <p class="qtext">What is gradient?</p>
+          <ol>
+            <li><b>Meaning.</b> The gradient is the vector of partial derivatives of a function. For the cost $J(w,b)$ it is $\nabla J = \left(\frac{\partial J}{\partial w}, \frac{\partial J}{\partial b}\right)$.</li>
+            <li><b>Direction.</b> The gradient points in the direction in which the cost rises fastest (uphill).</li>
+            <li><b>Size.</b> Its length tells how steep the surface is at that point. A large gradient means a steep slope; a zero gradient means a flat point, such as the minimum.</li>
+            <li><b>One-variable case.</b> With only $w$, the gradient is just the slope $dJ/dw$.</li>
+            <li><b>Use in gradient descent.</b> We move against the gradient, so the cost goes down: $w := w - \alpha \frac{\partial J}{\partial w}$.</li>
+          </ol>
+          <svg viewBox="0 0 600 300" role="img" aria-label="Contour plot of a bowl with the minimum at the centre. Gradient arrows point uphill; the negative gradient points toward the minimum." style="width:100%;height:auto;background:var(--paper);margin:8px 0 14px">
+            <ellipse cx="300" cy="160" rx="250" ry="120" fill="none" stroke="#15171c" stroke-width="2"/>
+            <ellipse cx="300" cy="160" rx="170" ry="80" fill="none" stroke="#15171c" stroke-width="2"/>
+            <ellipse cx="300" cy="160" rx="90" ry="40" fill="none" stroke="#15171c" stroke-width="2"/>
+            <circle cx="300" cy="160" r="7" fill="#15171c"/>
+            <text x="312" y="152" font-family="system-ui,sans-serif" font-size="15" fill="#15171c">minimum</text>
+            <circle cx="150" cy="110" r="7" fill="#9a3412"/>
+            <line x1="150" y1="110" x2="110" y2="78" stroke="#9a3412" stroke-width="4"/>
+            <polygon points="104,73 120,80 112,92" fill="#9a3412"/>
+            <line x1="150" y1="110" x2="190" y2="142" stroke="#1d4ed8" stroke-width="4"/>
+            <polygon points="196,147 180,140 188,128" fill="#1d4ed8"/>
+            <text x="30" y="60" font-family="system-ui,sans-serif" font-size="15" fill="#9a3412">gradient: points uphill</text>
+            <text x="30" y="268" font-family="system-ui,sans-serif" font-size="15" fill="#1d4ed8">negative gradient: points to the minimum</text>
+          </svg>
+          <p class="small">Figure: contour lines join points of equal cost. The orange arrow is the gradient (uphill). The blue arrow is the negative gradient, the direction gradient descent steps.</p>
+        </div>
+      </details>
+
+      <details class="pyq" open>
         <summary>Explain the cost, the gradient, and why alpha = 0.2 makes the cost explode <span class="meta">Lab: line fit</span></summary>
         <div class="body">
           <p class="qtext">The cost is J(w, b) = 1/(2m) times the sum of squared residuals. Its gradient gives the steps: dJ/dw is the average of residual times x, and dJ/db is the average of residual. Try alpha = 0.2 to see the cost explode. Explain this.</p>

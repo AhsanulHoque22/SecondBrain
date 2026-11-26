@@ -647,6 +647,24 @@
     <div id="doubtlist">
 
       <details class="pyq" open>
+        <summary>What is the formula for dJ/dw? <span class="meta">Formula and worked example</span></summary>
+        <div class="body">
+          <p class="qtext">What is the formula for dJ/dw in "The cost function scores a line"? Show the formula used in the worked example.</p>
+          <p><b>Formula (cost slope in w):</b></p>
+          <p>$$\frac{\partial J}{\partial w} = \frac{1}{m}\sum_{i=1}^{m}\left(w x^{(i)} + b - y^{(i)}\right)x^{(i)}$$</p>
+          <p>Read it as: average of (residual times x). The residual is $w x + b - y$.</p>
+          <p><b>Worked example.</b> Data $(1,1), (2,2), (3,3)$, so $m = 3$. Start at $w = 0$, $b = 0$.</p>
+          <ol>
+            <li><b>Residuals</b> (residual formula $w x^{(i)} + b - y^{(i)}$): $(0-1,\ 0-2,\ 0-3) = (-1,\ -2,\ -3)$.</li>
+            <li><b>Sum of residual times x</b> (formula above, inside the sum): $(-1)(1) + (-2)(2) + (-3)(3) = -1 - 4 - 9 = -14$.</li>
+            <li><b>Divide by m</b> (the $\frac{1}{m}$ in the formula): $\frac{-14}{3} \approx -4.667$.</li>
+          </ol>
+          <p><b>Result:</b> $\frac{\partial J}{\partial w} \approx -4.667$ at $w = 0$. The negative sign means the cost falls if w increases.</p>
+          <p><b>Check at the minimum:</b> at $w = 1$ every residual is 0, so the same formula gives $\frac{1}{3}(0 + 0 + 0) = 0$.</p>
+        </div>
+      </details>
+
+      <details class="pyq" open>
         <summary>Why is "w1 x + w2 x² + b" still linear regression? <span class="meta">Concept</span></summary>
         <div class="body">
           <p class="qtext">w and b enter the model in a straight way. So w1 x + w2 x^2 + b is still linear regression. The line does not have to be straight in x. Explain.</p>

@@ -55,6 +55,7 @@ Week files follow the pattern `W{NN}_Part1.pdf` and `W{NN}_Part2.pdf`. Ignore fi
 - Never invent facts. If a question needs a fact not in the lectures, say so and give the standard textbook answer, marked as such.
 - Do not copy the lecture slides word for word. Restate them.
 - Respect the year range. Do not add questions from outside it.
+- Every worked example shows the formula used on each calculation line, for example "dJ/dw = (1/m) sum (w x - y) x". This is the user's standing instruction.
 
 ## Reference: section ids in the HTML template
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Machine Learning, Week 1: Study Guide</title>
-<meta name="description" content="Week 1 study guide: introduction to machine learning, supervised and unsupervised learning, linear regression, squared-error cost and gradient descent, with interactive labs and previous year questions 2016 to 2021.">
+<meta name="description" content="Week 1 study guide: introduction to machine learning, supervised and unsupervised learning, linear regression, squared-error cost and gradient descent, with interactive labs and previous year questions 2020 to 2024.">
 <style>
   :root{
     --paper:#f5f4ef;
@@ -155,6 +155,7 @@
     *{transition:none !important;scroll-behavior:auto !important}
   }
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 </head>
 <body>
 
@@ -182,7 +183,7 @@
     <p class="lede">Computers learn a rule from examples instead of being given the rule. This week you meet the three words of that idea, the line that fits data, the cost that scores the line, and the walk downhill that improves it.</p>
     <div class="actions">
       <a class="btn" href="#descent">Try gradient descent</a>
-      <a class="btn ghost" href="#pyq">Past questions 2016 to 2021</a>
+      <a class="btn ghost" href="#pyq">Past questions 2020 to 2024</a>
     </div>
   </div>
 </section>
@@ -295,6 +296,7 @@
         <div class="row">
           <button class="btn" id="l-step" type="button">One step</button>
           <button class="btn ghost" id="l-run" type="button">Run 60 steps</button>
+          <button class="btn ghost" id="l-closed" type="button">Closed-form best fit</button>
           <button class="btn ghost" id="l-reset" type="button">Reset</button>
         </div>
         <div class="readout" aria-live="polite">
@@ -449,162 +451,49 @@
 <!-- PAST QUESTIONS -->
 <section class="block tone" id="pyq" aria-labelledby="h-pyq">
   <div class="wrap">
-    <h2 id="h-pyq">Past questions, 2016 to 2021</h2>
-    <p class="lede">Every Week 1 question from the 2016 to 2021 papers. Open each one for the answer. Items marked "borderline" touch Week 1 only lightly.</p>
-    <p class="small">2022 to 2024 are not included, as requested.</p>
+    <h2 id="h-pyq">Past questions, 2020 to 2024</h2>
+    <p class="lede">Every Week 1 question from the 2020 to 2024 papers. Open each one for the answer. Items marked "borderline" touch Week 1 only lightly.</p>
+    <p class="small">2016 to 2019 are not included, as requested.</p>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Year</th><th scope="col">Question</th><th scope="col">Marks</th><th scope="col">Topic</th></tr></thead>
+        <tbody>
+          <tr><td class="n">2020</td><td>8(a)</td><td class="n">3</td><td>What is ML? Designing a learning system</td></tr>
+          <tr><td class="n">2021</td><td>1(a)</td><td class="n">2.75</td><td>What is ML? What is dimension reduction?</td></tr>
+          <tr><td class="n">2021</td><td>1(b)</td><td class="n">3</td><td>Types of ML problems with examples</td></tr>
+          <tr><td class="n">2021</td><td>1(c)</td><td class="n">3</td><td>Types of ML methods and comparison</td></tr>
+          <tr><td class="n">2022</td><td>1(a)</td><td class="n">2</td><td>AI vs ML vs DL</td></tr>
+          <tr><td class="n">2022</td><td>1(b)</td><td class="n">3</td><td>Steps for solving a problem using ML</td></tr>
+          <tr><td class="n">2023</td><td>B-1(b)</td><td class="n">2</td><td>Learning rate: function and issues (borderline)</td></tr>
+          <tr><td class="n">2024</td><td>A-1(a)</td><td class="n">3</td><td>Supervised classification as a mapping X to Y</td></tr>
+          <tr><td class="n">2024</td><td>A-1(b)</td><td class="n">3</td><td>Closed-form solution for w and b (derivation)</td></tr>
+          <tr><td class="n">2024</td><td>A-1(c)</td><td class="n">3</td><td>Diagram of error minimisation</td></tr>
+          <tr><td class="n">2024</td><td>B-1(b)</td><td class="n">3</td><td>Data as fuel for AI; two challenges (borderline)</td></tr>
+        </tbody>
+      </table>
+    </div>
 
     <div id="pyqlist">
 
-      <details class="pyq" open>
-        <summary>2016, Q1(a): Is each activity an ML task? <span class="meta">2.5 marks</span></summary>
-        <div class="body">
-          <p class="qtext">Discuss whether each is a machine learning task: (i) dividing customers by gender, (ii) computing total sales, (iii) predicting stock price from history, (iv) extracting frequencies of a sound wave, (v) monitoring heart rate for abnormalities.</p>
-          <ul>
-            <li><b>(i)</b> Not ML. Gender is already recorded and the rule is a simple sort.</li>
-            <li><b>(ii)</b> Not ML. A plain sum, rule known.</li>
-            <li><b>(iii)</b> ML (regression). Learns the pattern from past prices.</li>
-            <li><b>(iv)</b> Not ML. A fixed transform such as the Fourier transform.</li>
-            <li><b>(v)</b> ML (anomaly detection) when the normal pattern is learned from records. A fixed threshold alone is not learning.</li>
-          </ul>
-          <p><b>Rule:</b> a rule written by a human is classical programming. A rule learned from examples is ML.</p>
-        </div>
-      </details>
-
       <details class="pyq">
-        <summary>2016, Q1(b): ML for an internet search company <span class="meta">3.25 marks</span></summary>
+        <summary>2020, Q8(a): What is ML? Designing a learning system <span class="meta">3 marks</span></summary>
         <div class="body">
-          <p class="qtext">Describe how ML can help, with examples of clustering, classification and association rule mining.</p>
           <ul>
-            <li><b>Clustering (unsupervised):</b> group users with similar searches. Show each group a different homepage or ad set.</li>
-            <li><b>Classification (supervised):</b> label web pages spam or not spam; predict whether a user clicks an ad.</li>
-            <li><b>Association rule mining (later topic):</b> items searched together, such as "laptop bag" and "laptop charger". Use: suggest related searches.</li>
+            <li><b>ML:</b> learning from experience (data) to improve a task. Mitchell's T, P, E.</li>
+            <li><b>Process (five steps):</b> training experience; target function; representation (for example wx + b); learning algorithm (for example gradient descent); evaluation on new data.</li>
+            <li><b>Example:</b> flat price prediction from past sales, using a straight line, gradient descent, and a test on unseen flats.</li>
           </ul>
         </div>
       </details>
 
       <details class="pyq">
-        <summary>2016, Q1(c): Is ML crucial to a business? <span class="meta">3 marks</span></summary>
-        <div class="body">
-          <p class="qtext">Give an example where ML is crucial to a business. Can it be done by query processing or simple statistics?</p>
-          <ul>
-            <li><b>Example:</b> credit card fraud detection on millions of transactions. Patterns are complex and change over time.</li>
-            <li><b>Query processing:</b> works only when the rule is known, for example "flag transactions above 1 lakh". It misses hidden patterns and gives many false alarms.</li>
-            <li><b>Simple statistics:</b> gives averages and totals, but cannot combine many features into one decision.</li>
-            <li><b>Conclusion:</b> ML is needed when the rule is hidden, complex, or changing.</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="pyq">
-        <summary>2017, Q1(b): Supervised or unsupervised? (grade table) <span class="meta">1.75 marks</span></summary>
-        <div class="body">
-          <p class="qtext">A data scientist divides students by grade, using a table with GPA-1, GPA-2 and Grade. Which technique, and is it supervised or unsupervised? Justify.</p>
-          <ul>
-            <li><b>Technique:</b> classification. <b>Supervised</b>, because the Grade column is a label for every student.</li>
-            <li>We learn from GPA-1 and GPA-2 and predict the grade category of new students.</li>
-            <li>Grades (A-, B+, A, B) are categories, so it is classification, not regression.</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="pyq">
-        <summary>2017, Q4(a): Principle of gradient descent <span class="meta">4 marks</span></summary>
-        <div class="body">
-          <p class="qtext">Explain the principle of gradient descent with a diagram. Explain all terms and constants, and comment on their range.</p>
-          <ul>
-            <li><b>Goal:</b> find w and b that make the cost J(w, b) smallest.</li>
-            <li><b>Start:</b> choose starting values, commonly w = 0, b = 0.</li>
-            <li><b>Slope:</b> compute dJ/dw and dJ/db.</li>
-            <li><b>Step:</b> move against the slope, updating both at the same time: w := w &minus; alpha dJ/dw, b := b &minus; alpha dJ/db.</li>
-            <li><b>Repeat</b> until J stops falling.</li>
-            <li><b>Terms:</b> J is the cost. The slopes give direction and steepness. alpha is the learning rate, with alpha greater than 0, usually 0.001 to 0.3. The minus sign moves downhill.</li>
-            <li><b>Effect of alpha:</b> too small is slow; too large overshoots and can diverge.</li>
-          </ul>
-          <p>Use the diagram in the gradient descent lab above.</p>
-        </div>
-      </details>
-
-      <details class="pyq borderline">
-        <summary>2017, Q6(a): Why a learning rate in backpropagation? <span class="meta">2.75 marks</span><span class="tag">borderline</span></summary>
-        <div class="body">
-          <ul>
-            <li>Backpropagation updates each weight: new weight = old weight minus alpha times the gradient.</li>
-            <li>alpha sets the size of each update. Too large: overshoot. Too small: very slow learning.</li>
-            <li>So alpha balances speed and stability.</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="pyq">
-        <summary>2018, Q1(a) and 2021, Q1(a): What is ML? What is dimension reduction? <span class="meta">2.75 marks, both years</span></summary>
+        <summary>2021, Q1(a): What is ML? What is dimension reduction? <span class="meta">2.75 marks</span></summary>
         <div class="body">
           <ul>
             <li><b>ML:</b> computers learn rules from data. Mitchell: a program learns from experience E on task T if performance P improves. Example: spam filter.</li>
             <li><b>Dimension reduction:</b> fewer features, keeping the main information. Example: 100 sensor readings reduced to 3 numbers such as temperature, pressure and vibration.</li>
             <li><b>Use:</b> faster training, easy 2D plots, less noise. Method: PCA (later).</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="pyq">
-        <summary>2018, Q1(b): Supervised vs unsupervised; three RL applications <span class="meta">3 marks</span></summary>
-        <div class="body">
-          <ul>
-            <li><b>Supervised:</b> labelled data; predicts the label for new data. Example: house price, spam.</li>
-            <li><b>Unsupervised:</b> no labels; finds structure. Example: customer groups, fraud.</li>
-            <li><b>Reinforcement learning applications:</b> (1) game playing such as chess or Go; (2) robot control such as walking or picking up objects; (3) self-driving car decisions such as steering and braking.</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="pyq">
-        <summary>2018, Q4(a): Is clustering supervised or unsupervised? <span class="meta">2 marks</span></summary>
-        <div class="body">
-          <ul>
-            <li><b>Unsupervised.</b> No labels are given. The algorithm groups similar items on its own, and the groups are not known in advance. Example: customer segments.</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="pyq">
-        <summary>2018, Q5(a): Why is gradient descent valuable? <span class="meta">2.75 marks</span></summary>
-        <div class="body">
-          <ul>
-            <li><b>Finds the best parameters</b> by lowering the cost step by step.</li>
-            <li><b>Scales</b> to large datasets and many parameters, where a direct formula is hard or costly.</li>
-            <li><b>General:</b> the same method trains linear regression and neural networks.</li>
-            <li><b>Practical example:</b> predicting flat prices. Start at w = 0, b = 0. Each step lowers the squared error between predicted and actual prices. Another: training a spam filter on millions of emails.</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="pyq borderline">
-        <summary>2018, Q5(b): Logistic vs linear regression <span class="meta">2 marks</span><span class="tag">borderline</span></summary>
-        <div class="body">
-          <ul>
-            <li><b>Linear regression:</b> regression. Output is any real number (for example, price). Model wx + b. Squared-error cost.</li>
-            <li><b>Logistic regression:</b> classification. Output is a probability from 0 to 1, then a class (threshold 0.5). Model is a sigmoid of wx + b. Log-loss cost.</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="pyq borderline">
-        <summary>2019, Q7(c): Clustering as a preprocessing tool <span class="meta">3 marks</span><span class="tag">borderline</span></summary>
-        <div class="body">
-          <ul>
-            <li>Clustering groups similar records without labels.</li>
-            <li><b>Example:</b> customer segmentation by buying behaviour. Use the cluster number as an extra feature for a later task, or train one model per cluster.</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="pyq">
-        <summary>2020, Q8(a): What is ML? The process of designing a learning system <span class="meta">3 marks</span></summary>
-        <div class="body">
-          <ul>
-            <li><b>ML:</b> learning from experience (data) to improve a task. Mitchell's T, P, E.</li>
-            <li><b>Process (Mitchell's five steps):</b> training experience; target function; representation (for example wx + b); learning algorithm (for example gradient descent); evaluation on new data.</li>
-            <li><b>Example:</b> flat price prediction using past sales, a straight line, gradient descent, and a test on unseen flats.</li>
           </ul>
         </div>
       </details>
@@ -618,7 +507,6 @@
             <li><b>Clustering:</b> find groups without labels. Customer segments.</li>
             <li><b>Anomaly detection:</b> find unusual items. Credit card fraud.</li>
             <li><b>Dimension reduction:</b> fewer features. Compress sensor readings.</li>
-            <li>If asked for reinforcement learning, add: learns from rewards, such as game playing.</li>
           </ul>
         </div>
       </details>
@@ -630,7 +518,117 @@
             <li><b>Supervised learning</b> needs labels. Accurate when labels are good, but labels are costly.</li>
             <li><b>Unsupervised learning</b> needs no labels. It finds patterns, but results are harder to judge.</li>
             <li><b>Reinforcement learning</b> learns by trial and error with rewards.</li>
-            <li>Give a table of method, data, goal, output and example if the question asks for a comparison.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="pyq">
+        <summary>2022, Q1(a): AI vs ML vs DL <span class="meta">2 marks</span></summary>
+        <div class="body">
+          <ul>
+            <li><b>AI:</b> machines that act intelligently. The widest term. Example: chess program.</li>
+            <li><b>ML:</b> part of AI. Learns rules from data. Example: spam filter.</li>
+            <li><b>DL:</b> part of ML. Uses neural networks with many layers. Needs lots of data. Example: face recognition.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="pyq">
+        <summary>2022, Q1(b): Steps for solving a problem using ML <span class="meta">3 marks</span></summary>
+        <div class="body">
+          <ul>
+            <li>Define the problem and its type (regression, classification or clustering).</li>
+            <li>Collect data, and label it if the task is supervised.</li>
+            <li>Prepare data: clean it, fix missing values, split into training and test sets.</li>
+            <li>Choose a model (the form of the function).</li>
+            <li>Train: minimise the cost, for example with gradient descent.</li>
+            <li>Evaluate on unseen data.</li>
+            <li>Improve, deploy and monitor.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="pyq borderline">
+        <summary>2023, B-1(b): Learning rate: function and issues <span class="meta">2 marks</span><span class="tag">borderline</span></summary>
+        <div class="body">
+          <ul>
+            <li><b>Function:</b> the learning rate sets how big each weight update is during neural network training.</li>
+            <li><b>Too high:</b> weights overshoot, loss oscillates or grows, training may diverge.</li>
+            <li><b>Too low:</b> very slow training, many epochs, can stall.</li>
+            <li><b>Fix:</b> try values such as 0.001, 0.01, 0.1 and watch the loss curve.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="pyq">
+        <summary>2024, A-1(a): Supervised classification as a mapping from X to Y <span class="meta">3 marks</span></summary>
+        <div class="body">
+          <ul>
+            <li>Training pairs $(x^{(i)}, y^{(i)})$ with $x$ in input space X and $y$ in a discrete label set Y. The learner finds $f: X \to Y$.</li>
+            <li><b>Loss</b> $L(f(x), y)$: how wrong one prediction is (for example 0 if correct, 1 if wrong).</li>
+            <li><b>Empirical risk:</b> the average loss on the training set, $R_{emp}(f) = \frac{1}{m}\sum_{i=1}^{m} L(f(x^{(i)}), y^{(i)})$.</li>
+            <li><b>Optimisation:</b> search for the function (through its parameters) with the smallest empirical risk. This is empirical risk minimisation (detail later).</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="pyq">
+        <summary>2024, A-1(b): Closed-form solution for w and b (derivation) <span class="meta">3 marks</span></summary>
+        <div class="body">
+          <p class="qtext">Cost $J(w,b) = \frac{1}{2m}\sum (w x^{(i)} + b - y^{(i)})^2$. Derive the closed-form values of w and b.</p>
+          <ol>
+            <li><b>Step 1, derivative with respect to b, set to 0:</b> $\frac{1}{m}\sum (w x^{(i)} + b - y^{(i)}) = 0$ (Eq. 1)</li>
+            <li><b>Step 2, solve Eq. 1 for b:</b> $b = \bar{y} - w\bar{x}$, where $\bar{x} = \frac{1}{m}\sum x^{(i)}$ and $\bar{y} = \frac{1}{m}\sum y^{(i)}$ (Eq. 2)</li>
+            <li><b>Step 3, derivative with respect to w, set to 0:</b> $\frac{1}{m}\sum (w x^{(i)} + b - y^{(i)}) x^{(i)} = 0$ (Eq. 3)</li>
+            <li><b>Step 4, put Eq. 2 into Eq. 3:</b> $w\sum x^{(i)2} + (\bar{y} - w\bar{x})\sum x^{(i)} - \sum x^{(i)}y^{(i)} = 0$</li>
+            <li><b>Step 5, group the w terms:</b> $w\left(\sum x^{(i)2} - \bar{x}\sum x^{(i)}\right) = \sum x^{(i)}y^{(i)} - \bar{y}\sum x^{(i)}$</li>
+            <li><b>Step 6, multiply by m (using $m\bar{x} = \sum x$, $m\bar{y} = \sum y$):</b> $w\left(m\sum x^{(i)2} - (\sum x^{(i)})^2\right) = m\sum x^{(i)}y^{(i)} - \sum x^{(i)}\sum y^{(i)}$</li>
+          </ol>
+          <p><b>Final, Eq. 4:</b> $w = \dfrac{m\sum x^{(i)}y^{(i)} - \sum x^{(i)}\sum y^{(i)}}{m\sum x^{(i)2} - (\sum x^{(i)})^2}$</p>
+          <p><b>Eq. 5 (from Eq. 2):</b> $b = \dfrac{\sum y^{(i)} - w\sum x^{(i)}}{m}$</p>
+          <p><b>Numeric check</b> with $(1,1),(2,2),(3,3)$: $\sum x=6$, $\sum y=6$, $\sum xy=14$, $\sum x^2=14$, $m=3$. Eq. 4 gives $w = (42-36)/(42-36) = 1$. Eq. 5 gives $b = (6-6)/3 = 0$.</p>
+        </div>
+      </details>
+
+      <details class="pyq">
+        <summary>2024, A-1(c): Diagram of error minimisation <span class="meta">3 marks</span></summary>
+        <div class="body">
+          <p class="qtext">Use the diagram to show the geometric view of error minimisation in linear regression. Label the hypothesis line and the sample points.</p>
+          <svg viewBox="0 0 600 300" role="img" aria-label="Diagram: data points, the fitted line h(x), and vertical residuals from each point to the line" style="width:100%;height:auto;background:var(--paper);margin:8px 0 14px">
+            <line x1="40" y1="260" x2="580" y2="260" stroke="#15171c" stroke-width="2"/>
+            <line x1="40" y1="260" x2="40" y2="20" stroke="#15171c" stroke-width="2"/>
+            <text x="560" y="284" font-family="system-ui,sans-serif" font-size="15" fill="#4f5560">x</text>
+            <text x="22" y="22" font-family="system-ui,sans-serif" font-size="15" fill="#4f5560">y</text>
+            <line x1="60" y1="220.8" x2="560" y2="60" stroke="#1d4ed8" stroke-width="4"/>
+            <text x="400" y="54" font-family="system-ui,sans-serif" font-size="15" fill="#1d4ed8">hypothesis h(x) = wx + b</text>
+            <line x1="120" y1="180" x2="120" y2="200.8" stroke="#9a3412" stroke-width="3" stroke-dasharray="5 4"/>
+            <line x1="200" y1="175.2" x2="200" y2="190" stroke="#9a3412" stroke-width="3" stroke-dasharray="5 4"/>
+            <line x1="300" y1="120" x2="300" y2="143.2" stroke="#9a3412" stroke-width="3" stroke-dasharray="5 4"/>
+            <line x1="380" y1="117.6" x2="380" y2="135" stroke="#9a3412" stroke-width="3" stroke-dasharray="5 4"/>
+            <line x1="460" y1="70" x2="460" y2="91.2" stroke="#9a3412" stroke-width="3" stroke-dasharray="5 4"/>
+            <line x1="520" y1="72.8" x2="520" y2="105" stroke="#9a3412" stroke-width="3" stroke-dasharray="5 4"/>
+            <circle cx="120" cy="180" r="7" fill="#15171c"/>
+            <circle cx="200" cy="190" r="7" fill="#15171c"/>
+            <circle cx="300" cy="120" r="7" fill="#15171c"/>
+            <circle cx="380" cy="135" r="7" fill="#15171c"/>
+            <circle cx="460" cy="70" r="7" fill="#15171c"/>
+            <circle cx="520" cy="105" r="7" fill="#15171c"/>
+            <text x="130" y="170" font-family="system-ui,sans-serif" font-size="14" fill="#15171c">sample point</text>
+            <text x="306" y="134" font-family="system-ui,sans-serif" font-size="14" fill="#9a3412">residual</text>
+          </svg>
+          <p>Linear regression picks the line whose vertical gaps (residuals) are smallest overall. The cost J adds the squared residuals, so minimising J moves the line closest to all points at once.</p>
+        </div>
+      </details>
+
+      <details class="pyq borderline">
+        <summary>2024, B-1(b): Data as fuel for AI; two challenges <span class="meta">3 marks</span><span class="tag">borderline</span></summary>
+        <div class="body">
+          <ul>
+            <li><b>Why fuel:</b> AI learns patterns only from data. More good data usually gives a better model.</li>
+            <li><b>Example 1:</b> a spam filter learns from thousands of labelled emails.</li>
+            <li><b>Example 2:</b> a speech recogniser learns from many recorded voices.</li>
+            <li><b>Challenge 1:</b> not enough labelled data. Labels need people, so they are costly and slow.</li>
+            <li><b>Challenge 2:</b> biased or noisy data. If it comes mostly from one group, the model fails for others.</li>
           </ul>
         </div>
       </details>
@@ -644,7 +642,7 @@
 <footer class="close">
   <div class="wrap">
     <div class="name">Week one, done.</div>
-    <p>Source: W01_Part1 and W01_Part2 lecture slides, and the University of Chittagong CSE 715 and CSE 815 papers, 2016 to 2021. Written as study notes. Check the original papers for exact wording.</p>
+    <p>Source: W01_Part1 and W01_Part2 lecture slides, and the University of Chittagong CSE 815 papers, 2020 to 2024. Written as study notes. Check the original papers for exact wording.</p>
   </div>
 </footer>
 
@@ -741,6 +739,19 @@
     stopA(); A.w=0.2; A.b=0.2; A.it=0; A.lastJ=undefined;
     byId("sw").value = A.w; byId("sb").value = A.b;
     drawA();
+  });
+  byId("l-closed").addEventListener("click", function(){
+    stopA();
+    var n = P.length, sx=0, sy=0, sxy=0, sxx=0;
+    P.forEach(function(p){ sx+=p[0]; sy+=p[1]; sxy+=p[0]*p[1]; sxx+=p[0]*p[0]; });
+    var w = (n*sxy - sx*sy) / (n*sxx - sx*sx);
+    var b = (sy - w*sx) / n;
+    A.w = w; A.b = b; A.it = 0; A.lastJ = undefined;
+    byId("sw").value = w.toFixed(2); byId("sb").value = b.toFixed(2);
+    drawA();
+    var msg = byId("lMsg");
+    msg.className = "msg ok";
+    msg.textContent = "Closed form (Eq. 4 and Eq. 5): this is the lowest cost line for these points.";
   });
   drawA();
 
@@ -952,5 +963,7 @@
   });
 })();
 </script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}]})"></script>
 </body>
 </html>

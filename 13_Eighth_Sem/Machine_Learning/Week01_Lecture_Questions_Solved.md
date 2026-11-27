@@ -255,7 +255,7 @@ $$
 
 ### P2 Descriptive 1. Meaning of a contour plot; spacing
 
-> **Question:** Explain what a contour plot of J(w, b) represents. What does the spacing between adjacent contours tell you about the gradient there? [5]
+> **Question:** Explain what a contour plot of J(w, b) represents. What does the spacing between adjacent contours tell you about the gradient there? [5] [5 marks]
 
 **Meaning.** A contour plot of $J(w,b)$ draws curves that join all $(w,b)$ pairs with the same cost, like height lines on a map. Each closed curve is one level of cost. A point on the innermost curve has the lowest cost, and the centre of that curve is the minimum.
 
@@ -263,11 +263,23 @@ $$
 
 **Spacing.** Where contours are **close together**, $J$ changes quickly over a short distance, so the slope (gradient) is steep. Where they are **far apart**, the slope is gentle. This tells you where gradient descent will take big steps and where it will take small ones.
 
+**Sketch.** Close rings mean a steep slope; wide rings mean a gentle slope. Each ring is one cost level.
+
+```
+   +---------------------------+   outer ring: gentle slope, high cost
+   |   +-------------------+   |
+   |   |   +-----------+   |   |   middle ring
+   |   |   |     *     |   |   |   * = minimum (lowest cost)
+   |   |   +-----------+   |   |   inner ring: steep slope, low cost
+   |   +-------------------+   |
+   +---------------------------+
+```
+
 ---
 
 ### P2 Descriptive 2. Update rule, simultaneous update, and a sequential example
 
-> **Question:** Write the gradient descent update rule for (w, b) and explain why the updates must be simultaneous. Show, with a small example, how a sequential update yields a different trajectory. [6]
+> **Question:** Write the gradient descent update rule for (w, b) and explain why the updates must be simultaneous. Show, with a small example, how a sequential update yields a different trajectory. [6] [6 marks]
 
 **Update rule.**
 
@@ -298,7 +310,7 @@ Same starting point and same new $w$, but $b = 0.2$ (simultaneous) against $b = 
 
 ### P2 Descriptive 3. The sign of $dJ/dw$ moves $w$ toward the minimum
 
-> **Question:** Using the sign of dJ/dw, argue that the update w := w - alpha dJ/dw moves w toward the minimum whether the current w lies to the left or to the right of it. [5]
+> **Question:** Using the sign of dJ/dw, argue that the update w := w - alpha dJ/dw moves w toward the minimum whether the current w lies to the left or to the right of it. [5] [5 marks]
 
 Let $w^*$ be the minimum, so $dJ/dw = 0$ there.
 
@@ -312,7 +324,7 @@ The minus sign always points the step against the slope. Since the slope tells u
 
 ### P2 Descriptive 4. Derive $\partial J/\partial w$ and $\partial J/\partial b$ (chain rule)
 
-> **Question:** Derive dJ/dw and dJ/db for univariate linear regression with the squared-error cost. State clearly where the chain rule is applied. [8]
+> **Question:** Derive dJ/dw and dJ/db for univariate linear regression with the squared-error cost. State clearly where the chain rule is applied. [8] [8 marks]
 
 Let $u_i = w x^{(i)} + b - y^{(i)}$, the residual. Then $J = \frac{1}{2m}\sum_{i} u_i^2$.
 
@@ -336,7 +348,7 @@ $$
 
 ### P2 Descriptive 5. Behaviour when $\alpha$ is too small or too large
 
-> **Question:** Describe the behaviour of gradient descent when alpha is (a) too small, (b) too large. Sketch the corresponding curve of J against iteration number for each case. [5]
+> **Question:** Describe the behaviour of gradient descent when alpha is (a) too small, (b) too large. Sketch the corresponding curve of J against iteration number for each case. [5] [5 marks]
 
 **$\alpha$ too small.** Every step is tiny. $J$ falls steadily and smoothly, but slowly, so many iterations are needed. The algorithm is correct, only slow. It may also look "stuck" for a long time, which is easy to mistake for convergence.
 
@@ -361,7 +373,7 @@ $$
 
 ### P2 Descriptive 6. Why steps shrink near the minimum with a fixed $\alpha$
 
-> **Question:** Explain why gradient descent takes smaller steps near the minimum even though alpha is held constant. [4]
+> **Question:** Explain why gradient descent takes smaller steps near the minimum even though alpha is held constant. [4] [4 marks]
 
 **Idea.** The step size is $\alpha \cdot \frac{\partial J}{\partial w}$. Only the gradient changes from step to step. $\alpha$ is fixed, so the step size depends only on the slope.
 
@@ -375,7 +387,7 @@ $$
 
 ### P2 Descriptive 7. Two iterations by hand ($f = wx + b$, $w_0 = b_0 = 0$, $\alpha = 0.1$)
 
-> **Question:** For the data (1, 1), (2, 2), (3, 3), model f_w,b(x) = wx + b, initial w = b = 0 and alpha = 0.1, carry out two iterations of gradient descent by hand, reporting w, b and J after each. [8]
+> **Question:** For the data (1, 1), (2, 2), (3, 3), model f_w,b(x) = wx + b, initial w = b = 0 and alpha = 0.1, carry out two iterations of gradient descent by hand, reporting w, b and J after each. [8] [8 marks]
 
 **Data:** $(1,1),(2,2),(3,3)$, $m = 3$.
 
@@ -440,7 +452,7 @@ The cost falls at every step, as expected for a small $\alpha$, and $w$ moves to
 
 ### P2 Descriptive 8. Why linear regression is guaranteed a global optimum, but a neural network is not
 
-> **Question:** Why is the global optimum guaranteed for linear regression with squared error, but not for a neural network? [4]
+> **Question:** Why is the global optimum guaranteed for linear regression with squared error, but not for a neural network? [4] [4 marks]
 
 **Linear regression with squared error.** The cost $J$ is **convex**. It is one bowl, so every local minimum is also the global minimum. There are no traps to get stuck in. Gradient descent with a suitable $\alpha$ always reaches the global minimum, whatever the starting point.
 
@@ -452,7 +464,7 @@ The cost falls at every step, as expected for a small $\alpha$, and $w$ moves to
 
 ### P2 Design 1. Learning-rate schedule for 200 districts, run overnight
 
-> **Question:** Design a learning-rate schedule. You must train the same model on 200 different districts' data overnight, unattended: no human can watch the learning curves. Design an automated procedure that selects alpha per district and detects divergence. Specify the decision rule, the quantities you would log, and the failure case your design does not handle. [12]
+> **Question:** Design a learning-rate schedule. You must train the same model on 200 different districts' data overnight, unattended: no human can watch the learning curves. Design an automated procedure that selects alpha per district and detects divergence. Specify the decision rule, the quantities you would log, and the failure case your design does not handle. [12] [12 marks]
 
 **Procedure (per district, with no one watching).**
 1. **Scale the features** first (for example z-score: subtract the mean, divide by the standard deviation). This makes one $\alpha$ suitable for all districts, because no single feature dominates the slope.
@@ -470,7 +482,7 @@ The cost falls at every step, as expected for a small $\alpha$, and $w$ moves to
 
 ### P2 Design 2. Scale-invariant stopping criterion
 
-> **Question:** Design a stopping criterion. Propose a convergence test that is scale-invariant, one that behaves the same whether prices are recorded in taka or in lakh taka. Justify why your criterion has this property, and contrast it with the naive test 'stop when delta J < 10^-3'. [10]
+> **Question:** Design a stopping criterion. Propose a convergence test that is scale-invariant, one that behaves the same whether prices are recorded in taka or in lakh taka. Justify why your criterion has this property, and contrast it with the naive test 'stop when delta J < 10^-3'. [10] [10 marks]
 
 **Proposed criterion.** Stop when the relative change in cost is small:
 
@@ -488,7 +500,7 @@ The small $\varepsilon$ only prevents division by zero when the cost is already 
 
 ### P2 Design 3. Three unit tests for a buggy `compute_gradient`
 
-> **Question:** Design a test suite. A classmate's compute_gradient function returns plausible numbers but the model never fits well. Design three unit tests that would localise the bug, for example tests exploiting a data set whose optimal parameters you know analytically. State what each test's expected output is and which bug it catches. [12]
+> **Question:** Design a test suite. A classmate's compute_gradient function returns plausible numbers but the model never fits well. Design three unit tests that would localise the bug, for example tests exploiting a data set whose optimal parameters you know analytically. State what each test's expected output is and which bug it catches. [12] [12 marks]
 
 Use a function that returns $(\partial J/\partial w,\ \partial J/\partial b)$, with the cost formula $J = \frac{1}{2m}\sum u_i^2$ and residual $u_i = w x^{(i)} + b - y^{(i)}$.
 
@@ -516,7 +528,7 @@ Use a function that returns $(\partial J/\partial w,\ \partial J/\partial b)$, w
 
 ### P2 Design 4. Reducing the per-iteration cost when $m = 10^8$
 
-> **Question:** Redesign the optimiser. Suppose dJ/dw is expensive because m = 10^8. Propose a modification to batch gradient descent that reduces per-iteration cost, and analyse the trade-off it introduces in the convergence behaviour. [10]
+> **Question:** Redesign the optimiser. Suppose dJ/dw is expensive because m = 10^8. Propose a modification to batch gradient descent that reduces per-iteration cost, and analyse the trade-off it introduces in the convergence behaviour. [10] [10 marks]
 
 **Problem.** Each batch gradient step reads all $10^8$ examples, so one step is very expensive.
 
@@ -535,7 +547,7 @@ Use a function that returns $(\partial J/\partial w,\ \partial J/\partial b)$, w
 
 ### P2 Design 5. Learning curve: falls for 50 iterations, then rises steadily
 
-> **Question:** Diagnose from a plot. You are shown a learning curve in which J falls sharply for 50 iterations, then rises steadily. List the two most likely causes and design an experiment that distinguishes between them. [8]
+> **Question:** Diagnose from a plot. You are shown a learning curve in which J falls sharply for 50 iterations, then rises steadily. List the two most likely causes and design an experiment that distinguishes between them. [8] [8 marks]
 
 **Two most likely causes.**
 1. **Learning rate too large.** Early on, the steps are big but still reduce $J$. Once the weights reach the steep part of the bowl, each step overshoots by more than it descends, and the cost climbs. The learning curve falls first and then rises steadily, which matches the picture.

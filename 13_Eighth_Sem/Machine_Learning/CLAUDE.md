@@ -51,7 +51,7 @@ Week files follow the pattern `W{NN}_Part1.pdf` and `W{NN}_Part2.pdf`. Ignore fi
 ## Rules that apply to every week
 
 - Derivations appear only when the PYQ in range asked for them. If one did, write every step with the equation number used.
-- Use easy words. Keep theoretical answers to 3 to 6 lines unless the question has more marks.
+- Use easy words, but answer at exam length. Length follows the marks: 2 marks about 8 to 10 lines; 3 marks about 12 to 16 lines; 4 or more marks a full structured answer with headings, an example, and a figure or diagram where the question is spatial. Each point gets a sentence of explanation, not just a label.
 - Never invent facts. If a question needs a fact not in the lectures, say so and give the standard textbook answer, marked as such.
 - Do not copy the lecture slides word for word. Restate them.
 - Respect the year range. Do not add questions from outside it.

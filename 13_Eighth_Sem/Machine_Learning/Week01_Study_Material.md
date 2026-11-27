@@ -287,117 +287,145 @@ $$
 
 ## 2. Answers to Previous Year Questions (2020-2024)
 
-### 2020, Q8(a) [3 marks]: What is ML? Process of designing a learning system
+Each answer is written at exam length. Points carry a short explanation, so you can reproduce the full answer in the exam.
+
+### 2020, Q8(a) [3 marks]: What is ML? The process of designing a learning system
 
 **Answer:**
-- **ML:** computers learn from experience (data) to improve a task. Mitchell's definition: T, P, E.
-- **Process (Mitchell's 5 steps):**
-  1. Choose the training experience (data, labels).
-  2. Choose the target function (what to predict).
-  3. Choose the representation (model form, for example $wx + b$).
-  4. Choose the learning algorithm (for example, gradient descent).
-  5. Evaluate on new data.
-- **Example:** flat price prediction using past sales, a straight line, gradient descent, and a test on unseen flats.
+
+Machine learning is a field in which a computer improves its performance on a task by learning from experience, which means data, instead of being given explicit rules. Tom Mitchell (1997) defines it this way: a program learns from experience E on task T, measured by performance P, if its performance on T improves with E.
+
+To design a learning system, follow five steps.
+
+1. **Choose the training experience.** Decide what data you have and whether it is labelled. Example: past flat sales with their recorded prices.
+2. **Choose the target function.** Decide what the system must learn. Example: the price of a flat as a function of its size.
+3. **Choose the representation.** Decide the form of the function. Example: a straight line $f(x) = wx + b$, with two unknown parameters $w$ and $b$.
+4. **Choose the learning algorithm.** Decide how the best parameters are found. Example: gradient descent on the squared-error cost.
+5. **Evaluate the final system.** Test it on data it has never seen, using a measure such as mean squared error. This checks that it generalises and did not only memorise the training data.
+
+**Full example (flat prices in Chattogram):** the experience E is past sales records; the task T is predicting a flat's price from its size; the performance P is the mean squared error on flats not used in training. The system is complete only when step 5 shows a small error on unseen flats.
 
 ---
 
 ### 2021, Q1(a) [2.75 marks]: What is ML? What is dimension reduction?
 
 **Answer:**
-- **ML:** a way for computers to learn rules from data. Mitchell: a program learns from experience E on task T if its performance P improves. Example: a spam filter.
-- **Dimension reduction:** reducing the number of features while keeping the main information.
-- **Example:** 100 sensor readings per second are reduced to 3 numbers (for example, temperature, pressure, vibration) that describe the machine's state.
-- **Use:** faster training, easy 2D plots, less noise.
-- **Method:** PCA (later topic).
+
+**Machine learning.** ML lets a computer learn rules from data. Instead of a programmer writing "if the email contains these words, it is spam", the computer studies many labelled emails and works out the pattern itself. Mitchell's definition applies: the program learns from experience E on task T, and its performance P improves with E. A spam filter is a clear example.
+
+**Dimension reduction.** This means reducing the number of input features while keeping the information that matters. Each feature is one dimension of the data.
+
+- **Why it is needed.** Many features make training slow, make the data sparse, let noise hide the real pattern, and make the data impossible to plot. This is often called the curse of dimensionality.
+- **How it works.** It either selects the most useful original features, or builds a smaller set of new features from the old ones. PCA (principal component analysis) is the standard method, studied later.
+- **Example.** A machine has 100 sensor readings each second. Many of them move together, so three summary values (for example temperature, pressure and vibration) may describe the machine's state almost as well.
+- **Benefits.** Faster training, less storage, easy 2D or 3D plots, and less noise.
+
+Dimension reduction is unsupervised, because it needs no labels.
 
 ---
 
-### 2021, Q1(b) [3 marks]: Different types of ML problems, with examples
+### 2021, Q1(b) [3 marks]: Types of ML problems, with examples
 
 **Answer:**
 
-| Type | Labels? | Task | Example |
-|---|---|---|---|
-| Supervised regression | Yes, $y$ is a number | Predict a number | House price from size |
-| Supervised classification | Yes, $y$ is a category | Predict a class | Spam or not spam |
-| Unsupervised clustering | No | Find groups | Customer segments |
-| Anomaly detection | No | Find unusual items | Credit card fraud |
-| Dimension reduction | No | Fewer features | Compress sensor readings |
+Machine learning problems are grouped by whether the data has labels and by what the output looks like.
 
-**Reinforcement learning (add if asked):** learns from rewards. Example: game playing.
+**Supervised learning (data has labels).**
+- **Regression:** the output is a number. Example: predicting a house price in lakh BDT from its size. The output can take any value in a range, and the difference between two outputs means something.
+- **Classification:** the output is a category. Example: deciding whether an email is spam or not spam. The classes are fixed names, not numbers that can be averaged.
+
+**Unsupervised learning (no labels).**
+- **Clustering:** the algorithm groups similar items. Example: grouping customers by their buying habits to design offers for each group.
+- **Anomaly detection:** the algorithm finds items that look unusual. Example: flagging a credit card transaction that differs from a customer's normal pattern.
+- **Dimension reduction:** the algorithm compresses many features into fewer ones, for example turning many sensor readings into three summary values.
+
+**Reinforcement learning (add if the question allows).** An agent learns by trying actions and receiving rewards. Example: a program that learns to play chess by winning and losing games.
 
 ---
 
-### 2021, Q1(c) [3 marks]: Types of ML methods and comparison
+### 2021, Q1(c) [3 marks]: Types of ML methods, and a comparison
 
 **Answer:**
 
-| Method | Data | Goal | Output | Example |
+| Method | Data needed | Goal | Output | Example |
 |---|---|---|---|---|
-| Supervised regression | Labelled, number $y$ | Predict a value | Continuous | Price |
-| Supervised classification | Labelled, category $y$ | Predict a class | Discrete | Spam |
+| Supervised regression | Labelled, number $y$ | Predict a value | Continuous | House price |
+| Supervised classification | Labelled, category $y$ | Predict a class | Discrete | Spam or not spam |
 | Clustering | Unlabelled | Find groups | Group number | Customer segments |
-| Anomaly detection | Unlabelled | Find odd items | Normal or abnormal | Fraud |
-| Dimension reduction | Unlabelled | Fewer features | New features | PCA |
+| Anomaly detection | Unlabelled | Find unusual items | Normal or abnormal | Card fraud |
+| Dimension reduction | Unlabelled | Fewer features | New features | Sensor summary |
 | Reinforcement learning | Reward signal | Maximise reward | Action | Game playing |
 
-**Comparison in short:**
-- Supervised learning needs labels. It is accurate when labels are good, but labels are costly.
-- Unsupervised learning needs no labels. It finds patterns, but results are harder to judge.
-- Reinforcement learning learns by trial and error with rewards.
+**Comparison in words.**
+- **Supervised learning** is usually the most accurate when good labels exist. Its weakness is cost: labelling thousands of examples takes people and time.
+- **Unsupervised learning** needs no labels, so it is cheap to start. Its weakness is that the results are harder to judge, because there is no correct answer to check against.
+- **Reinforcement learning** needs no labelled examples, but it needs a reward signal and many trials. It suits problems where the best action is learned by experience, such as robot control.
+
+In short: labels make learning easier but more expensive; without labels the system must find structure on its own.
 
 ---
 
-### 2022, Q1(a) [2 marks]: Difference between AI and ML, and ML and DL
+### 2022, Q1(a) [2 marks]: Difference between AI, ML and DL
 
 **Answer:**
 
-| Term | Meaning | Example |
-|---|---|---|
-| AI | Machines that act intelligently. The widest term. | Chess program |
-| ML | Part of AI. Learns rules from data. | Spam filter |
-| DL | Part of ML. Uses neural networks with many layers. Needs lots of data. | Face recognition |
+- **Artificial Intelligence (AI)** is the widest term. It means any method that makes a machine act intelligently. Example: a rule-based chess program.
+- **Machine Learning (ML)** is a part of AI. The machine learns its rules from data instead of having them written by hand. Example: a spam filter trained on labelled emails.
+- **Deep Learning (DL)** is a part of ML. It uses neural networks with many layers, and it needs a large amount of data. Example: face recognition in photos.
 
-- **Simple line:** AI is the big field, ML is a way to do AI using data, DL is a type of ML using deep neural networks.
+Picture three nested circles: DL inside ML, and ML inside AI. Every DL method is ML, and every ML method is AI, but not the reverse.
 
 ---
 
-### 2022, Q1(b) [3 marks]: Steps for solving any problem using ML
+### 2022, Q1(b) [3 marks]: Steps for solving a problem using ML
 
 **Answer:**
-1. **Define the problem:** what to predict, and whether it is regression, classification or clustering.
-2. **Collect data:** gather examples; label them if the task is supervised.
-3. **Prepare data:** clean it, fix missing values, split into training and test sets.
-4. **Choose a model:** pick the form of the function (for example, a straight line).
-5. **Train:** fit the model by minimising the cost (for example, gradient descent).
-6. **Evaluate:** test on unseen data with a suitable measure (accuracy, error).
-7. **Improve and deploy:** tune the model, then use and monitor it.
+
+1. **Define the problem.** State what to predict and whether it is regression, classification or clustering. Example: predict next month's electricity demand, a regression task.
+2. **Collect the data.** Gather past examples. If the task is supervised, each example needs a label, such as the actual demand.
+3. **Prepare the data.** Clean it, fix missing values, and remove obvious errors. Split it into a training set (to learn from) and a test set (to check the result).
+4. **Choose a model.** Decide the form of the function, for example a straight line $wx + b$.
+5. **Train the model.** Fit the parameters by minimising a cost, for example with gradient descent.
+6. **Evaluate.** Measure performance on the test set with a suitable measure, such as mean squared error.
+7. **Improve and use.** Tune the model if the results are poor, then deploy it and keep checking it on new data.
+
+The order matters. Evaluating on the training data alone gives a falsely good result, so the test set must stay separate until the end.
 
 ---
 
 ### 2023, B-1(b) [2 marks]: Function of the learning rate; issues if too high or too low (borderline)
 
 **Answer:**
-- **Function:** the learning rate $\alpha$ decides the size of each weight update while training a neural network.
-- **Too high:** the weights overshoot, the loss oscillates or grows, and training may diverge.
-- **Too low:** training is very slow and needs many epochs. It can also get stuck.
-- **Fix:** try values such as 0.001, 0.01, 0.1 and watch the loss curve.
+
+**Function.** The learning rate $\alpha$ decides how big each weight update is while a neural network trains. After each step the weights change by $\alpha$ times the gradient, so $\alpha$ controls the speed and stability of learning.
+
+**If it is too high.** Each update overshoots the best weights. The loss swings up and down, or grows, and training can diverge completely.
+
+**If it is too low.** Each update is very small. Training becomes very slow, needs many epochs, and can stall in a flat region of the loss.
+
+**Choosing a value.** Try values such as 0.001, 0.01 and 0.1, watch the loss curve, and keep the largest value that lowers the loss smoothly. Many practitioners also reduce the learning rate as training goes on.
 
 ---
 
 ### 2024, A-1(a) [3 marks]: Supervised classification as a mapping from X to Y
 
 **Answer:**
-- **Task:** given training pairs $(x^{(i)}, y^{(i)})$ with $x^{(i)} \in \mathcal{X}$ (input space) and $y^{(i)} \in \mathcal{Y}$ (a discrete label set), learn a function $f: \mathcal{X} \to \mathcal{Y}$.
-- **Loss:** $L(f(x), y)$ measures how wrong one prediction is (for example, 0 if correct, 1 if wrong).
-- **Empirical risk:** the average loss over the training set:
+
+**Setting.** Let $\mathcal{X}$ be the input space, for example all possible email feature vectors. Let $\mathcal{Y}$ be a finite label set, for example $\{\text{spam}, \text{not spam}\}$. Supervised classification learns a function $f: \mathcal{X} \to \mathcal{Y}$ from a training set $\{(x^{(i)}, y^{(i)})\}_{i=1}^{m}$, where each $x^{(i)} \in \mathcal{X}$ and each $y^{(i)} \in \mathcal{Y}$.
+
+**Loss.** A loss function $L(f(x), y)$ measures how wrong one prediction is. For example, the 0-1 loss is 0 when the prediction is correct and 1 when it is wrong.
+
+**Empirical risk.** The learner measures the average loss on the training data:
 
 $$
 R_{\text{emp}}(f) = \frac{1}{m} \sum_{i=1}^{m} L\big(f(x^{(i)}), y^{(i)}\big)
 $$
 
-- **Optimisation:** the learner searches over candidate functions (through their parameters) and picks the one with the smallest $R_{\text{emp}}$. This is empirical risk minimisation.
-- *Later topic:* the detailed loss functions and the risk theory.
+**Optimisation.** The learner searches over candidate functions, usually by changing parameters, and keeps the function with the smallest empirical risk. This is empirical risk minimisation. It is a sensible approach only if the training data represents the real problem.
+
+**Example.** An email filter uses word counts as $x$ and spam or not spam as $y$. The learner tries many rules, computes the average 0-1 loss on the training emails, and keeps the rule with the fewest mistakes.
+
+**Caution.** A small training risk does not guarantee good predictions on new emails. That gap is studied later under generalisation.
 
 ---
 
@@ -405,100 +433,114 @@ $$
 
 **Answer:**
 
-Given the cost (Topic 6):
+**Idea.** The cost $J$ is a bowl in $(w, b)$. Its lowest point has a slope of zero in both directions. So we set both partial derivatives to zero and solve the two equations.
+
+**Cost:**
 
 $$
 J(w, b) = \frac{1}{2m} \sum_{i=1}^{m} \left( w x^{(i)} + b - y^{(i)} \right)^2
 $$
 
-**Step 1: derivative with respect to $b$, set to 0.** Use the gradient formula from Topic 7.
+**Step 1: derivative with respect to $b$, set to zero.** The derivative of $J$ with respect to $b$ is the average residual (gradient formula for $b$).
 
 $$
 \frac{\partial J}{\partial b} = \frac{1}{m} \sum_{i=1}^{m} \left( w x^{(i)} + b - y^{(i)} \right) = 0 \qquad \text{(Eq. 1)}
 $$
 
-**Step 2: solve Eq. 1 for $b$.** Split the sum, and use $\bar{x} = \frac{1}{m}\sum x^{(i)}$ and $\bar{y} = \frac{1}{m}\sum y^{(i)}$.
+**Step 2: solve Eq. 1 for $b$.** Split the sum and use $\bar{x} = \frac{1}{m}\sum x^{(i)}$ and $\bar{y} = \frac{1}{m}\sum y^{(i)}$. The line must pass through the point of averages $(\bar{x}, \bar{y})$.
 
 $$
 w\,m\bar{x} + m b - m\bar{y} = 0 \quad\Rightarrow\quad b = \bar{y} - w\bar{x} \qquad \text{(Eq. 2)}
 $$
 
-**Step 3: derivative with respect to $w$, set to 0.** Use the gradient formula from Topic 7.
+**Step 3: derivative with respect to $w$, set to zero.** The derivative of $J$ with respect to $w$ is the average of (residual times $x$) (gradient formula for $w$).
 
 $$
 \frac{\partial J}{\partial w} = \frac{1}{m} \sum_{i=1}^{m} \left( w x^{(i)} + b - y^{(i)} \right) x^{(i)} = 0 \qquad \text{(Eq. 3)}
 $$
 
-Multiply out: $\;w \sum x^{(i)2} + b \sum x^{(i)} - \sum x^{(i)} y^{(i)} = 0$.
+Multiplying out gives $w \sum x^{(i)2} + b \sum x^{(i)} - \sum x^{(i)} y^{(i)} = 0$.
 
-**Step 4: put Eq. 2 into Eq. 3.**
+**Step 4: substitute Eq. 2 into the expanded Eq. 3.**
 
 $$
 w \sum x^{(i)2} + (\bar{y} - w\bar{x}) \sum x^{(i)} - \sum x^{(i)} y^{(i)} = 0
 $$
 
-**Step 5: group the $w$ terms.** Use $\sum x^{(i)} = m\bar{x}$ and $\sum x^{(i)} y^{(i)}$ as it is.
+**Step 5: collect the terms in $w$.** Move everything without $w$ to the right side.
 
 $$
 w \left( \sum x^{(i)2} - \bar{x} \sum x^{(i)} \right) = \sum x^{(i)} y^{(i)} - \bar{y} \sum x^{(i)}
 $$
 
-**Step 6: multiply both sides by $m$.** Use $m\bar{x} = \sum x^{(i)}$ and $m\bar{y} = \sum y^{(i)}$ (from Step 2 definitions).
+**Step 6: multiply both sides by $m$.** Use $m\bar{x} = \sum x^{(i)}$ and $m\bar{y} = \sum y^{(i)}$ to remove the averages.
 
 $$
 w \left( m \sum x^{(i)2} - \left( \sum x^{(i)} \right)^2 \right) = m \sum x^{(i)} y^{(i)} - \sum x^{(i)} \sum y^{(i)}
 $$
 
-**Final closed form:**
+**Final closed form, Eq. 4:**
 
 $$
-w = \frac{m \sum x^{(i)} y^{(i)} - \sum x^{(i)} \sum y^{(i)}}{m \sum x^{(i)2} - \left( \sum x^{(i)} \right)^2} \qquad \text{(Eq. 4)}
+w = \frac{m \sum x^{(i)} y^{(i)} - \sum x^{(i)} \sum y^{(i)}}{m \sum x^{(i)2} - \left( \sum x^{(i)} \right)^2}
 $$
 
+**Final closed form for b, Eq. 5 (from Eq. 2):**
+
 $$
-b = \frac{\sum y^{(i)} - w \sum x^{(i)}}{m} \qquad \text{(Eq. 5, from Eq. 2)}
+b = \frac{\sum y^{(i)} - w \sum x^{(i)}}{m}
 $$
 
-**Numeric check** (data $(1,1), (2,2), (3,3)$, so $m = 3$):
-- $\sum x = 6$, $\sum y = 6$, $\sum xy = 14$, $\sum x^2 = 14$.
-- Eq. 4: numerator $= 3(14) - 6(6) = 42 - 36 = 6$. Denominator $= 3(14) - 6^2 = 42 - 36 = 6$. So $w = 6 / 6 = 1$.
-- Eq. 5: $b = (6 - 1 \cdot 6) / 3 = 0 / 3 = 0$.
-- Result: $f(x) = x$, which matches the lowest point of the cost curve.
+**Numeric check.** Data $(1,1), (2,2), (3,3)$, so $m = 3$. Totals: $\sum x = 6$, $\sum y = 6$, $\sum xy = 14$, $\sum x^2 = 14$.
+- Eq. 4 numerator: $3(14) - 6(6) = 42 - 36 = 6$.
+- Eq. 4 denominator: $3(14) - 6^2 = 42 - 36 = 6$.
+- So $w = 6 / 6 = 1$.
+- Eq. 5: $b = (6 - 1 \cdot 6)/3 = 0$.
+- Result $f(x) = x$, which matches the lowest point of the cost curve.
 
 ---
 
 ### 2024, A-1(c) [3 marks]: Diagram of error minimisation in linear regression
 
-**Answer (draw this):**
+**Answer:**
+
+Draw the axes, the data points and the fitted line as shown. Label each part.
 
 ```
   y
   |             o  (sample point)
   |        o       |  residual = h(x_i) - y_i
-  |   o      ____/ |  
+  |   o      ____/ |
   |     ____/  o ---+
-  |  __/ o     
+  |  __/ o
   |_/______________________________ x
      line h(x) = w x + b
 ```
 
-**Label on the diagram:**
-- **Hypothesis line $h(x)$:** the fitted straight line $w x + b$.
-- **Sample points $(x^{(i)}, y^{(i)})$:** the training data (dots).
-- **Residual (error) for each point:** the vertical gap $h(x^{(i)}) - y^{(i)}$ between the line and the dot.
+**Labels to write on the diagram:**
+- **Hypothesis line $h(x) = wx + b$:** the straight line the model draws. Its slope is $w$ and its height at $x = 0$ is $b$.
+- **Sample points $(x^{(i)}, y^{(i)})$:** the training data, shown as dots.
+- **Residual $h(x^{(i)}) - y^{(i)}$:** the vertical gap from each dot to the line. It is the error for that point.
 
-**Explain in words:** linear regression chooses the line whose vertical gaps are smallest overall. The cost $J$ adds the squared gaps. Minimising $J$ moves the line closest to all the dots at once.
+**Explanation.** Linear regression looks for the line whose residuals are small overall. Each residual is squared, so large misses count heavily. The cost $J$ adds up all the squared residuals and divides by $2m$. Minimising $J$ moves the line so that it sits as close as possible to all the points at once. At the best line, the residuals are balanced, and the derivatives with respect to $w$ and $b$ are both zero.
 
 ---
 
-### 2024, B-1(b) [3 marks]: Why data is fuel for AI; two data challenges (borderline)
+### 2024, B-1(b) [3 marks]: Why data is "fuel" for AI; two data challenges (borderline)
 
 **Answer:**
-- **Why it is fuel:** AI learns patterns only from data. More good data usually gives a better model. Without data, there is nothing to learn from.
-- **Example 1:** a spam filter learns from thousands of labelled emails.
-- **Example 2:** a speech recogniser learns from many recorded voices.
-- **Challenge 1: not enough labelled data.** Labels need people, so they are costly and slow.
-- **Challenge 2: biased or noisy data.** If the data comes mostly from one group, the model fails for the others.
+
+**Why data is fuel.** An AI system learns only from the data it sees. Without data, nothing can be learned. With more good data, the model usually becomes more accurate, the way a machine runs longer on more fuel.
+
+**Example 1: spam filter.** The filter learns from thousands of emails labelled spam or not spam. Each new label teaches it a new pattern, such as a particular phrase that spammers use.
+
+**Example 2: speech recognition.** A speech recogniser learns from many recordings of many people, speaking many accents. A system trained only on one speaker fails on everyone else.
+
+**Challenge 1: not enough labelled data.** Labels usually need people to mark each example. This is costly and slow, so many tasks have far more raw data than labelled data.
+
+**Challenge 2: biased or noisy data.** If the data comes mostly from one group or one place, the model learns that group's patterns and fails on others. Errors in the data, such as wrong labels, also mislead the model.
+
+**Mitigation.** Collect data from many sources, check labels with more than one person, and test the model separately on each group.
 
 ---
 

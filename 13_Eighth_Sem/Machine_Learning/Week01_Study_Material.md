@@ -291,6 +291,8 @@ Each answer is written at exam length. Points carry a short explanation, so you 
 
 ### 2020, Q8(a) [3 marks]: What is ML? The process of designing a learning system
 
+> **Question:** What is Machine learning? Describe the process of designing a learning system. [3 marks]
+
 **Answer:**
 
 Machine learning is a field in which a computer improves its performance on a task by learning from experience, which means data, instead of being given explicit rules. Tom Mitchell (1997) defines it this way: a program learns from experience E on task T, measured by performance P, if its performance on T improves with E.
@@ -309,6 +311,8 @@ To design a learning system, follow five steps.
 
 ### 2021, Q1(a) [2.75 marks]: What is ML? What is dimension reduction?
 
+> **Question:** What is "Machine Learning"? What is dimension reduction in Machine Learning? Give examples. [2.75 marks]
+
 **Answer:**
 
 **Machine learning.** ML lets a computer learn rules from data. Instead of a programmer writing "if the email contains these words, it is spam", the computer studies many labelled emails and works out the pattern itself. Mitchell's definition applies: the program learns from experience E on task T, and its performance P improves with E. A spam filter is a clear example.
@@ -325,6 +329,8 @@ Dimension reduction is unsupervised, because it needs no labels.
 ---
 
 ### 2021, Q1(b) [3 marks]: Types of ML problems, with examples
+
+> **Question:** Describe different types of Machine learning problems with necessary examples. [3 marks]
 
 **Answer:**
 
@@ -344,6 +350,8 @@ Machine learning problems are grouped by whether the data has labels and by what
 ---
 
 ### 2021, Q1(c) [3 marks]: Types of ML methods, and a comparison
+
+> **Question:** Describe different types of Machine learning methods with necessary examples. Make a comparison among different machine learning methods. [3 marks]
 
 **Answer:**
 
@@ -367,6 +375,8 @@ In short: labels make learning easier but more expensive; without labels the sys
 
 ### 2022, Q1(a) [2 marks]: Difference between AI, ML and DL
 
+> **Question:** What are the differences between Artificial Intelligence (AI) vs Machine Learning (ML) vs Deep Learning (DL)? [2 marks]
+
 **Answer:**
 
 - **Artificial Intelligence (AI)** is the widest term. It means any method that makes a machine act intelligently. Example: a rule-based chess program.
@@ -378,6 +388,8 @@ Picture three nested circles: DL inside ML, and ML inside AI. Every DL method is
 ---
 
 ### 2022, Q1(b) [3 marks]: Steps for solving a problem using ML
+
+> **Question:** What are the steps for solving any problem using machine learning? [3 marks]
 
 **Answer:**
 
@@ -395,6 +407,8 @@ The order matters. Evaluating on the training data alone gives a falsely good re
 
 ### 2023, B-1(b) [2 marks]: Function of the learning rate; issues if too high or too low (borderline)
 
+> **Question:** Describe the function of the learning rate in training neural networks. What issues can arise if the learning rate is set too high or too low? [2 marks]
+
 **Answer:**
 
 **Function.** The learning rate $\alpha$ decides how big each weight update is while a neural network trains. After each step the weights change by $\alpha$ times the gradient, so $\alpha$ controls the speed and stability of learning.
@@ -408,6 +422,8 @@ The order matters. Evaluating on the training data alone gives a falsely good re
 ---
 
 ### 2024, A-1(a) [3 marks]: Supervised classification as a mapping from X to Y
+
+> **Question:** Define the supervised classification task in terms of a mapping function from an input space X to a discrete label space Y. Given a loss function L(f(x), y), explain how optimization minimizes empirical risk over a given dataset. [3 marks]
 
 **Answer:**
 
@@ -430,6 +446,8 @@ $$
 ---
 
 ### 2024, A-1(b) [3 marks]: Closed-form solution for w and b (derivation asked)
+
+> **Question:** Consider a simple linear regression model y = wx + b. Derive the closed-form solution for w and b that minimizes the mean squared error on the training data. [3 marks]
 
 **Answer:**
 
@@ -502,6 +520,8 @@ $$
 
 ### 2024, A-1(c) [3 marks]: Diagram of error minimisation in linear regression
 
+> **Question:** Use the diagram below to illustrate the geometric interpretation of error minimization in linear regression. Label the hypothesis line h(x) and the sample points. [3 marks]
+
 **Answer:**
 
 Draw the axes, the data points and the fitted line as shown. Label each part.
@@ -527,6 +547,8 @@ Draw the axes, the data points and the fitted line as shown. Label each part.
 ---
 
 ### 2024, B-1(b) [3 marks]: Why data is "fuel" for AI; two data challenges (borderline)
+
+> **Question:** Why is data called the "fuel" for AI? Justify with two examples. Identify and explain any two Data Challenges in AI implementation. [3 marks]
 
 **Answer:**
 

@@ -499,6 +499,9 @@
       <details class="pyq">
         <summary>2020, Q8(a) [3 marks]: What is ML? The process of designing a learning system </summary>
         <div class="body">
+<blockquote>
+<p><strong>Question:</strong> What is Machine learning? Describe the process of designing a learning system. [3 marks]</p>
+</blockquote>
 <p><strong>Answer:</strong></p>
 <p>Machine learning is a field in which a computer improves its performance on a task by learning from experience, which means data, instead of being given explicit rules. Tom Mitchell (1997) defines it this way: a program learns from experience E on task T, measured by performance P, if its performance on T improves with E.</p>
 <p>To design a learning system, follow five steps.</p>
@@ -516,6 +519,9 @@
       <details class="pyq">
         <summary>2021, Q1(a) [2.75 marks]: What is ML? What is dimension reduction? </summary>
         <div class="body">
+<blockquote>
+<p><strong>Question:</strong> What is "Machine Learning"? What is dimension reduction in Machine Learning? Give examples. [2.75 marks]</p>
+</blockquote>
 <p><strong>Answer:</strong></p>
 <p><strong>Machine learning.</strong> ML lets a computer learn rules from data. Instead of a programmer writing "if the email contains these words, it is spam", the computer studies many labelled emails and works out the pattern itself. Mitchell's definition applies: the program learns from experience E on task T, and its performance P improves with E. A spam filter is a clear example.</p>
 <p><strong>Dimension reduction.</strong> This means reducing the number of input features while keeping the information that matters. Each feature is one dimension of the data.</p>
@@ -532,6 +538,9 @@
       <details class="pyq">
         <summary>2021, Q1(b) [3 marks]: Types of ML problems, with examples </summary>
         <div class="body">
+<blockquote>
+<p><strong>Question:</strong> Describe different types of Machine learning problems with necessary examples. [3 marks]</p>
+</blockquote>
 <p><strong>Answer:</strong></p>
 <p>Machine learning problems are grouped by whether the data has labels and by what the output looks like.</p>
 <p><strong>Supervised learning (data has labels).</strong>
@@ -548,6 +557,9 @@
       <details class="pyq">
         <summary>2021, Q1(c) [3 marks]: Types of ML methods, and a comparison </summary>
         <div class="body">
+<blockquote>
+<p><strong>Question:</strong> Describe different types of Machine learning methods with necessary examples. Make a comparison among different machine learning methods. [3 marks]</p>
+</blockquote>
 <p><strong>Answer:</strong></p>
 <table>
 <thead>
@@ -615,6 +627,9 @@
       <details class="pyq">
         <summary>2022, Q1(a) [2 marks]: Difference between AI, ML and DL </summary>
         <div class="body">
+<blockquote>
+<p><strong>Question:</strong> What are the differences between Artificial Intelligence (AI) vs Machine Learning (ML) vs Deep Learning (DL)? [2 marks]</p>
+</blockquote>
 <p><strong>Answer:</strong></p>
 <ul>
 <li><strong>Artificial Intelligence (AI)</strong> is the widest term. It means any method that makes a machine act intelligently. Example: a rule-based chess program.</li>
@@ -628,6 +643,9 @@
       <details class="pyq">
         <summary>2022, Q1(b) [3 marks]: Steps for solving a problem using ML </summary>
         <div class="body">
+<blockquote>
+<p><strong>Question:</strong> What are the steps for solving any problem using machine learning? [3 marks]</p>
+</blockquote>
 <p><strong>Answer:</strong></p>
 <ol>
 <li><strong>Define the problem.</strong> State what to predict and whether it is regression, classification or clustering. Example: predict next month's electricity demand, a regression task.</li>
@@ -645,6 +663,9 @@
       <details class="pyq borderline">
         <summary>2023, B-1(b) [2 marks]: Function of the learning rate; issues if too high or too low (borderline) <span class="tag">borderline</span></summary>
         <div class="body">
+<blockquote>
+<p><strong>Question:</strong> Describe the function of the learning rate in training neural networks. What issues can arise if the learning rate is set too high or too low? [2 marks]</p>
+</blockquote>
 <p><strong>Answer:</strong></p>
 <p><strong>Function.</strong> The learning rate $\alpha$ decides how big each weight update is while a neural network trains. After each step the weights change by $\alpha$ times the gradient, so $\alpha$ controls the speed and stability of learning.</p>
 <p><strong>If it is too high.</strong> Each update overshoots the best weights. The loss swings up and down, or grows, and training can diverge completely.</p>
@@ -656,6 +677,9 @@
       <details class="pyq">
         <summary>2024, A-1(a) [3 marks]: Supervised classification as a mapping from X to Y </summary>
         <div class="body">
+<blockquote>
+<p><strong>Question:</strong> Define the supervised classification task in terms of a mapping function from an input space X to a discrete label space Y. Given a loss function L(f(x), y), explain how optimization minimizes empirical risk over a given dataset. [3 marks]</p>
+</blockquote>
 <p><strong>Answer:</strong></p>
 <p><strong>Setting.</strong> Let $\mathcal{X}$ be the input space, for example all possible email feature vectors. Let $\mathcal{Y}$ be a finite label set, for example ${\text{spam}, \text{not spam}}$. Supervised classification learns a function $f: \mathcal{X} \to \mathcal{Y}$ from a training set ${(x^{(i)}, y^{(i)})}_{i=1}^{m}$, where each $x^{(i)} \in \mathcal{X}$ and each $y^{(i)} \in \mathcal{Y}$.</p>
 <p><strong>Loss.</strong> A loss function $L(f(x), y)$ measures how wrong one prediction is. For example, the 0-1 loss is 0 when the prediction is correct and 1 when it is wrong.</p>
@@ -672,6 +696,9 @@ $$</p>
       <details class="pyq">
         <summary>2024, A-1(b) [3 marks]: Closed-form solution for w and b (derivation asked) </summary>
         <div class="body">
+<blockquote>
+<p><strong>Question:</strong> Consider a simple linear regression model y = wx + b. Derive the closed-form solution for w and b that minimizes the mean squared error on the training data. [3 marks]</p>
+</blockquote>
 <p><strong>Answer:</strong></p>
 <p><strong>Idea.</strong> The cost $J$ is a bowl in $(w, b)$. Its lowest point has a slope of zero in both directions. So we set both partial derivatives to zero and solve the two equations.</p>
 <p><strong>Cost:</strong></p>
@@ -723,6 +750,9 @@ $$</p>
       <details class="pyq">
         <summary>2024, A-1(c) [3 marks]: Diagram of error minimisation in linear regression </summary>
         <div class="body">
+<blockquote>
+<p><strong>Question:</strong> Use the diagram below to illustrate the geometric interpretation of error minimization in linear regression. Label the hypothesis line h(x) and the sample points. [3 marks]</p>
+</blockquote>
 <p><strong>Answer:</strong></p>
 <p>Draw the axes, the data points and the fitted line as shown. Label each part.</p>
 <svg viewBox="0 0 600 300" role="img" aria-label="Diagram: data points, the fitted line h(x), and vertical residuals from each point to the line" style="width:100%;height:auto;background:var(--paper);margin:8px 0 14px">
@@ -758,6 +788,9 @@ $$</p>
       <details class="pyq borderline">
         <summary>2024, B-1(b) [3 marks]: Why data is "fuel" for AI; two data challenges (borderline) <span class="tag">borderline</span></summary>
         <div class="body">
+<blockquote>
+<p><strong>Question:</strong> Why is data called the "fuel" for AI? Justify with two examples. Identify and explain any two Data Challenges in AI implementation. [3 marks]</p>
+</blockquote>
 <p><strong>Answer:</strong></p>
 <p><strong>Why data is fuel.</strong> An AI system learns only from the data it sees. Without data, nothing can be learned. With more good data, the model usually becomes more accurate, the way a machine runs longer on more fuel.</p>
 <p><strong>Example 1: spam filter.</strong> The filter learns from thousands of emails labelled spam or not spam. Each new label teaches it a new pattern, such as a particular phrase that spammers use.</p>

@@ -21,6 +21,8 @@ tags:
 
 ### P1 Descriptive 1. Mitchell's definition, and T, P, E for Bangla digit detection [marks not shown on slide]
 
+> **Question:** State Mitchell's definition of machine learning. For an ML system that learns to detect Bangla handwritten digits, identify T, P and E explicitly.
+
 **Mitchell's definition.** A computer program is said to learn from experience **E** with respect to a class of tasks **T** and a performance measure **P**, if its performance at tasks in T, as measured by P, improves with E. The definition names three things. If you cannot name P, you cannot tell whether the system works. If you cannot name E, you have no data.
 
 **For a system that detects Bangla handwritten digits:**
@@ -31,6 +33,8 @@ tags:
 ---
 
 ### P1 Descriptive 2. Supervised vs unsupervised, with agriculture examples
+
+> **Question:** Distinguish between supervised and unsupervised learning. Give one task from agriculture that fits each, and justify your placement.
 
 **Supervised learning** uses data with known answers. Each example has an input $x$ and a correct label $y$, and the system learns the mapping $f: x \to y$ so that it can predict $y$ for a new $x$. The label is what "supervises" the learning.
 
@@ -50,6 +54,8 @@ tags:
 
 ### P1 Descriptive 3. Regression vs classification; house price vs sale within a month
 
+> **Question:** Explain the difference between regression and classification. Why is predicting a house's price a regression problem while predicting whether it will sell within a month is classification?
+
 **Regression** predicts a number that can take any value in a range. Its output is continuous. Example: the price of a house in lakh BDT.
 
 **Classification** predicts one category from a fixed set. Its output is discrete. Example: whether a house will sell within a month (yes or no).
@@ -63,6 +69,8 @@ tags:
 ---
 
 ### P1 Descriptive 4. Squared-error cost and the roles of the square, 1/m and 1/2
+
+> **Question:** Write the squared-error cost function for univariate linear regression and explain the role of each of the three parts: the square, the factor 1/m, and the factor 1/2.
 
 $$
 J(w,b) = \frac{1}{2m} \sum_{i=1}^{m} \left( f_{w,b}(x^{(i)}) - y^{(i)} \right)^2
@@ -81,6 +89,8 @@ $$
 ---
 
 ### P1 Descriptive 5. Closed-form $J(w)$ and the minimising $w$ for $f(x) = wx$
+
+> **Question:** For the training set (1, 1), (2, 2), (3, 3) and the model f_w(x) = wx, derive a closed-form expression for J(w) and use it to find the minimising w analytically.
 
 **Data:** $(1,1), (2,2), (3,3)$, so $m = 3$. **Model:** $f(x) = wx$, so $b = 0$. **Cost:** $J(w) = \frac{1}{2m}\sum (wx^{(i)} - y^{(i)})^2$ (cost formula).
 
@@ -121,6 +131,8 @@ $$
 
 ### P1 Descriptive 6. Why the sum of signed errors cannot be the cost
 
+> **Question:** Argue why the sum of signed errors, the sum over i of (y-hat(i) minus y(i)), is unusable as a cost function. Support your argument with a concrete two-point data set.
+
 **Argument.** The sum $\sum (\hat{y}^{(i)} - y^{(i)})$ lets positive and negative errors cancel. A bad line can then have a total of zero, so the sum cannot measure fit. A cost must be zero only for a perfect fit, and it must be larger for worse fits.
 
 **Two-point counterexample.** Data $(1,1)$ and $(2,5)$. Model $f(x) = 3$, a flat line with $w = 0$ and $b = 3$.
@@ -135,6 +147,8 @@ The fix is to make every error count as a positive amount. Squaring does this, a
 
 ### P1 Descriptive 7. "Linear regression can only fit straight lines." Evaluate.
 
+> **Question:** "Linear regression can only fit straight lines." Evaluate this statement and justify your verdict.
+
 **Verdict: false as stated, though the basic model is limited.**
 
 - **Why it is false.** Linear regression is linear in the parameters, not in $x$. The model $f(x) = w_1 x + w_2 x^2 + b$ is still linear regression, because each parameter is only multiplied by a fixed input and added. Its graph against $x$ is a parabola, which is a curve. Adding features such as $x^2$, $\sqrt{x}$ or $\log x$ lets the model follow curved patterns.
@@ -144,6 +158,8 @@ The fix is to make every error count as a positive amount. Squaring does this, a
 ---
 
 ### P1 Descriptive 8. Two students: $J = 4.2$ (with $\frac{1}{2m}$) and $J = 8.4$ (with $\frac{1}{m}$)
+
+> **Question:** Two students fit the same data. Student A reports J = 4.2 using the 1/2m convention; student B reports J = 8.4 using 1/m. Have they found different lines? Justify.
 
 **Answer: they very likely found the same line.**
 
@@ -156,6 +172,8 @@ The two numbers differ by exactly a factor of 2, which is the difference between
 ---
 
 ### P1 Design 1. Ward water demand (Chattogram)
+
+> **Question:** Framing a problem. The Chattogram City Corporation wants a system that predicts daily water demand for each ward. Design the formulation: specify X (what features you would record), Y, the paradigm, and the performance measure P. State two assumptions your design relies on.
 
 | Part | Design |
 |---|---|
@@ -177,6 +195,8 @@ The two numbers differ by exactly a factor of 2, which is the difference between
 ---
 
 ### P1 Design 2. Asymmetric cost for delivery times
+
+> **Question:** Choosing a cost function. A start-up predicts delivery times. Being 10 minutes late is far worse for them than being 10 minutes early. Design a modified cost function that encodes this asymmetry, write it mathematically, and state one property (positivity, differentiability, convexity) that your design preserves or breaks.
 
 **Setup.** Let $\hat{y}$ be the predicted delivery time and $y$ the actual time. Define the error $e = \hat{y} - y$.
 - $e < 0$ means the delivery was **late** (the actual time was longer than predicted).
@@ -204,6 +224,8 @@ $$
 
 ### P1 Design 3. Hospital tool: 97% accuracy with 3% disease
 
+> **Question:** Auditing a metric. A hospital's ML screening tool reports 97% accuracy on a data set where 3% of patients have the disease. Explain why the stakeholders should not be satisfied, and design a better evaluation protocol: what would you measure and what data split would you use?
+
 **Why stakeholders should not be satisfied.** If 3% of patients have the disease, a model that always says "healthy" gets 97% accuracy. It finds no sick patients at all, and it is useless for screening. Accuracy hides the missed cases, because it is dominated by the large healthy group. In medicine, a missed disease is usually the most costly error.
 
 **Better evaluation protocol.**
@@ -214,6 +236,8 @@ $$
 ---
 
 ### P1 Design 4. Collecting training data for a Bangla short-answer grader
+
+> **Question:** Data design. You must build the training set for a system that grades short answers in Bangla. Describe how you would collect (x(i), y(i)) pairs, and identify two ways your collection procedure could bias the learned model.
 
 **Collection procedure.**
 - Collect student answers $x^{(i)}$ (text) to a fixed set of questions, from several schools and regions.
@@ -231,6 +255,8 @@ $$
 
 ### P2 Descriptive 1. Meaning of a contour plot; spacing
 
+> **Question:** Explain what a contour plot of J(w, b) represents. What does the spacing between adjacent contours tell you about the gradient there? [5]
+
 **Meaning.** A contour plot of $J(w,b)$ draws curves that join all $(w,b)$ pairs with the same cost, like height lines on a map. Each closed curve is one level of cost. A point on the innermost curve has the lowest cost, and the centre of that curve is the minimum.
 
 **Why it helps.** The plot shows the whole cost surface in one picture. You can see the direction of the minimum and judge how the parameters are coupled. Elongated ellipses mean the two parameters have very different scales, which makes gradient descent zig-zag.
@@ -240,6 +266,8 @@ $$
 ---
 
 ### P2 Descriptive 2. Update rule, simultaneous update, and a sequential example
+
+> **Question:** Write the gradient descent update rule for (w, b) and explain why the updates must be simultaneous. Show, with a small example, how a sequential update yields a different trajectory. [6]
 
 **Update rule.**
 
@@ -270,6 +298,8 @@ Same starting point and same new $w$, but $b = 0.2$ (simultaneous) against $b = 
 
 ### P2 Descriptive 3. The sign of $dJ/dw$ moves $w$ toward the minimum
 
+> **Question:** Using the sign of dJ/dw, argue that the update w := w - alpha dJ/dw moves w toward the minimum whether the current w lies to the left or to the right of it. [5]
+
 Let $w^*$ be the minimum, so $dJ/dw = 0$ there.
 
 - **If $w > w^*$ (right side):** the curve rises to the right, so $dJ/dw > 0$. Then $w := w - \alpha(\text{positive})$ decreases $w$, moving it left, toward $w^*$.
@@ -281,6 +311,8 @@ The minus sign always points the step against the slope. Since the slope tells u
 ---
 
 ### P2 Descriptive 4. Derive $\partial J/\partial w$ and $\partial J/\partial b$ (chain rule)
+
+> **Question:** Derive dJ/dw and dJ/db for univariate linear regression with the squared-error cost. State clearly where the chain rule is applied. [8]
 
 Let $u_i = w x^{(i)} + b - y^{(i)}$, the residual. Then $J = \frac{1}{2m}\sum_{i} u_i^2$.
 
@@ -303,6 +335,8 @@ $$
 ---
 
 ### P2 Descriptive 5. Behaviour when $\alpha$ is too small or too large
+
+> **Question:** Describe the behaviour of gradient descent when alpha is (a) too small, (b) too large. Sketch the corresponding curve of J against iteration number for each case. [5]
 
 **$\alpha$ too small.** Every step is tiny. $J$ falls steadily and smoothly, but slowly, so many iterations are needed. The algorithm is correct, only slow. It may also look "stuck" for a long time, which is easy to mistake for convergence.
 
@@ -327,6 +361,8 @@ $$
 
 ### P2 Descriptive 6. Why steps shrink near the minimum with a fixed $\alpha$
 
+> **Question:** Explain why gradient descent takes smaller steps near the minimum even though alpha is held constant. [4]
+
 **Idea.** The step size is $\alpha \cdot \frac{\partial J}{\partial w}$. Only the gradient changes from step to step. $\alpha$ is fixed, so the step size depends only on the slope.
 
 **Near the minimum.** The curve is flat there, so the slope $\frac{\partial J}{\partial w}$ tends to zero. A small slope gives a small step, even though $\alpha$ has not changed.
@@ -338,6 +374,8 @@ $$
 ---
 
 ### P2 Descriptive 7. Two iterations by hand ($f = wx + b$, $w_0 = b_0 = 0$, $\alpha = 0.1$)
+
+> **Question:** For the data (1, 1), (2, 2), (3, 3), model f_w,b(x) = wx + b, initial w = b = 0 and alpha = 0.1, carry out two iterations of gradient descent by hand, reporting w, b and J after each. [8]
 
 **Data:** $(1,1),(2,2),(3,3)$, $m = 3$.
 
@@ -402,6 +440,8 @@ The cost falls at every step, as expected for a small $\alpha$, and $w$ moves to
 
 ### P2 Descriptive 8. Why linear regression is guaranteed a global optimum, but a neural network is not
 
+> **Question:** Why is the global optimum guaranteed for linear regression with squared error, but not for a neural network? [4]
+
 **Linear regression with squared error.** The cost $J$ is **convex**. It is one bowl, so every local minimum is also the global minimum. There are no traps to get stuck in. Gradient descent with a suitable $\alpha$ always reaches the global minimum, whatever the starting point.
 
 **Neural network.** The layers and the non-linear activation functions make $J$ **non-convex**. Its surface can have many local minima, flat regions and saddle points. Gradient descent may stop in a poor local minimum, and the result then depends on the starting weights and the random initialisation.
@@ -411,6 +451,8 @@ The cost falls at every step, as expected for a small $\alpha$, and $w$ moves to
 ---
 
 ### P2 Design 1. Learning-rate schedule for 200 districts, run overnight
+
+> **Question:** Design a learning-rate schedule. You must train the same model on 200 different districts' data overnight, unattended: no human can watch the learning curves. Design an automated procedure that selects alpha per district and detects divergence. Specify the decision rule, the quantities you would log, and the failure case your design does not handle. [12]
 
 **Procedure (per district, with no one watching).**
 1. **Scale the features** first (for example z-score: subtract the mean, divide by the standard deviation). This makes one $\alpha$ suitable for all districts, because no single feature dominates the slope.
@@ -428,6 +470,8 @@ The cost falls at every step, as expected for a small $\alpha$, and $w$ moves to
 
 ### P2 Design 2. Scale-invariant stopping criterion
 
+> **Question:** Design a stopping criterion. Propose a convergence test that is scale-invariant, one that behaves the same whether prices are recorded in taka or in lakh taka. Justify why your criterion has this property, and contrast it with the naive test 'stop when delta J < 10^-3'. [10]
+
 **Proposed criterion.** Stop when the relative change in cost is small:
 
 $$
@@ -443,6 +487,8 @@ The small $\varepsilon$ only prevents division by zero when the cost is already 
 ---
 
 ### P2 Design 3. Three unit tests for a buggy `compute_gradient`
+
+> **Question:** Design a test suite. A classmate's compute_gradient function returns plausible numbers but the model never fits well. Design three unit tests that would localise the bug, for example tests exploiting a data set whose optimal parameters you know analytically. State what each test's expected output is and which bug it catches. [12]
 
 Use a function that returns $(\partial J/\partial w,\ \partial J/\partial b)$, with the cost formula $J = \frac{1}{2m}\sum u_i^2$ and residual $u_i = w x^{(i)} + b - y^{(i)}$.
 
@@ -470,6 +516,8 @@ Use a function that returns $(\partial J/\partial w,\ \partial J/\partial b)$, w
 
 ### P2 Design 4. Reducing the per-iteration cost when $m = 10^8$
 
+> **Question:** Redesign the optimiser. Suppose dJ/dw is expensive because m = 10^8. Propose a modification to batch gradient descent that reduces per-iteration cost, and analyse the trade-off it introduces in the convergence behaviour. [10]
+
 **Problem.** Each batch gradient step reads all $10^8$ examples, so one step is very expensive.
 
 **Proposal: mini-batch (or stochastic) gradient descent.** At each step, use a random batch of $B$ examples (for example $B = 1000$) instead of all of them. The gradient formula is the same, but the sum runs over the batch only.
@@ -486,6 +534,8 @@ Use a function that returns $(\partial J/\partial w,\ \partial J/\partial b)$, w
 ---
 
 ### P2 Design 5. Learning curve: falls for 50 iterations, then rises steadily
+
+> **Question:** Diagnose from a plot. You are shown a learning curve in which J falls sharply for 50 iterations, then rises steadily. List the two most likely causes and design an experiment that distinguishes between them. [8]
 
 **Two most likely causes.**
 1. **Learning rate too large.** Early on, the steps are big but still reduce $J$. Once the weights reach the steep part of the bowl, each step overshoots by more than it descends, and the cost climbs. The learning curve falls first and then rises steadily, which matches the picture.

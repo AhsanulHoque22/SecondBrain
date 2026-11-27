@@ -1,0 +1,1826 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Learning, Week 2: Study Guide</title>
+<meta name="description" content="Week 2 study guide: multiple features, vectorization, gradient descent for n features, feature scaling, learning rate, feature engineering, polynomial regression and the normal equation, with interactive labs, past questions and lecture solutions.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+  :root{
+    --paper:#f5f4ef;
+    --ink:#15171c;
+    --muted:#4f5560;
+    --panel:#ebe9e2;
+    --accent:#1d4ed8;
+    --accent-ink:#ffffff;
+    --warn:#9a3412;
+    --ok:#166534;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  img,svg{display:block;max-width:100%}
+  a{color:var(--accent)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-0.02em;line-height:1.02;margin:0}
+  h2{font-size:clamp(2.4rem,5.6vw,4.2rem);margin-bottom:28px}
+  h3{font-size:1.6rem;letter-spacing:-0.01em;margin:8px 0 12px}
+  p{margin:0 0 16px;max-width:64ch}
+  .lede{font-size:clamp(1.15rem,1.8vw,1.35rem);line-height:1.55;color:var(--ink)}
+  .small{font-size:16px;color:var(--muted)}
+  code{font-family:var(--mono);font-size:0.92em;background:var(--panel);padding:1px 6px}
+
+  /* top bar */
+  .bar{position:sticky;top:0;z-index:100;background:var(--paper)}
+  section[id]{scroll-margin-top:84px}
+  .bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:20px;padding-bottom:20px}
+  .mark{font-family:var(--serif);font-size:1.25rem;text-decoration:none;color:var(--ink)}
+  .bar .wrap{flex-wrap:nowrap;align-items:center;gap:20px}
+  .bar .mark{white-space:nowrap;flex:none}
+  .bar nav{display:flex;flex-wrap:nowrap;gap:14px;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .bar nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:6px 0;white-space:nowrap;flex:none}
+  .bar nav a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+
+  /* hero */
+  .hero{padding:72px 0 96px}
+  .hero h1{font-size:clamp(3rem,11.4vw,9.6rem);letter-spacing:-0.045em;line-height:0.92;max-width:11ch}
+  .hero h1 span{display:block;white-space:nowrap}
+  .hero .lede{margin-top:40px;max-width:36ch}
+  .actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px}
+  .btn{appearance:none;border:0;border-radius:0;background:var(--accent);color:var(--accent-ink);font:600 16px/1 var(--sans);padding:16px 22px;cursor:pointer;text-decoration:none;display:inline-block;transition:transform 120ms ease-out,background 120ms ease-out}
+  .btn:hover{background:#1640b0}
+  .btn:active{transform:scale(0.98)}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+  /* sections */
+  section.block{padding:112px 0;background:var(--paper)}
+  section.block.tone{background:var(--panel)}
+  .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start}
+  .stack > * + *{margin-top:18px}
+  .big-fact{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-0.02em;margin:0 0 8px}
+
+  table{width:100%;border-collapse:collapse;font-size:16px;margin:12px 0 8px;background:var(--paper)}
+  th,td{text-align:left;padding:14px 16px;vertical-align:top}
+  thead th{font-weight:600;background:var(--ink);color:var(--paper)}
+  tbody tr:nth-child(even){background:var(--panel)}
+  td.n{font-variant-numeric:tabular-nums}
+  .scroll{overflow-x:auto}
+
+  /* definition cards: tone steps, no borders */
+  .defs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+  .def{background:var(--panel);padding:26px 26px 28px}
+  .def.dark{background:var(--ink);color:var(--paper)}
+  .def.dark p{color:var(--paper)}
+  .def h3{margin-top:0}
+  .formula{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.8rem);line-height:1.35;padding:22px 0;overflow-x:auto}
+  .formula small{display:block;font-family:var(--sans);font-size:15px;color:var(--muted);margin-top:8px}
+
+  /* labs */
+  .lab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start;margin-top:36px}
+  .plot{background:var(--paper);padding:14px}
+  .plot svg{width:100%;height:auto}
+  .panel{background:var(--paper);padding:26px}
+  .panel h3{margin-top:0}
+  .readout{font-variant-numeric:tabular-nums;font-size:17px;line-height:1.9;margin:16px 0}
+  .readout b{font-weight:600}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .ctl{margin:18px 0 6px}
+  .ctl label{display:flex;justify-content:space-between;font-size:16px;margin-bottom:6px}
+  .ctl output{font-variant-numeric:tabular-nums;font-weight:600}
+  input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+  .msg{min-height:1.6em;font-size:16px;margin:10px 0 0}
+  .msg.warn{color:var(--warn);font-weight:600}
+  .msg.ok{color:var(--ok);font-weight:600}
+  .presets .btn{padding:12px 14px;font-size:15px}
+  .legend{font-size:15px;color:var(--muted);margin:10px 0 0}
+  .lab-note{margin-top:18px;font-size:16px;color:var(--muted);max-width:70ch}
+
+  /* quiz */
+  .quiz{display:grid;gap:14px;margin-top:28px}
+  .q{background:var(--paper);padding:22px 24px}
+  .q p{margin:0 0 12px;font-weight:500}
+  .q .opts{display:flex;flex-wrap:wrap;gap:10px}
+  .q .opts button{appearance:none;border:0;border-radius:0;background:var(--panel);color:var(--ink);font:500 16px/1 var(--sans);padding:12px 16px;cursor:pointer;transition:transform 120ms ease-out}
+  .q .opts button:hover{background:#dedbd2}
+  .q .opts button:active{transform:scale(0.98)}
+  .q .opts button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+  .q .res{font-size:16px;margin:12px 0 0;min-height:1.5em}
+
+  /* PYQ bank */
+  details.pyq{background:var(--paper);margin-bottom:10px}
+  details.pyq summary{cursor:pointer;list-style:none;padding:20px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;font-weight:600;font-size:17px;min-width:0}
+  details.pyq summary::-webkit-details-marker{display:none}
+  details.pyq summary .meta{font-weight:400;color:var(--muted);font-size:15px}
+  details.pyq summary::after{content:"+";font-size:22px;line-height:1;color:var(--accent);margin-left:8px}
+  details.pyq[open] summary::after{content:"-"}
+  details.pyq .body{padding:0 24px 24px;font-size:17px}
+  details.pyq .body ul{margin:8px 0 0;padding-left:20px}
+  details.pyq .body li{margin-bottom:8px}
+  details.pyq .qtext{color:var(--muted);font-style:italic;margin:0 0 10px}
+  details.pyq.borderline summary span.tag{background:var(--panel);color:var(--muted);font-size:13px;padding:4px 8px;margin-left:8px;font-weight:500}
+
+  /* chapter list */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chips a{background:var(--panel);color:var(--ink);text-decoration:none;padding:10px 14px;font-size:15px}
+  .chips a:hover{background:var(--ink);color:var(--paper)}
+
+  /* pictures: SVG diagrams */
+  .diagram{background:var(--panel);padding:24px;margin-top:28px}
+  .diagram svg{width:100%;height:auto}
+
+  footer.close{background:var(--ink);color:var(--paper);padding:88px 0 64px}
+  footer.close .wrap{display:grid;gap:24px}
+  footer.close .name{font-family:var(--serif);font-size:clamp(2.6rem,10vw,7.5rem);letter-spacing:-0.04em;line-height:0.95}
+  footer.close p{color:var(--paper);opacity:.85;font-size:16px}
+
+  /* responsive */
+  @media (max-width:900px){
+    .split,.lab{grid-template-columns:1fr;gap:28px}
+    .defs{grid-template-columns:1fr}
+    section.block{padding:80px 0}
+    .hero{padding:48px 0 72px}
+  }
+  @media (max-width:560px){
+    body{font-size:17px}
+    .bar .wrap{flex-wrap:wrap;padding-top:12px;padding-bottom:12px;gap:8px 16px}
+    .bar nav{width:100%;gap:18px;padding-bottom:2px}
+    .bar nav a{white-space:nowrap}
+    section[id]{scroll-margin-top:110px}
+    .wrap{padding:0 18px}
+    .panel{padding:20px}
+    th,td{padding:12px 10px;font-size:15px}
+    .hero h1{font-size:clamp(2.6rem,13vw,4rem)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;scroll-behavior:auto !important}
+  }
+  /* long content inside past-question entries scrolls instead of overflowing */
+  details.pyq{min-width:0}
+  details.pyq .body{overflow-wrap:anywhere;min-width:0}
+  details.pyq .body table{display:block;overflow-x:auto;max-width:100%}
+  details.pyq .body .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  details.pyq .body pre{overflow-x:auto;max-width:100%;background:var(--panel);padding:14px;font-size:14px;line-height:1.4}
+  details.pyq .body svg{max-width:100%}
+  details.pyq .body .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+  /* notes and lecture solutions */
+  .notes{max-width:none}
+  .notes h3{margin-top:40px}
+  .notes h4{font-family:var(--serif);font-size:1.3rem;font-weight:500;margin:28px 0 10px}
+  .notes pre{overflow-x:auto;background:var(--panel);padding:16px;font-size:14px;line-height:1.45;max-width:100%}
+  .notes .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  .notes table{display:block;overflow-x:auto;max-width:100%}
+  .notes ul,.notes ol{padding-left:22px}
+  .notes li{margin-bottom:8px}
+  .qfull{background:var(--paper);padding:16px 18px;font-size:17px;line-height:1.6;margin:0 0 14px;max-width:none}
+
+  canvas{display:block;width:100%;height:auto;background:var(--paper)}
+  .mode{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+  .btn.on{background:var(--ink);color:var(--paper)}
+  .bars .row-bar{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;margin:8px 0;font-size:16px}
+  .bars .track{background:var(--panel);height:18px;position:relative}
+  .bars .fill{position:absolute;top:0;bottom:0;background:var(--accent)}
+  .bars .fill.neg{background:var(--warn)}
+  .bars .num{font-variant-numeric:tabular-nums;text-align:right}
+  .fx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+  .fx div{background:var(--panel);padding:12px;font-size:15px}
+  @media (max-width:560px){.bars .row-bar{grid-template-columns:110px 1fr 70px;font-size:15px}.fx{grid-template-columns:1fr 1fr}}
+  .codebox{background:var(--panel);padding:16px;overflow-x:auto;font-size:15px;line-height:1.5}
+  .small-note{font-size:15px;color:var(--muted)}
+  .svgfig{width:100%;height:auto;background:var(--paper);margin:8px 0 14px}
+  .msg.ok{color:var(--ok)} .msg.warn{color:var(--warn)}
+  .defs > *{min-width:0}
+  .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+  .def{overflow-wrap:anywhere}
+  .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}
+  section{overflow-x:clip}
+  body{overflow-x:hidden}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">ML, Week 2</a>
+    <nav aria-label="Sections">
+      <a href="#multi">Features</a>
+      <a href="#vector">Vectorization</a>
+      <a href="#gdn">Descent</a>
+      <a href="#scaling">Scaling</a>
+      <a href="#alpha">Alpha</a>
+      <a href="#features">Polynomial</a>
+      <a href="#normal">Normal eq.</a>
+      <a href="#notes">Notes</a>
+      <a href="#pyq">Past questions</a>
+      <a href="#lecture">Lectures</a>
+      <a href="#doubts">Doubts</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap">
+    <h1 id="h-hero"><span>Many features,</span><span>one model.</span></h1>
+    <p class="lede">Real prices depend on many things at once. This week the single weight becomes a vector, the loop becomes one dot product, and gradient descent learns to behave well on real data.</p>
+    <div class="actions">
+      <a class="btn" href="#scaling">Try the scaling lab</a>
+      <a class="btn ghost" href="#features">Try the polynomial lab</a>
+    </div>
+  </div>
+</section>
+
+<section class="block tone" id="multi" aria-labelledby="h-multi">
+  <div class="wrap">
+    <h2 id="h-multi">Many features, one prediction</h2>
+    <p class="lede">A flat is priced by its size, bedrooms, floors and age together. One feature was never enough, so every feature gets its own weight.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Example</th><th scope="col">Size $x_1$ (k sq ft)</th><th scope="col">Bedrooms $x_2$</th><th scope="col">Floors $x_3$</th><th scope="col">Age $x_4$ (years)</th><th scope="col">Price $y$ (lakh BDT)</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1</td><td class="n">2.10</td><td class="n">5</td><td class="n">1</td><td class="n">45</td><td class="n">46.0</td></tr>
+          <tr><td class="n">2</td><td class="n">1.42</td><td class="n">3</td><td class="n">2</td><td class="n">40</td><td class="n">33.2</td></tr>
+          <tr><td class="n">3</td><td class="n">1.53</td><td class="n">3</td><td class="n">2</td><td class="n">30</td><td class="n">31.5</td></tr>
+          <tr><td class="n">4</td><td class="n">0.85</td><td class="n">2</td><td class="n">1</td><td class="n">36</td><td class="n">17.8</td></tr>
+          <tr><td class="n">5</td><td class="n">1.94</td><td class="n">4</td><td class="n">2</td><td class="n">15</td><td class="n">42.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="defs">
+      <div class="def">
+        <h3>Notation</h3>
+        <p>$n = 4$ features, $m = 5$ examples. $x^{(i)}$ is a whole row (a vector). $x_j^{(i)}$ is one cell: feature $j$ of example $i$. For example $x^{(2)} = [1.42, 3, 2, 40]^\top$ and $x_3^{(2)} = 2$.</p>
+      </div>
+      <div class="def dark">
+        <h3>The model</h3>
+        <p>$$f_{w,b}(x) = w_1 x_1 + \cdots + w_n x_n + b = w \cdot x + b$$</p>
+        <p>The weights $w$ form a vector. The bias $b$ stays one number.</p>
+      </div>
+    </div>
+    <svg class="svgfig" viewBox="0 0 640 260" role="img" aria-label="Four inputs, each multiplied by its weight, add up with the bias to give the price">
+      <rect x="20" y="20" width="150" height="40" fill="#ebe9e2"/><text x="95" y="46" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#15171c">size x1</text>
+      <rect x="20" y="75" width="150" height="40" fill="#ebe9e2"/><text x="95" y="101" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#15171c">bedrooms x2</text>
+      <rect x="20" y="130" width="150" height="40" fill="#ebe9e2"/><text x="95" y="156" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#15171c">floors x3</text>
+      <rect x="20" y="185" width="150" height="40" fill="#ebe9e2"/><text x="95" y="211" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#15171c">age x4</text>
+      <line x1="170" y1="40" x2="300" y2="130" stroke="#1d4ed8" stroke-width="3"/><text x="215" y="70" font-family="system-ui,sans-serif" font-size="15" fill="#1d4ed8">w1</text>
+      <line x1="170" y1="95" x2="300" y2="130" stroke="#1d4ed8" stroke-width="3"/><text x="225" y="108" font-family="system-ui,sans-serif" font-size="15" fill="#1d4ed8">w2</text>
+      <line x1="170" y1="150" x2="300" y2="130" stroke="#1d4ed8" stroke-width="3"/><text x="225" y="150" font-family="system-ui,sans-serif" font-size="15" fill="#1d4ed8">w3</text>
+      <line x1="170" y1="205" x2="300" y2="130" stroke="#9a3412" stroke-width="3"/><text x="225" y="198" font-family="system-ui,sans-serif" font-size="15" fill="#9a3412">w4 (negative)</text>
+      <circle cx="310" cy="130" r="24" fill="#15171c"/><text x="310" y="136" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" fill="#f5f4ef">+</text>
+      <line x1="334" y1="130" x2="400" y2="130" stroke="#15171c" stroke-width="3"/>
+      <rect x="400" y="100" width="110" height="60" fill="#1d4ed8"/><text x="455" y="136" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" fill="#ffffff">price</text>
+      <text x="310" y="210" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" fill="#4f5560">plus bias b = 80 (base price)</text>
+    </svg>
+    <p class="small-note">Figure: each input is multiplied by its own weight, the products are added, and the bias is added last.</p>
+
+    <div class="lab">
+      <div class="plot" id="flatbox" aria-live="polite"></div>
+      <div class="panel">
+        <h3>Lab: flat price calculator</h3>
+        <p class="small-note">Model: $w = [0.1,\ 4,\ 10,\ -2]$ and $b = 80$. Move the sliders to change a flat.</p>
+        <div class="ctl"><label for="fs1">Size $x_1$ (k sq ft) <output id="fo1">1.50</output></label><input id="fs1" type="range" min="0.5" max="2.5" step="0.05" value="1.5"></div>
+        <div class="ctl"><label for="fs2">Bedrooms $x_2$ <output id="fo2">3</output></label><input id="fs2" type="range" min="1" max="5" step="1" value="3"></div>
+        <div class="ctl"><label for="fs3">Floors $x_3$ <output id="fo3">2</output></label><input id="fs3" type="range" min="1" max="3" step="1" value="2"></div>
+        <div class="ctl"><label for="fs4">Age $x_4$ (years) <output id="fo4">20</output></label><input id="fs4" type="range" min="0" max="50" step="1" value="20"></div>
+        <div class="readout" id="flatout"></div>
+        <div class="readout small-note">Formula used: $f = w \cdot x + b = \sum_j w_j x_j + b$. Each term is one weight times one feature.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="vector" aria-labelledby="h-vector">
+  <div class="wrap">
+    <h2 id="h-vector">Vectorization: one step, not many</h2>
+    <p class="lede">Three ways to compute the same prediction. Only the last one should go in your code.</p>
+    <div class="defs">
+      <div class="def"><h3>1. Written out</h3><p><code>f = w[0]*x[0] + w[1]*x[1] + w[2]*x[2] + w[3]*x[3] + b</code>. Fine for 4 features. Impossible for 100.</p></div>
+      <div class="def"><h3>2. A loop</h3><p>Short for any $n$, but each step passes through the Python interpreter, which is slow.</p></div>
+      <div class="def dark"><h3>3. Vectorized</h3><p><code>f = np.dot(w, x) + b</code>. Short, and far faster. This is the version to write.</p></div>
+    </div>
+    <h3>Why it is faster</h3>
+    <p>A loop does one multiplication per time step. <code>np.dot</code> hands the arrays to compiled code, where the CPU's SIMD units (single instruction, multiple data) multiply several numbers with one instruction, then a parallel tree sums the products.</p>
+    <svg class="svgfig" viewBox="0 0 640 230" role="img" aria-label="Sequential: four products one after another. Vectorized: all four products at once, then one parallel sum">
+      <text x="20" y="30" font-family="system-ui,sans-serif" font-size="16" fill="#15171c">Loop: one product per time step</text>
+      <rect x="20" y="42" width="110" height="34" fill="#ebe9e2"/><text x="75" y="64" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#15171c">t0: w0 x0</text>
+      <rect x="140" y="42" width="110" height="34" fill="#ebe9e2"/><text x="195" y="64" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#15171c">t1: w1 x1</text>
+      <rect x="260" y="42" width="110" height="34" fill="#ebe9e2"/><text x="315" y="64" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#15171c">t2: w2 x2</text>
+      <rect x="380" y="42" width="110" height="34" fill="#ebe9e2"/><text x="435" y="64" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#15171c">t3: w3 x3</text>
+      <text x="20" y="128" font-family="system-ui,sans-serif" font-size="16" fill="#15171c">np.dot: all products in one step, then one parallel sum</text>
+      <rect x="20" y="140" width="110" height="34" fill="#1d4ed8"/><text x="75" y="162" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#ffffff">w0 x0</text>
+      <rect x="140" y="140" width="110" height="34" fill="#1d4ed8"/><text x="195" y="162" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#ffffff">w1 x1</text>
+      <rect x="260" y="140" width="110" height="34" fill="#1d4ed8"/><text x="315" y="162" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#ffffff">w2 x2</text>
+      <rect x="380" y="140" width="110" height="34" fill="#1d4ed8"/><text x="435" y="162" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#ffffff">w3 x3</text>
+      <rect x="520" y="140" width="100" height="34" fill="#15171c"/><text x="570" y="162" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#f5f4ef">sum</text>
+    </svg>
+    <div class="defs">
+      <div class="def">
+        <h3>Pitfall: <code>*</code> is not <code>np.dot</code></h3>
+        <p><code>w * x</code> multiplies elementwise and returns a vector. <code>np.dot(w, x)</code> multiplies and sums, and returns one prediction. Mixing them up gives wrong shapes, often with no error until later.</p>
+      </div>
+      <div class="def">
+        <h3>Why it matters more as data grows</h3>
+        <p>The speed-up grows with $n$ and $m$. Vectorization is a correctness habit for real data, not only a style choice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block tone" id="gdn" aria-labelledby="h-gdn">
+  <div class="wrap">
+    <h2 id="h-gdn">Gradient descent with n features</h2>
+    <p class="lede">The same three-part recipe as Week 1. Only the weight becomes a vector, and every weight gets its own feature in the gradient.</p>
+    <div class="formula">
+      $$\frac{\partial J}{\partial w_j} = \frac{1}{m}\sum_{i=1}^{m}\left(w \cdot x^{(i)} + b - y^{(i)}\right) x_j^{(i)}, \qquad \frac{\partial J}{\partial b} = \frac{1}{m}\sum_{i=1}^{m}\left(w \cdot x^{(i)} + b - y^{(i)}\right)$$
+      <small>The residual is shared. Each $w_j$ is weighted by its own feature $x_j^{(i)}$.</small>
+    </div>
+    <div class="formula">
+      $$w_j := w_j - \alpha\,\frac{\partial J}{\partial w_j} \quad (j = 1,\dots,n), \qquad b := b - \alpha\,\frac{\partial J}{\partial b}$$
+      <small>Update all $n+1$ parameters at the same time. Compute the whole gradient from the old values, then assign.</small>
+    </div>
+    <h3>Code, with the shape of every line</h3>
+    <div class="codebox"><pre>def compute_gradient(X, y, w, b):
+    m = X.shape[0]
+    err = (X @ w + b) - y        # shape (m,)
+    dj_dw = (X.T @ err) / m      # shape (n,)
+    dj_db = np.sum(err) / m      # scalar
+    return dj_dw, dj_db</pre></div>
+    <p class="small-note">Formula used on each line: <code>err</code> is the residual $w \cdot x + b - y$; <code>X.T @ err</code> computes $\sum_i x_j^{(i)} \cdot \text{err}_i$ for every $j$, which equals $m\,\partial J/\partial w_j$; dividing by $m$ gives the gradient.</p>
+  </div>
+</section>
+
+<section class="block" id="scaling" aria-labelledby="h-scaling">
+  <div class="wrap">
+    <h2 id="h-scaling">Why scaling matters: the stretched valley</h2>
+    <p class="lede">Size runs from 600 to 2000 and bedrooms from 1 to 5. A small change in the size weight moves the price far more than the same change in the bedroom weight. The cost surface becomes a thin, tilted valley. Descent zig-zags across it, so $\alpha$ must be tiny. Scaling makes the valley rounder.</p>
+    <div class="lab">
+      <div class="plot">
+        <canvas id="cvScale" width="560" height="420" role="img" aria-label="Contour heat map of the cost over two weights, with the gradient descent path drawn on it"></canvas>
+        <p class="small-note" id="scaleAxis">Horizontal: weight 1. Vertical: weight 2. Dark means low cost. The star is the minimum.</p>
+        <svg id="lcScale" viewBox="0 0 560 170" role="img" aria-label="Learning curve: log10 of cost against iteration" style="width:100%;height:auto;background:var(--paper);margin-top:12px"></svg>
+        <p class="small-note">Learning curve: $\log_{10} J$ against iteration. A straight, steep fall is a healthy run.</p>
+      </div>
+      <div class="panel">
+        <h3>Lab: unscaled vs scaled</h3>
+        <p class="small-note">Data: sizes $[600, 900, 1200, 1500, 1800, 2000]$, bedrooms $[1, 2, 2, 3, 4, 5]$, prices $[15.2, 23.7, 30.4, 38.9, 48.3, 54.8]$. The model is $f = w_1 x_1 + w_2 x_2$ (no bias, so the picture stays two-dimensional).</p>
+        <div class="mode" role="group" aria-label="Feature scaling">
+          <button class="btn on" id="modeRaw" type="button">Unscaled</button>
+          <button class="btn ghost" id="modeMax" type="button">Divide by max</button>
+        </div>
+        <p class="small-note" id="modeNote"></p>
+        <div class="mode" role="group" aria-label="Learning rate presets" id="alphaBtns"></div>
+        <div class="row">
+          <button class="btn" id="scRun" type="button">Run 400 steps</button>
+          <button class="btn ghost" id="scReset" type="button">Reset</button>
+        </div>
+        <div class="readout" aria-live="polite">
+          Steps: <b id="scIt">0</b><br>
+          Cost J now: <b id="scJ">-</b> (minimum <b id="scJstar">-</b>)<br>
+          Weights: <b id="scW">-</b>
+        </div>
+        <p id="scMsg" class="msg" role="status"></p>
+        <p class="small-note">Formulas used: $\frac{\partial J}{\partial w_j} = \frac{1}{m}\sum (w_1 a^{(i)} + w_2 c^{(i)} - y^{(i)})\,x_j^{(i)}$ with $a, c$ the (scaled or raw) feature values; update $w_j := w_j - \alpha\,\partial J/\partial w_j$. The minimum comes from the normal equation $w = (X^\top X)^{-1}X^\top y$.</p>
+      </div>
+    </div>
+    <div class="defs">
+      <div class="def"><h3>Divide by max</h3><p>$x_j / \max_j$ keeps zero at zero, so it suits a model with no bias. Here size becomes $[0.3, 1]$ and bedrooms $[0.2, 1]$.</p></div>
+      <div class="def dark"><h3>Scaling changes the weights</h3><p>After scaling, $w_j$ is in new units. The predictions are the same. To quote a weight in original units, unscale it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block tone" id="alpha" aria-labelledby="h-alpha">
+  <div class="wrap">
+    <h2 id="h-alpha">Convergence and choosing the learning rate</h2>
+    <p class="lede">The learning curve is the main test: plot $J$ against the iteration number. $J$ must fall on every iteration. A rise means $\alpha$ is too large, or the gradient is wrong.</p>
+    <div class="defs">
+      <div class="def">
+        <h3>The procedure (steps of about 3)</h3>
+        <p>Try $\alpha \in \{0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1\}$. Run each for a few iterations and plot $J$. Pick the largest $\alpha$ whose curve still falls smoothly, then back off one step.</p>
+      </div>
+      <div class="def">
+        <h3>Why steps of about 3</h3>
+        <p>The useful values span several orders of magnitude. Steps of 3 cover that range with few runs. Uniform steps waste runs at large values and miss the small ones.</p>
+      </div>
+      <div class="def">
+        <h3>The automatic test, and why it is weaker</h3>
+        <p>Stop when $J$ falls by less than $\varepsilon$ (say $10^{-3}$) in one step. Choosing $\varepsilon$ depends on the scale of $J$, so the learning curve is preferred.</p>
+      </div>
+      <div class="def dark">
+        <h3>Pitfall</h3>
+        <p>If $J$ rises even with $\alpha = 10^{-6}$, the bug is in the gradient, not in $\alpha$. A correct gradient with a tiny step must decrease $J$.</p>
+      </div>
+    </div>
+    <p class="small-note">Try the presets in the scaling lab above: in the unscaled mode, $\alpha = 9\times10^{-7}$ is close to the limit, and every stable value crawls along the flat direction.</p>
+  </div>
+</section>
+
+<section class="block" id="features" aria-labelledby="h-features">
+  <div class="wrap">
+    <h2 id="h-features">Feature engineering and polynomial regression</h2>
+    <p class="lede">Price rises with size but flattens. A straight line cannot bend. Add powers, or a square root, as extra features. The model is still linear in its weights.</p>
+    <div class="formula">
+      $$f(x) = w_1 x + w_2 x^2 + w_3 x^3 + b \qquad \text{(still linear regression: linear in } w_1, w_2, w_3, b)$$
+      <small>Only the features changed. Powers make the scale explode: if $x \in [1,4]$ then $x^3 \in [1,64]$, so scaling becomes mandatory.</small>
+    </div>
+    <div class="lab">
+      <div class="plot">
+        <svg id="polyPlot" viewBox="0 0 600 340" role="img" aria-label="Scatter of flat prices against size, with the fitted curve for the chosen feature set"></svg>
+      </div>
+      <div class="panel">
+        <h3>Lab: which features fit the curve?</h3>
+        <p class="small-note">Each fit is solved with the normal equation $w = (A^\top A)^{-1} A^\top y$, where $A$ holds the features and a column of ones.</p>
+        <div class="mode" role="group" aria-label="Feature set">
+          <button class="btn on" data-m="lin" type="button">Linear</button>
+          <button class="btn ghost" data-m="quad" type="button">Quadratic</button>
+          <button class="btn ghost" data-m="cub" type="button">Cubic</button>
+          <button class="btn ghost" data-m="sqrt" type="button">Square root</button>
+        </div>
+        <div class="readout" aria-live="polite" id="polyOut"></div>
+        <p class="small-note">Adding features always lowers the training cost. Judge a model on new data, not on this cost (Week 3 covers how).</p>
+      </div>
+    </div>
+    <div class="defs">
+      <div class="def"><h3>Feature engineering</h3><p>Use domain knowledge to build features. Area $= x_1 x_2$ is more meaningful than frontage or depth alone. A ratio such as BMI $= \text{weight}/\text{height}^2$ works the same way.</p></div>
+      <div class="def dark"><h3>Treat each feature as a hypothesis</h3><p>A feature whose weight is near zero is not earning its place. Be ready to discard it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block tone" id="normal" aria-labelledby="h-normal">
+  <div class="wrap">
+    <h2 id="h-normal">The normal equation</h2>
+    <p class="lede">Linear regression is unusual: its minimum has a closed form. Set $\nabla J = 0$ and solve.</p>
+    <div class="formula">
+      $$w = (X^\top X)^{-1} X^\top y$$
+      <small>$X$ has a column of ones, so the bias is absorbed into $w$. It is the same answer as the closed form in Week 1 (2024 A-1(b)).</small>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">Normal equation</th><th scope="col">Gradient descent</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Learning rate</th><td>None to choose</td><td>Must choose $\alpha$</td></tr>
+          <tr><th scope="row">Cost</th><td>About $n^3$ (inverting $X^\top X$)</td><td>About $mn$ per step</td></tr>
+          <tr><th scope="row">Works for</th><td>Linear regression only</td><td>Linear, logistic, neural networks</td></tr>
+          <tr><th scope="row">Fails when</th><td>$X^\top X$ is singular (duplicate features)</td><td>Bad $\alpha$ or bad scaling</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Use it as a test oracle: on a small problem, check that gradient descent converges to what <code>np.linalg.lstsq</code> returns.</p>
+  </div>
+</section>
+
+<section class="block" id="check" aria-labelledby="h-check">
+  <div class="wrap">
+    <h2 id="h-check">Quick check</h2>
+    <p class="lede">Pick an answer for each. The feedback explains why.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<!-- NOTES -->
+<section class="block" id="notes" aria-labelledby="h-notes">
+  <div class="wrap">
+    <h2 id="h-notes">Topic notes</h2>
+    <p class="lede">Notation, formulas, theory and examples for each Week 2 topic. Read these before the labs and the past questions.</p>
+    <div class="notes">
+<h3>Topic 1: Multiple features and notation</h3>
+<p><strong>Why:</strong> one feature is never enough. A flat is priced by its size, bedrooms, floors and age together. So we move from one input $x$ to a vector of inputs.</p>
+<p><strong>Notation (use these exact symbols in the exam):</strong>
+- $n$ = number of features (the columns).
+- $m$ = number of training examples (the rows).
+- $x^{(i)}$ = the $i$-th training example. It is a whole row, a vector with $n$ entries.
+- $x_j^{(i)}$ = feature $j$ of example $i$. It is one number: row $i$, column $j$.
+- $w = [w_1, \dots, w_n]^\top$ = one weight per feature.
+- $b$ = the bias, a single number.</p>
+<p><strong>Worked notation on the flats table:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Size $x_1$ (k sq ft)</th>
+<th>Bedrooms $x_2$</th>
+<th>Floors $x_3$</th>
+<th>Age $x_4$ (years)</th>
+<th>Price $y$ (lakh BDT)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2.10</td>
+<td>5</td>
+<td>1</td>
+<td>45</td>
+<td>46.0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1.42</td>
+<td>3</td>
+<td>2</td>
+<td>40</td>
+<td>33.2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1.53</td>
+<td>3</td>
+<td>2</td>
+<td>30</td>
+<td>31.5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.85</td>
+<td>2</td>
+<td>1</td>
+<td>36</td>
+<td>17.8</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1.94</td>
+<td>4</td>
+<td>2</td>
+<td>15</td>
+<td>42.0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Here $n = 4$ and $m = 5$.</li>
+<li>$x^{(2)} = [1.42, 3, 2, 40]^\top$ is the second row.</li>
+<li>$x_3^{(2)} = 2$ is the number of floors in example 2.</li>
+</ul>
+<p><strong>Key idea:</strong> the superscript in brackets $(i)$ is an index, not a power. $x^{(2)}$ is the second example; $x^2$ would mean squared.</p>
+<hr />
+<h3>Topic 2: The model with n features</h3>
+<p>$$
+f_{w,b}(x) = w_1 x_1 + w_2 x_2 + \cdots + w_n x_n + b = w \cdot x + b
+$$</p>
+<ul>
+<li>The dot product $w \cdot x = \sum_{j=1}^{n} w_j x_j$ multiplies each feature by its weight and adds them.</li>
+<li>The bias $b$ stays a single number. It is the base price, the value when every feature is zero.</li>
+<li>This is <strong>multiple linear regression</strong>: one output, several inputs. It is still linear in the parameters.</li>
+</ul>
+<p><strong>Reading the weights.</strong> A fitted model $f(x) = 0.1x_1 + 4x_2 + 10x_3 - 2x_4 + 80$ says:
+- $b = 80$: the base price is 80 lakh.
+- $w_2 = 4$: each extra bedroom adds 4 lakh, if the other features stay the same.
+- $w_4 = -2$: each extra year of age takes off 2 lakh.</p>
+<p><strong>Multiple regression vs multivariate regression.</strong> Multiple regression has many inputs and one output. Multivariate regression has many outputs. Price from size, bedrooms and age is multiple regression.</p>
+<hr />
+<h3>Topic 3: Vectorization</h3>
+<p><strong>Three ways to compute the same prediction</strong> (with $n = 4$):
+1. <strong>Written out:</strong> <code>f = w[0]*x[0] + w[1]*x[1] + w[2]*x[2] + w[3]*x[3] + b</code>. Works for 4 features, impossible for 100.
+2. <strong>A loop:</strong> <code>f = 0; for j in range(n): f = f + w[j]*x[j]; f = f + b</code>. Short for any $n$, but each step runs through the Python interpreter, which is slow.
+3. <strong>Vectorized:</strong> <code>f = np.dot(w, x) + b</code>. Short and much faster. This is the version to write.</p>
+<p><strong>Why vectorization is faster.</strong>
+- A loop does one multiplication per time step.
+- <code>np.dot</code> hands the whole arrays to compiled code. The CPU's SIMD (single instruction, multiple data) units multiply several numbers with one instruction. Then a parallel tree sums the products.
+- On a GPU the same idea spans thousands of cores.
+- The speed-up grows with $n$ and $m$. So vectorization is a correctness-level habit, not only a style choice.</p>
+<p><strong>Pitfall: <code>w * x</code> is not <code>np.dot(w, x)</code>.</strong>
+- <code>w * x</code> multiplies elementwise and returns a vector of $n$ products.
+- <code>np.dot(w, x)</code> multiplies and sums, and returns one number, the prediction.
+- Mixing them up gives arrays of the wrong shape. The bug may show no error until much later.</p>
+<hr />
+<h3>Topic 4: Gradient descent for n features</h3>
+<p><strong>Cost (the same form as Week 1):</strong></p>
+<p>$$
+J(w, b) = \frac{1}{2m} \sum_{i=1}^{m} \left( f_{w,b}(x^{(i)}) - y^{(i)} \right)^2, \qquad f_{w,b}(x^{(i)}) = w \cdot x^{(i)} + b
+$$</p>
+<p><strong>Gradient for one weight $w_j$ (the only change from Week 1 is $x \to x_j^{(i)}$):</strong></p>
+<p>$$
+\frac{\partial J}{\partial w_j} = \frac{1}{m} \sum_{i=1}^{m} \left( f_{w,b}(x^{(i)}) - y^{(i)} \right) x_j^{(i)}, \qquad \frac{\partial J}{\partial b} = \frac{1}{m} \sum_{i=1}^{m} \left( f_{w,b}(x^{(i)}) - y^{(i)} \right)
+$$</p>
+<ul>
+<li>The residual $f - y$ is shared by every parameter.</li>
+<li>Each $w_j$ is weighted by its own feature $x_j^{(i)}$.</li>
+</ul>
+<p><strong>Algorithm.</strong> Repeat until convergence, updating all $n+1$ parameters at the same time:</p>
+<p>$$
+w_j := w_j - \alpha \frac{1}{m}\sum_{i=1}^{m} \left( f_{w,b}(x^{(i)}) - y^{(i)} \right) x_j^{(i)} \quad (j = 1, \dots, n), \qquad b := b - \alpha \frac{1}{m}\sum_{i=1}^{m} \left( f_{w,b}(x^{(i)}) - y^{(i)} \right)
+$$</p>
+<p><strong>Vector form:</strong> $w := w - \alpha \nabla_w J$ and $\nabla_w J = \frac{1}{m} X^\top (Xw + b\mathbf{1} - y)$.</p>
+<p><strong>"Simultaneously" now means all $n+1$ parameters.</strong> Compute the full gradient from the old $(w, b)$, then assign. In NumPy, build <code>dj_dw</code> and <code>dj_db</code> first, then write <code>w -= alpha*dj_dw; b -= alpha*dj_db</code>.</p>
+<p><strong>Code with shapes.</strong></p>
+<pre><code class="language-python">def compute_gradient(X, y, w, b):
+    m = X.shape[0]
+    err = (X @ w + b) - y        # shape (m,)
+    dj_dw = (X.T @ err) / m      # shape (n,)
+    dj_db = np.sum(err) / m      # scalar
+    return dj_dw, dj_db
+</code></pre>
+<ul>
+<li>$X$ is $(m, n)$, $y$ is $(m,)$, $w$ is $(n,)$, $b$ is a scalar.</li>
+<li><code>X @ w</code> gives one prediction per example, shape $(m,)$.</li>
+<li><code>X.T @ err</code> gives one derivative per feature, shape $(n,)$. Row $j$ of $X^\top$ is feature $j$ across all examples, so the dot product with the residuals is $\sum_i x_j^{(i)}(f - y) = m \frac{\partial J}{\partial w_j}$.</li>
+</ul>
+<hr />
+<h3>Topic 5: The normal equation</h3>
+<p><strong>Idea.</strong> Linear regression is unusual: its minimum has a closed form. Set $\nabla J = 0$ and solve:</p>
+<p>$$
+w = (X^\top X)^{-1} X^\top y
+$$</p>
+<p>Here $X$ has a column of ones added, so that the bias $b$ is absorbed into $w$.</p>
+<table>
+<thead>
+<tr>
+<th>In its favour</th>
+<th>Against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No learning rate to choose</td>
+<td>Only for linear regression. No closed form for logistic regression or neural networks</td>
+</tr>
+<tr>
+<td>No iterations, no convergence check</td>
+<td>Inverting $X^\top X$ costs about $n^3$, so it is unusable for $n$ around $10^4$ or more</td>
+</tr>
+<tr>
+<td>Exact, up to floating-point error</td>
+<td>Fails when $X^\top X$ is singular (duplicated or redundant features)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Use it as a test oracle.</strong> On a small problem, check that gradient descent converges to what <code>np.linalg.lstsq</code> returns. Gradient descent is still the method that generalises to everything else in this course.</p>
+<hr />
+<h3>Topic 6: Why feature scaling matters</h3>
+<p><strong>The problem.</strong> Take two features: size $x_1 \in [300, 2000]$ sq ft and bedrooms $x_2 \in [0, 5]$. A flat with $x_1 = 2000$ and $x_2 = 5$ sells for 50 lakh.
+- Try $w_1 = 50$, $w_2 = 0.1$: the prediction is about 100,050. Far too large.
+- Try $w_1 = 0.1$, $w_2 = 50$: the prediction is 500. Still too large.
+- Only a tiny $w_1$ works, because $x_1$ is huge. A feature with a large range needs a small weight, and vice versa.</p>
+<p><strong>What it does to the cost contours.</strong>
+- Unscaled: the contours form a long, thin, tilted valley. $J$ is very sensitive to $w_1$ and nearly flat in $w_2$.
+- Scaled: the contours are close to circles.
+- Steepest descent is perpendicular to the contour. In a thin valley that direction points <strong>across</strong> the valley, so the path zig-zags. $\alpha$ must stay tiny to avoid overshoot.</p>
+<p><strong>Rule of thumb.</strong> Aim for roughly $-1 \le x_j \le 1$ for every feature. Rescale when one feature's range is orders of magnitude different from the others.</p>
+<hr />
+<h3>Topic 7: Scaling methods</h3>
+<p>Throughout, $x_1$ ranges over $[300, 2000]$ with mean $\mu_1 = 600$ and standard deviation $\sigma_1 = 450$.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Formula</th>
+<th>Result for $x_1$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Divide by the max</td>
+<td>$x_j / \max_j$</td>
+<td>$0.15 \le x_1 \le 1$</td>
+</tr>
+<tr>
+<td>Mean normalization</td>
+<td>$\dfrac{x_j - \mu_j}{\max_j - \min_j}$</td>
+<td>$-0.18 \le x_1 \le 0.82$</td>
+</tr>
+<tr>
+<td>Z-score normalization</td>
+<td>$\dfrac{x_j - \mu_j}{\sigma_j}$</td>
+<td>$-0.67 \le x_1 \le 3.11$</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Arithmetic for the two methods in the table:</strong>
+- Mean normalization: $\frac{300 - 600}{2000 - 300} = \frac{-300}{1700} = -0.18$ and $\frac{2000 - 600}{1700} = 0.82$.
+- Z-score: $\frac{300 - 600}{450} = -0.67$ and $\frac{2000 - 600}{450} = 3.11$.</p>
+<p><strong>Which to use.</strong> Z-score is the usual default because it is centred on zero. Divide-by-max keeps zero at zero, so it suits models with no intercept.</p>
+<p><strong>Two rules that matter.</strong>
+1. <strong>Fit on train, apply everywhere.</strong> Compute $\mu_j$ and $\sigma_j$ from the training set only. Store them, and reuse the same numbers for validation, test and production data. Recomputing them on the test set leaks information about the test data and inflates the reported score.
+2. <strong>Scaling changes what $w$ means.</strong> After scaling, $w_j$ is the effect of a one-standard-deviation change in feature $j$, not of one square foot. Predictions are unaffected. Quoting a coefficient in original units means unscaling it.</p>
+<p><strong>Code.</strong></p>
+<pre><code class="language-python">mu = X_train.mean(axis=0)       # one value per feature, shape (n,)
+sigma = X_train.std(axis=0)
+X_train_s = (X_train - mu) / sigma
+X_test_s = (X_test - mu) / sigma   # same mu and sigma
+</code></pre>
+<p><code>axis=0</code> collapses rows and gives one statistic per feature. This is the most common place to make a mistake.</p>
+<hr />
+<h3>Topic 8: Convergence and the learning curve</h3>
+<p><strong>The learning curve is the main diagnostic.</strong>
+- Plot $J$ against the iteration number, not against a parameter.
+- $J$ must decrease on every iteration. If it rises, $\alpha$ is too large or the gradient is wrong.
+- When the curve flattens, the algorithm has converged.
+- The number of iterations varies a lot: about 30 for one problem, 100,000 for another. You cannot know in advance, so look at the curve.</p>
+<p><strong>The automatic test.</strong> Declare convergence when $J$ falls by less than $\varepsilon$ (for example $10^{-3}$) in one iteration. It is convenient, but choosing $\varepsilon$ is itself hard, because it depends on the scale of $J$. That is why the plot is preferred.</p>
+<hr />
+<h3>Topic 9: Choosing the learning rate</h3>
+<p><strong>Procedure.</strong> Try a range of values, each about 3 times the last:</p>
+<p>$$
+\alpha \in \{0.001,\ 0.003,\ 0.01,\ 0.03,\ 0.1,\ 0.3,\ 1\}
+$$</p>
+<p>Run each for a small, fixed number of iterations and plot $J$. Pick the largest $\alpha$ whose curve still decreases smoothly, then back off one step for safety.</p>
+<p><strong>Why roughly 3 times.</strong> The useful values span several orders of magnitude. Steps of about 3 cover that range with few runs, and they find the stability limit to within a factor of about 3. Uniform spacing would waste runs at large values and miss small ones.</p>
+<p><strong>Pitfall.</strong> If $J$ rises even with a very small $\alpha$ (for example $10^{-6}$), the bug is in the gradient, not in the learning rate. A correct gradient with a tiny step must decrease $J$.</p>
+<hr />
+<h3>Topic 10: Feature engineering</h3>
+<p><strong>Idea.</strong> Use domain knowledge to build new features from existing ones, by combining or transforming them, so that the model can represent the relationship you believe is there.</p>
+<p><strong>Example.</strong> Predict the price of a plot of land from its frontage $x_1$ and depth $x_2$.
+- Without engineering: $f = w_1 x_1 + w_2 x_2 + b$. This treats frontage and depth as independent.
+- With engineering: $x_3 = x_1 x_2$ (the area). Then $f = w_1 x_1 + w_2 x_2 + w_3 x_3 + b$.
+- The model can now express an effect that no combination of $w_1$ and $w_2$ can.</p>
+<p><strong>Key idea.</strong> The choice of features often matters more than the choice of algorithm. A linear model on well-chosen features often beats a complicated model on raw features.</p>
+<p><strong>Other examples of useful combined features:</strong>
+- Body mass index $= \text{weight} / \text{height}^2$ (a ratio).
+- Fuel per kilometre $= \text{fuel used} / \text{distance}$ (a ratio).</p>
+<hr />
+<h3>Topic 11: Polynomial regression</h3>
+<p><strong>Idea.</strong> Price rises with size but flattens. A straight line cannot bend. Add powers of $x$ as extra features:</p>
+<p>$$
+f(x) = w_1 x + w_2 x^2 + w_3 x^3 + b
+$$</p>
+<ul>
+<li>It is still <strong>linear regression</strong>, because it is linear in the parameters. Only the features changed.</li>
+<li>A quadratic eventually turns downward. Prices that only flatten are often better served by $\sqrt{x}$, which rises forever but more and more slowly.</li>
+</ul>
+<p><strong>Pitfall: powers explode the scale.</strong> If $x \in [1, 4]$, then $x^3 \in [1, 64]$. Feature scaling becomes mandatory once you add polynomial features.</p>
+<hr />
+<h3>Topic 12: Choosing among candidate feature sets</h3>
+<p>You can generate endless models: $\sqrt{x}$, $x^2$, $x_1 x_2$, and any combination. How do you pick?</p>
+<p><strong>What you can do this week:</strong>
+- Plot the data and look at its shape.
+- Use domain knowledge. Area is a real quantity; $x^7$ is not.
+- Compare the fitted $w_j$. A feature whose weight is near zero is not earning its place.</p>
+<p><strong>What you cannot judge yet.</strong> Judging a model by its cost on the training data always favours more features. Adding $x^{10}$ can drive the training cost toward zero while predictions get worse. The tools for this (train, validation and test splits, bias and variance, regularization) come in Week 3 and Module 2.</p>
+<p><strong>Key idea.</strong> Treat every engineered feature as a hypothesis about the world, and be ready to discard it.</p>
+<hr /><h2>Exclusions and exam tips</h2>
+<p><strong>Past questions outside Week 2</strong> (answered in other weeks or later topics):
+- 2021 1(a)-(c), 2020 8(a): Week 1 (what is ML, types of ML).
+- 2024 A-1(a), A-1(c), 2024 B-1(b): Week 1 (supervised mapping, diagram, data as fuel).
+- 2024 B-1(a) overfitting: Week 3.
+- 2024 B-1(c) KNN vs logistic regression: later weeks.</p>
+<p><strong>Tips.</strong>
+- Write shapes with every vector and matrix line. Examiners check them.
+- For every gradient, state the formula name first, then write the numbers.
+- Explain scaling in terms of contours: round means fast, a thin valley means zig-zag.
+- Quote weights with their units, and say what "holding the others fixed" means.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block tone" id="pyq" aria-labelledby="h-pyq">
+  <div class="wrap">
+    <h2 id="h-pyq">Past questions, 2020 to 2024</h2>
+    <p class="lede">The Week 2 items from the 2020 to 2024 papers. Open each one for the full question and the answer.</p>
+    <p class="small">Week 2 has few past questions in this range. Two are about feature space (borderline), one about the learning rate, and one about the closed form that the normal equation generalises.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Year</th><th scope="col">Question</th><th scope="col">Marks</th><th scope="col">Topic</th></tr></thead>
+        <tbody>
+          <tr><td class="n">2020</td><td>6(a)</td><td class="n">2</td><td>Feature space; linearly separable (borderline)</td></tr>
+          <tr><td class="n">2021</td><td>5(b)</td><td class="n">2.75</td><td>Feature space; linearly separable (borderline)</td></tr>
+          <tr><td class="n">2023</td><td>B-1(b)</td><td class="n">2</td><td>Learning rate: function and issues (borderline)</td></tr>
+          <tr><td class="n">2024</td><td>A-1(b)</td><td class="n">3</td><td>Closed form for w and b (normal equation)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="pyqlist">
+      <details class="pyq borderline" id="pyq1">
+        <summary>2020, Q6(a): Feature space, and linearly separable or not [2 marks] (borderline) <span class="tag">borderline</span></summary>
+        <div class="body">
+          <div class="qfull">What do you understand by feature space? What is linearly separable and not separable? Explain with example. [2 marks]</div>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Feature space.</strong> The space whose axes are the features. Each example is one point in it. With two features the feature space is a plane, and with $n$ features it has $n$ dimensions.</li>
+<li><strong>Linearly separable.</strong> The two classes can be divided perfectly by one straight line (in 2D) or one flat plane (in higher dimensions). Example: points with $x_1 + x_2 &gt; 1$ are one class and the rest the other. A single line separates them.</li>
+<li><strong>Not linearly separable.</strong> No single line can separate the classes. Example: XOR, with $(0,0) \to 0$, $(1,1) \to 0$, $(0,1) \to 1$, $(1,0) \to 1$. Any line leaves at least one point on the wrong side.</li>
+<li><strong>Link to Week 2.</strong> Adding a feature $x_1 x_2$ moves the points into a bigger feature space. In that space XOR becomes separable by a plane. This is the idea behind feature engineering.</li>
+</ul>
+        </div>
+      </details>
+
+      <details class="pyq borderline" id="pyq2">
+        <summary>2021, Q5(b): Feature space, and linearly separable or not [2.75 marks] (borderline) <span class="tag">borderline</span></summary>
+        <div class="body">
+          <div class="qfull">What do you understand by feature space? What is linearly separable and not separable? Explain with example. [2.75 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Feature space.</strong> The space in which each example is a point, with one axis per feature. The number of dimensions equals the number of features. A learning algorithm works in this space: it looks for a boundary that separates the classes.</p>
+<p><strong>Linearly separable.</strong> A straight boundary (a line in 2D, a plane in 3D, a hyperplane in general) can split the classes with no error. Example: students who pass if the sum of two test scores is above 100. A line $x_1 + x_2 = 100$ separates them exactly.</p>
+<p><strong>Not linearly separable.</strong> No straight boundary can split the classes. Example: XOR. Points $(0,0)$ and $(1,1)$ belong to class 0, and $(0,1)$ and $(1,0)$ belong to class 1. Any line misclassifies at least one point.</p>
+<p><strong>Fix.</strong> Map the points into a larger feature space. Adding $x_1 x_2$ as a third feature makes XOR separable by a plane. Choosing such features is feature engineering (Week 2, Topic 10).</p>
+        </div>
+      </details>
+
+      <details class="pyq borderline" id="pyq3">
+        <summary>2023, B-1(b): Function of the learning rate; issues if too high or too low [2 marks] (borderline) <span class="tag">borderline</span></summary>
+        <div class="body">
+          <div class="qfull">Describe the function of the learning rate in training neural networks. What issues can arise if the learning rate is set too high or too low? [2 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Function.</strong> The learning rate $\alpha$ sets the size of each parameter update: $w := w - \alpha \frac{\partial J}{\partial w}$. It controls how fast and how stably the network learns.</p>
+<p><strong>If too high.</strong> The update overshoots the minimum. The loss oscillates, grows, or diverges, and training may fail completely.</p>
+<p><strong>If too low.</strong> Each update is very small. Training is very slow, needs many iterations, and can stall in a flat region.</p>
+<p><strong>Choosing it (Week 2).</strong> Try $\alpha$ in steps of about 3 times, from 0.001 to 1. Plot the loss against iteration. Pick the largest $\alpha$ whose curve still falls smoothly, then back off one step.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="pyq4">
+        <summary>2024, A-1(b): Closed-form solution for w and b [3 marks] (also Week 1, normal equation in Week 2) </summary>
+        <div class="body">
+          <div class="qfull">Consider a simple linear regression model $y = wx + b$. Derive the closed-form solution for $w$ and $b$ that minimizes the mean squared error on the training data. [3 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Matrix route.</strong> Write the model as $y \approx Xw$ with $w = [w, b]^\top$ and
+$$
+X = \begin{bmatrix} x^{(1)} &amp; 1 \\ \vdots &amp; \vdots \\ x^{(m)} &amp; 1 \end{bmatrix}.
+$$
+The normal equation (Week 2, Topic 5) is $w = (X^\top X)^{-1} X^\top y$.</p>
+<p><strong>Step 1: form $X^\top X$.</strong>
+$$
+X^\top X = \begin{bmatrix} \sum x^{(i)2} &amp; \sum x^{(i)} \\ \sum x^{(i)} &amp; m \end{bmatrix}
+$$</p>
+<p><strong>Step 2: form $X^\top y$.</strong>
+$$
+X^\top y = \begin{bmatrix} \sum x^{(i)} y^{(i)} \\ \sum y^{(i)} \end{bmatrix}
+$$</p>
+<p><strong>Step 3: invert the $2 \times 2$ matrix.</strong> Its determinant is $D = m\sum x^{(i)2} - \left(\sum x^{(i)}\right)^2$. Then
+$$
+(X^\top X)^{-1} = \frac{1}{D}\begin{bmatrix} m &amp; -\sum x^{(i)} \\ -\sum x^{(i)} &amp; \sum x^{(i)2} \end{bmatrix}
+$$</p>
+<p><strong>Step 4: multiply.</strong> The first entry gives
+$$
+w = \frac{m\sum x^{(i)} y^{(i)} - \sum x^{(i)} \sum y^{(i)}}{m\sum x^{(i)2} - \left(\sum x^{(i)}\right)^2}
+$$
+and the second entry gives
+$$
+b = \frac{\sum y^{(i)} - w\sum x^{(i)}}{m}.
+$$</p>
+<p><strong>Check.</strong> With $(1,1), (2,2), (3,3)$: $D = 3(14) - 36 = 6$, $w = (42 - 36)/6 = 1$, $b = (6 - 6)/3 = 0$. This matches the Week 1 result.</p>
+<p><strong>Derivation by setting derivatives to zero</strong> (the Week 1 route) gives the same two formulas.</p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section class="block" id="lecture" aria-labelledby="h-lecture">
+  <div class="wrap">
+    <h2 id="h-lecture">Lecture questions, solved</h2>
+    <p class="lede">Every descriptive and design question at the end of Part 1 (13) and Part 2 (15) of the Week 2 slides. Open each one for the full solution.</p>
+    <div id="lecturelist">
+      <details class="pyq" id="lec1">
+        <summary>P1 Descriptive 1. Notation for n, m, x(i) and x_j(i) [5 marks] </summary>
+        <div class="body">
+          <div class="qfull">Define n, m, x(i) and x_j(i). For the flats table on slide 4, state x(4), x_2 and n. [5 marks]</div>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>$n$</strong> is the number of features (the columns). In the flats table $n = 4$: size, bedrooms, floors, age.</li>
+<li><strong>$m$</strong> is the number of training examples (the rows). In the table $m = 5$.</li>
+<li><strong>$x^{(i)}$</strong> is the $i$-th training example. It is a whole row: a vector with $n$ entries.</li>
+<li><strong>$x_j^{(i)}$</strong> is feature $j$ of example $i$. It is one number: row $i$, column $j$.</li>
+</ul>
+<p><strong>Stating the requested values:</strong>
+- $x^{(4)} = [0.85,\ 2,\ 1,\ 36]^\top$. This is the fourth row: size 0.85, 2 bedrooms, 1 floor, 36 years old.
+- $x_2$ is the bedrooms column across all examples: $[5, 3, 3, 2, 4]^\top$. If the question means the single value $x_2^{(4)}$, it is 2 bedrooms.
+- $n = 4$.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec2">
+        <summary>P1 Descriptive 2. Expanded and vector form; why b is not in w [4 marks] </summary>
+        <div class="body">
+          <div class="qfull">Write the multiple linear regression model in both expanded and vector form, and explain why b is not part of w. [4 marks]</div>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Expanded form:</strong> $f_{w,b}(x) = w_1 x_1 + w_2 x_2 + \cdots + w_n x_n + b$.</li>
+<li><strong>Vector form:</strong> $f_{w,b}(x) = w \cdot x + b$, where $w = [w_1, \dots, w_n]^\top$ and $x = [x_1, \dots, x_n]^\top$.</li>
+<li><strong>Why $b$ is separate.</strong> Every weight $w_j$ multiplies a feature $x_j$. The bias is not multiplied by any feature. It is a constant offset, so it has no feature to belong to.</li>
+<li><strong>Shapes differ.</strong> $w$ has $n$ entries, one per feature. $b$ is a single number. Keeping $b$ separate matches the shapes and keeps the gradient formulas clean: $\partial J / \partial b$ has no $x$ in it.</li>
+</ul>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec3">
+        <summary>P1 Descriptive 3. Multiple linear regression vs multivariate regression [3 marks] </summary>
+        <div class="body">
+          <div class="qfull">Distinguish multiple linear regression from multivariate regression. [3 marks]</div>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Multiple linear regression:</strong> one output $y$, several inputs $x_1, \dots, x_n$. Example: predicting one flat price from size, bedrooms and age.</li>
+<li><strong>Multivariate regression:</strong> several outputs predicted together. Example: predicting both the price and the rent of a flat from the same inputs.</li>
+<li><strong>Key point:</strong> the word "multiple" refers to inputs; "multivariate" refers to outputs. The flat-price model in this week is multiple linear regression.</li>
+</ul>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec4">
+        <summary>P1 Descriptive 4. Derive $\partial J/\partial w_j$ for the multi-feature cost [8 marks] </summary>
+        <div class="body">
+          <div class="qfull">Derive $\partial J/\partial w_j$ for the multi-feature squared-error cost. State precisely where it differs from the single-feature case and why. [8 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Cost:</strong> $J(w,b) = \frac{1}{2m}\sum_{i=1}^{m}\left(w \cdot x^{(i)} + b - y^{(i)}\right)^2$.</p>
+<p><strong>Step 1: chain rule on the square.</strong> Let $u_i = w \cdot x^{(i)} + b - y^{(i)}$. Then $\frac{\partial}{\partial w_j}\left(u_i^2\right) = 2u_i \frac{\partial u_i}{\partial w_j}$.</p>
+<p><strong>Step 2: derivative of the inner function.</strong> Since $w \cdot x^{(i)} = \sum_{k} w_k x_k^{(i)}$, only the term $k = j$ depends on $w_j$:</p>
+<p>$$
+\frac{\partial u_i}{\partial w_j} = x_j^{(i)}
+$$</p>
+<p><strong>Step 3: combine.</strong> Using the chain rule result and the factor $\frac{1}{2m}$:</p>
+<p>$$
+\frac{\partial J}{\partial w_j} = \frac{1}{2m}\sum_{i=1}^{m} 2u_i \, x_j^{(i)} = \frac{1}{m}\sum_{i=1}^{m}\left(w \cdot x^{(i)} + b - y^{(i)}\right) x_j^{(i)}
+$$</p>
+<p><strong>Where it differs from the single-feature case.</strong>
+- In Week 1 the derivative had $x^{(i)}$. Now it has $x_j^{(i)}$: feature $j$ of example $i$.
+- There are now $n$ such derivatives, one per weight. Each weight is weighted by its own feature column.
+- The residual $(w \cdot x^{(i)} + b - y^{(i)})$ is the same for every weight.
+- <strong>Why:</strong> each $w_j$ multiplies only its own feature, so the partial derivative keeps only that feature.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec5">
+        <summary>P1 Descriptive 5. Vectorization, and why np.dot beats a Python loop [6 marks] </summary>
+        <div class="body">
+          <div class="qfull">Explain what vectorization means and why np.dot(w,x) outperforms an equivalent Python loop. Refer to SIMD in your answer. [6 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>What vectorization means.</strong> Writing a computation on whole arrays at once, instead of one element at a time in a loop.</p>
+<p><strong>Why <code>np.dot(w, x)</code> is faster than a loop.</strong>
+1. <strong>Less interpreter overhead.</strong> A Python loop runs each step through the interpreter, which adds cost to every iteration. <code>np.dot</code> runs the whole job in compiled code.
+2. <strong>SIMD.</strong> SIMD means single instruction, multiple data. One CPU instruction multiplies several numbers at once, for example four or eight floats in one register.
+3. <strong>Parallel sum.</strong> After the products are formed, a tree of additions sums them in parallel, instead of one addition after another.</p>
+<p><strong>Example.</strong> With $n = 16$, a loop does 16 separate multiply-and-add steps, each with overhead. <code>np.dot</code> does the multiplies in a few SIMD instructions and the sum in a parallel tree.</p>
+<p><strong>Key point.</strong> The speed-up grows with $n$ and $m$. So vectorization is a correctness-level habit for real data, not only a matter of style.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec6">
+        <summary>P1 Descriptive 6. Predicted price for x = [1.5, 3, 2, 20] [6 marks] </summary>
+        <div class="body">
+          <div class="qfull">For w = [0.1, 4, 10, −2] and b = 80, compute the predicted price of a flat with x = [1.5, 3, 2, 20]. Interpret each of the four terms in words. [6 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Formula used:</strong> $f(x) = w \cdot x + b = w_1 x_1 + w_2 x_2 + w_3 x_3 + w_4 x_4 + b$.</p>
+<p><strong>Term by term:</strong>
+- $w_1 x_1 = 0.1 \times 1.5 = 0.15$
+- $w_2 x_2 = 4 \times 3 = 12$
+- $w_3 x_3 = 10 \times 2 = 20$
+- $w_4 x_4 = (-2) \times 20 = -40$</p>
+<p><strong>Sum of the weighted terms:</strong> $0.15 + 12 + 20 - 40 = -7.85$.</p>
+<p><strong>Add the bias (formula $f = w \cdot x + b$):</strong> $-7.85 + 80 = 72.15$.</p>
+<p><strong>Predicted price: 72.15 lakh BDT.</strong></p>
+<p><strong>Interpretation in words:</strong>
+- <strong>0.15 lakh</strong> from the size: each thousand square feet adds 0.1 lakh, and this flat is 1.5 thousand square feet.
+- <strong>12 lakh</strong> from the bedrooms: each bedroom adds 4 lakh, and there are 3.
+- <strong>20 lakh</strong> from the floors: each floor adds 10 lakh, and there are 2.
+- <strong>minus 40 lakh</strong> from the age: each year of age takes off 2 lakh, and the flat is 20 years old.
+- <strong>80 lakh</strong> is the base price, the value before any feature is counted.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec7">
+        <summary>P1 Descriptive 7. Shapes of X @ w, X.T @ err and np.sum(err) [6 marks] </summary>
+        <div class="body">
+          <div class="qfull">Given X of shape (m, n), w of shape (n, ) and y of shape (m, ), state the shape of X @ w, X.T @ err and np.sum(err). Explain why X.T @ err is the weight gradient. [6 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Shapes:</strong>
+- <code>X @ w</code>: $(m, n) \times (n,) \to (m,)$. One prediction per example.
+- <code>err = X @ w + b - y</code>: shape $(m,)$. One residual per example.
+- <code>X.T @ err</code>: $(n, m) \times (m,) \to (n,)$. One value per feature.
+- <code>np.sum(err)</code>: a scalar, the sum of all residuals.</p>
+<p><strong>Why <code>X.T @ err</code> is the weight gradient.</strong> Row $j$ of $X^\top$ is feature $j$ across all examples. The dot product with the residual vector is:</p>
+<p>$$
+(X^\top \text{err})_j = \sum_{i=1}^{m} x_j^{(i)} \left(\hat{y}^{(i)} - y^{(i)}\right) = m \frac{\partial J}{\partial w_j}
+$$</p>
+<p>Dividing by $m$ gives the gradient for weight $w_j$. So <code>dj_dw = (X.T @ err) / m</code> computes all $n$ weight gradients in one line.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec8">
+        <summary>P1 Descriptive 8. Normal equation and two reasons it does not replace gradient descent [5 marks] </summary>
+        <div class="body">
+          <div class="qfull">State the normal equation and give two reasons it does not replace gradient descent in this course. [5 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Normal equation:</strong> $w = (X^\top X)^{-1} X^\top y$, with a column of ones added to $X$ so that $b$ is included in $w$.</p>
+<p><strong>Reason 1: only linear regression.</strong> The closed form exists because the squared-error cost is a quadratic bowl. Logistic regression and neural networks have no such formula, so gradient descent (or a similar method) is needed.</p>
+<p><strong>Reason 2: cost grows with $n$.</strong> Inverting $X^\top X$ costs about $n^3$ operations and forming it costs about $m n^2$. For $n$ around $10^4$ the inverse is too expensive. Gradient descent costs about $m n$ per step and scales to large $n$.</p>
+<p><strong>Extra reason (optional):</strong> if features are duplicated, $X^\top X$ is singular and cannot be inverted. Gradient descent still runs.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec9">
+        <summary>P1 Descriptive 9. f = w * x + b instead of np.dot(w, x) + b [5 marks] </summary>
+        <div class="body">
+          <div class="qfull">A student writes f = w * x + b instead of np.dot(w,x) + b. Describe what is actually computed, its shape, and why the bug may go unnoticed. [5 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>What is computed.</strong> <code>w * x</code> multiplies elementwise. For one example $x$ of length $n$, it returns a vector of $n$ products $w_j x_j$. It does not sum them, so <code>f</code> is a vector of shape $(n,)$, not one prediction.</p>
+<p><strong>With a whole matrix.</strong> If <code>X</code> has shape $(m, n)$, then <code>X * w</code> returns an $(m, n)$ array of products. Subtracting <code>y</code> of shape $(m,)$ uses broadcasting. Broadcasting either raises an error (when $n \neq m$) or, when $n = m$, silently lines up the wrong entries. The result is wrong with no error.</p>
+<p><strong>Why it may go unnoticed.</strong>
+- A single-example test may still produce a number after a later <code>np.sum</code>, which hides the shape error.
+- The code runs without an error, so the training cost may still decrease, only to a wrong answer.
+- The fix is a shape check (see Part 2 Design 3 of this week) and <code>np.dot</code>.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec10">
+        <summary>P1 Design 1. Feature set for monthly electricity bills [12 marks] </summary>
+        <div class="body">
+          <div class="qfull">Design the feature set. You must predict monthly electricity bills for households in Chattogram. Propose five features, giving units for each, and state the sign you expect each weight to take and why. Identify one feature that looks useful but would leak the answer. [12 marks]</div>
+<p><strong>Answer:</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Feature</th>
+<th>Unit</th>
+<th>Expected sign of $w_j$</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Number of household members</td>
+<td>persons</td>
+<td>+</td>
+<td>More people use more appliances</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Flat area</td>
+<td>sq m</td>
+<td>+</td>
+<td>Bigger homes have more rooms to light and cool</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Number of air conditioners</td>
+<td>count</td>
+<td>+</td>
+<td>Each AC is a large, steady load</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Average monthly temperature</td>
+<td>°C</td>
+<td>+</td>
+<td>Hot months need more cooling</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Number of fans or fridges</td>
+<td>count</td>
+<td>+</td>
+<td>Continuous appliances add to the base load</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sign reasoning.</strong> Each feature adds energy use, so each weight should be positive. A negative weight would need a strong reason.</p>
+<p><strong>Leak.</strong> The meter reading or the units consumed (kWh) this month looks useful, but the bill is almost a direct function of units consumed. The model would learn that relationship and would be useless when the units are unknown in advance. Any feature that is recorded only after the bill is computed, or that contains the answer, is a leak.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec11">
+        <summary>P1 Design 2. Interpretability for a bank's loan model [10 marks] </summary>
+        <div class="body">
+          <div class="qfull">Design for interpretability. A bank will use your linear model to explain loan decisions to customers. Which choices in the model (feature units, feature selection, the presence of b) affect whether wj can be quoted as a reason? Write the sentence you would put in front of a customer for one feature. [10 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Choices that affect whether $w_j$ can be quoted:</strong>
+1. <strong>Feature units.</strong> A weight is only meaningful in its feature's unit. A weight for income per month and a weight for income per year differ by 12, so quote in the unit the customer knows.
+2. <strong>Feature selection.</strong> Correlated features share their effect. If two features move together, each weight shows only part of the effect, and dropping one changes the other.
+3. <strong>Presence of $b$.</strong> The bias sets the baseline. A weight is the effect of one feature when the others are held fixed, and the baseline must be explained too.
+4. <strong>Scaling.</strong> If features are scaled, the weight means the effect of one standard deviation. This must be unscaled before quoting it.</p>
+<p><strong>Sentence for one feature.</strong> "Each additional year of stable employment raised your score by 4 points, if your other details stayed the same."</p>
+<p><strong>Caution.</strong> A weight describes an association in the data, not a guaranteed cause. Say so when the bank explains the decision.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec12">
+        <summary>P1 Design 3. Three assertions for a shape-check harness [10 marks] </summary>
+        <div class="body">
+          <div class="qfull">Design a shape-check harness. Write three assertions that compute_gradient(X, y, w, b) should satisfy for any valid input, such that a transposed matrix or a misused * is caught immediately. State what each assertion rules out. [10 marks]</div>
+<p><strong>Answer:</strong></p>
+<pre><code class="language-python">n = X.shape[1]
+dj_dw, dj_db = compute_gradient(X, y, w, b)
+
+# Assertion 1: one derivative per feature, in the right shape
+assert dj_dw.shape == (n,)
+# Rules out: returning (m,) or a transposed (1, n) array.
+
+# Assertion 2: the bias gradient is a single number
+assert np.ndim(dj_db) == 0
+# Rules out: a vector returned for b, or a sum taken along the wrong axis.
+
+# Assertion 3: the vectorized gradient matches a plain loop
+loop = np.zeros(n)
+pred = np.array([np.dot(w, X[i]) + b for i in range(X.shape[0])])
+err = pred - y
+for j in range(n):
+    loop[j] = sum(err[i] * X[i, j] for i in range(X.shape[0])) / X.shape[0]
+assert np.allclose(dj_dw, loop)
+# Rules out: a misused * (elementwise instead of dot), a transposed X,
+# and a wrong residual, because each would change the numbers.
+</code></pre>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec13">
+        <summary>P1 Design 4. Choosing the solver [12 marks] </summary>
+        <div class="body">
+          <div class="qfull">Choose the solver. For each case, argue for gradient descent or the normal equation: (a) m = 500, n = 6; (b) m = 10^7, n = 3000; (c) n = 50 where two features are duplicates; (d) a logistic regression on m = 2000, n = 10. [12 marks]</div>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>(a) $m = 500$, $n = 6$: normal equation.</strong> $X^\top X$ is only $6 \times 6$, so the inverse is trivial. The answer is exact, and there is no learning rate to choose.</li>
+<li><strong>(b) $m = 10^7$, $n = 3000$: gradient descent.</strong> Forming $X^\top X$ costs about $m n^2 = 10^7 \times 9 \times 10^6 = 9 \times 10^{13}$ operations, which is too much. Each gradient step costs about $m n = 3 \times 10^{10}$, which is heavy but workable, especially with mini-batches.</li>
+<li><strong>(c) $n = 50$ with duplicate features: gradient descent, or remove the duplicates first.</strong> Duplicates make $X^\top X$ singular, so the inverse fails. Gradient descent still runs, although the duplicated weights share the effect. Removing duplicates and then using the normal equation is also valid.</li>
+<li><strong>(d) Logistic regression: gradient descent.</strong> Logistic regression has no closed-form solution, so the normal equation does not apply.</li>
+</ul>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec14">
+        <summary>P2 Descriptive 1. Large-range features and the cost contours [6 marks] </summary>
+        <div class="body">
+          <div class="qfull">Explain why a feature with a large numerical range tends to receive a small weight, and what that does to the shape of the cost contours. [6 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Why the weight is small.</strong> A prediction is $w_j x_j$. If $x_j$ is large, even a small $w_j$ gives a large contribution. For a sensible prediction the weight must be small. Example: size from 300 to 2000 sq ft needs a weight near 0.02 lakh per sq ft, while bedrooms from 0 to 5 need a weight near 3.</p>
+<p><strong>Effect on the cost.</strong> $J$ becomes very sensitive to the large-range weight. A small change in $w_1$ moves the cost a lot. $J$ is almost flat in the small-range weight $w_2$, because changing $w_2$ moves predictions only a little.</p>
+<p><strong>Effect on the contours.</strong> The contours become a long, thin, tilted valley.</p>
+<p><strong>Effect on descent.</strong> The steepest direction is perpendicular to the contour, so it points across the thin valley, not along it. The path zig-zags, and $\alpha$ must stay small to avoid overshoot. Scaling makes the contours close to round and fixes this.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec15">
+        <summary>P2 Descriptive 2. Mean normalization and z-score, with the scaled range [7 marks] </summary>
+        <div class="body">
+          <div class="qfull">Define mean normalization and z-score normalization, giving the formula for each. For x in [300, 2000] with mu = 600, sigma = 450, compute the scaled range under both. [7 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Mean normalization.</strong> $x_{\text{scaled}} = \dfrac{x - \mu}{\max - \min}$.</p>
+<ul>
+<li>Lower end: $\dfrac{300 - 600}{2000 - 300} = \dfrac{-300}{1700} = -0.18$</li>
+<li>Upper end: $\dfrac{2000 - 600}{1700} = \dfrac{1400}{1700} = 0.82$</li>
+<li>Scaled range: $-0.18 \le x \le 0.82$.</li>
+</ul>
+<p><strong>Z-score normalization.</strong> $x_{\text{scaled}} = \dfrac{x - \mu}{\sigma}$.</p>
+<ul>
+<li>Lower end: $\dfrac{300 - 600}{450} = \dfrac{-300}{450} = -0.67$</li>
+<li>Upper end: $\dfrac{2000 - 600}{450} = \dfrac{1400}{450} = 3.11$</li>
+<li>Scaled range: $-0.67 \le x \le 3.11$.</li>
+</ul>
+<p><strong>Comment.</strong> Mean normalization gives a smaller range, but it is not centred well. Z-score is centred on zero and is the usual default.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec16">
+        <summary>P2 Descriptive 3. Why mu and sigma come from the training set only [6 marks] </summary>
+        <div class="body">
+          <div class="qfull">Why must mu_j and sigma_j be computed on the training set alone? Describe concretely what goes wrong if they are recomputed on the test set. [6 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Why training only.</strong> The test set stands in for data the model has never seen. The model's parameters are learned on training data, so the scaling must be learned on training data too.</p>
+<p><strong>What goes wrong if recomputed on the test set.</strong>
+1. <strong>Information leak.</strong> The scaling now uses statistics from the test set. The score is measured on data whose statistics the model has effectively seen, so the reported accuracy is optimistic.
+2. <strong>Mismatched scale.</strong> The weights were learned on training-scaled features. If the test features are scaled with different $\mu$ and $\sigma$, they land on a different scale, and predictions are shifted or stretched.
+3. <strong>Production failure.</strong> A new flat would be scaled with yet another mean. Each batch would get a different transform, so the same input gives different predictions.</p>
+<p><strong>Rule.</strong> Compute $\mu$ and $\sigma$ once, on the training set, store them, and apply the same numbers everywhere.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec17">
+        <summary>P2 Descriptive 4. The learning-curve test and the epsilon test [6 marks] </summary>
+        <div class="body">
+          <div class="qfull">Describe the learning-curve test for convergence and state the one property the curve must have. Contrast it with an automatic epsilon-threshold test. [6 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Learning-curve test.</strong> Plot $J$ against the iteration number. Look for the curve to flatten. A flat curve means convergence.</p>
+<p><strong>The property the curve must have.</strong> $J$ must decrease on every iteration. A rise means $\alpha$ is too large or the gradient is wrong.</p>
+<p><strong>Automatic epsilon test.</strong> Stop when $J$ falls by less than $\varepsilon$ (for example $10^{-3}$) in one iteration. It is automatic and easy to code.</p>
+<p><strong>Contrast.</strong>
+- The epsilon test depends on the scale of $J$. The same $\varepsilon$ can stop too early for one problem and never stop for another.
+- The learning curve shows the whole history, so you can see divergence, oscillation or a bad $\alpha$ at once.
+- Use the learning curve to choose $\varepsilon$, and the epsilon test to automate the stop afterwards.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec18">
+        <summary>P2 Descriptive 5. Procedure for choosing alpha, and why roughly 3 times [5 marks] </summary>
+        <div class="body">
+          <div class="qfull">Give the procedure for choosing alpha. Explain why the values are spaced by roughly 3x rather than uniformly. [5 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Procedure.</strong>
+1. Try $\alpha \in \{0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1\}$.
+2. Run each for a small, fixed number of iterations.
+3. Plot $J$ against iteration for each.
+4. Pick the largest $\alpha$ whose curve still decreases smoothly.
+5. Back off one step for safety.</p>
+<p><strong>Why about 3 times.</strong> The useful values span several orders of magnitude. Steps of about 3 cover that range quickly, and they find the stability limit to within a factor of about 3.</p>
+<p><strong>Why not uniform spacing.</strong> Uniform steps such as 0.1, 0.2, 0.3 spend most runs at large values and miss the small useful values near 0.001. On a log scale, equal ratios treat small and large values fairly.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec19">
+        <summary>P2 Descriptive 6. J increases while alpha = 1e-6 [5 marks] </summary>
+        <div class="body">
+          <div class="qfull">If J increases while alpha = 10^-6, what do you conclude and why? What is your next debugging step? [5 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Conclusion.</strong> The bug is in the gradient, not in the learning rate.</p>
+<p><strong>Why.</strong> With $\alpha = 10^{-6}$ the step is tiny. A correct gradient with a tiny step must decrease $J$, because a small step in the direction of the negative gradient always lowers the cost (for a small enough step). A rise means the update direction is wrong.</p>
+<p><strong>Next debugging step.</strong> Check the gradient numerically. Pick a small data set and a point $(w, b)$. Compute $\frac{J(w + h) - J(w - h)}{2h}$ with $h = 10^{-6}$ and compare it with the analytic formula. A mismatch shows the bug. Also check the sign of the update and the residual formula.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec20">
+        <summary>P2 Descriptive 7. Feature engineering: definition and an example [5 marks] </summary>
+        <div class="body">
+          <div class="qfull">Define feature engineering. Give an example, other than area, where a product or ratio of two raw features is more meaningful than either alone. [5 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Definition.</strong> Feature engineering is using domain knowledge to build new features from existing ones, by transforming or combining them, so that the model can represent the relationship you believe is there.</p>
+<p><strong>Example: body mass index.</strong> $\text{BMI} = \dfrac{\text{weight}}{\text{height}^2}$ is a ratio. Weight alone does not say whether a person is heavy for their height, and height alone does not either. The ratio captures the relationship that matters for health.</p>
+<p><strong>Why it helps.</strong> A linear model cannot form a ratio by itself. Adding the ratio as a feature lets a linear model use it directly.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec21">
+        <summary>P2 Descriptive 8. "Polynomial regression is not linear regression" [5 marks] </summary>
+        <div class="body">
+          <div class="qfull">"Polynomial regression is not linear regression." Evaluate this claim and justify your verdict precisely. [5 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Verdict: false.</strong></p>
+<p><strong>Justification.</strong> Define the new features $z_1 = x$, $z_2 = x^2$, $z_3 = x^3$. The model becomes:</p>
+<p>$$
+f(x) = w_1 z_1 + w_2 z_2 + w_3 z_3 + b
+$$</p>
+<p>This is linear in the parameters $w_1, w_2, w_3, b$. Each parameter multiplies a fixed input and is added. So it is linear regression in the sense of this course.</p>
+<p><strong>What is true.</strong> The graph against $x$ is a curve, not a straight line. But the shape comes from the features, not from the parameters. Changing the features changes the shape while keeping the method the same.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec22">
+        <summary>P2 Descriptive 9. Why polynomial features make scaling mandatory [5 marks] </summary>
+        <div class="body">
+          <div class="qfull">Explain why polynomial features make feature scaling mandatory. Illustrate with x in [1, 4] and the features x, x^2, x^3. [5 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Ranges of the features for $x \in [1, 4]$:</strong>
+- $x$ ranges over $[1, 4]$.
+- $x^2$ ranges over $[1, 16]$.
+- $x^3$ ranges over $[1, 64]$.</p>
+<p><strong>Problem.</strong> The features now differ by a factor of 64. The weight for $x^3$ must be tiny, and the weight for $x$ can be large. This is the same stretched-valley picture as in unscaled features: the cost contours become thin and tilted, and gradient descent zig-zags.</p>
+<p><strong>Fix.</strong> Scale each column to a similar range (for example z-score) before training. Then all weights are of comparable size, the contours are closer to round, and a single $\alpha$ works.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec23">
+        <summary>P2 Descriptive 10. Why more features lower training cost, but not evidence of a better model [5 marks] </summary>
+        <div class="body">
+          <div class="qfull">Why can a model with more features always achieve a lower training cost, and why is that not evidence that it is better? [5 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Why training cost falls.</strong> A model with more features contains the smaller model as a special case. If an extra feature is not useful, its weight can be set to zero and the cost is the same. If it is useful, the cost falls. So the best training cost can never increase when features are added.</p>
+<p><strong>Why it is not evidence of a better model.</strong> Extra features let the model fit the noise in the training data. With enough features, the training cost can reach zero while predictions on new data get worse. This is overfitting.</p>
+<p><strong>What to use instead.</strong> Compare models on validation or test data. Those tools arrive in Week 3.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec24">
+        <summary>P2 Design 1. Reusable scaling pipeline [12 marks] </summary>
+        <div class="body">
+          <div class="qfull">Design a scaling pipeline. Specify a reusable component that scales features for training, validation and production. State what it stores, its interface, and how it behaves when production data contains a value far outside the training range. [12 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>What it stores.</strong> For each feature $j$: the training mean $\mu_j$ and standard deviation $\sigma_j$, as arrays of shape $(n,)$. If a $\sigma_j$ is zero, store $\sigma_j = 1$ to avoid division by zero.</p>
+<p><strong>Interface.</strong>
+- <code>fit(X_train)</code>: computes and stores $\mu$ and $\sigma$ from the training set only.
+- <code>transform(X)</code>: returns $(X - \mu)/\sigma$ for any set (training, validation, test or production).
+- <code>inverse_transform(w, b)</code>: converts learned weights back to original units, so coefficients can be quoted.
+- <code>save()</code> and <code>load()</code>: keep the same numbers in production.</p>
+<p><strong>Out-of-range values.</strong> A production value far outside the training range gives a large scaled value. The linear model extrapolates, so its prediction can be extreme. The design:
+1. Still transform the value, so the pipeline does not change the model's input in a hidden way.
+2. Flag the row when $|z| &gt; 5$ (or another limit chosen from training data), and log it for review.
+3. Do not clip silently. Clipping changes the input without telling the user.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec25">
+        <summary>P2 Design 2. Automated alpha search [12 marks] </summary>
+        <div class="body">
+          <div class="qfull">Design an alpha search. Extend the x3 procedure into an automated routine that returns a recommended alpha without a human looking at plots. Define the decision rule, what you log, and one failure case your design does not cover. [12 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Procedure.</strong>
+1. Build a grid of $\alpha$ values with steps of about 3 times, for example $10^{-4}$ up to 1.
+2. For each $\alpha$, run $K = 100$ iterations on a sample of the training data.
+3. Record $J$ at each iteration.</p>
+<p><strong>Decision rule.</strong> $\alpha$ is valid if all three hold:
+- $J$ decreases on every iteration (checked with <code>all(diff(J) &lt; 0)</code>).
+- No value is NaN or infinite.
+- The final $J$ is below half the starting value.</p>
+<p>Recommend the largest valid $\alpha$, then divide it by 3 for safety.</p>
+<p><strong>What to log.</strong> Every $\alpha$ tried; the $J$ curve for each; the valid or invalid flag and the reason; the recommended $\alpha$; the runtime.</p>
+<p><strong>Failure case not covered.</strong> The rule checks only the first 100 iterations. In a non-convex model (for example a neural network), the curvature can change later, so an $\alpha$ that looks stable early can diverge after many iterations. The design should re-check the chosen $\alpha$ on a longer run before trusting it.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec26">
+        <summary>P2 Design 3. Six features for daily rice prices [12 marks] </summary>
+        <div class="body">
+          <div class="qfull">Design the features. You must predict daily rice-market prices in a Chattogram upazila. Propose six features, at least two of which are engineered from raw measurements, and justify each as a hypothesis about the market. Identify any feature that risks leaking the target. [12 marks]</div>
+<p><strong>Answer:</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Feature</th>
+<th>Type</th>
+<th>Hypothesis about the market</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Yesterday's wholesale price</td>
+<td>raw (lagged)</td>
+<td>Prices are persistent day to day</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Rainfall in the past 30 days (mm)</td>
+<td>raw</td>
+<td>Rain damages harvests and transport, raising prices</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Diesel price (Tk per litre)</td>
+<td>raw</td>
+<td>Diesel drives transport cost to the market</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Price trend $= \dfrac{p_t - p_{t-7}}{p_{t-7}}$</td>
+<td>engineered (ratio)</td>
+<td>Rising prices over a week tend to continue</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Supply index $=$ harvested area $\times$ average yield</td>
+<td>engineered (product)</td>
+<td>More supply means lower prices</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Festival-week flag</td>
+<td>raw (0 or 1)</td>
+<td>Demand rises before festivals</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why engineered features.</strong> The trend is a ratio, so it measures relative change, which matters more than the price level. The supply index is a product of area and yield, which is total output and is more meaningful than either alone.</p>
+<p><strong>Leak risk.</strong> A feature such as the average price of the same day reported at the end of the day contains the target. The model would learn it and fail in real use. Use only information known before the day's price is set.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec27">
+        <summary>P2 Design 4. Diagnosis checklist for a 40-feature data set [12 marks] </summary>
+        <div class="body">
+          <div class="qfull">Design a diagnosis procedure. A colleague reports that training "does not work" on a 40-feature data set. Design an ordered checklist that distinguishes unscaled features, a bad alpha, and a wrong gradient. Each step must state what you run and what result implicates which cause. [12 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Step 1: check shapes and types (bugs).</strong> Print <code>X.shape</code>, <code>y.shape</code>, <code>w.shape</code>. Expect $(m, 40)$, $(m,)$ and $(40,)$. A wrong shape implicates a code bug.</p>
+<p><strong>Step 2: check the gradient numerically.</strong> On a small random data set, compare the analytic gradient with $\frac{J(w+h) - J(w-h)}{2h}$. A mismatch implicates a wrong gradient.</p>
+<p><strong>Step 3: check the feature scales.</strong> Print the min, max, mean and standard deviation of each column. If the ranges differ by a factor of 1000 or more, the features are unscaled. This implicates unscaled features, and the fix is scaling.</p>
+<p><strong>Step 4: learning curves for a range of alphas.</strong> Use the alpha search. If very small $\alpha$ (for example $10^{-6}$) raises $J$, the gradient is wrong (back to step 2). If small $\alpha$ works and large $\alpha$ diverges, the cause is a bad $\alpha$. If training still crawls after scaling and a good $\alpha$, check the number of iterations.</p>
+<p><strong>Order matters.</strong> Shapes first (cheapest), then the gradient, then scaling, then $\alpha$. Each earlier step rules out a cause before the later steps.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec28">
+        <summary>P2 Design 5. Quadratic or square root? [10 marks] </summary>
+        <div class="body">
+          <div class="qfull">Choose a functional form. Given data where price rises steeply then almost plateaus, compare a quadratic against sqrt(x) as the engineered feature. Argue from the behaviour of each function outside the training range which you would deploy. [10 marks]</div>
+<p><strong>Answer:</strong></p>
+<p><strong>Inside the training range.</strong> Both can fit the rising, flattening shape, so the training cost may look similar.</p>
+<p><strong>Outside the training range.</strong>
+- <strong>Quadratic:</strong> $x^2$ eventually turns the curve downward. Beyond the peak the model predicts falling prices for bigger homes. This is implausible when prices only flatten.
+- <strong>Square root:</strong> $\sqrt{x}$ rises forever but more and more slowly. It matches the plateau without turning down.</p>
+<p><strong>Decision.</strong> Deploy the square-root form, because its behaviour outside the training range is plausible. Check it on a held-out set of larger flats before trusting it.</p>
+        </div>
+      </details>
+
+    </div>
+    <div class="notes">
+<h2>Quick reference</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Key idea</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1 D6</td>
+<td>$w \cdot x + b$</td>
+<td>72.15 lakh BDT</td>
+</tr>
+<tr>
+<td>P1 D7</td>
+<td>shapes</td>
+<td>$(m,)$, $(n,)$, scalar</td>
+</tr>
+<tr>
+<td>P2 D2</td>
+<td>z-score and mean normalization</td>
+<td>$[-0.67, 3.11]$ and $[-0.18, 0.82]$</td>
+</tr>
+<tr>
+<td>P2 D5</td>
+<td>alpha grid, steps of 3</td>
+<td>$\{0.001, \dots, 1\}$</td>
+</tr>
+<tr>
+<td>P2 D9</td>
+<td>$x \in [1,4]$ gives $x^3 \in [1, 64]$</td>
+<td>scale each column</td>
+</tr>
+</tbody>
+</table>
+    </div>
+  </div>
+</section>
+
+<section class="block tone" id="doubts" aria-labelledby="h-doubts">
+  <div class="wrap">
+    <h2 id="h-doubts">Your doubts</h2>
+    <p class="lede">Every doubt you raise while studying is added here with its answer, one entry each.</p>
+    <p class="small">How it works: ask a doubt in the chat, and it appears below as a question with a full answer. Open an entry to read it again.</p>
+    <div id="doubtlist">
+      <p class="small" id="doubt-empty">No doubts yet.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="close">
+  <div class="wrap">
+    <div class="name">Week two, done.</div>
+    <p>Source: W02_Part1 and W02_Part2 lecture slides, and the University of Chittagong CSE 815 papers, 2020 to 2024. Written as study notes. Check the original papers for exact wording.</p>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script>
+(function(){
+  "use strict";
+  function byId(id){ return document.getElementById(id); }
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent){
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function clear(svg){ while (svg.firstChild) svg.removeChild(svg.firstChild); }
+
+  /* ---------- Lab A: flat price calculator ---------- */
+  var W = [0.1, 4, 10, -2], B = 80;
+  var NAMES = ["Size", "Bedrooms", "Floors", "Age"];
+  var SL = ["fs1", "fs2", "fs3", "fs4"], OUT = ["fo1", "fo2", "fo3", "fo4"];
+  function drawFlat(){
+    var x = SL.map(function(id){ return parseFloat(byId(id).value); });
+    x.forEach(function(v, k){ byId(OUT[k]).textContent = (k === 0 ? v.toFixed(2) : String(v)); });
+    var terms = x.map(function(v, k){ return W[k] * v; });
+    var f = terms.reduce(function(a, b){ return a + b; }, 0) + B;
+    var rows = terms.map(function(t, k){
+      var pct = Math.min(100, Math.abs(t) / 60 * 100);
+      return '<div class="row-bar"><span>' + NAMES[k] + ' (w' + (k + 1) + ' x' + (k + 1) + ')</span>' +
+             '<div class="track"><div class="fill' + (t < 0 ? ' neg' : '') + '" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+             '<span class="num">' + t.toFixed(2) + '</span></div>';
+    }).join("");
+    byId("flatbox").innerHTML = '<div class="bars">' + rows +
+      '<div class="row-bar"><span>Base price (b)</span><div class="track"><div class="fill" style="width:' +
+      (B / 120 * 100).toFixed(1) + '%"></div></div><span class="num">' + B.toFixed(2) + '</span></div></div>';
+    byId("flatout").innerHTML = 'Predicted price: <b>' + f.toFixed(2) + ' lakh BDT</b><br>' +
+      'Terms: ' + terms.map(function(t){ return t.toFixed(2); }).join(' + ') + ' + ' + B;
+  }
+  SL.forEach(function(id){ byId(id).addEventListener("input", drawFlat); });
+  drawFlat();
+
+  /* ---------- Lab B: unscaled vs divided by max ---------- */
+  var X1 = [600, 900, 1200, 1500, 1800, 2000], X2 = [1, 2, 2, 3, 4, 5];
+  var Y = [15.2, 23.7, 30.4, 38.9, 48.3, 54.8];
+  var M_ = Y.length;
+  var MODES = {
+    raw: {
+      note: "Unscaled: sq ft and bedrooms as recorded. The cost valley is very thin.",
+      a: X1, c: X2, dom: [0, 0.04, 0, 6],
+      alphas: [1e-7, 5e-7, 9e-7], alphaNames: ["1e-7 (slow)", "5e-7", "9e-7 (near the limit)"]
+    },
+    max: {
+      note: "Divided by max: size divided by 2000, bedrooms by 5. The valley is much rounder.",
+      a: X1.map(function(v){ return v / 2000; }), c: X2.map(function(v){ return v / 5; }),
+      dom: [0, 60, 0, 20],
+      alphas: [0.1, 1.0, 2.0], alphaNames: ["0.1", "1.0", "2.0 (near the limit)"]
+    }
+  };
+  var S = { mode: "raw", ai: 1, w: [0, 0], path: [], costs: [], it: 0 };
+  var GRIDN = 60, gridCache = {};
+  var TONES = ["#f5f4ef", "#e4e8f5", "#c7d2ef", "#a5b8e6", "#7f9ddb", "#5a80cf", "#3a63be", "#1d4ed8"];
+  var cv = byId("cvScale"), ctx = cv.getContext("2d");
+
+  function cost(M, w){
+    var s = 0;
+    for (var i = 0; i < M_; i++){ var e = w[0] * M.a[i] + w[1] * M.c[i] - Y[i]; s += e * e; }
+    return s / (2 * M_);
+  }
+  function grad(M, w){
+    var g0 = 0, g1 = 0;
+    for (var i = 0; i < M_; i++){ var e = w[0] * M.a[i] + w[1] * M.c[i] - Y[i]; g0 += e * M.a[i]; g1 += e * M.c[i]; }
+    return [g0 / M_, g1 / M_];
+  }
+  function optimum(M){
+    var A11 = 0, A12 = 0, A22 = 0, b1 = 0, b2 = 0;
+    for (var i = 0; i < M_; i++){
+      var a = M.a[i], c = M.c[i], y = Y[i];
+      A11 += a * a; A12 += a * c; A22 += c * c; b1 += a * y; b2 += c * y;
+    }
+    var det = A11 * A22 - A12 * A12;
+    return [(A22 * b1 - A12 * b2) / det, (A11 * b2 - A12 * b1) / det];
+  }
+  function grid(M, key){
+    if (gridCache[key]) return gridCache[key];
+    var vals = [], lo = Infinity, hi = -Infinity;
+    for (var j = 0; j < GRIDN; j++){
+      vals[j] = [];
+      for (var i = 0; i < GRIDN; i++){
+        var w = [M.dom[0] + (M.dom[1] - M.dom[0]) * i / (GRIDN - 1), M.dom[2] + (M.dom[3] - M.dom[2]) * j / (GRIDN - 1)];
+        var v = Math.log10(cost(M, w) + 1e-12);
+        vals[j][i] = v;
+        if (v < lo) lo = v;
+        if (v > hi) hi = v;
+      }
+    }
+    gridCache[key] = { vals: vals, lo: lo, hi: hi };
+    return gridCache[key];
+  }
+  function toCanvas(M, w){
+    var x = (w[0] - M.dom[0]) / (M.dom[1] - M.dom[0]) * cv.width;
+    var y = cv.height - (w[1] - M.dom[2]) / (M.dom[3] - M.dom[2]) * cv.height;
+    return [x, y];
+  }
+  function drawScale(){
+    var M = MODES[S.mode], G = grid(M, S.mode);
+    var W_ = cv.width, H_ = cv.height, cw = W_ / GRIDN, ch = H_ / GRIDN;
+    for (var j = 0; j < GRIDN; j++){
+      for (var i = 0; i < GRIDN; i++){
+        var t = (G.vals[j][i] - G.lo) / (G.hi - G.lo + 1e-9);
+        var bin = Math.min(7, Math.floor((1 - t) * 8));
+        ctx.fillStyle = TONES[Math.max(0, bin)];
+        ctx.fillRect(i * cw, H_ - (j + 1) * ch, cw + 1, ch + 1);
+      }
+    }
+    var opt = toCanvas(M, optimum(M));
+    ctx.beginPath(); ctx.arc(opt[0], opt[1], 9, 0, Math.PI * 2);
+    ctx.fillStyle = "#f5f4ef"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#15171c"; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(opt[0] - 12, opt[1]); ctx.lineTo(opt[0] + 12, opt[1]);
+    ctx.moveTo(opt[0], opt[1] - 12); ctx.lineTo(opt[0], opt[1] + 12); ctx.strokeStyle = "#15171c"; ctx.lineWidth = 2; ctx.stroke();
+    if (S.path.length){
+      ctx.beginPath();
+      S.path.forEach(function(w, k){
+        var p = toCanvas(M, w);
+        if (k === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+      });
+      ctx.strokeStyle = "#9a3412"; ctx.lineWidth = 2.5; ctx.stroke();
+      S.path.forEach(function(w, k){
+        var p = toCanvas(M, w);
+        ctx.beginPath(); ctx.arc(p[0], p[1], k === S.path.length - 1 ? 7 : 3, 0, Math.PI * 2);
+        ctx.fillStyle = k === S.path.length - 1 ? "#9a3412" : "#15171c"; ctx.fill();
+      });
+    }
+  }
+  function drawLC(){
+    var svg = byId("lcScale"); clear(svg);
+    var cs = S.costs;
+    el("line", { x1: 40, y1: 150, x2: 550, y2: 150, stroke: "#15171c", "stroke-width": 2 }, svg);
+    el("line", { x1: 40, y1: 150, x2: 40, y2: 12, stroke: "#15171c", "stroke-width": 2 }, svg);
+    var t = el("text", { x: 46, y: 24, "font-family": "system-ui,sans-serif", "font-size": 14, fill: "#4f5560" }, svg);
+    t.textContent = "log10 J";
+    var t2 = el("text", { x: 470, y: 166, "font-family": "system-ui,sans-serif", "font-size": 14, fill: "#4f5560" }, svg);
+    t2.textContent = "iteration";
+    if (cs.length < 2) return;
+    var logs = cs.map(function(c){ return Math.log10(Math.max(c, 1e-12)); });
+    var lo = Math.min.apply(null, logs), hi = Math.max.apply(null, logs);
+    var pts = logs.map(function(l, k){
+      var x = 40 + k * (500 / Math.max(1, logs.length - 1));
+      var y = 150 - (l - lo) / (hi - lo + 1e-9) * 130;
+      return x.toFixed(1) + "," + y.toFixed(1);
+    }).join(" ");
+    el("polyline", { points: pts, fill: "none", stroke: "#9a3412", "stroke-width": 3 }, svg);
+  }
+  function refresh(){
+    var M = MODES[S.mode];
+    var ws = optimum(M), jstar = cost(M, ws);
+    var c = S.costs[S.costs.length - 1];
+    var prev = S.costs.length > 1 ? S.costs[S.costs.length - 2] : Infinity;
+    byId("scIt").textContent = String(S.it);
+    byId("scJ").textContent = isFinite(c) ? c.toPrecision(4) : "diverged";
+    byId("scJstar").textContent = jstar.toPrecision(4);
+    byId("scW").textContent = "[" + S.w.map(function(v){ return isFinite(v) ? v.toPrecision(4) : "?"; }).join(", ") + "]";
+    var msg = byId("scMsg");
+    if (!isFinite(c) || c > 1e12){
+      msg.className = "msg warn"; msg.textContent = "Diverged: the weights blow up. alpha is too large for this scale.";
+    } else if (S.it > 0 && c > prev){
+      msg.className = "msg warn"; msg.textContent = "The cost rose on the last step. alpha is too large here.";
+    } else if (c - jstar < 0.01 * jstar + 1e-9){
+      msg.className = "msg ok"; msg.textContent = "Reached the minimum (within 1%).";
+    } else if (S.it > 0){
+      msg.className = "msg"; msg.textContent = "Still moving. The flat direction is slow here. Run more steps, or compare the other mode.";
+    } else {
+      msg.className = "msg"; msg.textContent = "Press Run to start from the origin.";
+    }
+    drawScale(); drawLC();
+  }
+  function resetState(){
+    var M = MODES[S.mode];
+    S.w = [0, 0]; S.path = [[0, 0]]; S.costs = [cost(M, [0, 0])]; S.it = 0;
+  }
+  function buildAlphaButtons(){
+    var box = byId("alphaBtns"); box.innerHTML = "";
+    MODES[S.mode].alphaNames.forEach(function(name, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn " + (i === S.ai ? "on" : "ghost");
+      b.textContent = "alpha = " + name;
+      b.addEventListener("click", function(){ S.ai = i; resetState(); buildAlphaButtons(); refresh(); });
+      box.appendChild(b);
+    });
+  }
+  function setMode(key){
+    S.mode = key; S.ai = 1;
+    byId("modeRaw").className = "btn " + (key === "raw" ? "on" : "ghost");
+    byId("modeMax").className = "btn " + (key === "max" ? "on" : "ghost");
+    byId("modeNote").textContent = MODES[key].note;
+    resetState(); buildAlphaButtons(); refresh();
+  }
+  function step(){
+    var M = MODES[S.mode], a = M.alphas[S.ai], g = grad(M, S.w);
+    S.w = [S.w[0] - a * g[0], S.w[1] - a * g[1]];
+    S.it++;
+    S.path.push(S.w.slice());
+    S.costs.push(cost(M, S.w));
+  }
+  function run(n){
+    for (var k = 0; k < n; k++){
+      step();
+      var c = S.costs[S.costs.length - 1];
+      if (!isFinite(c) || c > 1e12 || Math.abs(S.w[0]) > 1e6) break;
+    }
+    refresh();
+  }
+  byId("modeRaw").addEventListener("click", function(){ setMode("raw"); });
+  byId("modeMax").addEventListener("click", function(){ setMode("max"); });
+  byId("scRun").addEventListener("click", function(){ run(400); });
+  byId("scReset").addEventListener("click", function(){ resetState(); refresh(); });
+  setMode("raw");
+
+  /* ---------- Lab C: polynomial and square-root fits (normal equation) ---------- */
+  var PX = [0.5, 0.8, 1.1, 1.4, 1.7, 2.0, 2.3, 2.6, 2.9, 3.2, 3.6, 4.0];
+  var PY = [14.5, 17.1, 19.8, 21.0, 22.9, 24.4, 25.1, 26.7, 27.0, 28.5, 29.1, 29.6];
+  var MODELS = {
+    lin:  { name: "w1 x + b",               f: function(x){ return [x]; } },
+    quad: { name: "w1 x + w2 x^2 + b",      f: function(x){ return [x, x * x]; } },
+    cub:  { name: "w1 x + w2 x^2 + w3 x^3 + b", f: function(x){ return [x, x * x, x * x * x]; } },
+    sqrt: { name: "w1 sqrt(x) + b",        f: function(x){ return [Math.sqrt(x)]; } }
+  };
+  function solveLinear(A, v){
+    var n = v.length;
+    var R = A.map(function(row, i){ return row.concat([v[i]]); });
+    for (var c = 0; c < n; c++){
+      var p = c;
+      for (var r = c + 1; r < n; r++) if (Math.abs(R[r][c]) > Math.abs(R[p][c])) p = r;
+      var t = R[c]; R[c] = R[p]; R[p] = t;
+      for (var r2 = c + 1; r2 < n; r2++){
+        var f = R[r2][c] / R[c][c];
+        for (var k = c; k <= n; k++) R[r2][k] -= f * R[c][k];
+      }
+    }
+    var x = new Array(n).fill(0);
+    for (var i = n - 1; i >= 0; i--){
+      var s = R[i][n];
+      for (var k2 = i + 1; k2 < n; k2++) s -= R[i][k2] * x[k2];
+      x[i] = s / R[i][i];
+    }
+    return x;
+  }
+  function fitModel(key){
+    var F = MODELS[key].f;
+    var rows = PX.map(function(x){ return F(x).concat([1]); });
+    var p = rows[0].length;
+    var ATA = [], ATy = [];
+    for (var i = 0; i < p; i++){ ATA.push(new Array(p).fill(0)); ATy.push(0); }
+    rows.forEach(function(r, idx){
+      for (var i2 = 0; i2 < p; i2++){
+        ATy[i2] += r[i2] * PY[idx];
+        for (var j = 0; j < p; j++) ATA[i2][j] += r[i2] * r[j];
+      }
+    });
+    var w = solveLinear(ATA, ATy);
+    var J = 0;
+    rows.forEach(function(r, idx){
+      var pr = 0;
+      for (var i3 = 0; i3 < p; i3++) pr += r[i3] * w[i3];
+      J += (pr - PY[idx]) * (pr - PY[idx]);
+    });
+    return { w: w, J: J / (2 * PX.length), F: F };
+  }
+  var pmode = "lin";
+  function drawPoly(){
+    var svg = byId("polyPlot"); clear(svg);
+    var X0 = 60, X1p = 580, Y0 = 300, Y1 = 20, XMAX = 4.2, YMAX = 35;
+    var px = function(x){ return X0 + x / XMAX * (X1p - X0); };
+    var py = function(y){ return Y0 - y / YMAX * (Y0 - Y1); };
+    el("line", { x1: X0, y1: Y0, x2: X1p, y2: Y0, stroke: "#15171c", "stroke-width": 2 }, svg);
+    el("line", { x1: X0, y1: Y0, x2: X0, y2: Y1, stroke: "#15171c", "stroke-width": 2 }, svg);
+    for (var xv = 0; xv <= 4; xv++){
+      var tx = el("text", { x: px(xv) - 4, y: Y0 + 20, "font-family": "system-ui,sans-serif", "font-size": 14, fill: "#4f5560" }, svg);
+      tx.textContent = String(xv);
+    }
+    for (var yv = 0; yv <= 35; yv += 5){
+      var ty = el("text", { x: X0 - 34, y: py(yv) + 5, "font-family": "system-ui,sans-serif", "font-size": 14, fill: "#4f5560" }, svg);
+      ty.textContent = String(yv);
+    }
+    var xl = el("text", { x: X1p - 90, y: Y0 + 40, "font-family": "system-ui,sans-serif", "font-size": 15, fill: "#4f5560" }, svg);
+    xl.textContent = "size (k sq ft)";
+    var yl = el("text", { x: X0 + 8, y: Y1 - 2, "font-family": "system-ui,sans-serif", "font-size": 15, fill: "#4f5560" }, svg);
+    yl.textContent = "price (lakh)";
+    var res = fitModel(pmode);
+    var d = "";
+    for (var k = 0; k <= 120; k++){
+      var x = 0.4 + k * (3.8 / 120);
+      var F = res.F(x), pr = res.w[res.w.length - 1];
+      F.forEach(function(v, i){ pr += v * res.w[i]; });
+      d += (k === 0 ? "M" : "L") + px(x).toFixed(1) + " " + py(pr).toFixed(1) + " ";
+    }
+    el("path", { d: d, fill: "none", stroke: "#1d4ed8", "stroke-width": 4 }, svg);
+    PX.forEach(function(x, i){ el("circle", { cx: px(x), cy: py(PY[i]), r: 6, fill: "#15171c" }, svg); });
+    var names = ["w1", "w2", "w3"];
+    var ws = res.w.slice(0, -1).map(function(v, i){ return names[i] + " = " + v.toPrecision(4); });
+    ws.push("b = " + res.w[res.w.length - 1].toPrecision(4));
+    byId("polyOut").innerHTML = "<b>Model:</b> " + MODELS[pmode].name + "<br>" +
+      "<b>Weights (normal equation):</b> " + ws.join(", ") + "<br>" +
+      "<b>Training cost J:</b> " + res.J.toPrecision(4);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#features [data-m]"), function(btn){
+    btn.addEventListener("click", function(){
+      pmode = btn.getAttribute("data-m");
+      Array.prototype.forEach.call(document.querySelectorAll("#features [data-m]"), function(b){
+        b.className = "btn " + (b === btn ? "on" : "ghost");
+      });
+      drawPoly();
+    });
+  });
+  drawPoly();
+
+  /* ---------- Quick check ---------- */
+  var Q = [
+    { q: "A model has n = 4 features and a bias term. How many parameters does it have?", opts: ["4", "5"], ans: 1,
+      why: "Four weights plus one bias gives five parameters." },
+    { q: "Which is the faster way to compute one prediction with 1000 features?", opts: ["np.dot(w, x)", "A Python for-loop over the features"], ans: 0,
+      why: "np.dot runs in compiled code and uses SIMD instructions. The loop pays interpreter overhead on every step." },
+    { q: "Divide-by-max scaling is applied to x in [300, 2000]. What range do you get?", opts: ["0.15 to 1", "-0.18 to 0.82"], ans: 0,
+      why: "300/2000 = 0.15 and 2000/2000 = 1. The other range comes from mean normalization." },
+    { q: "When scaling features, where do you compute the mean and standard deviation?", opts: ["On the training set only", "Separately on each data set"], ans: 0,
+      why: "Computing them on the test set leaks test information and gives a different scale from the one the weights were learned on." },
+    { q: "J rises even with alpha = 10^-6. Where is the bug most likely?", opts: ["In the gradient", "In the learning rate"], ans: 0,
+      why: "A correct gradient with a tiny step must decrease J. A rise points to the gradient formula or its sign." },
+    { q: "Is polynomial regression still linear regression?", opts: ["Yes, it is linear in the parameters", "No, it is non-linear"], ans: 0,
+      why: "The model is a sum of fixed features times weights, plus a bias. Only the features changed, not the method." }
+  ];
+  var quiz = byId("quiz");
+  Q.forEach(function(item, i){
+    var box = document.createElement("div");
+    box.className = "q";
+    var p = document.createElement("p");
+    p.textContent = (i + 1) + ". " + item.q;
+    box.appendChild(p);
+    var opts = document.createElement("div");
+    opts.className = "opts";
+    var res = document.createElement("p");
+    res.className = "res";
+    res.setAttribute("aria-live", "polite");
+    item.opts.forEach(function(label, k){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function(){
+        Array.prototype.forEach.call(opts.querySelectorAll("button"), function(o){ o.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        res.className = "res " + (k === item.ans ? "ok" : "warn");
+        res.textContent = (k === item.ans ? "Correct. " : "Not quite. ") + item.why;
+      });
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);
+    box.appendChild(res);
+    quiz.appendChild(box);
+  });
+})();
+
+</script>
+</body>
+</html>

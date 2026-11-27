@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1 exercises (Wilson)</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/study.css">
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] } };</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-section="1c">
+
+<nav class="topbar" aria-label="Breadcrumb">
+  <a class="back-btn" href="../Graph_Theory_Study_Plan.html"><span aria-hidden="true">←</span> Back to the study plan</a>
+  <span class="crumb">Wilson Chapter 1 exercises</span>
+</nav>
+
+<main class="sheet">
+  <header>
+    <h1>Wilson, Chapter 1: exercises</h1>
+    <p class="muted">Exercises from Wilson, Chapter 1 (Definitions and examples). Excluded on purpose: Platonic graphs (1.30, 1.31 ii), tournaments (1.40, 1.42, 1.44), and infinite graphs (1.45, 1.46). Exercises 1.47 to 1.50 are in <a class="goto" data-goto="ex147">Section 1</a>.</p>
+    <p>Each book figure is a screenshot from the book. Where an exercise needs steps, a step figure is added.</p>
+  </header>
+
+  <nav class="index" aria-label="Parts of this chapter">
+    <a href="#theory">Theory</a>
+    <a href="#solved">Solved</a>
+    <a href="#pending">Pending</a>
+    <a href="#doubts">My doubts</a>
+  </nav>
+
+  <section class="part" id="theory" aria-labelledby="theory-h">
+    <h2 id="theory-h">Theory from Wilson, Chapter 1</h2>
+    <p class="lede">This part covers only what Sections 1 and 2 do not cover. For the simple graph, loops, multiple edges, digraphs, degrees, the handshaking lemma, complete graphs, complements, walks, paths and cycles, use <a class="goto" data-goto="c11">Concept 1.1</a>, <a class="goto" data-goto="c13">Concept 1.3</a>, <a class="goto" data-goto="c21">Concept 2.1</a>, <a class="goto" data-goto="c22">Concept 2.2</a> and <a class="goto" data-goto="c23">Concept 2.3</a>.</p>
+
+    <article class="concept" id="th-iso">
+      <h3>Isomorphism: the same graph with other labels</h3>
+      <div class="book-def"><p><strong>Wilson's definition (Section 1.1):</strong> Two graphs G1 and G2 are <em>isomorphic</em> if there is a one-one correspondence between the vertices of G1 and those of G2 such that the number of edges joining any two vertices of G1 equals the number of edges joining the corresponding vertices of G2.</p></div>
+      <details class="background"><summary>Background: when are two drawings the same graph?</summary><div><p>Two drawings can look different but hold the same pattern of links.</p><ul class="points"><li>Rename the vertices of one drawing.</li><li>If every edge still matches an edge, the two graphs are the same shape.</li></ul></div></details>
+      <ul class="points">
+        <li>Two graphs G1 and G2 are <strong>isomorphic</strong> if there is a one-to-one matching of their vertices.</li>
+        <li>The matching must keep the number of edges between each pair of vertices.</li>
+        <li>Isomorphic graphs have the same number of vertices and the same number of edges.</li>
+        <li>To show two graphs are not isomorphic, find one property that differs, for example a vertex degree count or adjacency pattern.</li>
+      </ul>
+      <div class="viz" data-viz="th-iso" data-goto="th-iso"></div>
+      <p class="uses"><strong>Used in:</strong> Exercise 1.4, Exercise 1.5, Exercise 1.6.</p>
+    </article>
+
+    <article class="concept" id="th-comp">
+      <h3>Connected graphs and components</h3>
+      <div class="book-def"><p><strong>Wilson's definitions (Section 1.1):</strong> A graph is <em>connected</em> if it cannot be expressed as a union of graphs, and <em>disconnected</em> otherwise. Any disconnected graph G can be expressed as the union of connected graphs, each of which is called a <em>component</em> of G.</p></div>
+      <details class="background"><summary>Background: pieces of a drawing</summary><div><p>Some drawings are in one piece. Others fall into separate pieces with no lines between them.</p></div></details>
+      <ul class="points">
+        <li>A graph is <strong>connected</strong> if it cannot be split into two graphs with no edges between them.</li>
+        <li>A graph that is not connected is <strong>disconnected</strong>.</li>
+        <li>A <strong>component</strong> is a connected piece of a graph, taken on its own.</li>
+        <li>A single vertex with no edges is a component.</li>
+        <li>Results about connected graphs can be applied to each component separately.</li>
+      </ul>
+      <div class="viz" data-viz="th-comp" data-goto="th-comp"></div>
+    </article>
+
+    <article class="concept" id="th-sub">
+      <h3>Subgraphs, deleting and contracting</h3>
+      <div class="book-def"><p><strong>Wilson's definitions (Section 1.1):</strong> A graph H is a <em>subgraph</em> of a graph G if each of its vertices belongs to V(G) and each of its edges belongs to E(G). G - e is the graph obtained from G by deleting the edge e. G - v is the graph obtained from G by deleting the vertex v together with the edges incident with v. G \ e is the graph obtained by taking an edge e and <em>contracting</em> it: removing it and identifying its ends v and w.</p></div>
+      <details class="background"><summary>Background: cutting parts out of a graph</summary><div><p>A subgraph is what you get after you remove some vertices or edges.</p><p>Contracting an edge joins its two ends into one vertex.</p></div></details>
+      <ul class="points">
+        <li>A graph H is a <strong>subgraph</strong> of G if every vertex and every edge of H is also in G.</li>
+        <li><strong>G - e</strong> is G with the edge e deleted. All vertices stay.</li>
+        <li><strong>G - v</strong> is G with the vertex v deleted, together with every edge at v.</li>
+        <li><strong>G \ e</strong> is G with the edge e contracted. Its two ends become one vertex. Other edges at those ends stay attached to the new vertex.</li>
+        <li>Contracting can create multiple edges, even when G is simple.</li>
+      </ul>
+      <div class="viz" data-viz="th-del" data-goto="th-del"></div>
+      <div class="viz" data-viz="th-con" data-goto="th-con"></div>
+      <p class="uses"><strong>Used in:</strong> Exercise 1.17, Exercise 1.18, Exercise 1.16.</p>
+    </article>
+
+    <article class="concept" id="th-mat">
+      <h3>Adjacency and incidence matrices</h3>
+      <div class="book-def"><p><strong>Wilson's definitions (Section 1.1):</strong> If G is a graph without loops, with vertices labelled {1, 2, ..., n}, its <em>adjacency matrix</em> A is the n x n matrix whose ijth entry is the number of edges joining vertex i and vertex j. If the edges are labelled {1, 2, ..., m}, its <em>incidence matrix</em> M is the n x m matrix whose ijth entry is 1 if vertex i is incident to edge j, and is 0 otherwise.</p></div>
+      <details class="background"><summary>Background: storing a graph as numbers</summary><div><p>A computer cannot store a drawing directly. It stores a table of numbers instead.</p><p>Number the vertices 1, 2, 3, ... and the edges e1, e2, e3, ....</p></div></details>
+      <ul class="points">
+        <li>The <strong>adjacency matrix</strong> A has the number of edges between vertex i and vertex j in row i, column j.</li>
+        <li>The <strong>incidence matrix</strong> M has a 1 in row i, column j when vertex i is on edge j, and 0 otherwise.</li>
+        <li>A graph with no loops has a symmetric adjacency matrix.</li>
+        <li>Each column of M has exactly two 1s for an ordinary edge.</li>
+      </ul>
+      <div class="viz" data-viz="th-mat" data-goto="th-mat"></div>
+      <p>For the figure above, the matrices are:</p>
+      <div class="math">$$A=\begin{pmatrix}0&1&1&0\\1&0&1&0\\1&1&0&1\\0&0&1&0\end{pmatrix},\qquad M=\begin{pmatrix}1&0&1&0\\1&1&0&0\\0&1&1&1\\0&0&0&1\end{pmatrix}$$</div>
+      <p class="uses"><strong>Used in:</strong> Exercise 1.20, Exercise 1.21, Exercise 1.22, Exercise 1.23.</p>
+    </article>
+
+    <article class="concept" id="th-bip">
+      <h3>Bipartite graphs and complete bipartite graphs</h3>
+      <div class="book-def"><p><strong>Wilson's definitions (Section 1.2):</strong> If the vertex-set of a graph G can be split into two disjoint sets A and B so that each edge of G joins a vertex of A and a vertex of B, then G is a <em>bipartite graph</em>. A <em>complete bipartite graph</em> is a bipartite graph in which each vertex in A is joined to each vertex in B by just one edge. We denote it K(r,s).</p></div>
+      <details class="background"><summary>Background: two teams</summary><div><p>Split the vertices into two teams, A and B. Each edge must go from one team to the other.</p></div></details>
+      <ul class="points">
+        <li>A graph is <strong>bipartite</strong> if its vertices split into two sets A and B, with every edge joining A to B.</li>
+        <li>A graph is bipartite if and only if its vertices can be coloured black and white so that every edge has one black end and one white end.</li>
+        <li>In the <strong>complete bipartite graph</strong> K(r,s), every vertex of A is joined to every vertex of B.</li>
+        <li>K(r,s) has r + s vertices and r times s edges.</li>
+      </ul>
+      <div class="viz" data-viz="th-bip" data-goto="th-bip"></div>
+      <div class="math">$$|E(K_{r,s})| = rs$$</div>
+      <p class="uses"><strong>Used in:</strong> Exercise 1.27, Exercise 1.28, Exercise 1.34.</p>
+    </article>
+
+    <article class="concept" id="th-named">
+      <h3>Named families of graphs</h3>
+      <div class="book-def"><p><strong>Wilson's definitions (Section 1.2):</strong> A graph whose edge-set is empty is a <em>null graph</em> N(n). A connected graph in which each vertex has degree 2 is a <em>cycle graph</em> C(n). The graph obtained from C(n-1) by joining each vertex to a new vertex v is the <em>wheel</em> W(n). A graph in which each vertex has the same degree is a <em>regular graph</em>; if each vertex has degree r, it is regular of degree r. The <em>k-cube</em> Q(k) has as vertices the sequences (a1, ..., ak) with each ai = 0 or 1, and two vertices are joined if the sequences differ in just one place.</p></div>
+      <details class="background"><summary>Background: names to remember</summary><div><p>Many exercises use standard families. Learn the name and the rule for each.</p></div></details>
+      <ul class="points">
+        <li>The <strong>null graph</strong> N(n) has n vertices and no edges.</li>
+        <li>The <strong>cycle</strong> C(n) is connected and every vertex has degree 2. Complete graphs K(n) are covered in <a class="goto" data-goto="c22">Concept 2.2</a>, and paths and cycles in <a class="goto" data-goto="c23">Concept 2.3</a>.</li>
+        <li>The <strong>wheel</strong> W(n) is the cycle C(n-1) with one new vertex joined to every vertex of the cycle.</li>
+        <li>A graph is <strong>regular of degree r</strong> if every vertex has degree r. A <strong>cubic</strong> graph is regular of degree 3.</li>
+        <li>The <strong>k-cube</strong> Q(k) has the sequences of k zeros and ones as vertices. Two vertices are joined when they differ in exactly one place.</li>
+      </ul>
+      <div class="math">$$|V(Q_k)| = 2^k, \qquad \deg(v)=k \text{ for every vertex } v \text{ of } Q_k$$</div>
+    </article>
+
+    <article class="concept" id="th-basic">
+      <h3>Basic terms: graphs, adjacency, incidence and unions</h3>
+      <details class="background"><summary>Background: what the words mean</summary><div><p>Graph theory uses short words with exact meanings. Learn these words first.</p></div></details>
+      <div class="book-def"><p><strong>Wilson's definitions (Section 1.1):</strong> We say that two vertices v and w of a graph are <em>adjacent</em> if there is an edge vw joining them, and the vertices v and w are then <em>incident</em> with such an edge. We also say that two distinct edges e and f are <em>adjacent</em> if they have a vertex in common. If G1 and G2 have disjoint vertex-sets, their <em>union</em> G1 U G2 has vertex-set V(G1) U V(G2) and edge-family E(G1) U E(G2).</p></div>
+      <ul class="points">
+        <li>In this book all graphs are finite and undirected. Loops and multiple edges are allowed, unless a result says otherwise.</li>
+        <li>A <strong>general graph</strong> may have loops and multiple edges. Every simple graph is a general graph, but not every general graph is simple. The simple graph is defined in <a class="goto" data-goto="c11">Concept 1.1</a>.</li>
+        <li>Two vertices are <strong>adjacent</strong> when they are joined by an edge. An edge and a vertex are <strong>incident</strong> when the vertex is one of the edge's ends.</li>
+        <li>Two distinct edges are <strong>adjacent</strong> when they share a vertex.</li>
+        <li>The <strong>degree</strong> deg(v) counts the edges at v. Wilson's convention: a loop at v contributes 2 to deg(v), not 1. The degree rule itself is in <a class="goto" data-goto="c21">Concept 2.1</a>.</li>
+        <li>Isolated vertices (degree 0) and end-vertices (degree 1) are defined in <a class="goto" data-goto="c21">Concept 2.1</a>.</li>
+        <li>The union G1 U G2 of graphs with disjoint vertex-sets is a graph that has two parts. It is therefore disconnected.</li>
+      </ul>
+    </article>
+
+    <article class="concept" id="th-deg">
+      <h3>Degree sequence and regular graphs</h3>
+      <details class="background"><summary>Background: listing the degrees</summary><div><p>Write the degrees of all vertices in order from smallest to largest. This list is a short summary of the graph.</p></div></details>
+      <div class="book-def"><p><strong>Wilson's definitions (Section 1.1 and 1.2):</strong> The <em>degree sequence</em> of a graph consists of the degrees written in increasing order, with repeats where necessary. A graph in which each vertex has the same degree is a <em>regular graph</em>. If each vertex has degree r, the graph is <em>regular of degree r</em>, or <em>r-regular</em>.</p></div>
+      <ul class="points">
+        <li>Example from Figure 1.9: the star (graph 5) has degree sequence (1, 1, 1, 3).</li>
+        <li>Example from Figure 1.9: the square (graph 8) has degree sequence (2, 2, 2, 2). It is regular of degree 2.</li>
+        <li>Two graphs with the same degree sequence need not be isomorphic. This is why Exercise 1.7 is false (solved above).</li>
+        <li>The null graph N(n) is regular of degree 0. The cycle C(n) is regular of degree 2. The complete graph K(n) is regular of degree n - 1.</li>
+        <li>A <strong>cubic</strong> graph is regular of degree 3.</li>
+      </ul>
+      <p>If G has n vertices and is regular of degree r, then the handshaking lemma gives:</p>
+      <div class="math">$$\sum_{v} \deg(v) = nr = 2|E(G)| \quad\Rightarrow\quad |E(G)| = \frac{nr}{2}$$</div>
+      <p class="muted">For the Petersen graph, n = 10 and r = 3, so it has 15 edges. For the k-cube, n = 2^k and r = k, so it has k 2^(k-1) edges.</p>
+      <p><img src="assets/book-figures/ch1-fig1-9-table.png" alt="Book Figure 1.9: table of connected simple graphs" class="book-fig"></p>
+    </article>
+
+    <article class="concept" id="th-count">
+      <h3>Labelled and unlabelled graphs, and counting</h3>
+      <details class="background"><summary>Background: labels change the count</summary><div><p>A labelled graph has its vertices named. An unlabelled graph only has its shape. Two drawings with different names can still be the same unlabelled graph.</p></div></details>
+      <div class="book-def"><p><strong>Wilson's definition (Section 1.1):</strong> Two unlabelled graphs are isomorphic if we can assign labels to their vertices so that the resulting labelled graphs are isomorphic.</p></div>
+      <ul class="points">
+        <li>For graphs with three vertices there are 8 labelled graphs (book Figure 1.5), but only 4 unlabelled graphs (book Figure 1.6).</li>
+        <li>The number of labelled simple graphs on n vertices is 2 to the power n(n-1)/2.</li>
+        <li>Reason: there are n(n-1)/2 pairs of vertices. Each pair is either joined or not joined, which gives two choices per pair.</li>
+        <li>If m edges are needed, the count with exactly m edges is the number of ways to choose m of the n(n-1)/2 pairs. This is a binomial coefficient.</li>
+      </ul>
+      <div class="math">$$\#\{\text{labelled simple graphs on } n \text{ vertices}\} = 2^{\binom{n}{2}} = 2^{n(n-1)/2}$$</div>
+    </article>
+
+    <article class="concept" id="th-pathwheel">
+      <h3>Cycle, path and wheel graphs</h3>
+      <details class="background"><summary>Background: rings, lines and wheels</summary><div><p>A cycle is a ring. A path is a ring with one link cut. A wheel is a ring with a hub joined to every point on it.</p></div></details>
+      <div class="book-def"><p><strong>Wilson's definitions (Section 1.2):</strong> A connected graph in which each vertex has degree 2 is a <em>cycle graph</em> C(n). The graph obtained from C(n) by removing an edge is the <em>path graph</em> P(n). The graph obtained from C(n-1) by joining each vertex to a new vertex v is the <em>wheel</em> W(n).</p></div>
+      <ul class="points">
+        <li>C(n) has n vertices and n edges.</li>
+        <li>P(n) has n vertices and n - 1 edges. Removing one edge from C(n) leaves n - 1 edges.</li>
+        <li>W(n) has n vertices. It has n - 1 rim edges and n - 1 spokes, so it has 2(n - 1) edges.</li>
+      </ul>
+      <p><img src="assets/book-figures/ch1-fig1-33.png" alt="Book Figure 1.33: C6, P6 and W6" class="book-fig"></p>
+    </article>
+
+    <article class="concept" id="th-petersen">
+      <h3>The Petersen graph</h3>
+      <details class="background"><summary>Background: a famous cubic graph</summary><div><p>The Petersen graph is a standard example. It is cubic and has 10 vertices.</p></div></details>
+      <div class="book-def"><p><strong>Wilson's definition (Section 1.2):</strong> The Petersen graph is a cubic graph, that is, a regular graph of degree 3, shown in Figure 1.34.</p></div>
+      <ul class="points">
+        <li>It has 10 vertices and 15 edges, since 10 times 3 divided by 2 is 15.</li>
+        <li>The outer vertices form a 5-cycle.</li>
+        <li>The inner vertices form a 5-pointed star (a pentagram).</li>
+        <li>Each outer vertex is joined to one inner vertex.</li>
+      </ul>
+      <p><img src="assets/book-figures/ch1-fig1-34.png" alt="Book Figure 1.34: the Petersen graph" class="book-fig"></p>
+    </article>
+
+    <article class="concept" id="th-dig">
+      <h3>Digraphs: arcs, degrees and the adjacency matrix</h3>
+      <details class="background"><summary>Background: one-way edges</summary><div><p>The basic idea of an arc is in <a class="goto" data-goto="c13">Concept 1.3</a>. This part gives the rest of the digraph definitions.</p></div></details>
+      <div class="book-def"><p><strong>Wilson's definitions (Section 1.3):</strong> A <em>digraph</em> D consists of a non-empty finite set V(D) of vertices and a finite family A(D) of ordered pairs of vertices, called <em>arcs</em>. D is a <em>simple digraph</em> if its arcs are distinct and there are no loops (arcs of the form vv). The <em>underlying graph</em> of D is obtained by replacing each arc by an edge. D is <em>(weakly) connected</em> if its underlying graph is connected.</p></div>
+      <ul class="points">
+        <li>The <strong>out-degree</strong> outdeg(v) is the number of arcs that start at v (arcs vw).</li>
+        <li>The <strong>in-degree</strong> indeg(v) is the number of arcs that end at v (arcs wv).</li>
+        <li>Two digraphs are isomorphic if there is an isomorphism between their underlying graphs that keeps the direction of each arc.</li>
+        <li>The stronger idea of connectedness for digraphs is in Section 2.1, not in this note.</li>
+      </ul>
+      <div class="book-def"><p><strong>Theorem 1.3 (handshaking dilemma), Wilson:</strong> In any digraph the sum of all the out-degrees equals the sum of all the in-degrees.</p></div>
+      <p><strong>Proof.</strong> Each arc adds 1 to exactly one out-degree and 1 to exactly one in-degree. So both sums equal the number of arcs.</p>
+      <div class="math">$$\sum_v \text{outdeg}(v) = \sum_v \text{indeg}(v) = |A(D)|$$</div>
+      <p>For a loop-free digraph with vertices labelled 1, 2, ..., n, the adjacency matrix A has ijth entry equal to the number of arcs from vertex i to vertex j. The matrix is not symmetric in general.</p>
+      <p><img src="assets/book-figures/ch1-fig1-43.png" alt="Book Figure 1.43: a labelled digraph and its adjacency matrix" class="book-fig"></p>
+    </article>
+
+    <article class="concept" id="th-edges">
+      <h3>Summary: edge and vertex counts of named graphs</h3>
+      <details class="background"><summary>Background: a checklist</summary><div><p>Use this table to answer counting questions quickly. Each row comes from a definition above or from the handshaking lemma.</p></div></details>
+      <table class="stack-table">
+        <tr><th>Graph</th><th>Vertices</th><th>Edges</th></tr>
+        <tr><td>Null graph N(n)</td><td>n</td><td>0</td></tr>
+        <tr><td>Complete graph K(n)</td><td>n</td><td>n(n-1)/2</td></tr>
+        <tr><td>Complete bipartite K(r,s)</td><td>r + s</td><td>rs</td></tr>
+        <tr><td>Cycle C(n)</td><td>n</td><td>n</td></tr>
+        <tr><td>Path P(n)</td><td>n</td><td>n - 1</td></tr>
+        <tr><td>Wheel W(n)</td><td>n</td><td>2(n - 1)</td></tr>
+        <tr><td>r-regular graph on n vertices</td><td>n</td><td>nr/2</td></tr>
+        <tr><td>Petersen graph</td><td>10</td><td>15</td></tr>
+        <tr><td>k-cube Q(k)</td><td>2^k</td><td>k 2^(k-1)</td></tr>
+      </table>
+    </article>
+
+    <article class="concept" id="th-scope">
+      <h3>What this note leaves out</h3>
+      <div class="book-def"><p><strong>Scope:</strong> The following parts of Wilson, Chapter 1, are not covered here, as agreed for the syllabus: Platonic graphs (Figure 1.35), tournaments (Figures 1.44 and 1.49, and Exercises 1.40, 1.42 and 1.44), infinite graphs (Figures 1.45 and 1.46, Exercises 1.45 and 1.46), Theorem 1.4 and Corollary 1.5.</p></div>
+    </article>
+  </section>
+
+  <section class="part" id="solved" aria-labelledby="solved-h">
+    <h2 id="solved-h">Solved exercises</h2>
+
+    <article class="item" id="w13">
+      <div class="item-head"><h3>Exercise 1.3: three graphs with five vertices and eight edges</h3><span class="ref">Wilson 1.3</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Draw each graph with five vertices and eight edges.</p><p><strong>Question.</strong></p><ul class="points"><li>(i) a simple graph.</li><li>(ii) a non-simple graph with no loops.</li><li>(iii) a non-simple graph with no multiple edges.</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i) Simple.</strong> Take K5 (10 edges) and delete two disjoint edges, 12 and 34. The eight edges left are 13, 14, 15, 23, 24, 25, 35, 45.</li>
+          <li><strong>(ii) No loops, with multiple edges.</strong> Use the edge 12 twice, and the single edges 13, 14, 15, 23, 34, 45. That is 2 + 6 = 8 edges, and there are no loops.</li>
+          <li><strong>(iii) Loops, no multiple edges.</strong> Use a loop at vertex 1, and the single edges 12, 13, 14, 15, 23, 34, 45. That is 1 + 7 = 8 edges.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w7">
+      <div class="item-head"><h3>Exercise 1.7: true or false</h3><span class="ref">Wilson 1.7</span></div>
+      <div class="statement"><p><strong>Question.</strong> Say whether each statement is true or false.</p><ul class="points"><li>(i) Any two isomorphic graphs have the same degree sequence.</li><li>(ii) Any two graphs with the same degree sequence are isomorphic.</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i) True.</strong> An isomorphism maps each vertex to a vertex with the same degree.</li>
+          <li><strong>(ii) False.</strong> The graphs C6 (one hexagon) and two disjoint triangles both have degree sequence 2, 2, 2, 2, 2, 2. They are not isomorphic, because one is connected and the other is not.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w10">
+      <div class="item-head"><h3>Exercise 1.10: counting labelled graphs</h3><span class="ref">Wilson 1.10</span></div>
+      <div class="statement"><p><strong>Question.</strong></p><ul class="points"><li>(i) Show there are exactly 2 to the power C(n,2) labelled simple graphs on n vertices.</li><li>(ii) How many of these have exactly m edges?</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i)</strong> There are C(n,2) possible pairs of vertices. Each pair is either an edge or not. So each graph is a choice of yes or no for each pair. The number of graphs is:</li>
+        </ul>
+        <div class="math">$$2^{\binom{n}{2}}$$</div>
+        <ul class="points"><li><strong>(ii)</strong> A graph with exactly m edges chooses m of the C(n,2) pairs. The number is:</li></ul>
+        <div class="math">$$\binom{\binom{n}{2}}{m}$$</div>
+      </div></details>
+    </article>
+
+    <article class="item" id="w13b">
+      <div class="item-head"><h3>Exercise 1.13: a degree sequence on six vertices</h3><span class="ref">Wilson 1.13</span></div>
+      <div class="statement"><p><strong>Question.</strong></p><ul class="points"><li>(i) Is there a simple graph on six vertices with degree sequence (3, 3, 5, 5, 5, 5)?</li><li>(ii) How does the answer change for (2, 3, 3, 4, 5, 5)?</li></ul></div>
+      <details class="solution" open><summary>Solution (Havel-Hakimi test)</summary><div>
+        <ul class="points">
+          <li><strong>Rule.</strong> Remove the largest degree d. Subtract 1 from the next d degrees. Repeat. If you reach a negative degree, no simple graph exists.</li>
+          <li><strong>(i)</strong> Start with 5, 5, 5, 5, 3, 3. Remove 5: 4, 4, 4, 2, 3, which sorts to 4, 4, 4, 3, 2. Remove 4: 3, 3, 2, 1. Remove 3: 2, 1, 0. Remove 2: 0 and -1. A negative degree appears, so <strong>no simple graph exists</strong>.</li>
+          <li><strong>(ii)</strong> Start with 5, 5, 4, 3, 3, 2. Remove 5: 4, 3, 2, 2, 1. Remove 4: 2, 1, 1, 0. Remove 2: 0, 0. Everything is zero, so <strong>a simple graph exists</strong>.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w14">
+      <div class="item-head"><h3>Exercise 1.14: degrees 1, 2, 3, 4 on four vertices</h3><span class="ref">Wilson 1.14</span></div>
+      <div class="statement"><p><strong>Question.</strong></p><ul class="points"><li>(i) Write down the number of edges of a graph with four vertices and degree sequence (1, 2, 3, 4).</li><li>(ii) Is there a simple graph with this degree sequence?</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i)</strong> The degree sum is 1 + 2 + 3 + 4 = 10, so the number of edges is 10 / 2 = 5.</li>
+          <li><strong>(ii) No.</strong> The vertex of degree 4 would need to be joined to all three other vertices, but that is only three possible neighbours. So the degree 4 is impossible in a simple graph on four vertices. A multigraph with this sequence does exist.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w15">
+      <div class="item-head"><h3>Exercise 1.15: two vertices of the same degree</h3><span class="ref">Wilson 1.15</span></div>
+      <div class="statement"><p><strong>Question.</strong> Prove that a simple graph with at least two vertices has two vertices of the same degree.</p></div>
+      <details class="solution" open><summary>Solution (pigeonhole)</summary><div>
+        <ul class="points">
+          <li>Let there be n vertices. Each degree is one of 0, 1, ..., n-1, which gives n possible values.</li>
+          <li>If a vertex has degree n-1, it is joined to all other vertices. Then no vertex can have degree 0.</li>
+          <li>So the vertices cannot use all n values. Two vertices have the same degree.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w18">
+      <div class="item-head"><h3>Exercise 1.18: vertices and edges after deleting or contracting</h3><span class="ref">Wilson 1.18</span></div>
+      <div class="statement"><p><strong>Question.</strong> G has n vertices and m edges. v has degree k, and e is an edge. How many vertices and edges do G - e, G - v and G \ e have?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>G - e.</strong> Same n vertices, and m - 1 edges.</li>
+          <li><strong>G - v.</strong> n - 1 vertices. The k edges at v are removed, so m - k edges remain.</li>
+          <li><strong>G \ e (contract e).</strong> The two ends of e merge into one vertex, so n - 1 vertices. The edge e is removed, so m - 1 edges remain. If e was not a loop, the other edges are kept.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w20">
+      <div class="item-head"><h3>Exercise 1.20: adjacency and incidence matrices</h3><span class="ref">Wilson 1.20s</span></div>
+      <div class="statement"><p><strong>Question.</strong> Write down the adjacency and incidence matrices of the graph in Fig 1.28.</p></div>
+      <div class="example-intro">Book figure 1.28:</div>
+      <p><img src="assets/book-figures/fig1-28.png" alt="Book Figure 1.28: a graph on vertices 1 to 5 with edges labelled 1 to 7" class="book-fig"></p>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Edges</strong> (labels 1 to 7): e1 = 15, e2 = 12, e3 = 25, e4 = 54, e5 = 23, e6 = 34, e7 = 34 (a double edge).</li>
+        </ul>
+        <p><strong>Adjacency matrix</strong> (rows and columns 1 to 5):</p>
+        <div class="math">$$A=\begin{pmatrix}0&1&0&0&1\\1&0&1&0&1\\0&1&0&2&0\\0&0&2&0&1\\1&1&0&1&0\end{pmatrix}$$</div>
+        <p><strong>Incidence matrix</strong> (rows are vertices, columns are edges e1 to e7):</p>
+        <div class="math">$$M=\begin{pmatrix}1&1&0&0&0&0&0\\0&1&1&0&1&0&0\\0&0&0&0&1&1&1\\0&0&0&1&0&1&1\\1&0&1&1&0&0&0\end{pmatrix}$$</div>
+        <div class="check"><p>Check: each column has exactly two 1s, because each edge has two ends. The double edge e6 and e7 give two 1s each in rows 3 and 4.</p></div>
+      </div></details>
+    </article>
+
+    <article class="item" id="w22">
+      <div class="item-head"><h3>Exercise 1.22: draw the graph from its adjacency matrix</h3><span class="ref">Wilson 1.22</span></div>
+      <div class="statement"><p><strong>Question.</strong> Draw the graph whose adjacency matrix is in Fig 1.29.</p></div>
+      <p><img src="assets/book-figures/fig1-29.png" alt="Book Figure 1.29: an adjacency matrix" class="book-fig"></p>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Read the entries.</strong> A non-zero entry in row i, column j gives that many edges between vertices i and j.</li>
+          <li><strong>Edges:</strong> 12, 13, 14 (double), 25, 34, 35.</li>
+          <li><strong>Check.</strong> The number of edges is 1 + 1 + 2 + 1 + 1 + 1 = 7. Each entry is symmetric, so the matrix describes an undirected graph.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w24">
+      <div class="item-head"><h3>Exercise 1.24: sums in the matrices of a loop-free graph</h3><span class="ref">Wilson 1.24</span></div>
+      <div class="statement"><p><strong>Question.</strong> If G has no loops, what can you say about the sums of the entries in:</p><ul class="points"><li>(i) any row or column of the adjacency matrix?</li><li>(ii) any row of the incidence matrix?</li><li>(iii) any column of the incidence matrix?</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i)</strong> The sum of a row (or column) of the adjacency matrix is the degree of that vertex. Each neighbour gives one 1, and a double edge gives 2.</li>
+          <li><strong>(ii)</strong> The sum of a row of the incidence matrix is the degree of that vertex, because each edge at the vertex gives one 1.</li>
+          <li><strong>(iii)</strong> The sum of a column of the incidence matrix is 2, because an edge that is not a loop has two ends.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w25">
+      <div class="item-head"><h3>Exercise 1.25: draw some named graphs</h3><span class="ref">Wilson 1.25s</span></div>
+      <div class="statement"><p><strong>Question.</strong> Draw the following graphs:</p><ul class="points"><li>(i) the null graph N5;</li><li>(ii) the complete graph K6;</li><li>(iii) the complete bipartite graph K2,4;</li><li>(iv) the union of K1,3 and W4;</li><li>(v) the complement of the cycle C4.</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i)</strong> N5 has 5 vertices and no edges.</li>
+          <li><strong>(ii)</strong> K6 has 6 vertices, and every pair is joined: 15 edges.</li>
+          <li><strong>(iii)</strong> K2,4 has two vertices on one side, and four on the other. Every vertex on one side is joined to every vertex on the other: 8 edges.</li>
+          <li><strong>(iv)</strong> K1,3 is a star with a centre and three leaves. W4 is a hub joined to a 4-cycle. Their union is two separate pieces side by side.</li>
+          <li><strong>(v)</strong> C4 has edges 12, 23, 34, 41. Its complement has the two diagonals 13 and 24 only. So the complement is two separate edges.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w27">
+      <div class="item-head"><h3>Exercise 1.27: edges of named graphs</h3><span class="ref">Wilson 1.27s</span></div>
+      <div class="statement"><p><strong>Question.</strong> How many edges does each graph have?</p><ul class="points"><li>(i) K10</li><li>(ii) K5,7</li><li>(iii) Q4</li><li>(iv) W8</li><li>(v) the Petersen graph</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i)</strong> K10: C(10,2) = 45 edges.</li>
+          <li><strong>(ii)</strong> K5,7: 5 times 7 = 35 edges.</li>
+          <li><strong>(iii)</strong> Q4 is regular of degree 4 on 16 vertices. Edges = 16 times 4 / 2 = 32.</li>
+          <li><strong>(iv)</strong> W8 has a hub joined to 8 rim vertices, plus the 8 rim edges: 16 edges.</li>
+          <li><strong>(v)</strong> The Petersen graph is regular of degree 3 on 10 vertices. Edges = 10 times 3 / 2 = 15.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w28">
+      <div class="item-head"><h3>Exercise 1.28: more edge counts</h3><span class="ref">Wilson 1.28</span></div>
+      <div class="statement"><p><strong>Question.</strong> How many edges does each graph have?</p><ul class="points"><li>(i) K12</li><li>(ii) K6,8</li><li>(iii) Q5</li><li>(iv) W10</li><li>(v) the complement of C8</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i)</strong> C(12,2) = 66 edges.</li>
+          <li><strong>(ii)</strong> 6 times 8 = 48 edges.</li>
+          <li><strong>(iii)</strong> Q5 has 32 vertices and is regular of degree 5. Edges = 32 times 5 / 2 = 80.</li>
+          <li><strong>(iv)</strong> W10 has 10 spokes and 10 rim edges: 20 edges.</li>
+          <li><strong>(v)</strong> C8 has 8 edges. Its complement has C(8,2) - 8 = 28 - 8 = 20 edges.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w29">
+      <div class="item-head"><h3>Exercise 1.29: edges of a regular graph</h3><span class="ref">Wilson 1.29</span></div>
+      <div class="statement"><p><strong>Question.</strong> If G has n vertices and is regular of degree r, how many edges does G have? Use this to check the Petersen graph and the k-cube Qk.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>The degree sum is n times r. The handshaking lemma gives the number of edges:</li></ul>
+        <div class="math">$$m=\frac{nr}{2}$$</div>
+        <ul class="points">
+          <li><strong>Petersen graph:</strong> n = 10, r = 3, so m = 15.</li>
+          <li><strong>k-cube Qk:</strong> n = 2 to the power k, r = k, so m = k times 2 to the power (k-1).</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w33">
+      <div class="item-head"><h3>Exercise 1.33: complements of complete graphs and bipartite graphs</h3><span class="ref">Wilson 1.33</span></div>
+      <div class="statement"><p><strong>Question.</strong> What can you say about the complement of a complete graph, and the complement of a complete bipartite graph?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Complete graph K_n.</strong> Every pair is joined, so its complement has no edges. The complement is n isolated vertices.</li>
+          <li><strong>Complete bipartite K_m,n.</strong> Two vertices on the same side are not joined in K_m,n, so they are joined in the complement. Vertices on different sides are not joined in the complement. So the complement is the disjoint union K_m together with K_n.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w34">
+      <div class="item-head"><h3>Exercise 1.34: complete tripartite graphs</h3><span class="ref">Wilson 1.34</span></div>
+      <div class="statement"><p><strong>Question.</strong> The complete tripartite graph K_r,s,t has three sets of vertices of sizes r, s and t. Two vertices are joined exactly when they lie in different sets. Draw K2,2,2 and K3,3,2, and find the number of edges of K3,4,5.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Number of edges.</strong> Edges join different sets only, so the count is rs + rt + st.</li>
+          <li><strong>K2,2,2:</strong> 2 times 2 + 2 times 2 + 2 times 2 = 12 edges.</li>
+          <li><strong>K3,3,2:</strong> 9 + 6 + 6 = 21 edges.</li>
+        </ul>
+        <div class="math">$$K_{3,4,5}:\quad 3\cdot 4+3\cdot 5+4\cdot 5 = 12+15+20 = 47$$</div>
+      </div></details>
+    </article>
+
+    <article class="item" id="w43">
+      <div class="item-head"><h3>Exercise 1.43: the converse of a digraph</h3><span class="ref">Wilson 1.43</span></div>
+      <div class="statement"><p><strong>Question.</strong> The converse of a digraph D is obtained by reversing the direction of each arc.</p><ul class="points"><li>(i) Give a digraph that is isomorphic to its converse.</li><li>(ii) What is the connection between the adjacency matrices of D and its converse?</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i)</strong> A directed 3-cycle A to B to C to A. Reversing every arc gives A to C to B to A, which is the same cycle with the labels swapped. So it is isomorphic to its converse.</li>
+          <li><strong>(ii)</strong> The adjacency matrix of the converse is the transpose of the adjacency matrix of D. Entry (i, j) of one is entry (j, i) of the other.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w47">
+      <div class="item-head"><h3>Exercises 1.47 to 1.50: the puzzles</h3><span class="ref">Wilson 1.47 to 1.50</span></div>
+      <div class="statement"><p>These are solved, with step figures, in <a class="goto" data-goto="ex147">Section 1</a>.</p></div>
+    </article>
+    <article class="item" id="w4">
+      <div class="item-head"><h3>Exercise 1.4: two drawings of the same graph</h3><span class="ref">Wilson 1.4s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The two graphs in Figure 1.22 are shown below.</p><p><strong>Question.</strong> By suitably labelling the vertices, show that they are isomorphic.</p>
+        <p><img src="assets/book-figures/ch1-fig1-22.png" alt="Book Figure 1.22: two drawings of the Petersen graph" class="book-fig"></p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>Both graphs have 10 vertices, 15 edges and every vertex has degree 3. The left graph is the Petersen graph.</li>
+          <li>Label the left graph: outer vertices O1 (top), O2 (left), O3 (bottom left), O4 (bottom right), O5 (right); inner vertices I1 (top), I2 (left), I3 (right), I4 (bottom left), I5 (bottom right).</li>
+          <li>Label the right graph: T1 and T2 at the top, L (left), R (right), M1 and M2 (middle), C (centre), D (lower centre), B1 and B2 at the bottom.</li>
+          <li>Give the matching: O1 to B2, O2 to M2, O3 to T1, O4 to T2, O5 to R, I1 to B1, I2 to C, I3 to D, I4 to L, I5 to M1.</li>
+          <li>Under this matching, all 15 edges of the left graph go to 15 edges of the right graph. So the two graphs are isomorphic. The check of all 15 edges was done by computer.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w5">
+      <div class="item-head"><h3>Exercise 1.5: why two graphs are not isomorphic</h3><span class="ref">Wilson 1.5s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The two graphs in Figure 1.23 are shown below.</p><p><strong>Question.</strong> Explain why they are not isomorphic.</p>
+        <p><img src="assets/book-figures/ch1-fig1-23.png" alt="Book Figure 1.23: two graphs that are not isomorphic" class="book-fig"></p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>In the first graph, no two vertices of degree 2 are adjacent.</li>
+          <li>In the second graph, the vertices of degree 2 are adjacent in pairs.</li>
+          <li>An isomorphism keeps adjacency. So no isomorphism can map one graph onto the other.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w8">
+      <div class="item-head"><h3>Exercise 1.8: locate graphs in the table of Figure 1.9</h3><span class="ref">Wilson 1.8s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Figure 1.25 shows three graphs.</p><p><strong>Question.</strong> Locate each one in the table of Figure 1.9.</p>
+        <p><img src="assets/book-figures/ch1-fig1-25.png" alt="Book Figure 1.25: three graphs (i), (ii), (iii)" class="book-fig"></p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i)</strong> The graph is a tree: a path of three edges with one extra edge at the middle. Its degrees are 1, 1, 1, 2, 3, so it is graph 12.</li>
+          <li><strong>(ii)</strong> Graph 27 (book answer).</li>
+          <li><strong>(iii)</strong> Graph 30 (book answer).</li>
+        </ul>
+        <p class="muted">Parts (ii) and (iii) are the book's answers. I have not yet checked their degree sequences against the table.</p>
+      </div></details>
+    </article>
+
+    <article class="item" id="w11">
+      <div class="item-head"><h3>Exercise 1.11: degree sequences of the four-vertex graphs</h3><span class="ref">Wilson 1.11s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The table of Figure 1.9 is shown below.</p><p><strong>Question.</strong> Write down the degree sequence of each graph with four vertices, and check the handshaking lemma for each.</p>
+        <p><img src="assets/book-figures/ch1-fig1-9-table.png" alt="Book Figure 1.9: table of connected simple graphs with up to five vertices" class="book-fig"></p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Graph 5</strong> (a star): (1, 1, 1, 3). Sum 6, edges 3.</li>
+          <li><strong>Graph 6</strong> (a path): (1, 1, 2, 2). Sum 6, edges 3.</li>
+          <li><strong>Graph 7</strong> (a triangle with a pendant edge): (1, 2, 2, 3). Sum 8, edges 4.</li>
+          <li><strong>Graph 8</strong> (a square): (2, 2, 2, 2). Sum 8, edges 4.</li>
+          <li><strong>Graph 9</strong> (a square with a diagonal): (2, 2, 3, 3). Sum 10, edges 5.</li>
+          <li><strong>Graph 10</strong> (the complete graph K4): (3, 3, 3, 3). Sum 12, edges 6.</li>
+        </ul>
+        <p>In every case the sum of the degrees is twice the number of edges, as the handshaking lemma says.</p>
+      </div></details>
+    </article>
+    <article class="item" id="w1">
+      <div class="item-head"><h3>Exercise 1.1: vertex-sets and edge-sets</h3><span class="ref">Wilson 1.1s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Figure 1.3 shows two graphs.</p><p><strong>Question.</strong> Write down the vertex-set and edge-set of each graph.</p><p><img src="assets/book-figures/ch1-fig1-3.png" alt="Book Figure 1.3: two graphs, both drawn as K(3,3)" class="book-fig"></p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>Left graph G: V(G) = {u, v, w, x, y, z}. E(G) = {ux, uy, uz, vx, vy, vz, wx, wy, wz}.</li>
+          <li>Right graph G-prime: V = {l, m, n, p, q, r}. E = {lp, lq, lr, mp, mq, mr, np, nq, nr}.</li>
+          <li>Both graphs have 9 edges. Each joins one vertex of the top row to one vertex of the bottom row.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w2">
+      <div class="item-head"><h3>Exercise 1.2: vertex-set and edge-family of Figure 1.21</h3><span class="ref">Wilson 1.2</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Figure 1.21 shows a graph with multiple edges and loops.</p><p><strong>Question.</strong> Write down the vertex-set and the edge-family.</p><p><img src="assets/book-figures/ch1-fig1-21.png" alt="Book Figure 1.21: a graph with multiple edges and loops" class="book-fig"></p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>V(G) = {1, 2, 3, 4, 5, 6, 7, 8}.</li>
+          <li>Edge-family: 12, 14, 34, 23 (three times), 56, 57 (twice), 67, 55 (one loop), 88 (two loops).</li>
+          <li>Count: 1 + 1 + 1 + 3 + 1 + 2 + 1 + 1 + 2 = 13 edges. A loop is written with the same vertex twice.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w6">
+      <div class="item-head"><h3>Exercise 1.6: are the graphs of Figure 1.24 isomorphic?</h3><span class="ref">Wilson 1.6</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Figure 1.24 shows two graphs, each with 8 vertices.</p><p><strong>Question.</strong> Are they isomorphic?</p><p><img src="assets/book-figures/ch1-fig1-24.png" alt="Book Figure 1.24: two graphs on eight vertices" class="book-fig"></p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>Yes. Both graphs are cubic (every vertex has degree 3) and bipartite.</li>
+          <li>Left graph: take the octagon in order. Opposite-parity chords join positions at distance 3. So the vertices split into four even and four odd positions, and every edge joins the two sets.</li>
+          <li>Right graph: every edge joins a top vertex to a bottom vertex.</li>
+          <li>A cubic bipartite graph with 4 + 4 vertices has a complement inside K(4,4) that is a perfect matching. So each graph is K(4,4) with a perfect matching removed.</li>
+          <li>That graph is the cube Q(3). Both graphs are therefore isomorphic to Q(3), so they are isomorphic to each other.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w9">
+      <div class="item-head"><h3>Exercise 1.9: locate the graphs of Figure 1.26 in the table</h3><span class="ref">Wilson 1.9</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Figure 1.26 shows two graphs.</p><p><strong>Question.</strong> Locate each in the table of Figure 1.9.</p><p><img src="assets/book-figures/ch1-fig1-26.png" alt="Book Figure 1.26: two graphs" class="book-fig"></p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>Left graph: 5 vertices, 8 edges, degrees (3, 3, 3, 3, 4). One vertex is joined to all the others, and the other four form a 4-cycle. This is graph 29.</li>
+          <li>Right graph: 5 vertices, 6 edges. Two vertices have degree 3 and three have degree 2, and every edge joins the two top vertices to the three bottom vertices. This is K(2,3), which is graph 23.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w12">
+      <div class="item-head"><h3>Exercise 1.12: degree sequences of the five-vertex graphs</h3><span class="ref">Wilson 1.12</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The table of Figure 1.9 lists the connected simple graphs with up to five vertices.</p><p><strong>Question.</strong> Write down the degree sequence of each graph with five vertices, and verify the handshaking lemma.</p><p><img src="assets/book-figures/ch1-fig1-9-table.png" alt="Book Figure 1.9: table of connected simple graphs" class="book-fig"></p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>Graph 11: degree sequence (1, 1, 1, 1, 4). Sum 8, so 4 edges.</li>
+          <li>Graph 12: degree sequence (1, 1, 1, 2, 3). Sum 8, so 4 edges.</li>
+          <li>Graph 13: degree sequence (1, 1, 2, 2, 2). Sum 8, so 4 edges.</li>
+          <li>Graph 14: degree sequence (1, 1, 2, 2, 4). Sum 10, so 5 edges.</li>
+          <li>Graph 15: degree sequence (1, 1, 2, 3, 3). Sum 10, so 5 edges.</li>
+          <li>Graph 16: degree sequence (1, 2, 2, 2, 3). Sum 10, so 5 edges.</li>
+          <li>Graph 17: degree sequence (1, 2, 2, 2, 3). Sum 10, so 5 edges.</li>
+          <li>Graph 18: degree sequence (2, 2, 2, 2, 2). Sum 10, so 5 edges.</li>
+          <li>Graph 19: degree sequence (1, 2, 2, 3, 4). Sum 12, so 6 edges.</li>
+          <li>Graph 20: degree sequence (1, 2, 3, 3, 3). Sum 12, so 6 edges.</li>
+          <li>Graph 21: degree sequence (2, 2, 2, 2, 4). Sum 12, so 6 edges.</li>
+          <li>Graph 22: degree sequence (2, 2, 2, 3, 3). Sum 12, so 6 edges.</li>
+          <li>Graph 23: degree sequence (2, 2, 2, 3, 3). Sum 12, so 6 edges.</li>
+          <li>Graph 24: degree sequence (1, 3, 3, 3, 4). Sum 14, so 7 edges.</li>
+          <li>Graph 25: degree sequence (2, 2, 2, 4, 4). Sum 14, so 7 edges.</li>
+          <li>Graph 26: degree sequence (2, 2, 3, 3, 4). Sum 14, so 7 edges.</li>
+          <li>Graph 27: degree sequence (2, 3, 3, 3, 3). Sum 14, so 7 edges.</li>
+          <li>Graph 28: degree sequence (2, 3, 3, 4, 4). Sum 16, so 8 edges.</li>
+          <li>Graph 29: degree sequence (3, 3, 3, 3, 4). Sum 16, so 8 edges.</li>
+          <li>Graph 30: degree sequence (3, 3, 4, 4, 4). Sum 18, so 9 edges.</li>
+          <li>Graph 31: degree sequence (4, 4, 4, 4, 4). Sum 20, so 10 edges.</li>
+          <li>In every case the sum of the degrees is twice the number of edges, as the handshaking lemma says.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w16">
+      <div class="item-head"><h3>Exercise 1.16: which graphs of Figure 1.27 are subgraphs of Figure 1.22?</h3><span class="ref">Wilson 1.16s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Figure 1.27 shows several graphs. Figure 1.22 shows the Petersen graph, drawn two ways.</p><p><strong>Question.</strong> Which graphs of Figure 1.27 are subgraphs of the graphs in Figure 1.22?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>Answer (book): the cycles with five and six vertices.</li>
+          <li>The Petersen graph has 5-cycles (for example, the outer ring) and 6-cycles, so these cycles are subgraphs.</li>
+          <li>I have taken this from the book answer. I have not yet checked Figure 1.27 edge by edge.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w17">
+      <div class="item-head"><h3>Exercise 1.17: G - e and G \ e</h3><span class="ref">Wilson 1.17</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Let G be the graph of Figure 1.3 (left), and let e be the edge ux.</p><p><strong>Question.</strong> Draw G - e and G \ e.</p><div class="viz" data-viz="ex117-ge"></div><div class="viz" data-viz="ex117-con"></div></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>G - e: delete the edge ux. The vertices stay, and the result has 8 edges.</li>
+          <li>G \ e: remove ux and merge u and x into one vertex X. X is joined to y (from uy), to z (from uz), to v (from vx) and to w (from wx).</li>
+          <li>G \ e has 5 vertices and 8 edges. No two edges are parallel, because u and x have no common neighbour.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w19">
+      <div class="item-head"><h3>Exercise 1.19: complements of Figures 1.13, 1.14 and 1.15</h3><span class="ref">Wilson 1.19</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Figures 1.13, 1.14 and 1.15 are subgraph examples from Section 1.1.</p><p><strong>Question.</strong> Draw the complements.</p><p><img src="assets/book-figures/ch1-fig1-13.png" alt="Book Figure 1.13: a triangle with one pendant edge" class="book-fig"></p><p><img src="assets/book-figures/ch1-fig1-14.png" alt="Book Figure 1.14: two triangles sharing a vertex, joined by one more edge" class="book-fig"></p><p><img src="assets/book-figures/ch1-fig1-15.png" alt="Book Figure 1.15: a triangle-free graph on six vertices" class="book-fig"></p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>Figure 1.13 (triangle ABC with a pendant edge CD): the complement has the edges AD and BD only. It is a path A-D-B, plus the isolated vertex C.</li>
+          <li>Figure 1.14 (vertices p, q, r, s, t): the non-edges are ps, pt and qt. The complement is the path s-p-t-q, plus the isolated vertex r.</li>
+          <li>Figure 1.15 is K(3,3): six vertices and nine edges, with no triangles. Its complement is two disjoint triangles.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w21">
+      <div class="item-head"><h3>Exercise 1.21: adjacency and incidence matrices of Figure 1.2</h3><span class="ref">Wilson 1.21</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Figure 1.2 has vertices u, v, w, z, with two loops at v, three edges vw, two edges uw, one edge uv and one edge wz.</p><p><strong>Question.</strong> Write down the adjacency and incidence matrices.</p><p><img src="assets/book-figures/ch1-fig1-2.png" alt="Book Figure 1.2: a graph with loops and multiple edges" class="book-fig"></p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>Order the vertices u, v, w, z. The adjacency matrix A (a loop adds 2 on the diagonal, as in the degree convention) is:</li>
+          <li>$$A=\begin{pmatrix}0&1&2&0\\1&4&3&0\\2&3&0&1\\0&0&1&0\end{pmatrix}$$</li>
+          <li>Wilson defines A for loop-free graphs only. So this A uses the usual extension: the diagonal entry is twice the number of loops, and the row sums equal the degrees (3, 8, 6, 1).</li>
+          <li>Order the edges e1 = uv, e2 and e3 = the loops at v, e4, e5, e6 = the three vw edges, e7 and e8 = the uw edges, e9 = wz. The incidence matrix M (1 if the vertex is on the edge) is:</li>
+          <li>$$M=\begin{pmatrix}1&0&0&0&0&0&1&1&0\\1&1&1&1&1&1&0&0&0\\0&0&0&1&1&1&1&1&1\\0&0&0&0&0&0&0&0&1\end{pmatrix}$$</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w23">
+      <div class="item-head"><h3>Exercise 1.23: draw the graph from its incidence matrix</h3><span class="ref">Wilson 1.23</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The incidence matrix of Figure 1.30 is shown below.</p><p><strong>Question.</strong> Draw the graph.</p><p><img src="assets/book-figures/ch1-fig1-30.png" alt="Book Figure 1.30: an incidence matrix with 5 rows and 8 columns" class="book-fig"></p><div class="viz" data-viz="ex123"></div></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>Each column has exactly two 1s, so there are 8 edges. The 1s in each column give the ends of the edge.</li>
+          <li>e1 = v4v5, e2 = v2v5, e3 = v1v4, e4 = v1v2, e5 = v1v4, e6 = v1v5, e7 = v1v4, e8 = v2v3.</li>
+          <li>The pair v1v4 is joined by three edges. The graph has 5 vertices, 8 edges and multiple edges.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w26">
+      <div class="item-head"><h3>Exercise 1.26: regular and bipartite graphs in the table</h3><span class="ref">Wilson 1.26s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The table of Figure 1.9 lists the connected simple graphs.</p><p><strong>Question.</strong> Locate all the regular graphs and all the bipartite graphs.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>Regular graphs (book answer): 1, 2, 4, 8, 10, 18, 31.</li>
+          <li>Bipartite graphs (book answer): 2, 3, 5, 6, 8, 11, 12, 13, 17, 23.</li>
+          <li>These agree with the degree sequences in Exercises 1.11 and 1.12. Graph 16 is not bipartite, because it has a triangle.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w35">
+      <div class="item-head"><h3>Exercise 1.35: vertex-set and arc-set of Figure 1.41</h3><span class="ref">Wilson 1.35s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Figure 1.41 shows a digraph with vertices u, v, w, z.</p><p><strong>Question.</strong> Write down the vertex-set and arc-set.</p><p><img src="assets/book-figures/ch1-fig1-41-42.png" alt="Book Figures 1.41 and 1.42: two digraphs" class="book-fig"></p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>V(D) = {u, v, w, z}.</li>
+          <li>A(D) = {uv, vw, wu, wv, zw}. Read the arrows: u to v, w to u, z to w, v to w, w to v.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w36">
+      <div class="item-head"><h3>Exercise 1.36: vertex-set and arc-family of Figure 1.42</h3><span class="ref">Wilson 1.36</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Figure 1.42 shows a digraph with a loop at v and a double arc between v and w.</p><p><strong>Question.</strong> Write down the vertex-set and arc-family.</p><p><img src="assets/book-figures/ch1-fig1-41-42.png" alt="Book Figures 1.41 and 1.42: two digraphs" class="book-fig"></p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>V(D) = {u, v, w, z}.</li>
+          <li>Arc-family: uv, vv, vw, wv, wv, wu, zw. The arc wv appears twice, and vv is a loop.</li>
+          <li>This differs from Figure 1.39 (vw twice, wv once), so the two digraphs are not isomorphic, as the text says.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w37">
+      <div class="item-head"><h3>Exercise 1.37: which two digraphs of Figure 1.47 are isomorphic?</h3><span class="ref">Wilson 1.37s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Figure 1.47 shows four digraphs.</p><p><strong>Question.</strong> Which two are isomorphic?</p><p><img src="assets/book-figures/ch1-fig1-47.png" alt="Book Figure 1.47: four digraphs" class="book-fig"></p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>Answer (book): the first and the last digraphs.</li>
+          <li>I have taken this from the book answer. I have not yet checked the arcs of all four digraphs.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w39">
+      <div class="item-head"><h3>Exercise 1.39: handshaking dilemma for Figure 1.39</h3><span class="ref">Wilson 1.39s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Figure 1.39 has arcs uv, vv, vw (twice), wv, wu and zw.</p><p><strong>Question.</strong> Verify the handshaking dilemma for this digraph.</p><p><img src="assets/book-figures/ch1-fig1-39.png" alt="Book Figure 1.39: a digraph with a loop at v" class="book-fig"></p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>Out-degrees: u 1, v 3 (vv, vw, vw), w 2 (wv, wu), z 1. Sum 7.</li>
+          <li>In-degrees: u 1 (wu), v 3 (uv, vv, wv), w 3 (vw, vw, zw), z 0. Sum 7.</li>
+          <li>Both sums equal the number of arcs, 7, as Theorem 1.3 says.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w41">
+      <div class="item-head"><h3>Exercise 1.41: adjacency matrix of Figure 1.39</h3><span class="ref">Wilson 1.41s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Figure 1.39 as in Exercise 1.39.</p><p><strong>Question.</strong> Write down its adjacency matrix, with vertices in the order u, v, w, z.</p><p><img src="assets/book-figures/ch1-fig1-39.png" alt="Book Figure 1.39: a digraph with a loop at v" class="book-fig"></p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>Row i, column j counts the arcs from i to j:</li>
+          <li>$$A=\begin{pmatrix}0&1&0&0\\0&1&2&0\\1&1&0&0\\0&0&1&0\end{pmatrix}$$</li>
+          <li>The book prints the last row as 0 0 0 1. That would be a loop at z. Figure 1.39 has only the arc zw, so the last row is 0 0 1 0.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w51">
+      <div class="item-head"><h3>Challenge 1.51: self-complementary graphs</h3><span class="ref">Wilson 1.51</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A simple graph isomorphic to its complement is self-complementary.</p><p><strong>Question.</strong> (i) Show that n is 4k or 4k+1. (ii) Find all such graphs on four and five vertices. (iii) Find one on eight vertices.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>(i) If G has n vertices and m edges, its complement has C(n,2) - m edges. Isomorphic graphs have the same number of edges, so m = n(n-1)/4. So n(n-1) is divisible by 4. If n is even, then 4 divides n. If n is odd, then 4 divides n - 1. So n = 4k or n = 4k + 1.</li>
+          <li>(ii) On four vertices: the path P(4), 1-2-3-4. Its complement is 3-1-4-2, which is also a path.</li>
+          <li>(ii) On five vertices: the cycle C(5), and the bull (a triangle with two pendant edges at different vertices). I checked both by computer.</li>
+          <li>(iii) On eight vertices (checked by computer): edges 13, 15, 16, 18, 24, 26, 38, 46, 47, 48, 56, 57, 68, 78. Each vertex has degree 3 or 4, and the complement is isomorphic to it.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w52">
+      <div class="item-head"><h3>Challenge 1.52: the vector space of a graph</h3><span class="ref">Wilson 1.52</span></div>
+      <div class="statement"><p><strong>Problem.</strong> For a simple graph G, the elements of its vector space are subsets of E(G), over Z2 with E + F = edges in E or F but not both, 1.E = E and 0.E = empty set.</p><p><strong>Question.</strong> Show it is a vector space over Z2 and find a basis.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>Addition is symmetric difference. It is associative and commutative, the empty set is the zero, and each E is its own negative (E + E = empty). So the subsets form an abelian group.</li>
+          <li>The scalar rules and distributivity follow from 1 + 1 = 0 in Z2.</li>
+          <li>Basis: the singletons {e} for each edge e. Every E is the sum of the singletons of its edges. Distinct singletons cannot sum to zero unless none are used, so they are independent.</li>
+          <li>Dimension = number of edges, so the space has 2 to the power |E(G)| elements.</li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="w53">
+      <div class="item-head"><h3>Challenge 1.53: line graphs</h3><span class="ref">Wilson 1.53</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The line graph L(G) has one vertex for each edge of G. Two vertices are adjacent when the edges are adjacent in G.</p><p><strong>Question.</strong> (i) K(3) and K(1,3) have the same line graph. (ii) L of the tetrahedron is the octahedron. (iii) If G is k-regular, L(G) is (2k-2)-regular. (iv) Count the edges of L(G). (v) L(K5) is the complement of the Petersen graph.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>(i) K(3) has 3 edges, all pairwise adjacent, so L = K(3). K(1,3) has 3 edges, all sharing the centre, so L = K(3).</li>
+          <li>(ii) K(4) has 6 edges. Each edge is adjacent to 4 others. Two edges are not adjacent exactly when they are disjoint, and the three disjoint pairs form a perfect matching. So L(K4) is the octahedron.</li>
+          <li>(iii) Edge uv is adjacent to the k-1 other edges at u and the k-1 other edges at v. That is 2k-2 edges, so L(G) is (2k-2)-regular.</li>
+          <li>(iv) The number of edges of L(G) is the sum over vertices of C(deg v, 2), that is, half the sum of deg(v)(deg(v)-1). Two edges share at most one vertex, so no pair is counted twice.</li>
+          <li>(v) The Petersen graph has the 2-subsets of {1,...,5} as vertices, joined when disjoint. L(K5) has the same vertices, joined when they share one element. Two distinct 2-subsets are either disjoint or share one element, so L(K5) is the complement.</li>
+        </ul>
+      </div></details>
+    </article>
+
+  </section>
+
+  <section class="part" id="pending" aria-labelledby="pending-h">
+    <h2 id="pending-h">Still open</h2>
+    <p class="lede">These two exercises are not finished.</p>
+    <ul class="points">
+      <li>Exercise 1.32: list and draw all eight simple cubic graphs on at most eight vertices. The count is 1 on four vertices, 2 on six, and 5 on eight. The drawings are not added yet.</li>
+      <li>Exercise 1.38: which two digraphs of Figure 1.48 are isomorphic. I read two of the four and found they are not isomorphic, but my readings of the other two are not reliable yet.</li>
+    </ul>
+    <p class="muted">Excluded from this note, as agreed: Platonic graphs (1.30, 1.31 (ii)), tournaments (1.40, 1.42, 1.44), infinite graphs (1.45, 1.46). Exercises 1.47 to 1.50 are in Section 1.</p>
+  </section>
+
+  <section class="doubts" id="doubts" aria-labelledby="doubts-h">
+    <h2 id="doubts-h">My doubts</h2>
+    <p>Questions about this chapter are saved here, each with its answer.</p>
+    <p class="muted">No doubts yet.</p>
+  </section>
+
+  <nav class="section-nav" id="section-nav" aria-label="Section navigation"></nav>
+</main>
+
+<script src="assets/study.js"></script>
+<script src="assets/progress.js"></script>
+<script src="assets/viz-configs.js"></script>
+<script src="assets/viz.js"></script>
+</body>
+</html>

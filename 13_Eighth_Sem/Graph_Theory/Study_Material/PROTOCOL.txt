@@ -1,0 +1,92 @@
+GRAPH THEORY STUDY PROTOCOL
+===========================
+Trigger: when the user says "go to the next section" (or "make section N"), build that section
+following every rule below. Rules apply to ALL sections, and any rule added later applies to
+the sections already built (update them).
+
+FILES
+- Study_Material/SNN_<Slug>.html   one page per section (copy the layout of S01/S02).
+- Study_Material/assets/study.css  shared styles. Change styles here only.
+- Study_Material/assets/study.js   shared behaviour: section registry, go-to links, section nav.
+- Study_Material/assets/viz.js     step-through figure engine. Change behaviour here only.
+- Study_Material/assets/viz-configs.js  data for every figure (one entry per figure id).
+- Graph_Theory_Study_Plan.html     the plan. Each section unit has an "Open study material" button.
+- No separate markdown study notes. Study material is HTML only.
+
+PAGE LAYOUT (each section page, in this order)
+1. Top bar: "Back to the study plan" button (class back-btn).
+2. Header: title, outline problems, one-line instructions.
+3. Index bar: Chapter 0 (if any), Concepts, Book exercises, Outline problems, My doubts.
+4. Notation table: "Notation used on this page" (book notation only; see rule N1).
+5. Concepts, each as <article class="concept" id="cNN">:
+   a. Background dropdown first (details.background), in plain language, for a reader with no background.
+   b. Theory, in short points.
+   c. Interactive figure (div.viz) where the concept has a graph or process.
+   d. "Used in:" line, each item as <a data-goto="ID">. Links go to the page and anchor.
+6. Book exercises restated in full, each as <article class="item" id="exNNN"> with a
+   statement and a solution. Each exercise with a figure has an interactive figure.
+7. Outline problems, each as <article class="item" id="ppN"> with a statement and solutions.
+   Every problem with a graph or process has an interactive step-through figure.
+8. My doubts section (id="doubts"). Add each question the user asks, with its answer, here.
+9. Section navigation: <nav class="section-nav" id="section-nav"> (filled by study.js:
+   Previous section, Back to the study plan, Next section).
+10. Footer and scripts: study.js, then viz-configs.js, then viz.js.
+
+RULES
+N1. Notation: use only the notation of the book (Wilson, chapter 0 and 1): V(G), E(G), vw,
+    deg(v), digraph D with V(D), A(D), arcs, walk, path, cycle, K_n, C_n, complement with a bar,
+    |S|, Ø, "handshaking lemma", "regular of degree k". Any term or symbol not in the book is
+    marked with an asterisk and defined on the page. Do not use d(v), N(v), "handshake lemma",
+    "k-regular", or any notation from other books.
+N2. Read nothing the user does not need. Every concept gets a background dropdown in plain
+    language; the concept itself then has short theory only. The user must never need a book.
+N3. Book exercises (e.g., Wilson 0.x, 1.x) are restated in full in the page, with solutions.
+    If a figure is needed, reproduce it as an interactive figure from the reading of the book
+    image; say so if the reading is uncertain.
+N4. Outline problems: give the statement, then a full solution. Verify key constructions and
+    numbers with code before writing them.
+N5. Visualise: every graph, process, or step has an interactive figure (Previous/Next, step
+    captions). Add figures to viz-configs.js; do not hard-code them in HTML.
+N6. Go-to links: every "Used in" line has go-to links. A figure gets a "Go to" row only when its target is on another page; never a link back to the item it sits in. Keep the registry in
+    study.js up to date: each new item id is added to REGISTRY with its section number.
+N7. Changes propagate: when a rule or feature changes, update all built pages and the shared
+    files (study.css, study.js, viz.js). Never fix one page only.
+N8. Doubts: the user's questions are saved in the section's "My doubts" section with the answer.
+    MANDATORY CHECK (every turn about a study topic): before ending the turn, ask yourself "Did the user ask a question or raise a doubt about a section?" If yes, add it to that section's My doubts section in the same turn (question, answer, key points as bullets). Never answer a doubt without saving it. Report in one line that it was saved.
+N9. Backgrounds: each concept has a background dropdown. New concepts get one too.
+N10. Keep dashes plain: no em dashes in text.
+N13. Visualise new terms: whenever a new term or a new type of object appears, show it with a picture and a small example (a figure, or a step-through example). Do this for every new term, not only for graphs.
+N14. Bullet points: any feature, property, or list of properties goes in bullet points, not in a paragraph. This applies to definitions with several properties, theorem conditions, and features of a figure.
+N15. Figure captions: each sentence of a caption is one bullet. Sentences that state a property (degree, even or odd, tree, planar, connected, cycle, path, walk, rule, and similar) are highlighted. This is done automatically by assets/viz.js, so every figure follows it.
+N16. Top navigation bar: the index bar under the header is a sticky row of boxed buttons (class index in assets/study.css). It stays visible while scrolling. Every section page has it.
+N17. Distinct colours: when a figure uses colours to tell things apart (for example colouring), the colours must look clearly different. Use the classes c1 (green) and c2 (blue), or add a new class with a clearly different hue.
+N18. Maths display: every mathematical expression (equations, formulas, degree lists, bounds) goes on its own line, centred, as LaTeX display maths between $$ and $$, in a div class="math". Words around it stay in text. MathJax is loaded on every section page.
+N19. No clipping: figure labels (names, degree tags, captions inside the figure) must stay fully visible. Keep labels inside the figure width, and check each new figure at its right and bottom edges before finishing.
+N20. Examples are visual: every example in a study page, a doubt answer, or a chat answer about the course must come with a figure (step-through where a process is shown). A bare example in words is not enough. Figures live in viz-configs.js.
+N21. Study page progress: every concept and every exercise or problem has a Done box and a tick. A progress bar under the index bar counts the ticked items. Each section page keeps its own saved progress. The code is in assets/progress.js and assets/study.css, so every page follows it.
+N22. Top bar drop-downs: hovering (or focusing) a top bar button lists the items of that part, each linked to its place on the page. Built automatically by assets/study.js from the page sections, so new items appear in the menu without extra work.
+N23. Problem statements: every outline problem (PP), and every concept that describes a puzzle or a problem, shows "Problem." first (the setup) and then "Question." with the question. Lettered parts (a), (b), ... are bullets.
+N24. Progress % in the top bar: the "% done" at the right end of each study page top bar is a button. Clicking it (or pressing Enter or Space on it) scrolls to the latest completed item. If nothing is complete, it goes to the first item. Built in assets/progress.js.
+N25. Doubt cites: a saved doubt is numbered D1, D2, D3 (in the order of My doubts). Its number appears as a small cite at the end of the line it relates to. Hovering the cite shows the question. Clicking it goes to the doubt.
+N26. Hover glimpse: every doubt cite shows the question when hovered, so the reader sees the doubt without leaving the line.
+N27. Reference links: every reference to an exercise, concept, or outline problem (for example "Exercise 1.47", "Concept 1.5", "PP 1") in the text is a link (class goto, data-goto) that jumps to it. Headings keep plain text. The same rule applies to any other reference to a part of the study material.
+N28. Book figures: when an exercise refers to a figure of the book, show a screenshot of that figure taken from the book PDF (stored in assets/book-figures/). Do not redraw it. Only make an interactive step figure where the solution has steps.
+N31. No repeated textbook problems: if a section page covers a Wilson textbook problem (for example
+    the eight circles, the five-person party, the four cubes), the chapter exercises page does not
+    solve it again. It links to the section instead, as "covered in Section N".
+N32. Order: theory first, then problems and examples. In every note, the theory (background, definitions,
+    principles, theorems) comes before the problems, exercises and examples. Inside a concept, the
+    problem statement goes after its theory, and the picture examples come after the principles.
+N12. Plain language: short sentences (about 20 words or fewer), one idea per sentence, common words, no nested clauses. Define a term in the same sentence it first appears.
+N11. Section status: the plan links only built sections. Update the plan when a section is
+    built, and keep "Next section" in the nav correct (study.js SECTIONS list).
+
+OUT OF SYLLABUS (do not write, do not mention as exam material)
+- Matroids (Wilson chapter 7). Any matroid content is skipped.
+
+SECTION ORDER (from the outline)
+1 Modelling with graphs (built) | 2 Degrees, paths and distance (built) | 3 Bipartite graphs |
+4 Graphs and matrices | 5 Directed graphs and tournaments | 6 Scheduling: paths in directed
+networks | 7 Trees | 8 Rooted trees and decision trees | 9 Eulerian and Hamiltonian graphs |
+10 Planar graphs | 11 Colouring | 12 Connectivity, matchings and flows | 13 Spectral graph
+theory | 14 Random graphs and networks

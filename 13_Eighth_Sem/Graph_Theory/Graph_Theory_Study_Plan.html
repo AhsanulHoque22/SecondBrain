@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph Theory: 9-Day Exam Plan</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ddd6c6;
+    --surface: #d2cab8;
+    --paper: #f3efe4;
+    --ink: #2a2a26;
+    --muted: #4f4d45;
+    --accent: #4f6238;
+    --accent-ink: #ffffff;
+    --field: #3f5a2a;
+    --field-ink: #ffffff;
+    --rule-dot: #8a8474;
+    --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+    --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+    --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+    --serif: "General Sans", "Helvetica Neue", Arial, sans-serif;
+    --margin: clamp(16px, 4vw, 48px);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: var(--step-body);
+    line-height: 1.5;
+    letter-spacing: 0.005em;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a:focus-visible, input:focus-visible, summary:focus-visible, button:focus-visible {
+    outline: 3px solid var(--field);
+    outline-offset: 3px;
+  }
+
+  .sheet {
+    max-width: 1120px;
+    margin: clamp(16px, 3vw, 40px) auto;
+    background: var(--paper);
+    padding: clamp(28px, 5vw, 72px) var(--margin);
+    /* perforated outer edge: a dotted border reads as a cut line */
+    outline: 2px dotted var(--rule-dot);
+    outline-offset: -14px;
+  }
+
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.05; margin: 0; letter-spacing: -0.02em; }
+  h1 { font-size: var(--step-head); max-width: 14ch; }
+  h2 { font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); }
+  h3 { font-size: var(--step-lead); letter-spacing: -0.01em; }
+  p { margin: 0 0 0.9em; max-width: 64ch; }
+  .muted { color: var(--muted); }
+  .small { font-size: var(--step-small); }
+
+  /* masthead: reads like the top of a printed course outline */
+  .masthead {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-bottom: clamp(24px, 4vw, 40px);
+    border-bottom: 0;
+  }
+  .course {
+    font-size: var(--step-body);
+    color: var(--muted);
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px 32px;
+    margin-top: 8px;
+  }
+  .facts div { padding-top: 14px; border-top: 2px dotted var(--rule-dot); }
+  .facts strong { display: block; font-weight: 500; font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); line-height: 1.05; margin-bottom: 6px; }
+  .facts span { font-size: var(--step-small); color: var(--muted); }
+
+  /* the source key is a small table on the sheet */
+  .key { width: 100%; border-collapse: collapse; font-size: var(--step-small); margin-top: 8px; }
+  .key th, .key td { text-align: left; padding: 10px 12px 10px 0; vertical-align: top; border-bottom: 1px dotted var(--rule-dot); }
+  .key th { font-weight: 500; color: var(--muted); }
+  .key td:first-child { font-weight: 500; white-space: nowrap; }
+
+  .block { margin-top: clamp(48px, 7vw, 96px); }
+  .block > h2 { margin-bottom: 20px; }
+
+  /* overview list, one row per day */
+  .overview { list-style: none; padding: 0; margin: 0; counter-reset: none; }
+  .overview li {
+    display: grid;
+    grid-template-columns: minmax(90px, 140px) 1fr;
+    gap: 6px 24px;
+    padding: 18px 0;
+    border-bottom: 2px dotted var(--rule-dot);
+  }
+  .overview .day-label { font-weight: 500; font-size: var(--step-lead); }
+  .overview .detail { font-size: var(--step-small); color: var(--muted); }
+  .overview .detail b { color: var(--ink); font-weight: 500; }
+
+  /* a day is one perforated tear-off block */
+  .day {
+    margin-top: clamp(56px, 8vw, 104px);
+    padding-top: 28px;
+    border-top: 2px dotted var(--rule-dot);
+  }
+  .day-head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .day-head .focus { font-size: var(--step-small); color: var(--muted); }
+
+  .unit {
+    background: var(--surface);
+    padding: clamp(22px, 3.5vw, 40px);
+    margin-bottom: 24px;
+  }
+  .unit-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-bottom: 16px;
+  }
+  .unit-head h3 { flex: 1 1 320px; }
+  .unit-head .count { font-size: var(--step-small); color: var(--muted); white-space: nowrap; }
+  .study-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #ffffff; font-weight: 600; font-size: var(--step-small);
+    padding: 12px 20px; text-decoration: none; border: 2px solid var(--accent);
+    transition: background 160ms ease-out, border-color 160ms ease-out;
+  }
+  .study-btn:hover { background: var(--field); border-color: var(--field); }
+  .study-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .unit dl { margin: 0; display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .unit dt {
+    font-size: var(--step-small);
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .unit dd { margin: 0; max-width: 72ch; }
+  .unit dd ul { margin: 0; padding-left: 1.1em; }
+  .unit dd li { margin-bottom: 4px; }
+
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 2px dotted var(--rule-dot);
+  }
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    flex: none;
+  }
+    content: "";
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 160ms ease-out;
+  }
+  .unit.is-done { background: var(--paper); }
+  .unit.is-done h3 { color: var(--muted); }
+
+  /* the 2018 map is a field band, the one dark moment */
+  .field {
+    background: var(--field);
+    color: var(--field-ink);
+    padding: clamp(28px, 4vw, 52px);
+    margin-top: clamp(48px, 7vw, 96px);
+  }
+  .field h2 { color: var(--field-ink); }
+  .field .muted { color: #e4e9d8; }
+  .map { width: 100%; border-collapse: collapse; font-size: var(--step-small); margin-top: 16px; }
+  .map th, .map td { text-align: left; padding: 12px 14px 12px 0; vertical-align: top; border-bottom: 1px dotted rgba(255,255,255,0.55); }
+  .map th { font-weight: 500; }
+  .map td:first-child { white-space: nowrap; font-weight: 500; }
+
+  .falls ol { padding-left: 1.2em; margin: 0; }
+  .falls li { margin-bottom: 10px; max-width: 70ch; }
+
+  footer.sheet-foot {
+    margin-top: clamp(56px, 8vw, 96px);
+    padding-top: 20px;
+    border-top: 2px dotted var(--rule-dot);
+    font-size: var(--step-small);
+    color: var(--muted);
+  }
+
+  @media (max-width: 640px) {
+    .overview li { grid-template-columns: 1fr; }
+    .map th, .map td { display: block; padding-right: 0; }
+    .map tr { display: block; padding: 10px 0; border-bottom: 1px dotted rgba(255,255,255,0.55); }
+    .map thead { display: none; }
+    .key th, .key td { display: block; padding-right: 0; }
+    .key tr { display: block; padding: 10px 0; border-bottom: 1px dotted var(--rule-dot); }
+    .key thead { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+
+  /* progress bar and section cards */
+  .progress-block { margin-top: clamp(40px, 6vw, 72px); }
+  .progress-track { height: 16px; border: 2px solid var(--ink); background: var(--paper); margin: 16px 0 10px; }
+  .progress-fill { height: 100%; width: 0; background: var(--accent); transition: width 320ms ease-out; }
+  .progress-text { font-size: var(--step-small); color: var(--muted); margin: 0 0 18px; }
+
+  .section-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border: 2px solid var(--ink); background: var(--paper); }
+  .section-card .card-pct { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .section-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .section-cards li { list-style: none; }
+
+/* plan top bar (rule N30) */
+.plan-topbar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--bg); padding: 14px var(--margin); }
+.plan-topbar .back-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--paper); font-weight: 600; font-size: var(--step-small); padding: 12px 20px; text-decoration: none; border: 2px solid var(--ink); }
+.plan-topbar .back-btn:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+.plan-topbar .back-btn:focus-visible { outline: 3px solid var(--field); outline-offset: 3px; }
+.plan-topbar .crumb { color: var(--muted); font-size: var(--step-small); }
+
+  .section-card { transition: background 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out; }
+  .section-card.is-complete { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  @media (prefers-reduced-motion: reduce) { .section-card { transition: none; } }
+</style>
+</head>
+<body>
+<nav class="plan-topbar" aria-label="Plan navigation">
+  <a class="back-btn" href="Study_Material/index.html">Study material</a>
+  <span class="crumb">Graph theory exam plan</span>
+</nav>
+
+<main class="sheet">
+
+  <header class="masthead">
+    <h1>Graph Theory:<br>9&#8209;day exam plan</h1>
+    <p>Fourteen sections, one order of work. Each section gets the same three steps: the book concept, the book exercises, then the outline problems with the notes. Tick a section when it is done. Ticks are saved in this browser.</p>
+    <div class="facts" role="list">
+      <div role="listitem"><strong>14</strong><span>outline sections</span></div>
+      <div role="listitem"><strong>87</strong><span>outline problems, with hints</span></div>
+      <div role="listitem"><strong>9</strong><span>days, revision included</span></div>
+      <div role="listitem"><strong>3 of 4</strong><span>questions from each 2018 section</span></div>
+    </div>
+  </header>
+
+  <section class="progress-block" aria-labelledby="prog-h">
+    <h2 id="prog-h">Your progress</h2>
+    <div class="progress-track" role="progressbar" aria-label="Sections complete" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <p class="progress-text"><span id="progress-percent">0</span>% of the study material is done.</p>
+    <ol class="tick-list section-cards" id="tick-list">
+        
+        <li class="section-card" data-sec="1"><span class="card-title">Section 1: Modelling with graphs</span><span class="card-pct"><span class="pct-value" data-pct="1">0</span>%</span></li>
+    
+        <li class="section-card" data-sec="1c0"><span class="card-title">Wilson Chapter 0 exercises</span><span class="card-pct"><span class="pct-value" data-pct="1c0">0</span>%</span></li>
+        <li class="section-card" data-sec="1c"><span class="card-title">Wilson Chapter 1 exercises</span><span class="card-pct"><span class="pct-value" data-pct="1c">0</span>%</span></li>
+        <li class="section-card" data-sec="2"><span class="card-title">Section 2: Degrees, paths and distance</span><span class="card-pct"><span class="pct-value" data-pct="2">0</span>%</span></li>
+        <li class="section-card" data-sec="3"><span class="card-title">Section 3: Bipartite graphs</span><span class="card-pct"><span class="pct-value" data-pct="3">0</span>%</span></li>
+        <li class="section-card" data-sec="4"><span class="card-title">Section 4: Graphs and matrices</span><span class="card-pct"><span class="pct-value" data-pct="4">0</span>%</span></li>
+        <li class="section-card" data-sec="5"><span class="card-title">Section 5: Directed graphs and tournaments</span><span class="card-pct"><span class="pct-value" data-pct="5">0</span>%</span></li>
+        <li class="section-card" data-sec="6"><span class="card-title">Section 6: Scheduling: paths in directed networks</span><span class="card-pct"><span class="pct-value" data-pct="6">0</span>%</span></li>
+        <li class="section-card" data-sec="7"><span class="card-title">Section 7: Trees</span><span class="card-pct"><span class="pct-value" data-pct="7">0</span>%</span></li>
+        <li class="section-card" data-sec="8"><span class="card-title">Section 8: Rooted trees and decision trees</span><span class="card-pct"><span class="pct-value" data-pct="8">0</span>%</span></li>
+        <li class="section-card" data-sec="9"><span class="card-title">Section 9: Eulerian and Hamiltonian graphs</span><span class="card-pct"><span class="pct-value" data-pct="9">0</span>%</span></li>
+        <li class="section-card" data-sec="10"><span class="card-title">Section 10: Planar graphs</span><span class="card-pct"><span class="pct-value" data-pct="10">0</span>%</span></li>
+        <li class="section-card" data-sec="11"><span class="card-title">Section 11: Colouring</span><span class="card-pct"><span class="pct-value" data-pct="11">0</span>%</span></li>
+        <li class="section-card" data-sec="12"><span class="card-title">Section 12: Connectivity, matchings and flows</span><span class="card-pct"><span class="pct-value" data-pct="12">0</span>%</span></li>
+        <li class="section-card" data-sec="13"><span class="card-title">Section 13: Spectral graph theory</span><span class="card-pct"><span class="pct-value" data-pct="13">0</span>%</span></li>
+        <li class="section-card" data-sec="14"><span class="card-title">Section 14: Random graphs and networks</span><span class="card-pct"><span class="pct-value" data-pct="14">0</span>%</span></li>
+    </ol>
+  </section>
+
+  <section class="block" aria-labelledby="key-h">
+    <h2 id="key-h">What the letters mean</h2>
+    <table class="key">
+      <thead><tr><th scope="col">Key</th><th scope="col">Source</th></tr></thead>
+      <tbody>
+        <tr><td>W</td><td>Wilson, <em>Introduction to Graph Theory</em> (5th ed). Concepts, and exercises marked s are solved in the book.</td></tr>
+        <tr><td>VS</td><td>van Steen, <em>Graph Theory and Complex Networks</em>. Concepts.</td></tr>
+        <tr><td>VS-Q</td><td>van Steen problem set, Q1 to Q152 (chapters 2 to 6), from mainexer.pdf.</td></tr>
+        <tr><td>N</td><td>Newman, <em>Networks</em> (2nd ed). Required reading on random graphs and networks.</td></tr>
+        <tr><td>N-ex</td><td>End-of-chapter exercises in Newman.</td></tr>
+        <tr><td>PP</td><td>practice-problems.pdf: the outline, 87 problems in 14 sections, with hints.</td></tr>
+        <tr><td>PPN</td><td>practice-problems-Network.pdf: hints for problems 77 to 87.</td></tr>
+        <tr><td>NX</td><td>networkx-notes.pdf: Python lab notes. Run them to check the theory.</td></tr>
+        <tr><td>2018</td><td>Graph Theory Question 2018.pdf: the past paper, used as the exam pattern.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block" aria-labelledby="shape-h">
+    <h2 id="shape-h">The exam shape</h2>
+    <p>The 2018 paper has two sections, A and B. Answer three questions from each, in four hours. Each section has four questions, and most parts ask for proofs, definitions or theorem statements. Confirm that this year's paper has the same format.</p>
+  </section>
+
+  <section class="block" aria-labelledby="overview-h">
+    <h2 id="overview-h">Overview</h2>
+    <ol class="overview">
+      <li><span class="day-label">Day 1</span><span class="detail"><b>Wilson Chapter 0 and Chapter 1 exercises, Sections 1, 2 (part A)</b>. Outline problems 1 to 10. Modelling, degrees, the handshake lemma.</span></li>
+      <li><span class="day-label">Day 2</span><span class="detail"><b>Sections 2 (part B), 3</b>. Outline problems 11 to 21. Distance, diameter, bipartite graphs.</span></li>
+      <li><span class="day-label">Day 3</span><span class="detail"><b>Sections 4, 5, 6</b>. Outline problems 22 to 34. Matrices, digraphs, shortest and critical paths.</span></li>
+      <li><span class="day-label">Day 4</span><span class="detail"><b>Sections 7, 8</b>. Outline problems 35 to 48. Trees, rooted trees, weighing and decision trees.</span></li>
+      <li><span class="day-label">Day 5</span><span class="detail"><b>Sections 9, 10</b>. Outline problems 49 to 60. Euler, Hamilton and planar graphs.</span></li>
+      <li><span class="day-label">Day 6</span><span class="detail"><b>Sections 11, 12</b>. Outline problems 61 to 73. Colouring, Hall, Menger and flows.</span></li>
+      <li><span class="day-label">Day 7</span><span class="detail"><b>Sections 13, 14</b>. Outline problems 74 to 87. Spectra and random graphs. The heaviest day.</span></li>
+      <li><span class="day-label">Day 8</span><span class="detail"><b>Revision</b>. Rebuild sections 1 to 7 from memory, then 2018 Section A under timed, no-notes conditions.</span></li>
+      <li><span class="day-label">Day 9</span><span class="detail"><b>Revision</b>. Rebuild sections 8 to 14 from memory, then 2018 Section B under timed, no-notes conditions.</span></li>
+    </ol>
+  </section>
+
+  <!-- DAY 1 -->
+  <section class="day" aria-labelledby="d1">
+    <div class="day-head">
+      <h2 id="d1">Day 1: foundations</h2>
+      <p class="focus">Graph basics, degrees, the handshake lemma.</p>
+    </div>
+    <p><a class="study-btn" href="Study_Material/Chapter0_Exercises.html">Wilson Chapter 0 exercises <span aria-hidden="true">→</span></a> <a class="study-btn" href="Study_Material/Chapter1_Exercises.html">Wilson Chapter 1 exercises <span aria-hidden="true">→</span></a></p>
+
+    <article class="unit" data-unit="s1">
+      <div class="unit-head"><h3>Section 1: Modelling with graphs</h3><span class="count">PP 1 to 4</span><a class="study-btn" href="Study_Material/S01_Modelling_with_graphs.html">Open study material <span aria-hidden="true">→</span></a></div>
+      <dl>
+        <div><dt>Concept (book)</dt><dd>W 1.1 (definitions), W 1.4 (three puzzles). State graphs and breadth-first search for shortest paths (PP background).</dd></div>
+        <div><dt>Book exercises</dt><dd>W 1.47s (eight circles), 1.48s (gathering of five), 1.49s (four cubes).</dd></div>
+        <div><dt>Outline and notes</dt><dd>PP 1 to 4. For PP 1, draw the allowable state graph and find both 7-crossing solutions. PP 4 is a directed state graph (water jugs).</dd></div>
+        <div><dt>Done when</dt><dd>You can draw the PP 1 state graph and explain why a path solves the puzzle.</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit" data-unit="s2a">
+      <div class="unit-head"><h3>Section 2: Degrees, paths and distance (part A)</h3><span class="count">PP 5 to 10</span><a class="study-btn" href="Study_Material/S02_Degrees_paths_distance.html">Open study material <span aria-hidden="true">→</span></a></div>
+      <dl>
+        <div><dt>Concept (book)</dt><dd>W 1.1 (degree, handshake lemma). VS 2.1 (formalities), VS 2.3 (connectivity).</dd></div>
+        <div><dt>Book exercises</dt><dd>W 1.11s (degree sequences), W 1.16s (subgraphs). VS-Q 4, 5, 6 (handshake, same-degree pigeonhole, party handshakes).</dd></div>
+        <div><dt>Outline and notes</dt><dd>PP 5 (density), 6 (12 edges, six vertices of degree 3), 7 (order 9, degrees 5 or 6), 8 (same-degree pigeonhole), 9 (n vertices, n edges), 10 (paths of length 2 and the degree sum).</dd></div>
+        <div><dt>Done when</dt><dd>You can prove PP 8(a) and PP 10(b) without hints.</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <!-- DAY 2 -->
+  <section class="day" aria-labelledby="d2">
+    <div class="day-head">
+      <h2 id="d2">Day 2: distance and bipartite graphs</h2>
+      <p class="focus">Diameter, connectivity, bipartite graphs.</p>
+    </div>
+
+    <article class="unit" data-unit="s2b">
+      <div class="unit-head"><h3>Section 2: Degrees, paths and distance (part B)</h3><span class="count">PP 11 to 16</span><a class="study-btn" href="Study_Material/S02_Degrees_paths_distance.html">Open study material <span aria-hidden="true">→</span></a></div>
+      <dl>
+        <div><dt>Concept (book)</dt><dd>W 2.1 (connectivity, distance, diameter).</dd></div>
+        <div><dt>Book exercises</dt><dd>W 2.14s (König's lemma, infinite star). VS-Q 21, 22 (shortest path distance).</dd></div>
+        <div><dt>Outline and notes</dt><dd>PP 11 (edge bound forces connectivity), 12 (triangle in a graph or its complement), 13 (long paths), 14 (two longest paths share a vertex, stretch), 15 (diameter at most 2), 16 (diameter of the complement, stretch). NX section 5 (distances): run the diameter checks for PP 15 and 16.</dd></div>
+        <div><dt>Done when</dt><dd>You can state and prove the diameter bound in PP 15(a).</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit" data-unit="s3">
+      <div class="unit-head"><h3>Section 3: Bipartite graphs</h3><span class="count">PP 17 to 21</span></div>
+      <dl>
+        <div><dt>Concept (book)</dt><dd>W 1.2 (bipartite and complete bipartite graphs). VS 2.1 (bipartite part).</dd></div>
+        <div><dt>Book exercises</dt><dd>W 1.26s (regular and bipartite graphs in the table), W 1.27s (edge counts). VS-Q 7 (components bipartite), 8 (complement of a bipartite graph), 40 (regular bipartite graph has equal sides), 42 (maximum edges), 49 (subgraph of a bipartite graph).</dd></div>
+        <div><dt>Outline and notes</dt><dd>PP 17 (condition on a and d), 18 (K_3 and bipartite graphs), 19 (at most n squared over 4 edges), 20 (Mantel's theorem, not in the books: use the hints), 21 (odd cycles and bipartitions).</dd></div>
+        <div><dt>Done when</dt><dd>You can prove PP 19 and state the bipartite characterisation.</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <!-- DAY 3 -->
+  <section class="day" aria-labelledby="d3">
+    <div class="day-head">
+      <h2 id="d3">Day 3: matrices, digraphs and paths</h2>
+      <p class="focus">Adjacency matrices, tournaments, critical and shortest paths.</p>
+    </div>
+
+    <article class="unit" data-unit="s4">
+      <div class="unit-head"><h3>Section 4: Graphs and matrices</h3><span class="count">PP 22 to 27</span></div>
+      <dl>
+        <div><dt>Concept (book)</dt><dd>VS 2.2 (graph representations). N 6.1 to 6.2 (adjacency matrix).</dd></div>
+        <div><dt>Book exercises</dt><dd>W 1.20s (adjacency and incidence matrices), W 1.41s (digraph adjacency matrix). VS-Q 1 (adjacency matrices), 2 (two graphs), 3 (complements). N-ex 6.4 (A and the all-ones vector), 6.5 (undirected identities).</dd></div>
+        <div><dt>Outline and notes</dt><dd>PP 22 (walks counted by powers of A), 23 (bipartite block form), 24 (adjacency matrix properties), 25 (walk counts with B_k), 26 (permutation matrices), 27 (incidence matrices).</dd></div>
+        <div><dt>Done when</dt><dd>You can prove PP 22(a) by induction and explain PP 23.</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit" data-unit="s5">
+      <div class="unit-head"><h3>Section 5: Directed graphs and tournaments</h3><span class="count">PP 28 to 31</span></div>
+      <dl>
+        <div><dt>Concept (book)</dt><dd>W 1.3 (digraphs). VS 3.1 (directed graphs). W 2.2 (Eulerian digraphs and strong connectivity).</dd></div>
+        <div><dt>Book exercises</dt><dd>W 1.35s, 1.37s, 1.39s (digraph vertex and arc sets, handshake for digraphs). W 2.22s (Eulerian trail in a tournament). W 2.35s (Hamiltonian cycle in a tournament). VS-Q 67 (orientations of K_n), 68 (out-degree sum), 79 (strong connectivity).</dd></div>
+        <div><dt>Outline and notes</dt><dd>PP 28 (orientations), 29 (strong connectivity, true or false), 30 (tournaments and A plus A transposed), 31 (transitive tournaments).</dd></div>
+        <div><dt>Done when</dt><dd>You can prove PP 31 (transitive tournaments) and explain why a tournament has a Hamiltonian path.</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit" data-unit="s6">
+      <div class="unit-head"><h3>Section 6: Scheduling, paths in directed networks</h3><span class="count">PP 32 to 34</span></div>
+      <dl>
+        <div><dt>Concept (book)</dt><dd>W 2.4 (applications: shortest path, critical path, travelling salesman). VS 3.2 (weighted graphs).</dd></div>
+        <div><dt>Book exercises</dt><dd>W 2.36s (shortest path algorithm), W 2.39s (latest times, critical path), W 2.42s (travelling salesman). VS-Q 60 (Dijkstra label sets), 61 (Dijkstra from v4).</dd></div>
+        <div><dt>Outline and notes</dt><dd>PP 32 (engine part, shortest path over states), 33 (fixed and variable cost), 34 (exam-night schedule as a critical path).</dd></div>
+        <div><dt>Done when</dt><dd>You can run Dijkstra and the critical path by hand on a small weighted digraph.</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <!-- DAY 4 -->
+  <section class="day" aria-labelledby="d4">
+    <div class="day-head">
+      <h2 id="d4">Day 4: trees and rooted trees</h2>
+      <p class="focus">Tree properties, counting, sink trees and decision trees.</p>
+    </div>
+
+    <article class="unit" data-unit="s7">
+      <div class="unit-head"><h3>Section 7: Trees</h3><span class="count">PP 35 to 41</span></div>
+      <dl>
+        <div><dt>Concept (book)</dt><dd>W 3.1 (properties of trees). W 3.2 (counting trees, Cayley's formula). VS 5.1 to 5.3 (spanning trees).</dd></div>
+        <div><dt>Book exercises</dt><dd>W 3.12s (labelled trees on five vertices), 3.14s (alkanes), 3.15s (Cayley's first proof), 3.18s (spanning trees of K_{2,s}), 3.20s (greedy minimum spanning tree), 3.25s (breadth-first and depth-first search on a tree). VS-Q 117 (n vertices, n minus 1 edges), 119 (unique path), 122 (trees are bipartite), 124 (connected iff spanning tree), 126 (two leaves).</dd></div>
+        <div><dt>Outline and notes</dt><dd>PP 35 (tree characterisation via the degree sum), 36 (unique path), 37 (a faulty induction: find the error), 38 (bridges), 39 (complete bipartite trees), 40 (Cayley's formula), 41 (counting spanning trees with the Laplacian, stretch). NX section 4 (trees and connectivity): check Cayley's formula for small n.</dd></div>
+        <div><dt>Done when</dt><dd>You can prove PP 35 and PP 36 and name the error in PP 37.</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit" data-unit="s8">
+      <div class="unit-head"><h3>Section 8: Rooted trees and decision trees</h3><span class="count">PP 42 to 48</span></div>
+      <dl>
+        <div><dt>Concept (book)</dt><dd>VS 5.4 (sink trees and routing). Full binary trees and induction on height, as in 2018 A-1(b). Decision trees and weighing problems are not in the books: use the PP background and hints.</dd></div>
+        <div><dt>Book exercises</dt><dd>VS-Q 128 (odd vertex count in a binary tree), 129 (terminal vertices), 134 (degree-3 trees), 136 (Dijkstra sink tree), 137 (edges of a sink tree).</dd></div>
+        <div><dt>Outline and notes</dt><dd>PP 42 (Fibonacci trees), 43 (B-trees), 44 (twelve coins: counting bound of 3 to the w), 45 (four coins), 46 (four coins, possibly all genuine), 47 (eight coins, stretch), 48 (sorting four elements: comparison bound).</dd></div>
+        <div><dt>Done when</dt><dd>You can prove the counting bounds in PP 44 and PP 48 (k comparisons give at most 2 to the k outcomes).</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <!-- DAY 5 -->
+  <section class="day" aria-labelledby="d5">
+    <div class="day-head">
+      <h2 id="d5">Day 5: Euler, Hamilton and planar graphs</h2>
+      <p class="focus">Euler tours, Hamilton cycles, Euler's formula.</p>
+    </div>
+
+    <article class="unit" data-unit="s9">
+      <div class="unit-head"><h3>Section 9: Eulerian and Hamiltonian graphs</h3><span class="count">PP 49 to 53</span></div>
+      <dl>
+        <div><dt>Concept (book)</dt><dd>W 2.2 (Eulerian graphs), W 2.3 (Hamiltonian graphs). VS 4.1 (Euler tours and the Chinese postman). VS 4.2 (Hamilton cycles).</dd></div>
+        <div><dt>Book exercises</dt><dd>W 2.15s (Eulerian or semi-Eulerian), 2.16s (table), 2.19s (odd vertices and trails), 2.27s and 2.28s (Hamiltonian table), 2.33s (degree bound). VS-Q 93 (Chinese postman with two odd vertices), 95 (Eulerian iff connected and even), 98 (Fleury's algorithm), 103 (K_n Eulerian), 106 (Hamilton cycle condition), 107 (degree bound), 112 (k-regular graph on 2k minus 1 vertices).</dd></div>
+        <div><dt>Outline and notes</dt><dd>PP 49 (Euler tour and even degrees), 50 (adjacency matrix and connectivity), 51 (Hamilton cycles in K_n, stretch), 52 (Dirac via an extra vertex), 53 (diameter, girth and circumference, stretch).</dd></div>
+        <div><dt>2018 link</dt><dd>B-1(a) (Euler tours and edge parity). A-2(d) (Hamiltonian status of K_5, K_{2,3}, the octahedron, W_5 and Q_4).</dd></div>
+        <div><dt>Done when</dt><dd>You can prove PP 49 and decide the Hamiltonian status of K_{2,3} and the octahedron.</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit" data-unit="s10">
+      <div class="unit-head"><h3>Section 10: Planar graphs</h3><span class="count">PP 54 to 60</span></div>
+      <dl>
+        <div><dt>Concept (book)</dt><dd>W 4.1 (planar graphs), W 4.2 (Euler's formula), W 4.3 (dual graphs). VS 2.4 (drawing graphs and planarity). N 6.9 (planar networks).</dd></div>
+        <div><dt>Book exercises</dt><dd>W 4.13s (verify Euler's formula), 4.22s (dual graph), 4.26 (no plane graph with five faces, each pair adjacent), 4.31 (dual of a bipartite graph). N-ex 6.9 (Kuratowski), 6.11 (planar Euler bound). VS-Q 55 (Euler's formula for plane graphs), 56 (bound for n at least 3), 57 (K_5 is nonplanar), 58 (K_{3,3} is nonplanar), 91 (a planar graph has a vertex of degree at most 5).</dd></div>
+        <div><dt>Outline and notes</dt><dd>PP 54 (planar bound from degrees), 55 (disconnected case), 56 (Euler bound with regions), 57 (every region has degree at least 4), 58 (every region has degree at least 5), 59 (degree 5 or the planar bound), 60 (at least two regions of degree at most 5). NX section 3 (planarity): test K_5 and K_{3,3}.</dd></div>
+        <div><dt>2018 link</dt><dd>B-2(c) (e at most 3n minus 6 for planar graphs). B-3(a) (planarity via Euler). B-3(b) (draw W_5 and the octahedron as planar).</dd></div>
+        <div><dt>Done when</dt><dd>You can prove e at most 3n minus 6 from Euler's formula, and PP 58 and PP 60 without hints.</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <!-- DAY 6 -->
+  <section class="day" aria-labelledby="d6">
+    <div class="day-head">
+      <h2 id="d6">Day 6: colouring, Hall and flows</h2>
+      <p class="focus">Chromatic numbers, chromatic index, Hall, Menger, max-flow min-cut.</p>
+    </div>
+
+    <article class="unit" data-unit="s11">
+      <div class="unit-head"><h3>Section 11: Colouring</h3><span class="count">PP 61 to 65</span></div>
+      <dl>
+        <div><dt>Concept (book)</dt><dd>W 5.1 (vertex colouring), W 5.2 (chromatic polynomials), W 5.3 (colouring maps), W 5.5 (edge colouring and Vizing's theorem). VS 3.3 (colourings).</dd></div>
+        <div><dt>Book exercises</dt><dd>W 5.12s and 5.16s (chromatic polynomials), 5.17s (map colouring), 5.20s (faces of Platonic solids), 5.23 (six-colour theorem for maps), 5.25s (chromatic index), 5.27s (chromatic index table), 5.28s (Vizing bounds for C_n, K_n and K_{r,s}), 5.31s (cubic Hamiltonian graphs have chromatic index 3). VS-Q 70 (bipartite iff chromatic number 2), 89 (time slots equal chromatic number), 90 (chromatic number at most maximum degree plus 1), 92 (planar graphs are 5-colourable).</dd></div>
+        <div><dt>Outline and notes</dt><dd>PP 61 (planar graphs with chromatic number 3), 62 (independence number bound), 63 (critical graphs), 64 (rectangles, stretch), 65 (art gallery problem, stretch). NX section 3 (colouring): compute chromatic numbers of small graphs.</dd></div>
+        <div><dt>2018 link</dt><dd>A-4(a) (definitions: colouring, chromatic index, crossing number, genus). A-4(b) (Vizing bounds for C_n, K_n and K_{r,s}). A-4(c) (planar graphs are 6-colourable). B-2(b) (independence, clique and colouring of a given graph).</dd></div>
+        <div><dt>Done when</dt><dd>You can state Vizing's bounds and prove that planar graphs are 6-colourable.</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit" data-unit="s12">
+      <div class="unit-head"><h3>Section 12: Connectivity, matchings and flows</h3><span class="count">PP 66 to 73</span></div>
+      <dl>
+        <div><dt>Concept (book)</dt><dd>W 6.1 (Hall's marriage theorem), W 6.2 (Menger's theorem), W 6.3 (network flows, max-flow min-cut, Ford-Fulkerson). VS 2.3 (connectivity). N 6.13 (independent paths and cut sets). N 8.7 (maximum flows and minimum cuts, read only).</dd></div>
+        <div><dt>Book exercises</dt><dd>W 6.11s, 6.13s and 6.15s (Hall conditions and k-connectivity). W 6.18s (cuts in the network of Fig 6.16). W 6.22s (several sources and sinks). VS-Q 50 (kappa at most lambda at most delta), 51 (example with strict inequalities), 53 (Harary graphs are k-connected). N-ex 6.10 (edge connectivity between A and B).</dd></div>
+        <div><dt>Outline and notes</dt><dd>PP 66 (disjoint paths, Menger style), 67 (Hall's theorem applied to projects), 68 (bipartite matching bound), 69 (swap the two sides), 70 (perfect matchings of K_{r,s}), 71 (Dirac's theorem, stretch), 72 (graphs where every vertex has degree 2), 73 (graphs where every vertex has degree 3).</dd></div>
+        <div><dt>Bonus, not in the outline</dt><dd>2018 A-2(b) asks you to extend an r by s Latin rectangle to a Latin square. It is a Hall's theorem argument: use PP 67 and W 6.1.</dd></div>
+        <div><dt>2018 link</dt><dd>A-3(b, c) (Menger's theorem and max-flow min-cut). B-3(c) (augmenting paths and residual capacity). B-4(a) (Ford-Fulkerson).</dd></div>
+        <div><dt>Done when</dt><dd>You can state Menger's theorem and max-flow min-cut, and run Ford-Fulkerson on a six-node network.</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <!-- DAY 7 -->
+  <section class="day" aria-labelledby="d7">
+    <div class="day-head">
+      <h2 id="d7">Day 7: spectra and random graphs</h2>
+      <p class="focus">The heaviest day. If you slip, cut the three-star problems first.</p>
+    </div>
+
+    <article class="unit" data-unit="s13">
+      <div class="unit-head"><h3>Section 13: Spectral graph theory</h3><span class="count">PP 74 to 79</span></div>
+      <dl>
+        <div><dt>Concept (book)</dt><dd>N 6.14 (the graph Laplacian). NX section 5 (spectra): compute the eigenvalues of K_n, C_n and the Petersen graph. The Pan et al. spectral notes listed in PP are not in this folder.</dd></div>
+        <div><dt>Book exercises</dt><dd>None in the provided books. Use N-ex 6.4 and 6.5 from Day 3.</dd></div>
+        <div><dt>Outline and notes</dt><dd>PP 74 (closed walks and eigenvalues), 75 (spectra of K_n, K_{m,n}, C_n, Q_n), 76 (spectrum of bipartite graphs), 77 (largest eigenvalue bounds and multiplicity), 78 (the Laplacian quadratic form), 79 (algebraic connectivity, stretch). Hints for 77 to 79 are in PPN.</dd></div>
+        <div><dt>Done when</dt><dd>You can find the spectrum of K_n from J minus I, and state that the multiplicity of Laplacian eigenvalue 0 equals the number of components.</dd></div>
+      </dl>
+    </article>
+
+    <article class="unit" data-unit="s14">
+      <div class="unit-head"><h3>Section 14: Random graphs and networks</h3><span class="count">PP 80 to 87</span></div>
+      <dl>
+        <div><dt>Concept (book)</dt><dd>N 10.3 (degree distributions). N 11.1 to 11.7 (random graphs: mean degree, degree distribution, clustering, giant component, small components, path lengths). VS 7.1 to 7.4 (random networks, small worlds, scale-free). NX section 2 (random graphs): sample G(2000, 0.005) and compare with the expectation.</dd></div>
+        <div><dt>Book exercises</dt><dd>N-ex 11.1 (G(n,p) with mean degree c), 11.2 (mean degree and edges), 11.4 (large n), 11.5 (giant component), 11.6 (degrees in small components). VS-Q 148 (vertices in an ER(n,p) graph), 150 (giant cluster of ER(2000, 0.015)).</dd></div>
+        <div><dt>Outline and notes</dt><dd>PP 80 (expected edges and triangles), 81 (degrees are approximately Poisson), 82 (clustering coefficient), 83 (expected number of short cycles), 84 (Erdős lower bound for Ramsey numbers), 85 (large bipartite subgraph by linearity), 86 (isolated vertices and the second moment, stretch), 87 (giant component threshold, stretch). Hints for 80 to 87 are in PPN.</dd></div>
+        <div><dt>2018 link</dt><dd>A-3(a) (expected number of K_k copies, probability of m edges, Poisson degrees). B-4(b, c) (phase transition and the size of the giant component at mean degree c).</dd></div>
+        <div><dt>Done when</dt><dd>You can compute the expected number of triangles in G(n, p) and state the phase transition at mean degree 1.</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <!-- DAY 8 AND 9 -->
+  <section class="day" aria-labelledby="d8">
+    <div class="day-head">
+      <h2 id="d8">Day 8: revision, Section A</h2>
+      <p class="focus">Recall first, then one timed paper, then the weak items.</p>
+    </div>
+    <article class="unit">
+      <div class="unit-head"><h3>Revision steps</h3></div>
+      <dl>
+        <div><dt>1. Rebuild from memory</dt><dd>For sections 1 to 7, write a one-page recall sheet each: definitions, the key theorem and the proof outline. Then check each sheet against the book.</dd></div>
+        <div><dt>2. Timed paper</dt><dd>2018 Section A, three questions out of four. No notes.</dd></div>
+        <div><dt>3. Grade</dt><dd>Check against the concept items. Write each weak result on a short list.</dd></div>
+        <div><dt>4. Redo the weak items</dt><dd>Reread the matching concept section, then redo the outline problem, with hints if needed.</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <section class="day" aria-labelledby="d9">
+    <div class="day-head">
+      <h2 id="d9">Day 9: revision, Section B</h2>
+      <p class="focus">Same pattern for sections 8 to 14. Stop after the final check and rest.</p>
+    </div>
+    <article class="unit">
+      <div class="unit-head"><h3>Revision steps</h3></div>
+      <dl>
+        <div><dt>1. Rebuild from memory</dt><dd>Sections 8 to 14, one recall sheet each.</dd></div>
+        <div><dt>2. Timed paper</dt><dd>2018 Section B, three questions out of four. No notes.</dd></div>
+        <div><dt>3. Grade and redo</dt><dd>Same as Day 8.</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <!-- 2018 MAP -->
+  <section class="field" aria-labelledby="map-h">
+    <h2 id="map-h">Coverage check: 2018 paper to sections</h2>
+    <p class="muted">Where the marks are. Each row is one part of the paper and the section that teaches it.</p>
+    <table class="map">
+      <thead><tr><th scope="col">2018 item</th><th scope="col">Topic</th><th scope="col">Section</th></tr></thead>
+      <tbody>
+        <tr><td>A-1(a)</td><td>Components, edges and the inequality</td><td>7</td></tr>
+        <tr><td>A-1(b)</td><td>Full binary tree induction</td><td>8</td></tr>
+        <tr><td>A-2(a)</td><td>Walk, trail, vertex cover, orientable, weakly connected</td><td>2, 5</td></tr>
+        <tr><td>A-2(b)</td><td>Latin rectangle extension (bonus, not in the outline)</td><td>12</td></tr>
+        <tr><td>A-2(c)</td><td>Complement of K_{m,n}, Hamiltonian K_{m,n}, planar K_{m,n}</td><td>3, 9, 10</td></tr>
+        <tr><td>A-2(d)</td><td>Hamiltonian or semi-Hamiltonian: K_5, K_{2,3}, octahedron, W_5, Q_4</td><td>9</td></tr>
+        <tr><td>A-3(a)</td><td>Erdős-Rényi expectations and Poisson degrees</td><td>14</td></tr>
+        <tr><td>A-3(b, c)</td><td>Menger's theorem and max-flow min-cut</td><td>12</td></tr>
+        <tr><td>A-4</td><td>Colouring, chromatic index, Vizing bounds, planar 6-colouring</td><td>10, 11</td></tr>
+        <tr><td>B-1</td><td>Euler tour parity, subgraphs of K_{n,n}, degree sequences</td><td>9, 3, 2</td></tr>
+        <tr><td>B-2</td><td>Incidence versus adjacency, independence and clique, e at most 3n minus 6</td><td>4, 11, 10</td></tr>
+        <tr><td>B-3</td><td>Planarity via Euler, drawing W_5 and the octahedron, augmenting paths</td><td>10, 12</td></tr>
+        <tr><td>B-4</td><td>Ford-Fulkerson, phase transition, giant component</td><td>12, 14</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block falls" aria-labelledby="fall-h">
+    <h2 id="fall-h">If you fall behind</h2>
+    <ol>
+      <li>Keep the three steps for every section you do: concept, book exercises, outline.</li>
+      <li>Cut the three-star problems first (14, 16, 47, 53, 79, 86, 87). Read their hints instead.</li>
+      <li>Do not skip sections 9 to 12 and 14. They carry most of the 2018 marks.</li>
+      <li>Start no new section on Day 7 after the first pass. Use the rest of that day for recall.</li>
+    </ol>
+  </section>
+
+  <footer class="sheet-foot">
+    <p>Built from practice-problems.pdf, networkx-notes.pdf, practice-problems-Network.pdf, mainexer.pdf, Graph Theory Question 2018.pdf and the three textbooks in this folder. Source markdown: Graph_Theory_Study_Plan.md.</p>
+  </footer>
+
+</main>
+
+
+<script>
+  // Progress comes from the study material pages. Section 1 also counts the Chapter 1 page.
+  (function () {
+    var KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '1c0', '1c'];
+    var TOTAL = KEYS.length;
+    function read(key) {
+      try {
+        var v = JSON.parse(localStorage.getItem('gt-study-summary-' + key) || 'null');
+        if (v && v.total > 0) return v;
+      } catch (e) { /* ignore */ }
+      return { done: 0, total: 0 };
+    }
+    function update() {
+      var fracSum = 0;
+      KEYS.forEach(function (key) {
+        var v = read(key);
+        var frac = v.total ? v.done / v.total : 0;
+        fracSum += frac;
+        var el = document.querySelector('.pct-value[data-pct="' + key + '"]');
+        if (el) {
+          el.textContent = Math.round(frac * 100);
+          var card = el.closest('.section-card');
+          if (card) card.classList.toggle('is-complete', !!v.total && v.done === v.total);
+        }
+      });
+      var percent = Math.round(fracSum / TOTAL * 100);
+      document.getElementById('progress-fill').style.width = percent + '%';
+      document.getElementById('progress-percent').textContent = percent;
+      document.querySelector('.progress-track').setAttribute('aria-valuenow', percent);
+    }
+    window.addEventListener('storage', update);
+    update();
+  })();
+</script>
+</body>
+</html>

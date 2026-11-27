@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 0 exercises (Wilson)</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/study.css">
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] } };</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-section="1c0">
+
+<nav class="topbar" aria-label="Breadcrumb">
+  <a class="back-btn" href="../Graph_Theory_Study_Plan.html"><span aria-hidden="true">←</span> Back to the study plan</a>
+  <span class="crumb">Wilson Chapter 0 exercises</span>
+</nav>
+
+<main class="sheet">
+  <header>
+    <h1>Wilson, Chapter 0: exercises</h1>
+    <p class="muted">Chapter 0 is an informal introduction to graphs. Its notes and exercises are on this page.</p>
+    <p>Each figure is a step-through picture. Each exercise has its own solution.</p>
+  </header>
+
+  <nav class="index" aria-label="Parts of this chapter">
+    <a href="#chapter0">Notes and exercises</a>
+    <a href="S01_Modelling_with_graphs.html#doubts">My doubts (Section 1)</a>
+  </nav>
+
+<section class="part" id="chapter0" aria-labelledby="ch0-h">
+    <h2 id="ch0-h">Short notes and the book's exercises</h2>
+    <p class="lede">Chapter 0 is an informal introduction. These notes keep only the words the exam uses. Each exercise from the chapter is solved below.</p>
+
+    <article class="concept" id="ch0notes">
+      <h3>Short notes (Wilson, Chapter 0)</h3>
+      <ul class="points">
+        <li><strong>Graph.</strong> A graph has vertices (points) and edges (lines). An edge joins two vertices.</li>
+        <li><strong>Degree.</strong> The degree of a vertex is the number of edges that end at it.</li>
+        <li><strong>Multiple edges and loops.</strong> Two vertices can have more than one edge between them. A loop is an edge from a vertex to itself.</li>
+        <li><strong>Simple graph.</strong> A simple graph has no loops and no multiple edges.</li>
+        <li><strong>Digraph.</strong> A digraph has one-way edges, called arcs. An arc has a direction.</li>
+        <li><strong>Walk.</strong> A walk is a list of edges, one after another. Its length is the number of edges.</li>
+        <li><strong>Path.</strong> A path is a walk that never repeats a vertex.</li>
+        <li><strong>Cycle.</strong> A cycle is a closed path. It starts and ends at the same vertex.</li>
+        <li><strong>Eulerian.</strong> A walk is Eulerian if it uses every edge exactly once and ends where it started. <a class="doubt-cite" href="#doubt-eulerian-bowtie" data-tip="Is an Eulerian graph always a bowtie?" aria-label="Doubt 1: Is an Eulerian graph always a bowtie?">D1</a></li>
+        <li><strong>Hamiltonian.</strong> A cycle is Hamiltonian if it visits every vertex.</li>
+        <li><strong>Connected.</strong> A graph is connected if any two vertices are joined by a path. If not, it is disconnected.</li>
+        <li><strong>Tree.</strong> A tree is a connected graph with no cycle. Between any two vertices there is exactly one path. <a class="doubt-cite" href="#doubt-tree-five-edges" data-tip="Why 6 vertices and 5 edges make a tree?" aria-label="Doubt 2: Why 6 vertices and 5 edges make a tree?">D2</a></li>
+        <li><strong>Planar.</strong> A planar graph can be drawn with no edges crossing.</li>
+        <li><strong>Colouring.</strong> A vertex colouring gives colours to vertices. No edge joins two vertices of the same colour. Every planar graph can be coloured with four colours.</li>
+        <li><strong>Later chapters.</strong> Later chapters cover the marriage problem and network flows. Matroids are out of syllabus and are not studied.</li>
+        <li><strong>Notation.</strong> |S| is the number of elements in a set S. Ø is the empty set.</li>
+      </ul>
+    
+      <p class="example-intro">Example: a walk, a path and a cycle.</p>
+      <div class="viz" data-viz="walkdemo" data-goto="ch0notes"></div>
+      <p class="example-intro">Example: an Eulerian walk on a bowtie graph.</p>
+      <div class="viz" data-viz="euler" data-goto="ch0notes"></div>
+      <p class="example-intro">Example: a Hamiltonian cycle on five vertices.</p>
+      <div class="viz" data-viz="hamil" data-goto="ch0notes"></div>
+      <p class="example-intro">Example: a connected piece and a disconnected graph.</p>
+      <div class="viz" data-viz="connected" data-goto="ch0notes"></div>
+      <p class="example-intro">Example: K4 drawn with no crossings.</p>
+      <div class="viz" data-viz="planar" data-goto="ch0notes"></div>
+      <p class="example-intro">Example: colouring a path with two colours.</p>
+      <div class="viz" data-viz="colour" data-goto="ch0notes"></div>
+      <p class="example-intro">Example: neighbours, an end vertex and an isolated vertex.</p>
+      <div class="viz" data-viz="nbrs" data-goto="ch0notes"></div>
+    </article>
+
+    <article class="item" id="ch0-01">
+      <div class="item-head"><h3>Exercise 0.1: vertices, edges and degrees</h3><span class="ref">Wilson 0.1s</span></div>
+      <div class="statement"><p>Write down the number of vertices, the number of edges and the degree of each vertex in (i) the graph of Fig 0.3, and (ii) the tree of Fig 0.14.</p></div>
+      <p><img src="assets/book-figures/fig0-3.png" alt="Book Figure 0.3: a graph on P, Q, R, S, T" class="book-fig"></p>
+      <p><img src="assets/book-figures/fig0-14.png" alt="Book Figure 0.14: a tree on A to F" class="book-fig"></p>
+      <p>Press Next step. Each step adds one edge. The degrees change as the edges are added.</p>
+      <div class="viz" data-viz="ex01i" data-goto="ch0-01"></div>
+      <div class="viz" data-viz="ex01ii" data-goto="ch0-01"></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>(i)</strong> Fig 0.3 has 5 vertices and 8 edges.</p>
+        <p>The degrees are:</p><div class="math">$$\deg(P)=3,\quad \deg(Q)=4,\quad \deg(R)=2,\quad \deg(S)=4,\quad \deg(T)=3$$</div><p></p>
+        <ul class="points"><li>The degrees add up to:</p><div class="math">$$\sum_{v}\deg(v)=16=2\times 8$$</div><p></li><li>That is 2 times 8 edges, as the handshaking lemma says.</li></ul>
+        <p><strong>(ii)</strong> Fig 0.14 has 6 vertices and 5 edges.</p>
+        <p>The degrees are:</p><div class="math">$$\deg(A)=1,\quad \deg(B)=1,\quad \deg(C)=3,\quad \deg(D)=3,\quad \deg(E)=1,\quad \deg(F)=1$$</div><p></p>
+        <ul class="points"><li>The degrees add up to:</p><div class="math">$$\sum_{v}\deg(v)=10=2\times 5$$</div><p></li><li>That is 2 times 5 edges.</li><li>The graph is connected and has 5 edges for 6 vertices, so it is a tree.</li></ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="ch0-02">
+      <div class="item-head"><h3>Exercise 0.2: the road system</h3><span class="ref">Wilson 0.2</span></div>
+      <div class="statement"><p>Draw the graph for the road system in Fig 0.15. Write down the number of vertices, the number of edges and the degree of each vertex.</p></div>
+      <p><img src="assets/book-figures/fig0-15.png" alt="Book Figure 0.15: the road system" class="book-fig"></p>
+      <div class="viz" data-viz="ex02" data-goto="ch0-02"></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p>Each junction is a vertex. Each road is an edge.</p>
+        <p>There are 5 vertices: P, Q, R, S and T. There are 7 edges.</p>
+        <p>The outer loop is PQ, QR, RT, TS and SP. The two inner roads are QS and QT.</p>
+        <p>The degrees are:</p><div class="math">$$\deg(P)=2,\quad \deg(Q)=4,\quad \deg(R)=2,\quad \deg(S)=3,\quad \deg(T)=3$$</div><p> They add up to:</li></ul><div class="math">$$\sum_{v}\deg(v)=14=2\times 7$$</div><ul class="points"><li>That is 2 times 7 edges.</li></p>
+      </div></details>
+    </article>
+
+    <article class="item" id="ch0-03">
+      <div class="item-head"><h3>Exercise 0.3: molecules as trees</h3><span class="ref">Wilson 0.3s</span></div>
+      <div class="statement"><ul class="points"><li>Treat the molecules of Fig 0.16 as trees.</li><li>(i) What can you say about the carbon (C) and hydrogen (H) vertices?</li><li>(ii) Draw a tree for C2H6.</li><li>(iii) Draw trees for the two molecules with formula C4H10.</li></ul></div>
+      <p><img src="assets/book-figures/fig0-16.png" alt="Book Figure 0.16: methane and propane" class="book-fig"></p>
+      <div class="viz" data-viz="ex03a" data-goto="ch0-03"></div>
+      <div class="viz" data-viz="ex03b" data-goto="ch0-03"></div>
+      <details class="solution" open><summary>(i) Carbon and hydrogen</summary><div>
+        <p>Each carbon atom has 4 bonds. So:</p><div class="math">$$\deg(C)=4$$</div><p></p>
+        <ul class="points"><li>Each hydrogen atom has 1 bond.</li><li>So:</p><div class="math">$$\deg(H)=1$$</div><p></li><li>Every hydrogen is an end vertex.</li></ul>
+        <p>The carbon atoms form a connected part of the tree on their own.</p>
+      </div></details>
+      <details class="solution" open><summary>(ii) C2H6</summary><div>
+        <p>The formula C2H6 is <strong>ethane</strong>. The book says "hexane", but hexane is C6H14. So the book has a typo.</p>
+        <ul class="points"><li>The tree has two carbons joined by an edge.</li><li>Each carbon has three hydrogen leaves.</li><li>That makes 8 vertices and 7 edges.</li></ul>
+      </div></details>
+      <details class="solution" open><summary>(iii) The two molecules C4H10</summary><div>
+        <ul class="points"><li><strong>n-butane.</strong> The four carbons form a path, C1 to C2 to C3 to C4.</li><li>The end carbons have 3 hydrogens each.</li><li>The middle carbons have 2 hydrogens each.</li></ul>
+        <ul class="points"><li><strong>Isobutane.</strong> One central carbon is joined to three other carbons.</li><li>Each of those carbons has 3 hydrogens.</li></ul>
+        <ul class="points"><li>The shapes are different.</li><li>One is a path.</li><li>The other has a vertex of degree 3.</li><li>So they are two different molecules.</li></ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="ch0-04">
+      <div class="item-head"><h3>Exercise 0.4: the family tree</h3><span class="ref">Wilson 0.4</span></div>
+      <div class="statement"><p>Draw a graph for the family tree in Fig 0.17.</p></div>
+      <p><img src="assets/book-figures/fig0-17.png" alt="Book Figure 0.17: the family tree" class="book-fig"></p>
+      <div class="viz" data-viz="ex04" data-goto="ch0-04"></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p>Each person is a vertex. Each parent and child pair is an edge.</p>
+        <ul class="points"><li>There are 9 vertices and 8 edges.</li><li>John is joined to Joe, Jean, Jane and Jill.</li><li>Joe is joined to Jenny.</li><li>Jean is joined to Kenny.</li><li>Jill is joined to Bill and Ben.</li></ul>
+        <p>The graph is connected and has no cycle. So it is a tree.</p>
+      </div></details>
+    </article>
+
+    <article class="item" id="ch0-05">
+      <div class="item-head"><h3>Exercise 0.5: who likes whom</h3><span class="ref">Wilson 0.5s</span></div>
+      <div class="statement"><ul class="points"><li>John likes Joan, Jean and Jane.</li><li>Joe likes Jane and Joan.</li><li>Jean and Joan like each other.</li><li>Draw a digraph for these facts.</li></ul></div>
+      <div class="viz" data-viz="ex05" data-goto="ch0-05"></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p>The vertices are John, Joe, Jean, Joan and Jane.</p>
+        <ul class="points"><li>Each arc points from the person who likes to the person who is liked.</li><li>So there are arcs from John to Joan, from John to Jean, and from John to Jane.</li><li>There are arcs from Joe to Jane and from Joe to Joan.</li></ul>
+        <p>Jean and Joan like each other. So there are two arcs between them, one in each direction.</p>
+      </div></details>
+    </article>
+
+    <article class="item" id="ch0-06">
+      <div class="item-head"><h3>Exercise 0.6: predators and prey</h3><span class="ref">Wilson 0.6</span></div>
+      <div class="statement"><ul class="points"><li>Snakes eat frogs.</li><li>Birds eat spiders.</li><li>Birds and spiders both eat insects.</li><li>Frogs eat snails, spiders and insects.</li><li>Draw a digraph for this.</li></ul></div>
+      <div class="viz" data-viz="ex06" data-goto="ch0-06"></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p>The vertices are snakes, frogs, birds, spiders, insects and snails.</p>
+        <ul class="points"><li>Each arc points from the predator to its prey.</li><li>There are 7 arcs.</li></ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="ch0-07">
+      <div class="item-head"><h3>Exercise 0.7: the Hampton Court maze</h3><span class="ref">Wilson 0.7</span></div>
+      <div class="statement"><p>Draw a graph with vertices A, B, ..., M. The graph shows the routes through the Hampton Court maze in Fig 0.18.</p></div>
+      <p><img src="assets/book-figures/fig0-18.png" alt="Book Figure 0.18: the Hampton Court maze" class="book-fig"></p>
+      <details class="solution" open><summary>Status</summary><div>
+        <ul class="points"><li><strong>Not solved yet.</strong> The labelled points A to M are the vertices.</li><li>Each corridor between two neighbouring labelled points is an edge.</li></ul>
+        <ul class="points"><li>The book's figure is too small to trace every corridor.</li><li>Send a larger image of Fig 0.18.</li><li>Then I will trace it and add the step figure.</li></ul>
+      </div></details>
+    </article>
+  </section>
+
+
+  <nav class="section-nav" id="section-nav" aria-label="Section navigation"></nav>
+</main>
+
+<script src="assets/study.js"></script>
+<script src="assets/progress.js"></script>
+<script src="assets/viz-configs.js"></script>
+<script src="assets/viz.js"></script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 1: Modelling with graphs</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/study.css">
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] } };</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-section="1">
+
+<nav class="topbar" aria-label="Breadcrumb">
+  <a class="back-btn" href="../Graph_Theory_Study_Plan.html"><span aria-hidden="true">←</span> Back to the study plan</a>
+  <span class="crumb">Graph theory, section 1 of 14</span>
+</nav>
+
+<main class="sheet">
+
+  <header>
+    <h1>Section 1: Modelling with graphs</h1>
+    <p class="muted">Outline problems <a class="goto" data-goto="pp1">PP 1</a> to 4. Hints are on page 3 of the outline.</p>
+    <p>This page shows each step as a picture. Press <b>Next step</b> to go forward. Press <b>Previous step</b> to go back.</p>
+    <p>You can also use the left and right arrow keys after you click a figure.</p>
+  </header>
+
+  <nav class="index" aria-label="Parts of this section">
+    <a href="Chapter1_Exercises.html">Chapter 1 exercises</a>
+    <a href="#concepts">Concepts</a>
+    <a href="#book">Book exercises</a>
+    <a href="#outline">Outline problems</a>
+    <a href="#doubts">My doubts</a>
+  </nav>
+
+  <section class="notation" aria-labelledby="notation-h">
+    <h2 id="notation-h">Notation used on this page</h2>
+    <p class="muted">These symbols come from Wilson, Chapter 0 and Chapter 1. A symbol marked with * is added for this course.</p>
+    <table class="grid">
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>G, V(G), E(G)</td><td>A graph G. V(G) is its set of vertices. E(G) is its set of edges.</td></tr>
+        <tr><td>vw</td><td>The edge that joins vertex v and vertex w.</td></tr>
+        <tr><td>deg(v)</td><td>The degree of v. It is the number of edges that end at v.</td></tr>
+        <tr><td>D, V(D), A(D)</td><td>A digraph D. V(D) is its vertices. A(D) is its arcs. An arc is an edge with a direction.</td></tr>
+        <tr><td>walk, path, cycle</td><td>A walk is a list of vertices, where each vertex is joined to the next. A path has no repeated vertex. A cycle is a path that ends where it starts.</td></tr>
+        <tr><td>K_n, C_n, complement</td><td>K_n is the complete graph on n vertices. C_n is the cycle on n vertices. The complement of G has the same vertices, and it has an edge exactly where G has none.</td></tr>
+        <tr><td>|S|, Ø</td><td>|S| is the number of elements in a set S. Ø is the empty set.</td></tr>
+        <tr><td>dist(u, v)*</td><td>The distance from u to v. It is the number of edges in a shortest path from u to v.</td></tr>
+        <tr><td>δ(G)*, diam(G)*</td><td>δ(G) is the smallest degree in G. diam(G) is the diameter, the largest distance between two vertices.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ========== CONCEPTS ========== -->
+  <section class="part" id="concepts" aria-labelledby="concepts-h">
+    <h2 id="concepts-h">Concepts and theory</h2>
+    <p class="lede">For each concept, read the background first. Then read the theory and look at the figure.</p>
+
+    <article class="concept" id="c11">
+      <h3>1.1 What a graph is</h3>
+      <details class="background"><summary>Background: what is a graph?</summary><div><ul class="points"><li>A graph is a picture of things and the links between them.</li><li>The things are <b>vertices</b>, drawn as dots.</li><li>The links are <b>edges</b>, drawn as lines.</li></ul><ul class="points"><li>Only the links matter.</li><li>The length and shape of a line do not matter.</li><li>Only which dots are joined matters.</li></ul><ul class="points"><li>Example: five friends.</li><li>Draw one dot for each friend.</li><li>Draw a line between two dots if those two friends know each other.</li></ul><ul class="points"><li>Notation: V(G) is the set of vertices.</li><li>E(G) is the set of edges.</li><li>The edge joining v and w is written vw.</li></ul></div></details>
+      <ul class="points">
+        <li>A <strong>simple graph</strong> has at most one edge between two vertices. It has no edge that joins a vertex to itself.</li>
+        <li>A <strong>loop</strong> is an edge that joins a vertex to itself.</li>
+        <li><strong>Multiple edges</strong> are two or more edges between the same two vertices.</li>
+      </ul>
+      <ul class="points"><li><strong>Why this matters.</strong> A graph is a model.</li><li>When a problem talks about people, states, or rooms, draw a vertex for each thing.</li><li>Draw an edge for each link between two things.</li></ul>
+      <div class="viz" data-viz="c11" data-goto="c11"></div>
+      <p class="uses"><strong>Used in:</strong> <a data-goto="c15"></a>, <a data-goto="ex147"></a>, <a data-goto="ex148"></a>, <a data-goto="ex149"></a>, <a data-goto="ex150"></a>, <a data-goto="pp1"></a></p>
+    </article>
+
+    <article class="concept" id="c12"><details class="background"><summary>Background: states and legal moves</summary><div><p>A <b>state</b> is a snapshot of a puzzle at one moment. In <a class="goto" data-goto="pp1">PP 1</a>, a state says who stands on which river bank.</p><p>A <b>move</b> changes one state into another state. A move is <b>legal</b> only if the new state is safe.</p><ul class="points"><li>You start at the first state.</li><li>You make legal moves.</li><li>You want to reach the goal state.</li></ul><ul class="points"><li>In a graph, each state is a vertex.</li><li>Each legal move is an edge.</li><li>A list of moves is a <b>walk</b>.</li><li>A walk with no repeated state is a <b>path</b>.</li><li>The path with the fewest moves is a <b>shortest path</b>.</li></ul></div></details>
+      <ol class="steps">
+        <li>Each state of the puzzle is a vertex.</li>
+        <li>Two states are joined by an edge when one legal move changes one state into the other.</li>
+        <li>A solution is a path from the start state to a goal state.</li>
+        <li>The best solution uses the fewest moves. It is a shortest path.</li>
+      </ol>
+      
+      <h3>1.2 The state graph: a puzzle as a path problem</h3>
+      <div class="statement"><p><strong>Problem.</strong> A puzzle has states and legal moves. For example, <a class="goto" data-goto="pp1">PP 1</a> (the wolf, goat and cabbage puzzle) has a state for each arrangement of the farmer and the three items on the two banks. A move is one boat trip.</p><p><strong>Question.</strong> How can we model the puzzle so that a solution is a shortest path in a graph?</p></div>
+      <p>Here is the state graph for <a class="goto" data-goto="pp1">PP 1</a>. Each vertex is a state. Each edge is one legal boat trip.</p>
+      <div class="viz" data-viz="pp1-graph" data-goto="c12"></div>
+      <p class="uses"><strong>Used in:</strong> <a data-goto="pp1"></a>, <a data-goto="pp2"></a>, <a data-goto="pp3"></a>, <a data-goto="pp4"></a></p>
+    </article>
+
+    <article class="concept" id="c13">
+      <h3>1.3 Directed graphs (digraphs)</h3>
+      <details class="background"><summary>Background: one-way moves</summary><div><p>An ordinary edge goes both ways. If v is joined to w, then w is joined to v.</p><p>A <b>digraph</b> has one-way edges. Each one-way edge is an <b>arc</b>.</p><p>An arc from X to Y is different from an arc from Y to X.</p><p>Use a digraph when a move from X to Y is allowed, but the move back is not allowed in one step.</p></div></details>
+      <p>An arc has a direction. An arc from X to Y is drawn with an arrow from X to Y.</p>
+      <div class="viz" data-viz="c13" data-goto="c13"></div>
+      <p class="uses"><strong>Used in:</strong> <a data-goto="pp4"></a></p>
+    </article>
+
+    <article class="concept" id="c14">
+      <h3>1.4 Breadth-first search finds the shortest path</h3>
+      <details class="background"><summary>Background: layers and distance</summary><div><p>The <b>distance</b> from one vertex to another is the number of edges on a shortest path between them.</p><ul class="points"><li>A <b>layer</b> is a group of vertices at the same distance from the start.</li><li>Layer 0 is the start.</li><li>Layer 1 is the start's neighbours.</li><li>Layer 2 is the new vertices next to layer 1.</li></ul><p><b>Breadth-first search</b> (BFS) finishes one whole layer before it starts the next layer.</p><p>So the first time BFS reaches the goal, that layer number is the shortest distance.</p></div></details>
+      <p>To find the shortest distance from a start vertex:</p>
+      <ol class="steps">
+        <li>Give the start vertex the label 0.</li>
+        <li>Give every unlabelled neighbour of the start the label 1.</li>
+        <li>Give every new neighbour of those vertices the label 2.</li>
+        <li>Keep going, one layer at a time.</li>
+      </ol>
+      <p>BFS never skips a layer. So it cannot miss a shorter route.</p>
+      <div class="viz" data-viz="bfs" data-goto="c14"></div>
+      <p class="uses"><strong>Used in:</strong> <a data-goto="pp1"></a>, <a data-goto="pp3"></a></p>
+    </article>
+
+    <article class="concept" id="c15"><details class="background"><summary>Background: the three pictures</summary><div>
+        <h4 class="sub-h">Principles</h4>
+      <ul class="points">
+        <li><strong>Pigeonhole.</strong> If more objects go into boxes than there are boxes, one box holds two. Example: five pairs of people, coloured with two colours, must have three pairs of one colour. <a class="doubt-cite" href="#doubt-pigeonhole-three" data-tip="Pigeonhole: why at least three pairs share a colour?" aria-label="Doubt 5: why at least three pairs share a colour">D5</a></li>
+      </ul>
+      <div class="viz" data-viz="pig-boxes"></div>
+      <ul class="points">
+        <li><strong>Model with a graph.</strong> Each thing is a vertex. Each relation between two things is an edge.</li>
+        <li><strong>Colour the edges</strong> when there are two kinds of relation.</li>
+      </ul>
+      <div class="viz" data-viz="colour-edges"></div>
+      <ul class="points">
+        <li><strong>Count the edges at a vertex.</strong> A vertex in a graph with n vertices has at most n - 1 edges.</li>
+        <li><strong>Put the items with the fewest choices in the hardest places.</strong> This keeps the search small.</li>
+      </ul>
+      <div class="viz" data-viz="order-first"></div>
+
+      
+      <h3>1.5 Puzzles that use graph pictures</h3>
+      <div class="statement"><p><strong>Problem.</strong> Three classic puzzles are hard to solve by trial and error: the eight circles, the party of six, and the four cubes.</p><p><strong>Question.</strong> How does a graph picture make each puzzle easier to reason about?</p></div>
+
+      <p>Each puzzle below is shown as a picture. Press Next step to move through each one.</p>
+        <p class="example-intro">Picture 1: the eight circles. Each circle is a vertex, and touching circles are joined.</p>
+        <div class="viz" data-viz="eight"></div>
+        <p class="example-intro">Picture 2: the party of six. A solid edge means two people know each other. A dotted edge means they are strangers.</p>
+        <div class="viz" data-viz="party6"></div>
+        <p class="example-intro">Picture 3: the four cubes. Each cube becomes a graph on the colours R, B, G and Y.</p>
+        <div class="viz" data-viz="oppairs"></div>
+      </div></details>
+
+      <h4 class="sub-h">Problem 1: the eight circles</h4>
+      <ul class="points">
+        <li><strong>Problem.</strong> Place the letters A to H in eight circles. Touching circles must not hold letters that are neighbours in the alphabet.</li>
+      </ul>
+      <p class="example-intro">Example of breaking the rule: A and B in touching circles. Press Next step.</p>
+      <div class="viz" data-viz="violate"></div>
+      <ul class="points">
+        <li><strong>Why not try every placement?</strong> There are 8! = 40,320 placements. That is too many to check by hand.</li>
+        <li><strong>Method.</strong> A and H each have only one forbidden letter, so they are the easiest to place. Put them in the middle circles, which touch six others. This forces B and G into the outer circles. The rest then fall into place.</li>
+        <li><strong>Result.</strong> A computer check finds four placements. <a class="goto" data-goto="ex147">Exercise 1.47</a> shows one step by step.</li>
+      </ul>
+
+      <h4 class="sub-h">Problem 2: the party of six</h4>
+      <ul class="points">
+        <li><strong>Problem.</strong> Show that at any party of six people, three people all know each other, or three people are all strangers.</li>
+        <li><strong>Step 1.</strong> Each person has five pairs. By pigeonhole, one person has at least three solid edges, or at least three dotted edges. Call that person v and suppose it is three solid edges, to w, x and y.</li>
+        <li><strong>Step 2.</strong> If any two of w, x and y know each other, they form a solid triangle with v.</li>
+        <li><strong>Step 3.</strong> Otherwise w, x and y are all strangers. That is a dotted triangle.</li>
+        <li><strong>Result.</strong> Either way, there is a triangle of one kind. So six people is enough: R(3,3) = 6. <a class="goto" data-goto="ex148">Exercise 1.48</a> shows five people is not enough. <a class="doubt-cite" href="#doubt-party-vs-1-48" data-tip="Party of six vs five people: are they different?" aria-label="Doubt 4: party of six vs five people">D4</a></li>
+      </ul>
+      <p class="example-intro">Example: the six-person argument, step by step. Press Next step.</p>
+      <div class="viz" data-viz="party6"></div>
+
+      <h4 class="sub-h">Problem 3: the four cubes</h4>
+      <ul class="points">
+        <li><strong>Problem.</strong> Stack four cubes so that all four colours show on each side.</li>
+      </ul>
+      <h4 class="sub-h">The book's method, step by step (four cubes)</h4>
+      <p>The colours are: <span class="swatch" style="background:#9a4a2e">R</span> red, <span class="swatch" style="background:#2f4f6f">B</span> blue, <span class="swatch" style="background:#4f6238">G</span> green, <span class="swatch" style="background:#c9a227">Y</span> yellow.</p>
+      <ul class="points">
+        <li><strong>Step 1: read the cubes.</strong> Each cube shows six faces. The book's cubes are in Fig 1.56.</li>
+      </ul>
+      <p><img src="assets/book-figures/fig1-56.png" alt="Book Figure 1.56: the four cubes" class="book-fig"></p>
+      <ul class="points">
+        <li><strong>Step 2: draw one graph per cube.</strong> A cube has three pairs of opposite faces. Each pair becomes an edge between its two colours. A pair of the same colour becomes a loop. Press Next step to see each cube. <a class="doubt-cite" href="#doubt-cube-colours" data-tip="In step 2, how are the colours given to each cube?" aria-label="Doubt 7: how are colours given to each cube">D7</a></li>
+      </ul>
+      <div class="viz" data-viz="book-cube-graphs"></div>
+      <ul class="points">
+        <li><strong>Step 3: superimpose the four graphs.</strong> Put the four graphs on the same four colour points. Each edge keeps its cube number. Press Next step to add the cubes one at a time.</li>
+      </ul>
+      <div class="viz" data-viz="book-superimposed"></div>
+      <ul class="points">
+        <li><strong>Step 4: find H1 and H2.</strong> H1 takes the front and back pair of each cube. H2 takes the left and right pair. Each subgraph has one edge per cube, the two share no edge, and every colour has degree 2. Press Next step to build H1 and then H2.</li>
+        <li><strong>Conditions:</strong><ul class="points"><li>Each subgraph (H1 and H2) contains all four vertices R, B, G and Y.</li><li>Each subgraph has exactly one edge from each cube.</li><li>H1 and H2 are edge-disjoint: they share no edge.</li><li>Every vertex has degree 2 in each subgraph.</li></ul></li>
+      </ul>
+      <p class="example-intro">H1 alone. Press Next step.</p>
+      <div class="viz" data-viz="book-h1"></div>
+      <p class="example-intro">H2 alone. Press Next step.</p>
+      <div class="viz" data-viz="book-h2"></div>
+      <ul class="points">
+        <li><strong>Step 5: read the stacking.</strong> Each cube's front-back and left-right pairs give the colours on its faces. Press Next step to place each cube.</li>
+      </ul>
+      <div class="viz" data-viz="book-stack"></div>
+
+
+      <p class="example-intro">Example: the four cubes stacked, one at a time. Each cube shows four sides.</p>
+      <div class="viz" data-viz="cubes-stack"></div>
+      <ul class="points">
+        <li><strong>Method.</strong> Build two subgraphs, H1 and H2. H1 uses the front and back pairs, and H2 uses the left and right pairs. Each subgraph uses one edge per cube, the two share no edge, and every colour has degree 2 in each.</li>
+        <li><strong>Result.</strong> <a class="goto" data-goto="ex149">Exercise 1.49</a> finds a stacking that works. <a class="goto" data-goto="ex150">Exercise 1.50</a> shows another set of cubes has none.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ========== BOOK EXERCISES ========== -->
+  <section class="part" id="book" aria-labelledby="book-h">
+    <h2 id="book-h">Book exercises</h2>
+    <p class="lede">These exercises are from Wilson, Chapter 1, Section 1.4. Try each one before you read the solution.</p>
+
+    <article class="item" id="ex147">
+      <div class="item-head"><h3>Exercise 1.47: another solution of the eight-circles problem</h3><span class="ref">Wilson 1.47</span></div>
+      <div class="statement"><p>Put the letters A to H into the eight circles. No letter may sit next to its neighbour in the alphabet.</p></div>
+      <p><img src="assets/book-figures/fig1-50.png" alt="Book Figure 1.50: the eight circles" class="book-fig"></p>
+      <ul class="points"><li>This picture is a reading of Wilson's Fig 1.50.</li><li>Each circle is a vertex.</li><li>Two circles are joined when they touch. <a class="doubt-cite" href="#doubt-touch-circles" data-tip="What does touch mean in the eight circles?" aria-label="Doubt 3: What does touch mean in the eight circles?">D3</a></li><li>Press Next step to place each letter.</li></ul>
+      <div class="viz" data-viz="eight" data-goto="ex147"></div>
+      <div class="check"><ul class="points"><li><strong>Check the result.</strong> Check A first.</li><li>A is at ML.</li><li>Its neighbours are L, TL, TR, BL, BR and MR.</li><li>These hold G, C, E, D, F and H.</li><li>None of them is B.</li><li>Check H next.</li><li>H is at MR.</li><li>Its neighbours hold B, E, C, D, F and A.</li><li>None of them is G.</li><li>Check the other letters the same way.</li></ul></div>
+      <ul class="points"><li><strong>Why the method works.</strong> A and H are placed first.</li><li>Each one has only one forbidden letter.</li><li>That forces B and G into the outer circles.</li><li>The other letters then fall into place.</li><li>A computer check finds four placements in total.</li></ul>
+    </article>
+
+    <article class="item" id="ex148">
+      <div class="item-head"><h3>Exercise 1.48: five people with no triangle of either kind</h3><span class="ref">Wilson 1.48</span></div>
+      <div class="statement"><p>Show that five people can be arranged so that no three of them all know each other. Also, no three of them are all strangers.</p></div>
+      <div class="viz" data-viz="pent" data-goto="ex148"></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>Put the five people in a circle.</li><li>Each person knows the two people next to them.</li><li>Each person does not know the two people across the circle.</li></ul>
+        <p>The solid lines form a 5-cycle. The dotted lines form the star, which is the complement of the 5-cycle.</p>
+        <ul class="points"><li>Any 5-cycle has no triangle. Each person is joined to only two others, and those two are not joined to each other. <a class="doubt-cite" href="#doubt-five-cycle" data-tip="Is every 5-cycle triangle-free, and are six people not enough?" aria-label="Doubt 6: every 5-cycle and six people">D6</a></li><li>The star (the complement) also has no triangle, because it is another 5-cycle.</li><li>So five people can avoid both kinds of triangle. Five people are <strong>not enough</strong> to force a triangle.</li><li>Six people are <strong>enough</strong>. Six people always contain a triangle of one kind, by <a class="goto" data-goto="c15">Concept 1.5</a>.</li></ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="ex149">
+      <div class="item-head"><h3>Exercise 1.49: the four cubes of Fig 1.61</h3><span class="ref">Wilson 1.49</span></div>
+      <div class="statement"><p>Find a stacking of the four cubes in Fig 1.61. All four colours must show on each side of the stack.</p></div>
+      <p><img src="assets/book-figures/fig1-61.png" alt="Book Figure 1.61: the four cubes" class="book-fig"></p>
+      <ul class="points"><li><strong>Step 1: list the opposite faces.</strong> Each cube has three pairs of opposite faces.</li><li>From Fig 1.61:</li></ul>
+      <ul class="points">
+        <li>Cube 1: R opposite B, G opposite R, and Y opposite Y.</li>
+        <li>Cube 2: R opposite B, G opposite G, and G opposite R.</li>
+        <li>Cube 3: R opposite R, Y opposite B, and Y opposite G.</li>
+        <li>Cube 4: R opposite R, G opposite Y, and Y opposite B.</li>
+      </ul>
+      <ul class="points"><li><strong>Step 2: use a stacking that works.</strong> Each cube shows one pair on front and back.</li><li>It shows a different pair on left and right.</li></ul>
+      <table class="grid">
+        <thead><tr><th scope="col">Cube</th><th scope="col">Front</th><th scope="col">Back</th><th scope="col">Left</th><th scope="col">Right</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>R</td><td>B</td><td>G</td><td>R</td></tr>
+          <tr><td>2</td><td>B</td><td>R</td><td>R</td><td>G</td></tr>
+          <tr><td>3</td><td>Y</td><td>G</td><td>Y</td><td>B</td></tr>
+          <tr><td>4</td><td>G</td><td>Y</td><td>B</td><td>Y</td></tr>
+        </tbody>
+      </table>
+      <p>The picture below builds two subgraphs, one cube at a time. H1 holds the front and back pairs. H2 holds the left and right pairs.</p>
+      <p class="example-intro">H1 alone. Press Next step.</p>
+      <div class="viz" data-viz="cubes-h1" data-goto="ex149"></div>
+      <p class="example-intro">H2 alone. Press Next step.</p>
+      <div class="viz" data-viz="cubes-h2" data-goto="ex149"></div>
+      <div class="check"><ul class="points"><li><strong>Check.</strong> Front shows R, B, Y and G.</li><li>Back shows B, R, G and Y.</li><li>Left shows G, R, Y and B.</li><li>Right shows R, G, B and Y.</li><li>Every side shows all four colours.</li></ul><ul class="points"><li>H1 is two double edges: R with B, and G with Y.</li><li>H2 is two double edges: G with R, and Y with B.</li><li>Each colour has degree 2 in each subgraph.</li><li>The two subgraphs share no edge.</li><li>So the stacking works.</li></ul></div>
+    </article>
+
+    <article class="item" id="ex150">
+      <div class="item-head"><h3>Exercise 1.50: the four cubes of Fig 1.62</h3><span class="ref">Wilson 1.50 (the book gives no solution)</span></div>
+      <div class="statement"><p>Show that the four cubes of Fig 1.62 cannot be stacked to show all four colours on each side.</p></div>
+      <p><img src="assets/book-figures/fig1-62.png" alt="Book Figure 1.62: four cubes with no solution" class="book-fig"></p>
+      <ul class="points"><li><strong>Step 1: find the usable pairs.</strong> Cube 3 has Y on top and Y on the bottom.</li><li>Cube 4 has B on top and B on the bottom.</li><li>These top and bottom pairs cannot be used.</li><li>So cubes 3 and 4 must use both of their side pairs.</li></ul>
+      <ul class="points"><li><strong>Step 2: split cubes 3 and 4.</strong> Each of cubes 3 and 4 gives one edge to H1 and one edge to H2.</li><li>That gives four cases for H1.</li><li>Press Next step to go through each case.</li></ul>
+      <p class="example-intro">H1 in each case. Press Next step.</p>
+      <div class="viz" data-viz="case150" data-goto="ex150"></div>
+      
+      <ul class="points"><li><strong>Step 3: check each case.</strong> In every case, cubes 1 and 2 must finish H1 without giving some colour too many edges.</li><li>The picture shows which colour gets degree 3 in each case.</li><li>Every case fails.</li></ul>
+      <div class="check"><p><strong>Cross-check.</strong> A computer search tries every choice of pairs for the four cubes. It also finds no stacking.</p></div>
+    </article>
+  </section>
+
+  <!-- ========== OUTLINE PROBLEMS ========== -->
+  <section class="part" id="outline" aria-labelledby="outline-h">
+    <h2 id="outline-h">Outline problems (PP 1 to 4)</h2>
+    <p class="lede">Try each problem before you read its solution. If you are stuck, read the hints on page 3 of the outline.</p>
+
+    <article class="item" id="pp1">
+      <div class="item-head"><h3>PP 1: Wolf, goat and cabbage</h3><span class="ref">Outline p. 2</span></div>
+      <div class="statement">
+        <p><strong>Problem.</strong> A farmer must carry a wolf, a goat and a cabbage across a river.</p>
+        <ul class="points">
+          <li>The boat holds the farmer and at most one of the three items.</li>
+          <li>The farmer may cross as often as he likes.</li>
+          <li>Whenever the farmer is on the other shore, the wolf will eat the goat, and the goat will eat the cabbage.</li>
+        </ul>
+        <p><strong>How to describe a state.</strong> List what is on the first shore. For example, FG | WC means the farmer and the goat are on the first shore, and the wolf and the cabbage are on the other shore. Nothing means the shore is empty. The start is FWGC | nothing, with everything on the first shore.</p>
+        <p><strong>Question.</strong></p>
+        <ul class="points">
+          <li>(a) Find all the allowable states. A state is allowable when neither the wolf and goat, nor the goat and cabbage, are left on a shore without the farmer.</li>
+          <li>(b) Construct the graph whose vertices are the allowable states. Two states are joined if one boat trip leads from one to the other.</li>
+          <li>(c) Explain why a path from FWGC | nothing to nothing | FWGC solves the puzzle.</li>
+          <li>(d) Find two different solutions, each using seven crossings.</li>
+          <li>(e) The farmer must pay a toll of one dollar whenever he crosses with an animal. Which solution should he use to pay the least toll?</li>
+        </ul>
+      </div>
+
+      <h4 class="sub-h">Notation for PP 1</h4>
+      <ul class="points">
+        <li><strong>F</strong> is the farmer.</li>
+        <li><strong>W</strong> is the wolf.</li>
+        <li><strong>G</strong> is the goat.</li>
+        <li><strong>C</strong> is the cabbage.</li>
+        <li>A state such as <strong>FWG | C</strong> means: F, W and G are on the first bank, and C is on the second bank.</li>
+        <li><strong>nothing</strong> means that bank is empty. The start is <strong>FWGC | nothing</strong>, and the goal is <strong>nothing | FWGC</strong>.</li>
+      </ul>
+      <p class="example-intro">Example: the start state and two crossings. Press Next step.</p>
+      <div class="viz" data-viz="pp1-notation" data-goto="pp1"></div>
+      <h4 class="sub-h">(a) The allowable states</h4>
+      <p class="example-intro">Each row is one state. The figure goes through the allowable states one by one, and shows one state that is not allowed. Press Next step.</p>
+      <div class="viz" data-viz="pp1-states" data-goto="pp1"></div>
+      <p>A state lists what is on the first bank. F stands for the farmer. Read each row as "first bank | second bank".</p>
+      <p>A bank without the farmer must not hold the wolf with the goat. It must not hold the goat with the cabbage.</p>
+      <ul class="points"><li>Five groups can stay alone on a bank without the farmer: nothing, W, G, C, or WC.</li><li>Each group pairs with one farmer state.</li><li>That gives ten allowable states.</li></ul>
+      <table class="grid">
+        <thead><tr><th scope="col">Farmer on the first bank</th><th scope="col">Farmer on the second bank</th></tr></thead>
+        <tbody>
+          <tr><td>FWGC | nothing</td><td>nothing | FWGC</td></tr>
+          <tr><td>FGC | W</td><td>W | FGC</td></tr>
+          <tr><td>FWC | G</td><td>G | FWC</td></tr>
+          <tr><td>FWG | C</td><td>C | FWG</td></tr>
+          <tr><td>FG | WC</td><td>WC | FG</td></tr>
+        </tbody>
+      </table>
+
+      <h4 class="sub-h">(b) The state graph</h4>
+      <ul class="points"><li>Each allowable state is a vertex.</li><li>Each legal boat trip is an edge.</li><li>The full graph is in <a class="goto" data-goto="c12">Concept 1.2</a>.</li><li>The start is S1.</li><li>The goal is S6.</li></ul>
+
+      <h4 class="sub-h">(c) Why a path solves the puzzle</h4>
+      <ul class="points"><li>Every state on a path is allowable.</li><li>Every step is a legal trip.</li><li>So a path from S1 to S6 is a list of legal moves.</li><li>That list solves the puzzle.</li></ul>
+
+      <h4 class="sub-h">(d) Two solutions with seven crossings</h4>
+      <p>Each solution is a shortest path in the graph. Press Next step to walk each path.</p>
+      <div class="viz" data-viz="pp1-sol1" data-goto="pp1"></div>
+      <div class="viz" data-viz="pp1-sol2" data-goto="pp1"></div>
+      <p>A computer search of the graph finds exactly these two shortest solutions. Seven is the fewest possible crossings.</p>
+
+      <h4 class="sub-h">(e) The least toll</h4>
+      <p>A crossing with an animal costs one dollar. A crossing with no animal is free.</p>
+      <ul class="points">
+        <li>Solution 1 has animal crossings at steps 1, 3, 4, 5 and 7. Its toll is 5.</li>
+        <li>Solution 2 has animal crossings at steps 1, 3, 4, 5 and 7. Its toll is also 5.</li>
+      </ul>
+      <p>A search over all states confirms that 5 is the least toll. Either solution is correct.</p>
+    </article>
+
+    <article class="item" id="pp2">
+      <div class="item-head"><h3>PP 2: Jealous husbands</h3><span class="ref">Outline p. 2</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Two married couples cross a river in a boat that holds one or two people. Each husband is jealous. He will not leave his wife with the other husband, on either bank or in the boat, unless he is there too.</p><p><strong>Question.</strong> Use a graph model to get all four people across.</p></div>
+      <p>Press Next step to see each crossing. The rule is checked at every step.</p>
+      <div class="viz" data-viz="pp2" data-goto="pp2"></div>
+      <h4 class="sub-h">The state graph for PP 2</h4>
+      <p>Each vertex is one allowed state. Each edge is one legal boat trip. The graph has 18 states and 22 trips. Press Next step to walk the shortest path.</p>
+      <div class="viz" data-viz="pp2-graph" data-goto="pp2"></div>
+      <p><strong>Why five is the least.</strong> A search over all states finds no shorter route.</p>
+    </article>
+
+    <article class="item" id="pp3">
+      <div class="item-head"><h3>PP 3: Three jealous wives</h3><span class="ref">Outline p. 2</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Three married couples reach a river bank. The boat holds at most two people. Each wife is jealous. She will not let her husband be with another woman, on either bank or in the boat, unless she is there too.</p><p><strong>Question.</strong></p><ul class="points"><li>(a) Set up a graph model. Explain why a state must record the boat's bank.</li><li>(b) Find a way for all six to cross.</li><li>(c) Show that your solution is the shortest, and say what the least number is.</li></ul></div>
+
+      <h4 class="sub-h">(a) The model</h4>
+      <p>A state lists who is on the first bank. It also says which bank the boat is on.</p>
+      <ul class="points"><li>The boat's bank must be part of the state.</li><li>A crossing always starts from the bank where the boat is.</li><li>So two states with the same people can allow different moves.</li></ul>
+
+      <h4 class="sub-h">(b) One solution with eleven crossings</h4>
+      <p>The husbands cross first. Then the wives cross. Press Next step to see each crossing.</p>
+      <div class="viz" data-viz="pp3" data-goto="pp3"></div>
+      <h4 class="sub-h">The state graph for PP 3</h4>
+      <p>Each vertex is one allowed state. Each edge is one legal boat trip. The graph has 40 states and 60 trips. Press Next step to walk the shortest path, which has 11 crossings.</p>
+      <div class="viz" data-viz="pp3-graph" data-goto="pp3"></div>
+      <ul class="points"><li>At crossing 5, W2 and W3 cross.</li><li>H2 and H3 wait on the second bank with their own wives.</li><li>Each husband there has his wife with him, so the rule holds.</li></ul>
+
+      <h4 class="sub-h">(c) Why eleven is the least</h4>
+      <ul class="points"><li>Use breadth-first search on the state graph.</li><li>The goal first appears at distance 11.</li><li>BFS always finds the shortest distance.</li><li>So no solution with fewer crossings exists.</li></ul>
+    </article>
+
+    <article class="item" id="pp4">
+      <div class="item-head"><h3>PP 4: Water jugs</h3><span class="ref">Outline p. 2</span></div>
+      <div class="statement"><p><strong>Problem.</strong> You have a 3-gallon jug and a 5-gallon jug. You may fill a jug, empty a jug, or pour from one jug into the other. Pouring stops when the first jug is empty or the second jug is full.</p><p><strong>Question.</strong> Use a path in a directed graph to get exactly one gallon.</p></div>
+      <ul class="points"><li>Each state is written as (a, b).</li><li>Here a is the gallons in the 3-gallon jug, and b is the gallons in the 5-gallon jug.</li><li>Each allowed action is an arc to a new state.</li><li>Pouring cannot be undone in one step, so the graph is directed.</li></ul>
+      <p>Press Next step to follow the path.</p>
+      <div class="viz" data-viz="pp4" data-goto="pp4"></div>
+      <h4 class="sub-h">The state graph for PP 4</h4>
+      <p>Each vertex is one state (a, b). Each arc is one allowed action. Press Next step to walk the shortest path to a state with 1 gallon.</p>
+      <div class="viz" data-viz="pp4-graph" data-goto="pp4"></div>
+      <p>The 3-gallon jug holds exactly one gallon at the end. The path has four arcs.</p>
+    </article>
+  </section>
+
+  <!-- ========== MY DOUBTS ========== -->
+  <section class="doubts" id="doubts" aria-labelledby="doubts-h">
+    <h2 id="doubts-h">My doubts</h2>
+    <p>Questions you ask about this section are saved here. Each question comes with its answer.</p>
+    <article class="entry" id="doubt-eulerian-bowtie">
+      <h3>D1 · Is an Eulerian graph always a bowtie?</h3>
+      <p><strong>Question:</strong> Is an Eulerian graph always a bowtie graph?</p>
+      <p><strong>Answer:</strong> No. The bowtie is only one example.</p>
+      <ul class="points">
+        <li><strong>Definition.</strong> A graph is Eulerian if it has a walk that uses every edge exactly once and ends where it started.</li>
+        <li><strong>Test.</strong> A connected graph is Eulerian exactly when every vertex has even degree.</li>
+        <li><strong>Other examples.</strong> The triangle C3, the 5-cycle C5, and K5 are all Eulerian.</li>
+        <li><strong>Non-example.</strong> K4 is not Eulerian, because every vertex has degree 3, which is odd.</li>
+      </ul>
+      <p>The bowtie is only the example used in the Section 1 figure.</p>
+      <p class="example-intro">Example 1: the triangle C3. Every vertex has degree 2.</p>
+      <div class="viz" data-viz="eul-c3"></div>
+      <p class="example-intro">Example 2: the 5-cycle C5. Every vertex has degree 2.</p>
+      <div class="viz" data-viz="eul-c5"></div>
+      <p class="example-intro">Example 3: the complete graph K5. Every vertex has degree 4.</p>
+      <div class="viz" data-viz="eul-k5"></div>
+    </article>
+
+    <article class="entry" id="doubt-tree-five-edges">
+      <h3>D2 · Why is a connected graph with 6 vertices and 5 edges a tree?</h3>
+      <p><strong>Question:</strong> The graph is connected and has 5 edges for 6 vertices, so it is a tree. Explain this.</p>
+      <p><strong>Answer:</strong></p>
+      <ul class="points">
+        <li><strong>Tree.</strong> A tree is a connected graph with no cycle.</li>
+        <li><strong>Spanning tree.</strong> A connected graph on n vertices always contains a connected part with no cycle that uses all n vertices. It has n - 1 edges. This is called a spanning tree.</li>
+      </ul>
+      <p class="example-intro">Example: a spanning tree. Press Next step to remove the extra edges.</p>
+      <div class="viz" data-viz="spanning"></div>
+      <ul class="points">
+        <li><strong>Count.</strong> Here n = 6, so a spanning tree has:</li>
+      </ul>
+      <div class="math">$$n-1 = 6-1 = 5$$</div>
+      <ul class="points">
+        <li><strong>Extra edges.</strong> The graph has exactly 5 edges. So it has no edge beyond its spanning tree.</li>
+        <li><strong>No cycle.</strong> A cycle would need one extra edge. Since there is none, the graph has no cycle.</li>
+        <li><strong>Result.</strong> The graph is connected and has no cycle, so it is a tree.</li>
+        <li><strong>Check with Fig 0.14.</strong> Its degrees add up to 10, which is 2 times 5 edges.</li>
+      </ul>
+      <p class="example-intro">Example: Fig 0.14 is a connected graph with 6 vertices and 5 edges.</p>
+      <div class="viz" data-viz="ex01ii"></div>
+    </article>
+
+    <article class="entry" id="doubt-touch-circles">
+      <h3>D3 · What does "two circles are joined when they touch" mean?</h3>
+      <p><strong>Question:</strong> In the eight circles puzzle, what does "two circles are joined when they touch" mean?</p>
+      <p><strong>Answer:</strong></p>
+      <ul class="points">
+        <li><strong>Touch.</strong> Two circles touch when they are next to each other in the picture, with a line drawn between them.</li>
+        <li><strong>Joined.</strong> Each such pair of touching circles becomes one edge in the graph.</li>
+        <li><strong>Not touching.</strong> If two circles do not touch, there is no edge between them.</li>
+        <li><strong>Why this matters.</strong> The rule in the puzzle only applies to touching circles. A letter may be next to any other letter, as long as the two circles do not touch.</li>
+      </ul>
+      <p class="example-intro">Example: X and Y touch, so they are joined. Y and Z do not touch, so they are not joined.</p>
+      <div class="viz" data-viz="touch"></div>
+    </article>
+
+    <article class="entry" id="doubt-party-vs-1-48">
+      <h3>D4 · The party has six people, but Exercise 1.48 has five. Are they different problems?</h3>
+      <p><strong>Question:</strong> The party problem uses six people, but Exercise 1.48 uses five. Are they different problems?</p>
+      <p><strong>Answer:</strong> Yes. They are two sides of the same fact.</p>
+      <ul class="points">
+        <li><strong>The party problem (six people).</strong> It proves that six people always contain a triangle of one kind. So six is enough.</li>
+        <li><strong>Exercise 1.48 (five people).</strong> It gives five people with no triangle of either kind. So five is not enough.</li>
+        <li><strong>Together.</strong> Five people can avoid the triangles, but six cannot. So the smallest number that forces a triangle is six. This is R(3,3) = 6.</li>
+        <li><strong>The five-person picture.</strong> The solid edges form a 5-cycle, and the dotted edges form the star.</li>
+      </ul>
+      <p class="example-intro">Example: the five-person gathering from Exercise 1.48.</p>
+      <div class="viz" data-viz="pent"></div>
+    </article>
+
+    <article class="entry" id="doubt-pigeonhole-three">
+      <h3>D5 · Pigeonhole: why does at least three pairs share a colour?</h3>
+      <p><strong>Question:</strong> Five pairs are coloured with two colours. Why must at least three pairs share a colour?</p>
+      <p><strong>Answer:</strong></p>
+      <ul class="points">
+        <li><strong>Assume the opposite.</strong> Suppose no colour is used three times. Then each colour is used at most two times.</li>
+        <li><strong>Count.</strong> Two colours, each used at most two times, give at most 2 + 2 = 4 pairs.</li>
+        <li><strong>Contradiction.</strong> But there are five pairs, and 5 is more than 4. So the assumption is false.</li>
+        <li><strong>Result.</strong> Some colour is used at least three times.</li>
+      </ul>
+      <p class="example-intro">Example: the five pairs placed into the two colour boxes.</p>
+      <div class="viz" data-viz="pig-boxes"></div>
+    </article>
+
+    <article class="entry" id="doubt-five-cycle">
+      <h3>D6 · Is it true for every 5-cycle, and are six people not enough?</h3>
+      <p><strong>Question:</strong> Is it true for every 5-cycle that it has no triangle? Also, is six people not enough?</p>
+      <p><strong>Answer:</strong></p>
+      <ul class="points">
+        <li><strong>Every 5-cycle has no triangle.</strong> In a cycle, each vertex has two neighbours. Those two neighbours are not joined to each other, because that would make a cycle of length 3. A cycle of length 5 has no such short cycle, so it has no triangle.</li>
+        <li><strong>The star.</strong> The complement of C5 is another 5-cycle, so it has no triangle either.</li>
+        <li><strong>Six people are enough.</strong> This is the party theorem: six people always contain a triangle of one kind. So "six people are not enough" is wrong.</li>
+        <li><strong>Five people are not enough.</strong> The 5-cycle example shows five people can avoid both kinds of triangle.</li>
+      </ul>
+      <p class="example-intro">Example: a 5-cycle and its complement, both with no triangle.</p>
+      <div class="viz" data-viz="pent"></div>
+    </article>
+
+    <article class="entry" id="doubt-cube-colours">
+      <h3>D7 · In step 2, how are the colours given to each cube?</h3>
+      <p><strong>Question:</strong> In step 2 of the four-cube method, how do we decide which cube gets which colour? Is it random?</p>
+      <p><strong>Answer:</strong></p>
+      <ul class="points">
+        <li><strong>Not random.</strong> The colours are printed on each cube in Figure 1.56. Nothing is assigned.</li>
+        <li><strong>Step 2 only reads them.</strong> Each cube's opposite faces become an edge between their two colours.</li>
+        <li><strong>The cube number is a label.</strong> It only tells you which cube an edge came from.</li>
+        <li><strong>Where a choice is made.</strong> In step 4, you choose which opposite pair is the front-back pair (H1) and which is the left-right pair (H2). That choice sets the stacking in step 5.</li>
+        <li><strong>More than one answer.</strong> Several orientations of the cubes work, so the book's stacking is one valid answer.</li>
+      </ul>
+      <p class="example-intro">Example: cube 1 has top R and bottom R, left R and right G, front Y and back B.</p>
+      <div class="viz" data-viz="book-cube-graphs"></div>
+    </article>
+  </section>
+
+  <footer class="end">
+    <ul class="points"><li>Section 1 of 14.</li><li>Source: Wilson, <em>Introduction to Graph Theory</em>, Chapter 1.</li><li>Outline problems <a class="goto" data-goto="pp1">PP 1</a> to 4.</li></ul>
+  </footer>
+
+  <nav class="section-nav" id="section-nav" aria-label="Section navigation"></nav>
+
+</main>
+
+<script src="assets/study.js"></script>
+<script src="assets/progress.js"></script>
+<script src="assets/viz-configs.js"></script>
+<script src="assets/viz.js"></script>
+</body>
+</html>

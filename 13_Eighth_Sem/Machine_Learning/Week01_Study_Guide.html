@@ -162,6 +162,16 @@
   details.pyq .body pre{overflow-x:auto;max-width:100%;background:var(--panel);padding:14px;font-size:14px;line-height:1.4}
   details.pyq .body svg{max-width:100%}
   details.pyq .body .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+  /* notes and lecture solutions */
+  .notes{max-width:none}
+  .notes h3{margin-top:40px}
+  .notes h4{font-family:var(--serif);font-size:1.3rem;font-weight:500;margin:28px 0 10px}
+  .notes pre{overflow-x:auto;background:var(--panel);padding:16px;font-size:14px;line-height:1.45;max-width:100%}
+  .notes .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  .notes table{display:block;overflow-x:auto;max-width:100%}
+  .notes ul,.notes ol{padding-left:22px}
+  .notes li{margin-bottom:8px}
+  .qfull{background:var(--paper);padding:16px 18px;font-size:17px;line-height:1.6;margin:0 0 14px;max-width:none}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 </head>
@@ -177,7 +187,9 @@
       <a href="#cost">Cost</a>
       <a href="#descent">Gradient descent</a>
       <a href="#check">Quick check</a>
+      <a href="#notes">Notes</a>
       <a href="#pyq">Past questions</a>
+      <a href="#lecture">Lecture questions</a>
       <a href="#doubts">Doubts</a>
     </nav>
   </div>
@@ -470,6 +482,376 @@
 </section>
 
 <!-- PAST QUESTIONS -->
+<!-- NOTES -->
+<section class="block" id="notes" aria-labelledby="h-notes">
+  <div class="wrap">
+    <h2 id="h-notes">Topic notes</h2>
+    <p class="lede">Definitions, formulas, theory and examples for each Week 1 topic. Read these before the past questions.</p>
+    <div class="notes">
+<h3>Topic 1: What is Machine Learning?</h3>
+<p><strong>Simple definition:</strong> Machine learning is when a computer learns the rule from examples, instead of a programmer writing the rule.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Classical programming</th>
+<th>Machine learning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>Data + Rules</td>
+<td>Data + Answers</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Answers</td>
+<td>Rules (the model)</td>
+</tr>
+<tr>
+<td>Use when</td>
+<td>Rules are known and easy to write (sorting, sum)</td>
+<td>Rules are hard to write (face recognition, price prediction)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Two definitions to remember:</strong>
+- <strong>Samuel (1959):</strong> ML gives computers the ability to learn without being explicitly programmed.
+- <strong>Mitchell (1997):</strong> A program learns from experience <strong>E</strong> on task <strong>T</strong>, measured by performance <strong>P</strong>, if its performance on T improves with E.</p>
+<p><strong>Naming T, P, E (example: spam filter)</strong>
+- <strong>T (task):</strong> label an email as spam or not spam.
+- <strong>P (performance):</strong> fraction of emails labelled correctly.
+- <strong>E (experience):</strong> a set of emails that users have already marked as spam or not spam.</p>
+<p><strong>Pitfall:</strong> Accuracy can mislead. If 99% of emails are not spam, a program that always says "not spam" gets 99% and is useless.</p>
+<p><strong>Where ML is used:</strong> web search ranking, spam filter, speech recognition, machine translation, product recommendation, medical image analysis, credit scoring, fraud detection, flood and crop forecasting.</p>
+<p><strong>Designing a learning system (Mitchell's 5 steps, standard answer)</strong>
+1. <strong>Training experience:</strong> choose the data (is it labelled?).
+2. <strong>Target function:</strong> choose what to learn (for example, price as a function of size).
+3. <strong>Representation:</strong> choose the form of the function (for example, a straight line $w x + b$).
+4. <strong>Learning algorithm:</strong> choose how to fit it (for example, gradient descent).
+5. <strong>Evaluation:</strong> test the final model on new data it has not seen.</p>
+<p><em>Example:</em> predicting flat prices in Chattogram. Data = past sales records. Target = price. Representation = straight line. Algorithm = gradient descent on squared error. Test = prices of flats not used in training.</p>
+<hr />
+<h3>Topic 2: AI, ML and Deep Learning (short intro)</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AI</strong> (Artificial Intelligence)</td>
+<td>Any method that makes a machine act intelligently. The widest term.</td>
+<td>Chess program, rule-based expert system</td>
+</tr>
+<tr>
+<td><strong>ML</strong> (Machine Learning)</td>
+<td>A part of AI. The machine learns rules from data.</td>
+<td>Spam filter, price predictor</td>
+</tr>
+<tr>
+<td><strong>DL</strong> (Deep Learning)</td>
+<td>A part of ML. Uses neural networks with many layers. Needs a lot of data.</td>
+<td>Face recognition, speech recognition</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Relation:</strong> AI contains ML, and ML contains DL. (Draw them as three nested circles.)</p>
+<hr />
+<h3>Topic 3: Types of Machine Learning</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Supervised learning</th>
+<th>Unsupervised learning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>Labelled: pairs $(x, y)$</td>
+<td>No labels: only $x$</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>Learn a function $f: x \to y$ that predicts $y$ for new $x$</td>
+<td>Find hidden structure in the data</td>
+</tr>
+<tr>
+<td>Main tasks</td>
+<td>Regression, classification</td>
+<td>Clustering, anomaly detection, dimension reduction</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Predict house price, detect spam</td>
+<td>Group customers, detect fraud</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Supervised learning has two types:</strong>
+- <strong>Regression:</strong> the output $y$ is a number (continuous). Examples: house price, rainfall, a student's CGPA, delivery time.
+- <strong>Classification:</strong> the output $y$ is a category (discrete). Examples: spam or not spam, benign or malignant tumour. It can be binary (2 classes) or multiclass.</p>
+<p><strong>Quick test: regression or classification?</strong> Ask: is the distance between two outputs meaningful? Price 52 vs 53 lakh: yes, so regression. "Cat" vs "dog" vs "bird": no, so classification.</p>
+<p><strong>Unsupervised learning has three main tasks:</strong>
+- <strong>Clustering:</strong> group similar items (news topics, customer segments).
+- <strong>Anomaly detection:</strong> find unusual items (fraud, a failing machine).
+- <strong>Dimension reduction:</strong> compress many features into fewer features (see Topic 4).</p>
+<p><strong>Reinforcement learning (not in Week 1 slides; short note):</strong> An agent learns by trying actions and getting rewards or penalties from its environment. Examples: game playing (chess, Go), robot control (walking, picking up objects), and self-driving car decisions (steering, braking).</p>
+<p><strong>Supervised classification as a mapping (2024 A-1(a)):</strong>
+- Input space $\mathcal{X}$ (for example, pixel values or student records).
+- Label space $\mathcal{Y}$ is a finite set of discrete classes (for example, $\{0, 1\}$ or $\{\text{benign}, \text{malignant}\}$).
+- The training set is $\{(x^{(i)}, y^{(i)})\}_{i=1}^{m}$, with $x^{(i)} \in \mathcal{X}$ and $y^{(i)} \in \mathcal{Y}$.
+- The learner outputs a function $f: \mathcal{X} \to \mathcal{Y}$ that predicts the correct class for new, unseen $x$.</p>
+<hr />
+<h3>Topic 4: Dimension Reduction (Introduction Only)</h3>
+<ul>
+<li><strong>Meaning:</strong> reduce the number of input features while keeping the most useful information.</li>
+<li><strong>Type:</strong> unsupervised (no labels needed).</li>
+<li><strong>Why use it:</strong> less storage, faster training, easy 2D or 3D plots, removes repeated or noisy features.</li>
+<li><strong>Example:</strong> a student has 50 subject scores. Two summary scores (for example, science ability and language ability) can replace them.</li>
+<li><strong>Method name:</strong> PCA (Principal Component Analysis). You will study it later.</li>
+</ul>
+<hr />
+<h3>Topic 5: Linear Regression Model (Notation)</h3>
+<p><strong>Notation used in the course</strong></p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$x$</td>
+<td>input (feature)</td>
+</tr>
+<tr>
+<td>$y$</td>
+<td>output (target)</td>
+</tr>
+<tr>
+<td>$m$</td>
+<td>number of training examples</td>
+</tr>
+<tr>
+<td>$(x^{(i)}, y^{(i)})$</td>
+<td>the $i$-th training example (superscript in brackets is an index, not a power)</td>
+</tr>
+<tr>
+<td>$\hat{y}$</td>
+<td>predicted value (the model's guess)</td>
+</tr>
+<tr>
+<td>$f_{w,b}(x)$</td>
+<td>the model with parameters $w$ and $b$</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Model (univariate linear regression):</strong></p>
+<p>$$
+f_{w,b}(x) = w x + b
+$$</p>
+<ul>
+<li>$w$ = <strong>weight / slope</strong>: how much the prediction changes when $x$ goes up by 1.</li>
+<li>$b$ = <strong>bias / intercept</strong>: the prediction when $x = 0$.</li>
+<li>"Linear" means linear in the <strong>parameters</strong> $w$ and $b$. For example, $w_1 x + w_2 x^2 + b$ is still linear regression.</li>
+</ul>
+<hr />
+<h3>Topic 6: Cost Function (Squared Error)</h3>
+<p><strong>Error for one example (residual):</strong> $\hat{y}^{(i)} - y^{(i)}$</p>
+<p><strong>Why square the errors?</strong>
+- Summing raw errors lets positive and negative errors cancel, so a bad line can get cost 0.
+- Summing absolute errors works, but it is not smooth at 0.
+- Squaring gives a value that is always positive, smooth, and punishes large errors more.</p>
+<p><strong>Cost function:</strong></p>
+<p>$$
+J(w, b) = \frac{1}{2m} \sum_{i=1}^{m} \left( f_{w,b}(x^{(i)}) - y^{(i)} \right)^2
+$$</p>
+<ul>
+<li><strong>Square:</strong> makes errors positive and punishes big misses.</li>
+<li><strong>$1/m$:</strong> takes the average, so the cost does not grow just because we have more data.</li>
+<li><strong>$1/2$:</strong> a convenience. It cancels the 2 that appears when we take the derivative. It changes the value of $J$, but not the best $w$ and $b$.</li>
+</ul>
+<p><strong>Goal of training:</strong> find the values of $w$ and $b$ that make $J(w, b)$ as small as possible.</p>
+<p><strong>Key property:</strong> for linear regression with squared error, $J$ is <strong>convex</strong> (a single bowl). It has one global minimum and no local traps.</p>
+<p><strong>Intuition example:</strong> data $(1,1), (2,2), (3,3)$ and model $f(x) = wx$.
+- $w = 1$ fits perfectly, so $J(1) = 0$.
+- $w = 0.5$ gives $J(0.5) \approx 0.58$.
+- $w = 0$ gives $J(0) \approx 2.33$.</p>
+<hr />
+<h3>Topic 7: Gradient Descent</h3>
+<p><strong>Idea:</strong> You stand on a hill in fog. Feel the slope under your feet, take a small step downhill, and repeat until the ground is flat.</p>
+<p><strong>Algorithm (batch gradient descent):</strong></p>
+<p>Start with $w = 0$, $b = 0$. Repeat until convergence:</p>
+<p>$$
+\begin{aligned}
+w &amp;:= w - \alpha \frac{\partial J}{\partial w} \\
+b &amp;:= b - \alpha \frac{\partial J}{\partial b}
+\end{aligned}
+$$</p>
+<p><strong>Update both parameters at the same time.</strong> Compute both gradients first, then assign.</p>
+<p><strong>Gradients for linear regression (formulas only):</strong></p>
+<p>$$
+\frac{\partial J}{\partial w} = \frac{1}{m} \sum_{i=1}^{m} \left( \hat{y}^{(i)} - y^{(i)} \right) x^{(i)}
+\qquad
+\frac{\partial J}{\partial b} = \frac{1}{m} \sum_{i=1}^{m} \left( \hat{y}^{(i)} - y^{(i)} \right)
+$$</p>
+<p><strong>Meaning of each term</strong></p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Range or note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\alpha$</td>
+<td>learning rate: size of each step</td>
+<td>$\alpha &gt; 0$, usually 0.001 to 0.3</td>
+</tr>
+<tr>
+<td>$\partial J / \partial w$</td>
+<td>slope of cost in the $w$ direction</td>
+<td>positive or negative</td>
+</tr>
+<tr>
+<td>minus sign</td>
+<td>move opposite to the slope, so the cost goes down</td>
+<td>fixed</td>
+</tr>
+<tr>
+<td>$:=$</td>
+<td>assignment (new value replaces old), not equality</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Direction rule</strong></p>
+<table>
+<thead>
+<tr>
+<th>Position of $w$</th>
+<th>Slope $\partial J / \partial w$</th>
+<th>Update</th>
+<th>Movement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Right of minimum</td>
+<td>positive</td>
+<td>$w$ decreases</td>
+<td>moves left, toward minimum</td>
+</tr>
+<tr>
+<td>Left of minimum</td>
+<td>negative</td>
+<td>$w$ increases</td>
+<td>moves right, toward minimum</td>
+</tr>
+<tr>
+<td>At minimum</td>
+<td>zero</td>
+<td>no change</td>
+<td>stops</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Diagram: cost curve and steps toward the minimum</strong></p>
+<pre><code> Cost J(w)
+   |\                    /
+   | \                  /
+   |  \   .            /
+   |   \    .        /
+   |    \     .    /
+   |     \       *       &lt;- minimum (slope = 0)
+   +-----------------------&gt; w
+          ^ start: slope &gt; 0 on right,
+            so each step moves w left
+</code></pre>
+<p><strong>Learning rate $\alpha$: three cases</strong></p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>What happens</th>
+<th>Learning curve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Too small</td>
+<td>converges, but needs very many steps</td>
+<td>cost falls very slowly</td>
+</tr>
+<tr>
+<td>Too large</td>
+<td>overshoots the minimum; cost may rise or diverge</td>
+<td>cost rises or zig-zags</td>
+</tr>
+<tr>
+<td>Well chosen</td>
+<td>cost falls smoothly each step</td>
+<td>steady decrease, then flat</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to choose:</strong> try $\alpha \in \{0.001, 0.003, 0.01, 0.03, 0.1, 0.3\}$, plot $J$ against iteration, and pick the largest $\alpha$ where $J$ falls smoothly.</p>
+<p><strong>Steps shrink automatically:</strong> near the minimum the slope is small, so each step is small, even when $\alpha$ is fixed.</p>
+<p><strong>Convergence (when to stop)</strong>
+- <strong>Numeric test:</strong> stop when $J$ drops by less than a small number $\varepsilon$ (for example $10^{-3}$) in one iteration.
+- <strong>Visual test (preferred):</strong> plot the learning curve and stop when it flattens.</p>
+<p><strong>Batch gradient descent:</strong> each step uses all $m$ training examples.</p>
+<p><strong>Why it is safe for linear regression:</strong> the cost is convex, so with a suitable $\alpha$ gradient descent reaches the global minimum.</p>
+<p><strong>Debugging checklist</strong>
+- $J$ increasing: $\alpha$ is too large. Reduce it by 3 to 10 times.
+- $J$ oscillating: $\alpha$ is slightly too large.
+- $J$ barely moving: $\alpha$ is too small, or features have very different scales.</p>
+<hr />
+<h3>Topic 8: Borderline Topics (Short Notes)</h3>
+<p><strong>Learning rate in neural networks (2023 B-1(b))</strong>
+- The learning rate $\alpha$ sets how big each weight update is during training (backpropagation).
+- Too high: the weights overshoot, the loss oscillates or grows, and training can diverge.
+- Too low: training is very slow, needs many epochs, and can stall in a poor region.
+- Same idea as in gradient descent (Topic 7).</p>
+<p><strong>Data as fuel (2024 B-1(b))</strong>
+- AI learns patterns from data. Without data there is nothing to learn from. More good data usually gives a better model.
+- Examples: a spam filter learns from labelled emails; a speech recogniser learns from recorded voices.
+- Challenges (answer any two):
+  1. <strong>Not enough labelled data:</strong> labels need people, so they are costly and slow.
+  2. <strong>Biased or noisy data:</strong> if the data mostly comes from one group, the model fails on the others.
+  3. <strong>Missing or imbalanced data:</strong> some values are missing, or one class is very rare.</p>
+<hr />
+<h2>3. Questions Checked and Left Out (2020-2024)</h2>
+<p><strong>Not Week 1 (answered in later topics, not here):</strong>
+- <strong>2020:</strong> 1(a)-(c) (layers, neurons, perceptron training), 1(d) (ANN comparison), 2 (genetic algorithm), 3 (decision tree, string matching), 4 (SVM, k-means), 5 (neural network), 6 (feature space, perceptron), 7 (instance-based learning, sequential covering), 8(b)-(d) (Bayes, Q-learning).
+- <strong>2021:</strong> 2 (FAR, FRR, ROC), 3 (Hebb rule), 4 (naive Bayes), 5 (k-means), 6 (edit distance, SVM, kernel), 7 (perceptron), 8 (neural network, CNN).
+- <strong>2022:</strong> 1(c) (confusion matrix), 2 (k-means, agglomerative clustering), 3 (KNN, AUC), 4 (naive Bayes), 5-8 (decision tree, SVM, neural network, CNN).
+- <strong>2023:</strong> A-1 (decision tree, information gain), A-2 (naive Bayes), A-3 (Bayesian network), A-4 (precision, recall, ROC), B-1(a) (bias term), B-1(c) (backpropagation), B-2 (HMM), B-3 and B-4 (k-means, fuzzy logic, PAM).
+- <strong>2024:</strong> A-2 (SVM, Q-learning, convolution), A-3 (HMM), A-4 (pooling, CNN), B-1(a) (overfitting), B-1(c) (KNN vs logistic regression), B-2 (precision, recall), B-3 and B-4 (k-means, fuzzy, PAM).</p>
+<hr />
+<h2>4. Exam Tips (Week 1)</h2>
+<ul>
+<li>Start each answer with a one-line definition, then points, then an example.</li>
+<li>For "supervised or unsupervised?", always write: "label present, so supervised" or "no label, so unsupervised".</li>
+<li>For "regression or classification?", ask: is the output a number or a category?</li>
+<li>For the closed-form question, write each step with the equation number you used, then give the numeric check if time allows.</li>
+<li>For gradient descent, always mention: simultaneous update, minus sign, learning rate range, and the convergence check.</li>
+<li>Use "precise and short": 3 to 6 lines is enough for a 2 or 3 mark question.</li>
+</ul>
+    </div>
+  </div>
+</section>
+
 <section class="block tone" id="pyq" aria-labelledby="h-pyq">
   <div class="wrap">
     <h2 id="h-pyq">Past questions, 2020 to 2024</h2>
@@ -496,12 +878,10 @@
     </div>
 
     <div id="pyqlist">
-      <details class="pyq">
+      <details class="pyq" id="pyq1">
         <summary>2020, Q8(a) [3 marks]: What is ML? The process of designing a learning system </summary>
         <div class="body">
-<blockquote>
-<p><strong>Question:</strong> What is Machine learning? Describe the process of designing a learning system. [3 marks]</p>
-</blockquote>
+          <div class="qfull">What is Machine learning? Describe the process of designing a learning system. [3 marks]</div>
 <p><strong>Answer:</strong></p>
 <p>Machine learning is a field in which a computer improves its performance on a task by learning from experience, which means data, instead of being given explicit rules. Tom Mitchell (1997) defines it this way: a program learns from experience E on task T, measured by performance P, if its performance on T improves with E.</p>
 <p>To design a learning system, follow five steps.</p>
@@ -516,12 +896,10 @@
         </div>
       </details>
 
-      <details class="pyq">
+      <details class="pyq" id="pyq2">
         <summary>2021, Q1(a) [2.75 marks]: What is ML? What is dimension reduction? </summary>
         <div class="body">
-<blockquote>
-<p><strong>Question:</strong> What is "Machine Learning"? What is dimension reduction in Machine Learning? Give examples. [2.75 marks]</p>
-</blockquote>
+          <div class="qfull">What is "Machine Learning"? What is dimension reduction in Machine Learning? Give examples. [2.75 marks]</div>
 <p><strong>Answer:</strong></p>
 <p><strong>Machine learning.</strong> ML lets a computer learn rules from data. Instead of a programmer writing "if the email contains these words, it is spam", the computer studies many labelled emails and works out the pattern itself. Mitchell's definition applies: the program learns from experience E on task T, and its performance P improves with E. A spam filter is a clear example.</p>
 <p><strong>Dimension reduction.</strong> This means reducing the number of input features while keeping the information that matters. Each feature is one dimension of the data.</p>
@@ -535,12 +913,10 @@
         </div>
       </details>
 
-      <details class="pyq">
+      <details class="pyq" id="pyq3">
         <summary>2021, Q1(b) [3 marks]: Types of ML problems, with examples </summary>
         <div class="body">
-<blockquote>
-<p><strong>Question:</strong> Describe different types of Machine learning problems with necessary examples. [3 marks]</p>
-</blockquote>
+          <div class="qfull">Describe different types of Machine learning problems with necessary examples. [3 marks]</div>
 <p><strong>Answer:</strong></p>
 <p>Machine learning problems are grouped by whether the data has labels and by what the output looks like.</p>
 <p><strong>Supervised learning (data has labels).</strong>
@@ -554,12 +930,10 @@
         </div>
       </details>
 
-      <details class="pyq">
+      <details class="pyq" id="pyq4">
         <summary>2021, Q1(c) [3 marks]: Types of ML methods, and a comparison </summary>
         <div class="body">
-<blockquote>
-<p><strong>Question:</strong> Describe different types of Machine learning methods with necessary examples. Make a comparison among different machine learning methods. [3 marks]</p>
-</blockquote>
+          <div class="qfull">Describe different types of Machine learning methods with necessary examples. Make a comparison among different machine learning methods. [3 marks]</div>
 <p><strong>Answer:</strong></p>
 <table>
 <thead>
@@ -624,12 +998,10 @@
         </div>
       </details>
 
-      <details class="pyq">
+      <details class="pyq" id="pyq5">
         <summary>2022, Q1(a) [2 marks]: Difference between AI, ML and DL </summary>
         <div class="body">
-<blockquote>
-<p><strong>Question:</strong> What are the differences between Artificial Intelligence (AI) vs Machine Learning (ML) vs Deep Learning (DL)? [2 marks]</p>
-</blockquote>
+          <div class="qfull">What are the differences between Artificial Intelligence (AI) vs Machine Learning (ML) vs Deep Learning (DL)? [2 marks]</div>
 <p><strong>Answer:</strong></p>
 <ul>
 <li><strong>Artificial Intelligence (AI)</strong> is the widest term. It means any method that makes a machine act intelligently. Example: a rule-based chess program.</li>
@@ -640,12 +1012,10 @@
         </div>
       </details>
 
-      <details class="pyq">
+      <details class="pyq" id="pyq6">
         <summary>2022, Q1(b) [3 marks]: Steps for solving a problem using ML </summary>
         <div class="body">
-<blockquote>
-<p><strong>Question:</strong> What are the steps for solving any problem using machine learning? [3 marks]</p>
-</blockquote>
+          <div class="qfull">What are the steps for solving any problem using machine learning? [3 marks]</div>
 <p><strong>Answer:</strong></p>
 <ol>
 <li><strong>Define the problem.</strong> State what to predict and whether it is regression, classification or clustering. Example: predict next month's electricity demand, a regression task.</li>
@@ -660,12 +1030,10 @@
         </div>
       </details>
 
-      <details class="pyq borderline">
+      <details class="pyq borderline" id="pyq7">
         <summary>2023, B-1(b) [2 marks]: Function of the learning rate; issues if too high or too low (borderline) <span class="tag">borderline</span></summary>
         <div class="body">
-<blockquote>
-<p><strong>Question:</strong> Describe the function of the learning rate in training neural networks. What issues can arise if the learning rate is set too high or too low? [2 marks]</p>
-</blockquote>
+          <div class="qfull">Describe the function of the learning rate in training neural networks. What issues can arise if the learning rate is set too high or too low? [2 marks]</div>
 <p><strong>Answer:</strong></p>
 <p><strong>Function.</strong> The learning rate $\alpha$ decides how big each weight update is while a neural network trains. After each step the weights change by $\alpha$ times the gradient, so $\alpha$ controls the speed and stability of learning.</p>
 <p><strong>If it is too high.</strong> Each update overshoots the best weights. The loss swings up and down, or grows, and training can diverge completely.</p>
@@ -674,14 +1042,12 @@
         </div>
       </details>
 
-      <details class="pyq">
+      <details class="pyq" id="pyq8">
         <summary>2024, A-1(a) [3 marks]: Supervised classification as a mapping from X to Y </summary>
         <div class="body">
-<blockquote>
-<p><strong>Question:</strong> Define the supervised classification task in terms of a mapping function from an input space X to a discrete label space Y. Given a loss function L(f(x), y), explain how optimization minimizes empirical risk over a given dataset. [3 marks]</p>
-</blockquote>
+          <div class="qfull">Define the supervised classification task in terms of a mapping function from an input space X to a discrete label space Y. Given a loss function L(f(x), y), explain how optimization minimizes empirical risk over a given dataset. [3 marks]</div>
 <p><strong>Answer:</strong></p>
-<p><strong>Setting.</strong> Let $\mathcal{X}$ be the input space, for example all possible email feature vectors. Let $\mathcal{Y}$ be a finite label set, for example ${\text{spam}, \text{not spam}}$. Supervised classification learns a function $f: \mathcal{X} \to \mathcal{Y}$ from a training set ${(x^{(i)}, y^{(i)})}_{i=1}^{m}$, where each $x^{(i)} \in \mathcal{X}$ and each $y^{(i)} \in \mathcal{Y}$.</p>
+<p><strong>Setting.</strong> Let $\mathcal{X}$ be the input space, for example all possible email feature vectors. Let $\mathcal{Y}$ be a finite label set, for example $\{\text{spam}, \text{not spam}\}$. Supervised classification learns a function $f: \mathcal{X} \to \mathcal{Y}$ from a training set $\{(x^{(i)}, y^{(i)})\}_{i=1}^{m}$, where each $x^{(i)} \in \mathcal{X}$ and each $y^{(i)} \in \mathcal{Y}$.</p>
 <p><strong>Loss.</strong> A loss function $L(f(x), y)$ measures how wrong one prediction is. For example, the 0-1 loss is 0 when the prediction is correct and 1 when it is wrong.</p>
 <p><strong>Empirical risk.</strong> The learner measures the average loss on the training data:</p>
 <p>$$
@@ -693,12 +1059,10 @@ $$</p>
         </div>
       </details>
 
-      <details class="pyq">
+      <details class="pyq" id="pyq9">
         <summary>2024, A-1(b) [3 marks]: Closed-form solution for w and b (derivation asked) </summary>
         <div class="body">
-<blockquote>
-<p><strong>Question:</strong> Consider a simple linear regression model y = wx + b. Derive the closed-form solution for w and b that minimizes the mean squared error on the training data. [3 marks]</p>
-</blockquote>
+          <div class="qfull">Consider a simple linear regression model y = wx + b. Derive the closed-form solution for w and b that minimizes the mean squared error on the training data. [3 marks]</div>
 <p><strong>Answer:</strong></p>
 <p><strong>Idea.</strong> The cost $J$ is a bowl in $(w, b)$. Its lowest point has a slope of zero in both directions. So we set both partial derivatives to zero and solve the two equations.</p>
 <p><strong>Cost:</strong></p>
@@ -747,12 +1111,10 @@ $$</p>
         </div>
       </details>
 
-      <details class="pyq">
+      <details class="pyq" id="pyq10">
         <summary>2024, A-1(c) [3 marks]: Diagram of error minimisation in linear regression </summary>
         <div class="body">
-<blockquote>
-<p><strong>Question:</strong> Use the diagram below to illustrate the geometric interpretation of error minimization in linear regression. Label the hypothesis line h(x) and the sample points. [3 marks]</p>
-</blockquote>
+          <div class="qfull">Use the diagram below to illustrate the geometric interpretation of error minimization in linear regression. Label the hypothesis line h(x) and the sample points. [3 marks]</div>
 <p><strong>Answer:</strong></p>
 <p>Draw the axes, the data points and the fitted line as shown. Label each part.</p>
 <svg viewBox="0 0 600 300" role="img" aria-label="Diagram: data points, the fitted line h(x), and vertical residuals from each point to the line" style="width:100%;height:auto;background:var(--paper);margin:8px 0 14px">
@@ -785,12 +1147,10 @@ $$</p>
         </div>
       </details>
 
-      <details class="pyq borderline">
+      <details class="pyq borderline" id="pyq11">
         <summary>2024, B-1(b) [3 marks]: Why data is "fuel" for AI; two data challenges (borderline) <span class="tag">borderline</span></summary>
         <div class="body">
-<blockquote>
-<p><strong>Question:</strong> Why is data called the "fuel" for AI? Justify with two examples. Identify and explain any two Data Challenges in AI implementation. [3 marks]</p>
-</blockquote>
+          <div class="qfull">Why is data called the "fuel" for AI? Justify with two examples. Identify and explain any two Data Challenges in AI implementation. [3 marks]</div>
 <p><strong>Answer:</strong></p>
 <p><strong>Why data is fuel.</strong> An AI system learns only from the data it sees. Without data, nothing can be learned. With more good data, the model usually becomes more accurate, the way a machine runs longer on more fuel.</p>
 <p><strong>Example 1: spam filter.</strong> The filter learns from thousands of emails labelled spam or not spam. Each new label teaches it a new pattern, such as a particular phrase that spammers use.</p>
@@ -801,6 +1161,555 @@ $$</p>
         </div>
       </details>
 
+    </div>
+  </div>
+</section>
+
+<!-- LECTURE QUESTIONS -->
+<section class="block tone" id="lecture" aria-labelledby="h-lecture">
+  <div class="wrap">
+    <h2 id="h-lecture">Lecture questions, solved</h2>
+    <p class="lede">Every descriptive and design question at the end of Part 1 and Part 2 of the Week 1 slides. Open each one for the full solution.</p>
+    <div id="lecturelist">
+      <details class="pyq" id="lec1">
+        <summary>P1 Descriptive 1. Mitchell's definition, and T, P, E for Bangla digit detection [marks not shown on slide] </summary>
+        <div class="body">
+          <div class="qfull">State Mitchell's definition of machine learning. For an ML system that learns to detect Bangla handwritten digits, identify T, P and E explicitly.</div>
+<p><strong>Mitchell's definition.</strong> A computer program is said to learn from experience <strong>E</strong> with respect to a class of tasks <strong>T</strong> and a performance measure <strong>P</strong>, if its performance at tasks in T, as measured by P, improves with E. The definition names three things. If you cannot name P, you cannot tell whether the system works. If you cannot name E, you have no data.</p>
+<p><strong>For a system that detects Bangla handwritten digits:</strong>
+- <strong>T (task):</strong> take a handwritten Bangla digit image and output its digit (0 to 9). This is a classification task, because the output is one of ten classes.
+- <strong>P (performance):</strong> the fraction of test images classified correctly, which is accuracy. Accuracy must be measured on images the system has not seen, or the number is misleading.
+- <strong>E (experience):</strong> a large set of handwritten digit images, each with its correct digit label. More varied writing styles in E should improve P on new handwriting.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec2">
+        <summary>P1 Descriptive 2. Supervised vs unsupervised, with agriculture examples </summary>
+        <div class="body">
+          <div class="qfull">Distinguish between supervised and unsupervised learning. Give one task from agriculture that fits each, and justify your placement.</div>
+<p><strong>Supervised learning</strong> uses data with known answers. Each example has an input $x$ and a correct label $y$, and the system learns the mapping $f: x \to y$ so that it can predict $y$ for a new $x$. The label is what "supervises" the learning.</p>
+<p><strong>Unsupervised learning</strong> uses data with inputs only. No answers are given, and the system must find structure, such as groups, on its own.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Supervised</th>
+<th>Unsupervised</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>Input $x$ with a known label $y$</td>
+<td>Only $x$, no labels</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>Learn $f: x \to y$ for new inputs</td>
+<td>Find hidden structure</td>
+</tr>
+<tr>
+<td>Typical tasks</td>
+<td>Regression, classification</td>
+<td>Clustering, anomaly detection, dimension reduction</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Supervised example (agriculture).</strong> Predict rice yield in tonnes per hectare from rainfall, soil moisture and the amount of fertiliser used. The training data is a set of past seasons, each with recorded inputs and a recorded yield. <strong>Justification:</strong> the yield is measured for every past season, so each example has a correct answer to learn from.</p>
+<p><strong>Unsupervised example (agriculture).</strong> Group farms into types using soil test values such as nitrogen, pH and organic matter. <strong>Justification:</strong> no farm is marked in advance with a group name. The algorithm finds the groups from the soil values alone, so the groups are discovered rather than given.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec3">
+        <summary>P1 Descriptive 3. Regression vs classification; house price vs sale within a month </summary>
+        <div class="body">
+          <div class="qfull">Explain the difference between regression and classification. Why is predicting a house's price a regression problem while predicting whether it will sell within a month is classification?</div>
+<p><strong>Regression</strong> predicts a number that can take any value in a range. Its output is continuous. Example: the price of a house in lakh BDT.</p>
+<p><strong>Classification</strong> predicts one category from a fixed set. Its output is discrete. Example: whether a house will sell within a month (yes or no).</p>
+<p><strong>Why house price is regression.</strong> The price can be 52 lakh, 52.5 lakh or 53 lakh. A difference of one lakh has a meaning, so the output is a number on a scale.</p>
+<p><strong>Why "sells within a month" is classification.</strong> The answer is one of two named classes. Yes and no cannot be averaged or subtracted in a useful way. Predicting "yes" when the truth is "no" is a mistake of kind, not of size.</p>
+<p><strong>Quick test.</strong> Ask whether the distance between two outputs has a meaning. If yes, use regression. If the outputs are only labels, use classification.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec4">
+        <summary>P1 Descriptive 4. Squared-error cost and the roles of the square, 1/m and 1/2 </summary>
+        <div class="body">
+          <div class="qfull">Write the squared-error cost function for univariate linear regression and explain the role of each of the three parts: the square, the factor 1/m, and the factor 1/2.</div>
+<p>$$
+J(w,b) = \frac{1}{2m} \sum_{i=1}^{m} \left( f_{w,b}(x^{(i)}) - y^{(i)} \right)^2
+$$</p>
+<p><strong>The residual.</strong> For each example, the residual is $f_{w,b}(x^{(i)}) - y^{(i)}$, the difference between the prediction and the true value.</p>
+<p><strong>The square.</strong> Squaring makes every error positive, so positive and negative errors cannot cancel. Squaring also punishes large errors more than small ones: an error of 2 costs four times an error of 1. The cost is smooth, so its slope exists everywhere, which gradient descent needs.</p>
+<p><strong>The factor $1/m$.</strong> Summing over $m$ examples and dividing by $m$ gives the average squared error. The cost then measures the typical error per example. Without the division, the cost would grow just because the dataset grows, and two datasets of different sizes could not be compared.</p>
+<p><strong>The factor $1/2$.</strong> When we take the derivative of the square, the chain rule brings down a factor of 2. The $\frac{1}{2}$ cancels it, so the gradient formula is cleaner. The factor changes the value of $J$, but it does not change the best $w$ and $b$, because multiplying a function by a positive constant does not move its lowest point.</p>
+<p><strong>Summary.</strong> The square handles the sign problem and punishes big errors; $1/m$ averages; $1/2$ tidies the derivative.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec5">
+        <summary>P1 Descriptive 5. Closed-form $J(w)$ and the minimising $w$ for $f(x) = wx$ </summary>
+        <div class="body">
+          <div class="qfull">For the training set (1, 1), (2, 2), (3, 3) and the model f_w(x) = wx, derive a closed-form expression for J(w) and use it to find the minimising w analytically.</div>
+<p><strong>Data:</strong> $(1,1), (2,2), (3,3)$, so $m = 3$. <strong>Model:</strong> $f(x) = wx$, so $b = 0$. <strong>Cost:</strong> $J(w) = \frac{1}{2m}\sum (wx^{(i)} - y^{(i)})^2$ (cost formula).</p>
+<p><strong>Step 1: write each residual</strong> (residual formula $wx^{(i)} - y^{(i)}$).
+- $i=1$: $w(1) - 1 = w - 1$
+- $i=2$: $w(2) - 2 = 2w - 2$
+- $i=3$: $w(3) - 3 = 3w - 3$</p>
+<p><strong>Step 2: square and sum</strong> (sum of squared residuals).</p>
+<p>$$
+\sum_{i=1}^{3} (wx^{(i)} - y^{(i)})^2 = (w-1)^2 + (2w-2)^2 + (3w-3)^2
+$$</p>
+<p><strong>Step 3: factor out $(w-1)^2$.</strong> Since $2w-2 = 2(w-1)$ and $3w-3 = 3(w-1)$:</p>
+<p>$$
+= (w-1)^2 \left(1 + 4 + 9\right) = 14\,(w-1)^2
+$$</p>
+<p><strong>Step 4: apply the cost formula with $m = 3$, so $2m = 6$.</strong></p>
+<p>$$
+J(w) = \frac{1}{6} \cdot 14\,(w-1)^2 = \frac{7}{3}\,(w-1)^2
+$$</p>
+<p><strong>Step 5: find the minimum.</strong> $J(w)$ is a parabola opening upward, so the minimum is where the derivative is zero (slope rule).</p>
+<p>$$
+\frac{dJ}{dw} = \frac{14}{3}(w-1) = 0 \quad\Rightarrow\quad w = 1
+$$</p>
+<p><strong>Result:</strong> $w = 1$, and $J(1) = 0$. The minimising line is $f(x) = x$, which passes through all three points.</p>
+<p><strong>Check:</strong> $J(0) = \frac{7}{3}(1) \approx 2.33$ and $J(0.5) = \frac{7}{3}(0.25) \approx 0.58$, matching the slide.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec6">
+        <summary>P1 Descriptive 6. Why the sum of signed errors cannot be the cost </summary>
+        <div class="body">
+          <div class="qfull">Argue why the sum of signed errors, the sum over i of (y-hat(i) minus y(i)), is unusable as a cost function. Support your argument with a concrete two-point data set.</div>
+<p><strong>Argument.</strong> The sum $\sum (\hat{y}^{(i)} - y^{(i)})$ lets positive and negative errors cancel. A bad line can then have a total of zero, so the sum cannot measure fit. A cost must be zero only for a perfect fit, and it must be larger for worse fits.</p>
+<p><strong>Two-point counterexample.</strong> Data $(1,1)$ and $(2,5)$. Model $f(x) = 3$, a flat line with $w = 0$ and $b = 3$.
+- Residual at $x=1$: $3 - 1 = +2$
+- Residual at $x=2$: $3 - 5 = -2$
+- Signed sum (the proposed cost): $(+2) + (-2) = 0$. This suggests a perfect score, but the line misses both points by 2.
+- Squared sum (the real cost): $(+2)^2 + (-2)^2 = 8 &gt; 0$. This correctly shows the line is bad.</p>
+<p>The fix is to make every error count as a positive amount. Squaring does this, and absolute values also do it, but squaring is smooth.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec7">
+        <summary>P1 Descriptive 7. "Linear regression can only fit straight lines." Evaluate. </summary>
+        <div class="body">
+          <div class="qfull">"Linear regression can only fit straight lines." Evaluate this statement and justify your verdict.</div>
+<p><strong>Verdict: false as stated, though the basic model is limited.</strong></p>
+<ul>
+<li><strong>Why it is false.</strong> Linear regression is linear in the parameters, not in $x$. The model $f(x) = w_1 x + w_2 x^2 + b$ is still linear regression, because each parameter is only multiplied by a fixed input and added. Its graph against $x$ is a parabola, which is a curve. Adding features such as $x^2$, $\sqrt{x}$ or $\log x$ lets the model follow curved patterns.</li>
+<li><strong>Why the basic model is limited.</strong> With one input $x$ and the form $wx + b$, the graph is always a straight line. The model cannot bend to follow a U shape, however much data it has.</li>
+<li><strong>Conclusion.</strong> The limit is in the choice of features, not in the method. Curves are handled by feature engineering, which is studied in Week 2.</li>
+</ul>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec8">
+        <summary>P1 Descriptive 8. Two students: $J = 4.2$ (with $\frac{1}{2m}$) and $J = 8.4$ (with $\frac{1}{m}$) </summary>
+        <div class="body">
+          <div class="qfull">Two students fit the same data. Student A reports J = 4.2 using the 1/2m convention; student B reports J = 8.4 using 1/m. Have they found different lines? Justify.</div>
+<p><strong>Answer: they very likely found the same line.</strong></p>
+<p>Let $S = \sum (\hat{y}^{(i)} - y^{(i)})^2$ for their line.
+- Student A: $J_A = \frac{1}{2m} S = 4.2$, so $S = 8.4\,m$.
+- Student B: $J_B = \frac{1}{m} S = \frac{1}{m} \cdot 8.4\,m = 8.4$.</p>
+<p>The two numbers differ by exactly a factor of 2, which is the difference between the two conventions. The line that minimises one cost also minimises the other, because multiplying a cost by a positive constant does not move its lowest point. So they have the same $w$ and $b$. A student who compares the two numbers without noticing the convention would wrongly think they had different results.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec9">
+        <summary>P1 Design 1. Ward water demand (Chattogram) </summary>
+        <div class="body">
+          <div class="qfull">Framing a problem. The Chattogram City Corporation wants a system that predicts daily water demand for each ward. Design the formulation: specify X (what features you would record), Y, the paradigm, and the performance measure P. State two assumptions your design relies on.</div>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>X (inputs)</strong></td>
+<td>day of week; holiday flag; daily maximum temperature; rainfall; number of households in the ward; population growth index; previous day's demand</td>
+</tr>
+<tr>
+<td><strong>Y (output)</strong></td>
+<td>daily water demand in litres for the ward (a number)</td>
+</tr>
+<tr>
+<td><strong>Paradigm</strong></td>
+<td>supervised regression ($Y$ is continuous)</td>
+</tr>
+<tr>
+<td><strong>Performance measure P</strong></td>
+<td>mean absolute percentage error (MAPE) on held-out days; also RMSE</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why these inputs.</strong> Demand rises in hot weather and on holidays, so temperature and the holiday flag are useful. Bigger wards need more water, so the household count matters. Yesterday's demand captures the recent level of use.</p>
+<p><strong>Why this paradigm.</strong> Each past day has a recorded demand, so the output is known in training. Demand is a quantity in litres, so the output is continuous and suits regression.</p>
+<p><strong>Why MAPE.</strong> It expresses the error as a percentage of the actual demand, so an error of 100 litres means something different in a small ward and a large one.</p>
+<p><strong>Two assumptions.</strong>
+1. Past meter readings are accurate and represent normal demand, with no long outages or unusual events.
+2. Ward boundaries and the household count stay roughly the same across the period we test on.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec10">
+        <summary>P1 Design 2. Asymmetric cost for delivery times </summary>
+        <div class="body">
+          <div class="qfull">Choosing a cost function. A start-up predicts delivery times. Being 10 minutes late is far worse for them than being 10 minutes early. Design a modified cost function that encodes this asymmetry, write it mathematically, and state one property (positivity, differentiability, convexity) that your design preserves or breaks.</div>
+<p><strong>Setup.</strong> Let $\hat{y}$ be the predicted delivery time and $y$ the actual time. Define the error $e = \hat{y} - y$.
+- $e &lt; 0$ means the delivery was <strong>late</strong> (the actual time was longer than predicted).
+- $e &gt; 0$ means it was <strong>early</strong>.</p>
+<p><strong>Asymmetric cost.</strong> The business wants lateness penalised $a$ times more than earliness $b$, with $a &gt; b$ (for example $a = 10$ and $b = 1$):</p>
+<p>$$
+L(e) = a \cdot \max(0, -e)^2 + b \cdot \max(0, e)^2
+$$</p>
+<p>Here $\max(0, -e)$ is the lateness, and it is zero when the delivery was on time or early.</p>
+<p><strong>Total cost.</strong> $J = \frac{1}{2m}\sum_{i=1}^{m} L(e^{(i)})$. The $\frac{1}{2m}$ keeps the same averaging role as in the standard cost.</p>
+<p><strong>Property preserved: differentiability and convexity.</strong> The cost stays non-negative. It stays differentiable everywhere, because $\max(0, \cdot)^2$ has a continuous derivative (its slope is zero at $0$). It stays convex, since each piece is a convex quadratic and their sum is convex, so gradient descent still finds the global minimum. The derivative with respect to $\hat{y}$ is:</p>
+<p>$$
+\frac{\partial L}{\partial \hat{y}} = -2a\max(0,-e) + 2b\max(0,e)
+$$</p>
+<p><strong>Property broken, if we used absolute values instead.</strong> A plain absolute-value penalty with different slopes on each side would not be differentiable at $e = 0$. Gradient descent would then need a special rule at that point.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec11">
+        <summary>P1 Design 3. Hospital tool: 97% accuracy with 3% disease </summary>
+        <div class="body">
+          <div class="qfull">Auditing a metric. A hospital's ML screening tool reports 97% accuracy on a data set where 3% of patients have the disease. Explain why the stakeholders should not be satisfied, and design a better evaluation protocol: what would you measure and what data split would you use?</div>
+<p><strong>Why stakeholders should not be satisfied.</strong> If 3% of patients have the disease, a model that always says "healthy" gets 97% accuracy. It finds no sick patients at all, and it is useless for screening. Accuracy hides the missed cases, because it is dominated by the large healthy group. In medicine, a missed disease is usually the most costly error.</p>
+<p><strong>Better evaluation protocol.</strong>
+1. <strong>Measures.</strong> Report the confusion matrix (true positives, false negatives, false positives, true negatives). From it, report sensitivity (the share of sick patients found), specificity, precision and F1-score. Also report the ROC-AUC, which measures ranking quality across all thresholds. Sensitivity matters most here.
+2. <strong>Data split.</strong> Use a stratified split, so that each part keeps about 3% disease cases. Hold out a test set that is never used for tuning. Where possible, test on a different hospital or a later period, to check that the model works beyond the data it learned from.
+3. <strong>Threshold choice.</strong> Choose the decision threshold on a validation set, based on how many missed cases are acceptable. A lower threshold finds more sick patients at the cost of more false alarms.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec12">
+        <summary>P1 Design 4. Collecting training data for a Bangla short-answer grader </summary>
+        <div class="body">
+          <div class="qfull">Data design. You must build the training set for a system that grades short answers in Bangla. Describe how you would collect (x(i), y(i)) pairs, and identify two ways your collection procedure could bias the learned model.</div>
+<p><strong>Collection procedure.</strong>
+- Collect student answers $x^{(i)}$ (text) to a fixed set of questions, from several schools and regions.
+- Get each answer scored $y^{(i)}$ by at least two trained graders, using the same marking guide. Keep answers where the graders agree. Use a third grader to settle disagreements, and record how often they disagree.</p>
+<p><strong>Two ways the collection could bias the model.</strong>
+1. <strong>Sample bias.</strong> If answers come only from a few urban or top schools, the model learns their writing style. It may then score fairly written answers from other schools badly, even when the content is correct.
+2. <strong>Grader bias.</strong> If one strict or lenient grader scores most answers, the model learns that grader's standard. Spelling variants (different Bangla spellings of the same word) may also be marked differently by different graders, so the model learns the marking habits rather than the content.</p>
+<p><strong>Mitigation.</strong> Sample from many schools, rotate graders, check agreement between graders, and test the model separately on each school group.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec13">
+        <summary>P2 Descriptive 1. Meaning of a contour plot; spacing </summary>
+        <div class="body">
+          <div class="qfull">Explain what a contour plot of J(w, b) represents. What does the spacing between adjacent contours tell you about the gradient there? [5] [5 marks]</div>
+<p><strong>Meaning.</strong> A contour plot of $J(w,b)$ draws curves that join all $(w,b)$ pairs with the same cost, like height lines on a map. Each closed curve is one level of cost. A point on the innermost curve has the lowest cost, and the centre of that curve is the minimum.</p>
+<p><strong>Why it helps.</strong> The plot shows the whole cost surface in one picture. You can see the direction of the minimum and judge how the parameters are coupled. Elongated ellipses mean the two parameters have very different scales, which makes gradient descent zig-zag.</p>
+<p><strong>Spacing.</strong> Where contours are <strong>close together</strong>, $J$ changes quickly over a short distance, so the slope (gradient) is steep. Where they are <strong>far apart</strong>, the slope is gentle. This tells you where gradient descent will take big steps and where it will take small ones.</p>
+<p><strong>Sketch.</strong> Close rings mean a steep slope; wide rings mean a gentle slope. Each ring is one cost level.</p>
+<pre><code>   +---------------------------+   outer ring: gentle slope, high cost
+   |   +-------------------+   |
+   |   |   +-----------+   |   |   middle ring
+   |   |   |     *     |   |   |   * = minimum (lowest cost)
+   |   |   +-----------+   |   |   inner ring: steep slope, low cost
+   |   +-------------------+   |
+   +---------------------------+
+</code></pre>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec14">
+        <summary>P2 Descriptive 2. Update rule, simultaneous update, and a sequential example </summary>
+        <div class="body">
+          <div class="qfull">Write the gradient descent update rule for (w, b) and explain why the updates must be simultaneous. Show, with a small example, how a sequential update yields a different trajectory. [6] [6 marks]</div>
+<p><strong>Update rule.</strong></p>
+<p>$$
+\begin{aligned}
+\text{tmp}_w &amp;:= w - \alpha \frac{\partial J}{\partial w}(w,b) \\
+\text{tmp}_b &amp;:= b - \alpha \frac{\partial J}{\partial b}(w,b) \\
+w &amp;:= \text{tmp}_w, \quad b := \text{tmp}_b
+\end{aligned}
+$$</p>
+<p><strong>Why simultaneous.</strong> Both gradients must be computed at the same point $(w,b)$. The gradient method assumes one current point and one slope per step. If we update $w$ first, the slope for $b$ is taken at a different point, so the step is not the gradient step at all. Gradient descent is then a different algorithm, and it may follow a different path.</p>
+<p><strong>Sequential example</strong> (data $(1,1),(2,2),(3,3)$, start $w=b=0$, $\alpha = 0.1$):</p>
+<p><em>Simultaneous (correct):</em>
+- $\partial J/\partial b$ at $(0,0)$: residuals are $(-1,-2,-3)$, so $\frac{1}{3}(-6) = -2$.
+- $b := 0 - 0.1(-2) = 0.2$.</p>
+<p><em>Sequential (wrong):</em>
+- Update $w$ first: $\partial J/\partial w$ at $(0,0)$ is $-4.667$, so $w := 0.4667$.
+- Now compute $\partial J/\partial b$ at $(0.4667, 0)$. The residuals are $0.4667x - y = (-0.5333, -1.0667, -1.6)$, so $\frac{1}{3}(-3.2) = -1.0667$.
+- $b := 0 - 0.1(-1.0667) = 0.1067$.</p>
+<p>Same starting point and same new $w$, but $b = 0.2$ (simultaneous) against $b = 0.1067$ (sequential). Every later step then starts from a different place, so the two trajectories separate.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec15">
+        <summary>P2 Descriptive 3. The sign of $dJ/dw$ moves $w$ toward the minimum </summary>
+        <div class="body">
+          <div class="qfull">Using the sign of dJ/dw, argue that the update w := w - alpha dJ/dw moves w toward the minimum whether the current w lies to the left or to the right of it. [5] [5 marks]</div>
+<p>Let $w^*$ be the minimum, so $dJ/dw = 0$ there.</p>
+<ul>
+<li><strong>If $w &gt; w^*$ (right side):</strong> the curve rises to the right, so $dJ/dw &gt; 0$. Then $w := w - \alpha(\text{positive})$ decreases $w$, moving it left, toward $w^*$.</li>
+<li><strong>If $w &lt; w^*$ (left side):</strong> the curve falls to the right, so $dJ/dw &lt; 0$. Then $w := w - \alpha(\text{negative})$ increases $w$, moving it right, toward $w^*$.</li>
+<li><strong>If $w = w^*$:</strong> $dJ/dw = 0$, so the update changes nothing. The algorithm has stopped.</li>
+</ul>
+<p>The minus sign always points the step against the slope. Since the slope tells us which side of the minimum we are on, the same rule works from either side. The size of the step is also set by the slope: a steep slope gives a big step, and a flat one gives a small step.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec16">
+        <summary>P2 Descriptive 4. Derive $\partial J/\partial w$ and $\partial J/\partial b$ (chain rule) </summary>
+        <div class="body">
+          <div class="qfull">Derive dJ/dw and dJ/db for univariate linear regression with the squared-error cost. State clearly where the chain rule is applied. [8] [8 marks]</div>
+<p>Let $u_i = w x^{(i)} + b - y^{(i)}$, the residual. Then $J = \frac{1}{2m}\sum_{i} u_i^2$.</p>
+<p><strong>Chain rule.</strong> Derivative of $u_i^2$ is $2u_i \cdot \frac{\partial u_i}{\partial (\text{parameter})}$. This is the outer function (square) times the derivative of the inner function (the residual).</p>
+<p><strong>Partial with respect to $w$.</strong> Since $\frac{\partial u_i}{\partial w} = x^{(i)}$,</p>
+<p>$$
+\frac{\partial J}{\partial w} = \frac{1}{2m}\sum_{i} 2u_i \cdot x^{(i)} = \frac{1}{m}\sum_{i} \left(w x^{(i)} + b - y^{(i)}\right) x^{(i)}
+$$</p>
+<p><strong>Partial with respect to $b$.</strong> Since $\frac{\partial u_i}{\partial b} = 1$,</p>
+<p>$$
+\frac{\partial J}{\partial b} = \frac{1}{2m}\sum_{i} 2u_i \cdot 1 = \frac{1}{m}\sum_{i} \left(w x^{(i)} + b - y^{(i)}\right)
+$$</p>
+<p><strong>Reading the result.</strong> Both gradients are averages of the residual. The $w$ gradient weights each residual by $x^{(i)}$, so points far to the right pull harder on the slope. The $b$ gradient gives every residual the same weight, because $b$ moves all predictions equally. The factor 2 from the chain rule cancels the $\frac{1}{2}$ in $J$, which is why the $\frac{1}{2}$ was put there.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec17">
+        <summary>P2 Descriptive 5. Behaviour when $\alpha$ is too small or too large </summary>
+        <div class="body">
+          <div class="qfull">Describe the behaviour of gradient descent when alpha is (a) too small, (b) too large. Sketch the corresponding curve of J against iteration number for each case. [5] [5 marks]</div>
+<p><strong>$\alpha$ too small.</strong> Every step is tiny. $J$ falls steadily and smoothly, but slowly, so many iterations are needed. The algorithm is correct, only slow. It may also look "stuck" for a long time, which is easy to mistake for convergence.</p>
+<p><strong>$\alpha$ too large.</strong> Each step overshoots the minimum and lands on the other side, possibly farther away. $J$ may oscillate, or rise and diverge. The algorithm is not correct at all in this case, because the cost goes up instead of down.</p>
+<p><strong>Sketch of $J$ against iteration.</strong></p>
+<pre><code> Too small:  J                          Too large:  J
+             |*                                    |  *
+             | *                                   |    *      *
+             |  *                                  |      *  *
+             |   **                                |        ...  (rising)
+             |     ****                            |
+             |         ***********  (flat)         |
+             +-------------------&gt; iter            +-------------------&gt; iter
+</code></pre>
+<p><strong>How to recognise each case.</strong> A curve that falls slowly and is still falling late means $\alpha$ is too small. A curve that zig-zags or rises means $\alpha$ is too large. A curve that falls and then flattens means a good choice.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec18">
+        <summary>P2 Descriptive 6. Why steps shrink near the minimum with a fixed $\alpha$ </summary>
+        <div class="body">
+          <div class="qfull">Explain why gradient descent takes smaller steps near the minimum even though alpha is held constant. [4] [4 marks]</div>
+<p><strong>Idea.</strong> The step size is $\alpha \cdot \frac{\partial J}{\partial w}$. Only the gradient changes from step to step. $\alpha$ is fixed, so the step size depends only on the slope.</p>
+<p><strong>Near the minimum.</strong> The curve is flat there, so the slope $\frac{\partial J}{\partial w}$ tends to zero. A small slope gives a small step, even though $\alpha$ has not changed.</p>
+<p><strong>For linear regression.</strong> The gradient is proportional to the distance from the minimum. Each step therefore cuts the distance by a fixed fraction. The steps get smaller as $w$ approaches $w^*$, and the algorithm settles without any manual decay of $\alpha$.</p>
+<p><strong>Why this matters.</strong> This is the reason gradient descent does not overshoot forever once it is close, as long as $\alpha$ is not too large.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec19">
+        <summary>P2 Descriptive 7. Two iterations by hand ($f = wx + b$, $w_0 = b_0 = 0$, $\alpha = 0.1$) </summary>
+        <div class="body">
+          <div class="qfull">For the data (1, 1), (2, 2), (3, 3), model f_w,b(x) = wx + b, initial w = b = 0 and alpha = 0.1, carry out two iterations of gradient descent by hand, reporting w, b and J after each. [8] [8 marks]</div>
+<p><strong>Data:</strong> $(1,1),(2,2),(3,3)$, $m = 3$.</p>
+<p><strong>Formulas used:</strong>
+- Residual: $u_i = w x^{(i)} + b - y^{(i)}$
+- $\frac{\partial J}{\partial w} = \frac{1}{m}\sum u_i x^{(i)}$ (P2 D4)
+- $\frac{\partial J}{\partial b} = \frac{1}{m}\sum u_i$ (P2 D4)
+- Update: $w := w - \alpha \frac{\partial J}{\partial w}$, $b := b - \alpha \frac{\partial J}{\partial b}$
+- Cost: $J = \frac{1}{2m}\sum u_i^2$</p>
+<p><strong>Iteration 1</strong> (at $w = 0$, $b = 0$):</p>
+<p><em>Step 1.1: residuals.</em> $u = (0-1,\; 0-2,\; 0-3) = (-1, -2, -3)$.</p>
+<p><em>Step 1.2: gradient for $w$.</em>
+$\frac{\partial J}{\partial w} = \frac{1}{3}\left[(-1)(1) + (-2)(2) + (-3)(3)\right] = \frac{1}{3}(-14) = -4.6667$</p>
+<p><em>Step 1.3: gradient for $b$.</em>
+$\frac{\partial J}{\partial b} = \frac{1}{3}\left[-1 - 2 - 3\right] = \frac{1}{3}(-6) = -2$</p>
+<p><em>Step 1.4: update (simultaneous).</em>
+$w_1 = 0 - 0.1(-4.6667) = 0.4667$
+$b_1 = 0 - 0.1(-2) = 0.2$</p>
+<p><em>Step 1.5: cost after the update.</em>
+Predictions: $f(1) = 0.4667 + 0.2 = 0.6667$; $f(2) = 0.9333 + 0.2 = 1.1333$; $f(3) = 1.4 + 0.2 = 1.6$.
+Residuals: $u = (-0.3333,\; -0.8667,\; -1.4)$.
+Squares: $0.1111 + 0.7511 + 1.96 = 2.8222$.
+$J_1 = \frac{1}{6}(2.8222) = 0.4704$</p>
+<p><strong>Iteration 2</strong> (at $w = 0.4667$, $b = 0.2$):</p>
+<p><em>Step 2.1: residuals.</em> $u = (-0.3333,\; -0.8667,\; -1.4)$ (from Step 1.5).</p>
+<p><em>Step 2.2: gradient for $w$.</em>
+$\frac{\partial J}{\partial w} = \frac{1}{3}\left[(-0.3333)(1) + (-0.8667)(2) + (-1.4)(3)\right] = \frac{1}{3}(-6.2667) = -2.0889$</p>
+<p><em>Step 2.3: gradient for $b$.</em>
+$\frac{\partial J}{\partial b} = \frac{1}{3}\left[-0.3333 - 0.8667 - 1.4\right] = \frac{1}{3}(-2.6) = -0.8667$</p>
+<p><em>Step 2.4: update.</em>
+$w_2 = 0.4667 - 0.1(-2.0889) = 0.6756$
+$b_2 = 0.2 - 0.1(-0.8667) = 0.2867$</p>
+<p><em>Step 2.5: cost after the update.</em>
+Predictions: $f(1) = 0.9622$; $f(2) = 1.6378$; $f(3) = 2.3133$.
+Residuals: $u = (-0.0378,\; -0.3622,\; -0.6867)$.
+Squares: $0.0014 + 0.1312 + 0.4716 = 0.6042$.
+$J_2 = \frac{1}{6}(0.6042) = 0.1007$</p>
+<p><strong>Result:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Iteration</th>
+<th>$w$</th>
+<th>$b$</th>
+<th>$J$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>2.3333</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0.4667</td>
+<td>0.2000</td>
+<td>0.4704</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.6756</td>
+<td>0.2867</td>
+<td>0.1007</td>
+</tr>
+</tbody>
+</table>
+<p>The cost falls at every step, as expected for a small $\alpha$, and $w$ moves toward the true value 1.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec20">
+        <summary>P2 Descriptive 8. Why linear regression is guaranteed a global optimum, but a neural network is not </summary>
+        <div class="body">
+          <div class="qfull">Why is the global optimum guaranteed for linear regression with squared error, but not for a neural network? [4] [4 marks]</div>
+<p><strong>Linear regression with squared error.</strong> The cost $J$ is <strong>convex</strong>. It is one bowl, so every local minimum is also the global minimum. There are no traps to get stuck in. Gradient descent with a suitable $\alpha$ always reaches the global minimum, whatever the starting point.</p>
+<p><strong>Neural network.</strong> The layers and the non-linear activation functions make $J$ <strong>non-convex</strong>. Its surface can have many local minima, flat regions and saddle points. Gradient descent may stop in a poor local minimum, and the result then depends on the starting weights and the random initialisation.</p>
+<p><strong>Why the difference.</strong> In linear regression the prediction is linear in the parameters, so the squared cost is a quadratic bowl. A neural network composes many non-linear functions, and the composition is not a bowl. This is why neural network training uses extra tricks, such as good initialisation and careful learning-rate choice.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec21">
+        <summary>P2 Design 1. Learning-rate schedule for 200 districts, run overnight </summary>
+        <div class="body">
+          <div class="qfull">Design a learning-rate schedule. You must train the same model on 200 different districts' data overnight, unattended: no human can watch the learning curves. Design an automated procedure that selects alpha per district and detects divergence. Specify the decision rule, the quantities you would log, and the failure case your design does not handle. [12] [12 marks]</div>
+<p><strong>Procedure (per district, with no one watching).</strong>
+1. <strong>Scale the features</strong> first (for example z-score: subtract the mean, divide by the standard deviation). This makes one $\alpha$ suitable for all districts, because no single feature dominates the slope.
+2. <strong>Trial run.</strong> For each $\alpha$ in $\{0.001, 0.003, 0.01, 0.03, 0.1, 0.3\}$, run 50 iterations of gradient descent from the same starting weights.
+3. <strong>Decision rule.</strong> Keep the largest $\alpha$ for which $J$ decreases on every one of the 50 iterations, with no NaN or overflow. Then run the full training with that $\alpha$.
+4. <strong>Divergence detection.</strong> If $J$ rises for 3 iterations in a row, or any value is NaN or infinite, stop the run, halve $\alpha$, and restart from the initial weights.</p>
+<p><strong>Quantities to log.</strong> The $\alpha$ tried; $J$ every 10 iterations; the number of iterations to converge; the final $w$ and $b$; a divergence flag; the runtime. These let you check the next morning what happened in each district.</p>
+<p><strong>Why this rule.</strong> The largest stable $\alpha$ converges fastest. Choosing it from a short trial avoids both slow training (too small) and divergence (too large).</p>
+<p><strong>Failure case not handled.</strong> The trial uses only 50 iterations. An $\alpha$ that is stable early can still diverge later, when the weights have grown large. The design also does not handle a district whose data has extreme outliers, because z-scoring is sensitive to them. Those districts need a human check.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec22">
+        <summary>P2 Design 2. Scale-invariant stopping criterion </summary>
+        <div class="body">
+          <div class="qfull">Design a stopping criterion. Propose a convergence test that is scale-invariant, one that behaves the same whether prices are recorded in taka or in lakh taka. Justify why your criterion has this property, and contrast it with the naive test 'stop when delta J &lt; 10^-3'. [10] [10 marks]</div>
+<p><strong>Proposed criterion.</strong> Stop when the relative change in cost is small:</p>
+<p>$$
+\frac{|J_t - J_{t-1}|}{J_{t-1} + \varepsilon} &lt; \text{tol}, \qquad \text{for example } \text{tol} = 10^{-4},\; \varepsilon = 10^{-12}
+$$</p>
+<p>The small $\varepsilon$ only prevents division by zero when the cost is already zero.</p>
+<p><strong>Why it is scale-invariant.</strong> If prices are multiplied by a constant $c$ (taka to lakh taka), then $y$ scales by $c$, the residuals scale by $c$, and $J$ scales by $c^2$. The numerator $|J_t - J_{t-1}|$ also scales by $c^2$, so the ratio is unchanged. The stopping point stays the same whatever the currency unit.</p>
+<p><strong>Contrast with $|\Delta J| &lt; 10^{-3}$.</strong> The absolute threshold $10^{-3}$ is tied to the unit. If prices are in taka, $J$ can be around $10^{10}$, so the change per step stays far above $10^{-3}$ until very late, and the test may never trigger. If prices are in lakh, $J$ is tiny, so the test triggers too early, before the model has converged. The relative test has neither problem, because it compares the change to the current size of the cost.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec23">
+        <summary>P2 Design 3. Three unit tests for a buggy `compute_gradient` </summary>
+        <div class="body">
+          <div class="qfull">Design a test suite. A classmate's compute_gradient function returns plausible numbers but the model never fits well. Design three unit tests that would localise the bug, for example tests exploiting a data set whose optimal parameters you know analytically. State what each test's expected output is and which bug it catches. [12] [12 marks]</div>
+<p>Use a function that returns $(\partial J/\partial w,\ \partial J/\partial b)$, with the cost formula $J = \frac{1}{2m}\sum u_i^2$ and residual $u_i = w x^{(i)} + b - y^{(i)}$.</p>
+<p><strong>Test 1: perfect fit gives zero gradient.</strong>
+- Data: $(x,y) = (1,3), (2,5)$, so $y = 2x + 1$. Parameters $w = 2$, $b = 1$.
+- Residuals: $u = (2 \cdot 1 + 1 - 3,\; 2 \cdot 2 + 1 - 5) = (0, 0)$.
+- Gradient formula: $\frac{\partial J}{\partial w} = \frac{1}{2}\sum u_i x^{(i)} = 0$ and $\frac{\partial J}{\partial b} = \frac{1}{2}\sum u_i = 0$.
+- <strong>Expected:</strong> $(0, 0)$.
+- <strong>Catches:</strong> sign errors and wrong use of $x$ or $y$. Any mistake in the residual shows up as a nonzero gradient here.</p>
+<p><strong>Test 2: a single example with a hand-computed gradient.</strong>
+- Data: $(x,y) = (2, 1)$, so $m = 1$. Parameters $w = 0$, $b = 0$.
+- Residual: $u = 0 \cdot 2 + 0 - 1 = -1$.
+- Gradient formula for $w$: $\frac{1}{1}(-1)(2) = -2$. For $b$: $\frac{1}{1}(-1) = -1$.
+- <strong>Expected:</strong> $(-2, -1)$.
+- <strong>Catches:</strong> a missing $x^{(i)}$ factor in the $w$-gradient, or a missing or wrong sign.</p>
+<p><strong>Test 3: finite-difference check.</strong>
+- Data: $(1,1), (2,2)$, so $m = 2$. Parameters $w = 0$, $b = 0$.
+- Analytic: residuals $u = (-1, -2)$. $\partial J/\partial w = \frac{1}{2}[(-1)(1) + (-2)(2)] = -2.5$. $\partial J/\partial b = \frac{1}{2}(-3) = -1.5$.
+- Numeric: compute $\frac{J(w+h, b) - J(w-h, b)}{2h}$ with $h = 10^{-6}$. It should match $-2.5$ to about $10^{-5}$. Repeat for $b$ (expected $-1.5$).
+- <strong>Catches:</strong> factor-of-2 errors, a sum used where the mean is needed (the $\frac{1}{m}$ factor is missing), and mistakes in the chain rule.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec24">
+        <summary>P2 Design 4. Reducing the per-iteration cost when $m = 10^8$ </summary>
+        <div class="body">
+          <div class="qfull">Redesign the optimiser. Suppose dJ/dw is expensive because m = 10^8. Propose a modification to batch gradient descent that reduces per-iteration cost, and analyse the trade-off it introduces in the convergence behaviour. [10] [10 marks]</div>
+<p><strong>Problem.</strong> Each batch gradient step reads all $10^8$ examples, so one step is very expensive.</p>
+<p><strong>Proposal: mini-batch (or stochastic) gradient descent.</strong> At each step, use a random batch of $B$ examples (for example $B = 1000$) instead of all of them. The gradient formula is the same, but the sum runs over the batch only.</p>
+<p><strong>Cost per step.</strong> It drops from $O(m)$ to $O(B)$. With $B = 1000$, each step is about $10^5$ times cheaper.</p>
+<p><strong>Trade-offs in convergence.</strong>
+- <strong>Noise.</strong> The batch gradient is only an estimate of the full gradient. So $J$ does not fall smoothly on each step; it jitters around the minimum.
+- <strong>Final accuracy.</strong> To converge to the exact minimum, $\alpha$ must decay over time (for example $\alpha_t = \alpha_0/(1+t)$). With a fixed $\alpha$, the weights hover near the minimum instead of settling on it.
+- <strong>Number of steps.</strong> More steps may be needed. Each step is much cheaper, so the total work to reach a given accuracy is usually lower.</p>
+<p><strong>Practical summary.</strong> Use large batches late in training if high precision is needed, and small batches early for speed.</p>
+        </div>
+      </details>
+
+      <details class="pyq" id="lec25">
+        <summary>P2 Design 5. Learning curve: falls for 50 iterations, then rises steadily </summary>
+        <div class="body">
+          <div class="qfull">Diagnose from a plot. You are shown a learning curve in which J falls sharply for 50 iterations, then rises steadily. List the two most likely causes and design an experiment that distinguishes between them. [8] [8 marks]</div>
+<p><strong>Two most likely causes.</strong>
+1. <strong>Learning rate too large.</strong> Early on, the steps are big but still reduce $J$. Once the weights reach the steep part of the bowl, each step overshoots by more than it descends, and the cost climbs. The learning curve falls first and then rises steadily, which matches the picture.
+2. <strong>Gradient bug or numerical problem.</strong> A sign error or an overflow may affect the gradient only after the weights reach certain values, so the cost rises after about 50 iterations.</p>
+<p><strong>Experiment that distinguishes them.</strong>
+- <strong>Step A.</strong> Rerun with $\alpha$ divided by 10, using the same data and starting weights. If the rise disappears and $J$ falls smoothly, the cause is $\alpha$.
+- <strong>Step B.</strong> At the iteration where the rise starts, compare the analytic gradient with a finite-difference estimate (Part 2 Design 3, Test 3). If they disagree, the cause is a bug. If they agree, the bug explanation is ruled out.</p>
+<p><strong>Why run both steps.</strong> Step A changes only $\alpha$, so it tests the learning-rate cause. Step B tests the code, so it finds bugs that a smaller $\alpha$ would only hide.</p>
+        </div>
+      </details>
+
+    </div>
+    <div class="notes">
+<h2>Quick Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Key idea</th>
+<th>Final value or answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1 D5, $f = wx$</td>
+<td>$J(w) = \frac{7}{3}(w-1)^2$</td>
+<td>$w = 1$</td>
+</tr>
+<tr>
+<td>P2 D7, two iterations</td>
+<td>$\partial J/\partial w = \frac{1}{m}\sum u_i x_i$</td>
+<td>$w_2 = 0.6756$, $b_2 = 0.2867$, $J_2 = 0.1007$</td>
+</tr>
+<tr>
+<td>P2 D2, sequential vs simultaneous</td>
+<td>both gradients at the same point</td>
+<td>$b = 0.2$ vs $b = 0.1067$</td>
+</tr>
+<tr>
+<td>P1 D8, two conventions</td>
+<td>the two costs differ by a factor of 2</td>
+<td>same line</td>
+</tr>
+</tbody>
+</table>
     </div>
   </div>
 </section>

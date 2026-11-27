@@ -17,9 +17,9 @@ Week files follow the pattern `W{NN}_Part1.pdf` and `W{NN}_Part2.pdf`. Ignore fi
 
 | File | Purpose |
 |---|---|
-| `WNN_Study_Material.md` | Obsidian note: topic notes, PYQ answers, exclusions, exam tips |
-| `WNN_Lecture_Questions_Solved.md` | Every descriptive and design question at the end of Part 1 and Part 2 |
-| `WNN_Study_Guide.html` | Interactive study guide: visuals, labs, PYQ section, Doubts section |
+| `WNN_Study_Guide.html` | The only output. Holds everything: topic notes, labs, past questions, lecture questions, Doubts |
+
+No Markdown files. All notes go in the HTML.
 
 ## Protocol steps
 
@@ -27,14 +27,16 @@ Week files follow the pattern `W{NN}_Part1.pdf` and `W{NN}_Part2.pdf`. Ignore fi
 2. **Read the PYQ.** Render the PYQ PDF pages with `pdftoppm -r 110 -png` and read every page. Note the year and paper header on each page. Keep only the years in the parameter range.
 3. **Map the questions.** For each PYQ question in range, decide: Week N topic (include), borderline (include, tagged), or not this week (exclude, with a one-line reason). Record year, question number, marks and topic.
 4. **Solve the lecture questions.** Solve every descriptive and design question at the end of Part 1 and Part 2. For numeric questions, show every calculation line and name the formula used on that line. Give a concrete design for design questions, with the trade-off or failure case named.
-5. **Write the Markdown.** Build `WNN_Study_Material.md` in this order: front matter, Quick Map table, Topic Notes (one per topic), PYQ answers (one per question, in year order), Excluded list, Exam Tips.
-6. **Write the solved lecture file.** Build `WNN_Lecture_Questions_Solved.md`: one section per question, with a Quick Reference table at the end.
+5. **Write the topic notes into the HTML.** Build `WNN_Study_Material.md` in this order: front matter, Quick Map table, Topic Notes (one per topic), PYQ answers (one per question, in year order), Excluded list, Exam Tips.
+6. **Write the lecture solutions into the HTML.** Build `WNN_Lecture_Questions_Solved.md`: one section per question, with a Quick Reference table at the end.
 7. **Write the HTML.** Build `WNN_Study_Guide.html` from the Week01 template. Required sections, in this order, each with the same id:
-   - `top` header and nav (What is ML, one link per topic, Quick check, Past questions, Doubts)
+   - `top` header and nav (What is ML, one link per topic, Quick check, Notes, Past questions, Lecture questions, Doubts)
    - `hero` (two-line headline, lede, two buttons)
    - `intro` and one section per topic, using ids that match the topic
    - `check` (quick check, 4 to 6 items with feedback)
+   - `notes` (topic notes with formulas, examples and figures; exclusions and exam tips)
    - `pyq` (quick-map table plus one details entry per question)
+   - `lecture` (every end-of-lecture question with its full text, and the solution in a collapsible block)
    - `doubts` (see the Doubts rule)
    - `footer`
 8. **Visualizations (required).**
@@ -55,8 +57,9 @@ Week files follow the pattern `W{NN}_Part1.pdf` and `W{NN}_Part2.pdf`. Ignore fi
 - Never invent facts. If a question needs a fact not in the lectures, say so and give the standard textbook answer, marked as such.
 - Do not copy the lecture slides word for word. Restate them.
 - Respect the year range. Do not add questions from outside it.
+- Every past question and lecture question in the HTML shows its full text on the page. The answer is collapsible.
 - Every worked example shows the formula used on each calculation line, for example "dJ/dw = (1/m) sum (w x - y) x". This is the user's standing instruction.
 
 ## Reference: section ids in the HTML template
 
-`top`, `hero`, `intro`, `types`, `linear`, `cost`, `descent`, `check`, `pyq`, `doubts`, `footer`. For a new week, rename the topic ids to match the week's topics, and keep `check`, `pyq`, `doubts` and `footer` unchanged.
+`top`, `hero`, `intro`, `types`, `linear`, `cost`, `descent`, `check`, `notes`, `pyq`, `lecture`, `doubts`, `footer`. For a new week, rename the topic ids to match the week's topics, and keep `check`, `notes`, `pyq`, `lecture`, `doubts` and `footer` unchanged.

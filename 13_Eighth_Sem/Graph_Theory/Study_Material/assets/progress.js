@@ -7,6 +7,9 @@
   var KEY = 'gt-study-progress-' + section;
   var state = {};
   try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+  var REVIEW_KEY = 'gt-study-review-' + section;
+  var review = {};
+  try { review = JSON.parse(localStorage.getItem(REVIEW_KEY) || '{}'); } catch (e) { review = {}; }
 
   var items = [];
   document.querySelectorAll('article.concept, article.item').forEach(function (art) {
@@ -38,6 +41,22 @@
       art.insertBefore(box, art.firstChild);
     }
     art.classList.toggle('is-done', input.checked);
+
+    /* Review later: a second marker, saved separately (it does not change the progress count) */
+    var rbox = document.createElement('label');
+    rbox.className = 'done-toggle review-toggle';
+    var rinput = document.createElement('input');
+    rinput.type = 'checkbox';
+    rinput.setAttribute('data-review', art.id);
+    rinput.checked = !!review[art.id];
+    rbox.appendChild(rinput);
+    rbox.appendChild(document.createTextNode('Review later'));
+    var row = document.createElement('div');
+    row.className = 'toggle-row';
+    box.parentNode.insertBefore(row, box);
+    row.appendChild(box);
+    row.appendChild(rbox);
+    art.classList.toggle('is-review', rinput.checked);
   });
 
   /* 1b. Percentage at the right end of the top index bar */
@@ -60,7 +79,7 @@
   block.innerHTML =
     '<h2 id="study-progress-h">Your progress on this page</h2>' +
     '<div class="progress-track" role="progressbar" aria-label="Items done on this page" aria-valuemin="0" aria-valuemax="' + items.length + '" aria-valuenow="0"><div class="progress-fill" id="study-fill"></div></div>' +
-    '<p class="progress-text"><span id="study-count">0</span> of ' + items.length + ' items done</p>' +
+    '<p class="progress-text"><span id="study-count">0</span> of ' + items.length + ' items done. <span id="review-count">0</span> marked for review.</p>' +
     '<ol class="tick-list" id="study-ticks"></ol>';
   if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(block, anchor.nextSibling);
 
@@ -95,12 +114,23 @@
     var ip = document.getElementById('index-pct');
     if (ip) ip.textContent = percent;
     document.getElementById('study-count').textContent = count;
+    var reviews = 0;
+    items.forEach(function (art) {
+      var rin = art.querySelector('input[data-review]');
+      var on = !!(rin && rin.checked);
+      if (on) reviews++;
+      review[art.id] = on;
+      art.classList.toggle('is-review', on);
+    });
+    var rc = document.getElementById('review-count');
+    if (rc) rc.textContent = reviews;
+    try { localStorage.setItem(REVIEW_KEY, JSON.stringify(review)); } catch (e) { /* storage unavailable */ }
     block.querySelector('.progress-track').setAttribute('aria-valuenow', count);
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ }
     try { localStorage.setItem('gt-study-summary-' + section, JSON.stringify({ done: count, total: items.length })); } catch (e) { /* storage unavailable */ }
   }
 
-  document.querySelectorAll('input[data-item]').forEach(function (input) {
+  document.querySelectorAll('input[data-item], input[data-review]').forEach(function (input) {
     input.addEventListener('change', update);
   });
 

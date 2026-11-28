@@ -1424,3 +1424,894 @@ window.VIZ_CONFIGS = (function () {
       { show: ['e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'e8'], hl: ['e3', 'e5', 'e7'], hn: {}, text: 'Columns 3, 5 and 7 each have 1s in rows 1 and 4. So v1 and v4 are joined by three edges, e3, e5 and e7.' }
     ] };
 })();
+
+/* ================= k-cubes Q(1), Q(2), Q(3): step-through by bit ================= */
+(function () {
+  var C = window.VIZ_CONFIGS;
+  function allStrings(k) {
+    var out = [], n = 1 << k;
+    for (var i = 0; i < n; i++) { var s = ''; for (var b = k - 1; b >= 0; b--) s += ((i >> b) & 1); out.push(s); }
+    return out;
+  }
+  function kcube(k, label, pos, w, h) {
+    var labels = allStrings(k);
+    var nodes = labels.map(function (l) { return { id: l, x: pos[l][0], y: pos[l][1], label: l }; });
+    var edges = [], byBit = [];
+    for (var p = 0; p < k; p++) byBit.push([]);
+    for (var i = 0; i < labels.length; i++) for (var j = i + 1; j < labels.length; j++) {
+      var diff = [], a = labels[i], b = labels[j];
+      for (var q = 0; q < k; q++) if (a[q] !== b[q]) diff.push(q);
+      if (diff.length === 1) {
+        var id = 'e' + a + '_' + b;
+        edges.push({ id: id, a: a, b: b });
+        byBit[diff[0]].push(id);
+      }
+    }
+    var steps = [{ show: [], hl: [], hn: {}, text: 'Q(' + k + ') has every ' + k + '-bit string as a vertex: 2 to the power ' + k + ' = ' + (1 << k) + ' vertices.' }];
+    var shown = [];
+    for (var p2 = 0; p2 < k; p2++) {
+      shown = shown.concat(byBit[p2]);
+      steps.push({ show: shown.slice(), hl: byBit[p2].slice(), hn: {}, deg: shown.slice(),
+        text: 'Flip bit ' + (p2 + 1) + ': each vertex gets one new neighbour, the string with that bit changed. The degree is now ' + (p2 + 1) + '. This adds ' + byBit[p2].length + ' edges.' });
+    }
+    steps.push({ show: shown.slice(), hl: [], hn: {}, deg: shown.slice(),
+      text: 'Each vertex has one neighbour per bit, so every vertex has degree ' + k + '. Edges: ' + (1 << k) + ' times ' + k + ' divided by 2 = ' + edges.length + ', which is ' + k + ' times 2 to the power ' + (k - 1) + '.' });
+    C[label] = { kind: 'graph', label: 'The k-cube Q(' + k + ')', w: w, h: h, r: 14, nodes: nodes, edges: edges, steps: steps };
+  }
+  kcube(1, 'kcube1', { '0': [60, 100], '1': [240, 100] }, 300, 200);
+  kcube(2, 'kcube2', { '00': [80, 170], '01': [80, 60], '11': [240, 60], '10': [240, 170] }, 320, 230);
+  kcube(3, 'kcube3', { '000': [80, 170], '010': [80, 90], '110': [200, 90], '100': [200, 170],
+                       '001': [140, 120], '011': [140, 40], '111': [260, 40], '101': [260, 120] }, 340, 230);
+})();
+
+/* ================= Union of two graphs with disjoint vertex-sets ================= */
+(function () {
+  window.VIZ_CONFIGS['th-union'] = { kind: 'graph', label: 'Union of two graphs with disjoint vertex-sets', w: 520, h: 230, r: 16,
+    nodes: [
+      { id: 'a', x: 70, y: 50, label: 'a' }, { id: 'b', x: 30, y: 150, label: 'b' }, { id: 'c', x: 110, y: 150, label: 'c' },
+      { id: 'd', x: 320, y: 60, label: 'd' }, { id: 'e', x: 420, y: 60, label: 'e' }
+    ],
+    edges: [
+      { id: 'ab', a: 'a', b: 'b' }, { id: 'bc', a: 'b', b: 'c' }, { id: 'ca', a: 'c', b: 'a' }, { id: 'de', a: 'd', b: 'e' }
+    ],
+    steps: [
+      { show: ['ab', 'bc', 'ca'], hl: ['ab', 'bc', 'ca'], hn: { a: 'c1', b: 'c1', c: 'c1' }, text: 'G1: a triangle on the vertices a, b, c. Its vertex-set is {a, b, c}.' },
+      { show: ['ab', 'bc', 'ca', 'de'], hl: ['de'], hn: { a: 'c1', b: 'c1', c: 'c1', d: 'c2', e: 'c2' }, text: 'G2: the edge de. Its vertex-set {d, e} is disjoint from {a, b, c}.' },
+      { show: ['ab', 'bc', 'ca', 'de'], hl: [], hn: { a: 'c1', b: 'c1', c: 'c1', d: 'c2', e: 'c2' }, text: 'The union G1 U G2 has vertex-set {a, b, c, d, e} and edges ab, bc, ca, de. No edge joins the two parts, so the union is disconnected.' }
+    ] };
+})();
+
+/* ================= Same degree sequence, not isomorphic: C6 and two triangles ================= */
+(function () {
+  var c6 = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5'];
+  var tri = ['t0', 't1', 't2', 't3', 't4', 't5'];
+  var nodes = [
+    { id: 'c0', x: 245, y: 120, label: '1' }, { id: 'c1', x: 202, y: 194, label: '2' }, { id: 'c2', x: 118, y: 194, label: '3' },
+    { id: 'c3', x: 75, y: 120, label: '4' }, { id: 'c4', x: 118, y: 46, label: '5' }, { id: 'c5', x: 202, y: 46, label: '6' },
+    { id: 't0', x: 380, y: 70, label: '1' }, { id: 't1', x: 430, y: 70, label: '2' }, { id: 't2', x: 405, y: 120, label: '3' },
+    { id: 't3', x: 500, y: 70, label: '4' }, { id: 't4', x: 545, y: 70, label: '5' }, { id: 't5', x: 520, y: 120, label: '6' }
+  ];
+  var edges = [
+    { id: 'c01', a: 'c0', b: 'c1' }, { id: 'c12', a: 'c1', b: 'c2' }, { id: 'c23', a: 'c2', b: 'c3' },
+    { id: 'c34', a: 'c3', b: 'c4' }, { id: 'c45', a: 'c4', b: 'c5' }, { id: 'c50', a: 'c5', b: 'c0' },
+    { id: 't01', a: 't0', b: 't1' }, { id: 't12', a: 't1', b: 't2' }, { id: 't20', a: 't2', b: 't0' },
+    { id: 't34', a: 't3', b: 't4' }, { id: 't45', a: 't4', b: 't5' }, { id: 't53', a: 't5', b: 't3' }
+  ];
+  var cEdges = edges.slice(0, 6).map(function (e) { return e.id; });
+  var allEdges = edges.map(function (e) { return e.id; });
+  var hn = {};
+  window.VIZ_CONFIGS['th-degseq'] = { kind: 'graph', label: 'Same degree sequence, not isomorphic', w: 600, h: 230, r: 14,
+    nodes: nodes, edges: edges,
+    steps: [
+      { show: cEdges, hl: cEdges, hn: hn, deg: cEdges, text: 'Graph A is the 6-cycle C(6). Every vertex has degree 2. Degree sequence: (2, 2, 2, 2, 2, 2).' },
+      { show: allEdges, hl: allEdges.slice(6), hn: hn, deg: allEdges, text: 'Graph B is two disjoint triangles. Every vertex also has degree 2. Degree sequence: (2, 2, 2, 2, 2, 2), the same as graph A.' },
+      { show: allEdges, hl: [], hn: hn, deg: allEdges, text: 'But they are not isomorphic. In graph A, all six vertices are in one piece. In graph B, a vertex in one triangle can never reach the other triangle. An isomorphism keeps connectedness, so no one-to-one matching works.' }
+    ] };
+})();
+
+/* ================= Unlabelled graphs: label them, then check isomorphism ================= */
+(function () {
+  var hide = { a: '', b: '', c: '', d: '', p: '', q: '', r: '', s: '' };
+  var names1 = { a: 'a', b: 'b', c: 'c', d: 'd', p: '', q: '', r: '', s: '' };
+  var names2 = { a: '', b: '', c: '', d: '', p: 'p', q: 'q', r: 'r', s: 's' };
+  window.VIZ_CONFIGS['th-unlab'] = { kind: 'graph', label: 'Labelling unlabelled graphs', w: 680, h: 230, r: 16,
+    nodes: [
+      { id: 'a', x: 50, y: 150, label: 'a' }, { id: 'b', x: 150, y: 50, label: 'b' }, { id: 'c', x: 250, y: 150, label: 'c' }, { id: 'd', x: 340, y: 50, label: 'd' },
+      { id: 'p', x: 420, y: 150, label: 'p' }, { id: 'q', x: 500, y: 60, label: 'q' }, { id: 'r', x: 580, y: 150, label: 'r' }, { id: 's', x: 650, y: 60, label: 's' }
+    ],
+    edges: [
+      { id: 'ab', a: 'a', b: 'b' }, { id: 'bc', a: 'b', b: 'c' }, { id: 'cd', a: 'c', b: 'd' },
+      { id: 'pq', a: 'p', b: 'q' }, { id: 'qr', a: 'q', b: 'r' }, { id: 'rs', a: 'r', b: 's' }
+    ],
+    steps: [
+      { show: [], hl: [], hn: {}, label: hide, text: 'Two unlabelled drawings. Both are drawn as a path with four vertices. No vertex has a name yet.' },
+      { show: ['ab', 'bc', 'cd'], hl: [], hn: {}, label: names1, text: 'Label the first drawing a, b, c, d along its path. Its edges are ab, bc and cd.' },
+      { show: ['pq', 'qr', 'rs'], hl: [], hn: {}, label: names2, text: 'Label the second drawing p, q, r, s along its path. Its edges are pq, qr and rs. The labels can be chosen in any way.' },
+      { show: ['ab', 'bc', 'cd', 'pq', 'qr', 'rs'], hl: ['ab', 'bc', 'cd'], hn: {}, label: { a: 'a', b: 'b', c: 'c', d: 'd', p: 'p', q: 'q', r: 'r', s: 's' }, tag: { a: 'to s', b: 'to r', c: 'to q', d: 'to p', p: 'to d', q: 'to c', r: 'to b', s: 'to a' }, text: 'Match them with a to s, b to r, c to q, d to p. The edges ab, bc, cd go to sr, rq, qp, which are edges of the second graph.' },
+      { show: ['ab', 'bc', 'cd', 'pq', 'qr', 'rs'], hl: [], hn: {}, label: { a: 'a', b: 'b', c: 'c', d: 'd', p: 'p', q: 'q', r: 'r', s: 's' }, text: 'The labelled graphs are isomorphic. So the two unlabelled drawings are isomorphic.' }
+    ] };
+})();
+
+/* ================= Exercise 1.14 (ii): degree 4 on four vertices ================= */
+(function () {
+  window.VIZ_CONFIGS['ex114'] = { kind: 'graph', label: 'Exercise 1.14 (ii): degree sequence (1, 2, 3, 4)', w: 400, h: 250, r: 16,
+    nodes: [
+      { id: 'a', x: 200, y: 50, label: 'a', sub: 'degree 4' }, { id: 'b', x: 70, y: 190, label: 'b', sub: '' },
+      { id: 'c', x: 200, y: 190, label: 'c', sub: '' }, { id: 'd', x: 330, y: 190, label: 'd', sub: '' }
+    ],
+    edges: [
+      { id: 'ab', a: 'a', b: 'b' }, { id: 'ac', a: 'a', b: 'c' }, { id: 'ad', a: 'a', b: 'd' },
+      { id: 'ab2', a: 'a', b: 'b', off: 14 }, { id: 'bc', a: 'b', b: 'c' }
+    ],
+    steps: [
+      { show: [], hl: [], hn: {}, text: 'We want a vertex a of degree 4, on four vertices. Vertex a can be joined to at most the other three vertices b, c, d.' },
+      { show: ['ab', 'ac', 'ad'], hl: ['ab', 'ac', 'ad'], hn: { a: 'c1' }, deg: ['ab', 'ac', 'ad'], text: 'Join a to b, c and d. Now a has degree 3. All three other vertices are used up.' },
+      { show: ['ab', 'ac', 'ad', 'ab2'], hl: ['ab2'], hn: { a: 'c1' }, deg: ['ab', 'ac', 'ad', 'ab2'], text: 'To reach degree 4, a needs a fourth edge. The only option is a second edge to b. That is a multiple edge, so the graph is not simple. Degree 4 is impossible in a simple graph on four vertices.' },
+      { show: ['ab', 'ac', 'ad', 'ab2', 'bc'], hl: ['bc'], hn: { a: 'c1' }, deg: ['ab', 'ac', 'ad', 'ab2', 'bc'], text: 'A multigraph does exist. Add the edge bc. The degrees are a 4, b 3, c 2, d 1, which is the sequence (1, 2, 3, 4). It has 5 edges.' }
+    ] };
+})();
+
+/* ================= Exercise 1.15: two vertices of the same degree (n = 4) ================= */
+(function () {
+  window.VIZ_CONFIGS['ex115'] = { kind: 'graph', label: 'Exercise 1.15: n = 4 vertices', w: 400, h: 240, r: 16,
+    nodes: [
+      { id: 'a', x: 200, y: 40, label: 'a' }, { id: 'b', x: 70, y: 200, label: 'b' },
+      { id: 'c', x: 330, y: 200, label: 'c' }, { id: 'd', x: 200, y: 130, label: 'd' }
+    ],
+    edges: [
+      { id: 'ab', a: 'a', b: 'b' }, { id: 'ac', a: 'a', b: 'c' }, { id: 'ad', a: 'a', b: 'd' }, { id: 'bc', a: 'b', b: 'c' }
+    ],
+    steps: [
+      { show: [], hl: [], hn: {}, text: 'Four vertices. Each degree is 0, 1, 2 or 3, which gives 4 possible values. Can all 4 values appear?' },
+      { show: ['ab', 'ac', 'ad'], hl: ['ab', 'ac', 'ad'], hn: { a: 'c1' }, deg: ['ab', 'ac', 'ad'], text: 'Vertex a has degree 3. It is joined to every other vertex.' },
+      { show: ['ab', 'ac', 'ad'], hl: [], hn: { a: 'c1' }, deg: ['ab', 'ac', 'ad'], text: 'Every other vertex is joined to a, so none of them has degree 0. The values 0 and 3 cannot both appear.' },
+      { show: ['ab', 'ac', 'ad', 'bc'], hl: ['bc'], hn: { a: 'c1', b: 'c2', c: 'c2' }, deg: ['ab', 'ac', 'ad', 'bc'], text: 'Degrees: a 3, b 2, c 2, d 1. Only the values 1, 2 and 3 are left for 4 vertices. Four vertices and three values: two vertices must share a value. Here b and c both have degree 2.' }
+    ] };
+})();
+
+/* ================= Exercise 1.22: draw the graph from its adjacency matrix ================= */
+(function () {
+  var all = ['e12', 'e13', 'e14', 'e14b', 'e25', 'e34', 'e35'];
+  window.VIZ_CONFIGS['ex122'] = { kind: 'graph', label: 'Exercise 1.22: the graph of the adjacency matrix', w: 400, h: 260, r: 16,
+    nodes: [
+      { id: '1', x: 200, y: 40, label: '1' }, { id: '2', x: 70, y: 120, label: '2' }, { id: '3', x: 330, y: 120, label: '3' },
+      { id: '4', x: 120, y: 225, label: '4' }, { id: '5', x: 280, y: 225, label: '5' }
+    ],
+    edges: [
+      { id: 'e12', a: '1', b: '2' }, { id: 'e13', a: '1', b: '3' }, { id: 'e14', a: '1', b: '4' }, { id: 'e14b', a: '1', b: '4', off: 16 },
+      { id: 'e25', a: '2', b: '5' }, { id: 'e34', a: '3', b: '4' }, { id: 'e35', a: '3', b: '5' }
+    ],
+    steps: [
+      { show: [], hl: [], hn: {}, text: 'Five vertices 1 to 5. Read the matrix row by row. Row 1 is 0 1 1 2 0.' },
+      { show: ['e12', 'e13', 'e14'], hl: ['e12', 'e13', 'e14'], hn: { '1': 'c1' }, text: 'Row 1: entry 1 in column 2 gives one edge 12. Entry 1 in column 3 gives one edge 13. Entry 2 in column 4 gives two edges 14.' },
+      { show: ['e12', 'e13', 'e14', 'e14b'], hl: ['e14b'], hn: { '1': 'c1' }, text: 'The second edge 14 is drawn as a curve. Two edges between the same pair is a multiple edge.' },
+      { show: all, hl: ['e25', 'e34', 'e35'], hn: { '1': 'c1' }, text: 'Rows 2, 3 and 5 give the rest: 25 from row 2, 34 and 35 from row 3. The matrix is symmetric, so row 5 gives the same edges 25 and 35 again.' },
+      { show: all, hl: [], hn: { '1': 'c1' }, deg: all, text: 'Check: the row sums are the degrees: 4 for vertex 1, 2 for vertex 2, 3 for vertex 3, 3 for vertex 4 and 2 for vertex 5. There are 7 edges.' }
+    ] };
+})();
+
+/* ================= Exercise 1.25: draw the named graphs ================= */
+(function () {
+  var C = window.VIZ_CONFIGS;
+  function pairs(ids) { var out = []; for (var i = 0; i < ids.length; i++) for (var j = i + 1; j < ids.length; j++) out.push([ids[i], ids[j]]); return out; }
+  function E(list, prefix) { return list.map(function (p) { return { id: prefix + p[0] + p[1], a: p[0], b: p[1] }; }); }
+
+  /* (i) null graph N5 */
+  C['ex125i'] = { kind: 'graph', label: 'N(5): five vertices, no edges', w: 400, h: 120, r: 16,
+    nodes: [1, 2, 3, 4, 5].map(function (k) { return { id: 'v' + k, x: 40 + (k - 1) * 80, y: 60, label: String(k) }; }),
+    edges: [],
+    steps: [{ show: [], hl: [], hn: {}, text: 'N(5): five vertices and no edges. Every vertex is isolated, so every degree is 0.' }] };
+
+  /* (ii) K6 */
+  var h6 = ['1', '2', '3', '4', '5', '6'];
+  var pos6 = { '1': [150, 25], '2': [230, 70], '3': [230, 165], '4': [150, 210], '5': [70, 165], '6': [70, 70] };
+  var cyc = [['1', '2'], ['2', '3'], ['3', '4'], ['4', '5'], ['5', '6'], ['6', '1']];
+  var all6 = pairs(h6);
+  var e6 = E(all6, 'k');
+  var cycIds = cyc.map(function (p) { return 'k' + p[0] + p[1]; }).map(function (id) { return id; });
+  var cycIds2 = e6.filter(function (e) { return cyc.some(function (p) { return (p[0] === e.a && p[1] === e.b) || (p[0] === e.b && p[1] === e.a); }); }).map(function (e) { return e.id; });
+  var all6ids = e6.map(function (e) { return e.id; });
+  C['ex125ii'] = { kind: 'graph', label: 'K(6): the complete graph on six vertices', w: 300, h: 240, r: 15,
+    nodes: h6.map(function (k) { return { id: k, x: pos6[k][0], y: pos6[k][1], label: k }; }),
+    edges: e6,
+    steps: [
+      { show: cycIds2, hl: cycIds2, hn: {}, text: 'Start with a hexagon: the six edges 12, 23, 34, 45, 56, 61.' },
+      { show: all6ids, hl: all6ids.filter(function (id) { return cycIds2.indexOf(id) < 0; }), hn: {}, text: 'Add every other pair as a chord. There are 15 pairs in total, so K6 has 15 edges.' }
+    ] };
+
+  /* (iii) K(2,4) */
+  var top = ['A', 'B'], bot = ['1', '2', '3', '4'];
+  var posK = { A: [110, 50], B: [290, 50], '1': [50, 200], '2': [150, 200], '3': [250, 200], '4': [350, 200] };
+  var k24 = []; top.forEach(function (t) { bot.forEach(function (b) { k24.push({ id: t + b, a: t, b: b }); }); });
+  var fromA = k24.filter(function (e) { return e.a === 'A'; }).map(function (e) { return e.id; });
+  var fromB = k24.filter(function (e) { return e.a === 'B'; }).map(function (e) { return e.id; });
+  C['ex125iii'] = { kind: 'graph', label: 'K(2,4): two sides, every edge across', w: 400, h: 250, r: 16,
+    nodes: [].concat(top, bot).map(function (k) { return { id: k, x: posK[k][0], y: posK[k][1], label: k }; }),
+    edges: k24,
+    steps: [
+      { show: fromA, hl: fromA, hn: { A: 'c1', B: 'c2', '1': 'c2', '2': 'c2', '3': 'c2', '4': 'c2' }, text: 'Side A = {A, B} at the top, side B = {1, 2, 3, 4} at the bottom. Join A to all four vertices on the bottom: 4 edges.' },
+      { show: fromA.concat(fromB), hl: fromB, hn: { A: 'c1', B: 'c1', '1': 'c2', '2': 'c2', '3': 'c2', '4': 'c2' }, text: 'Join B to all four bottom vertices as well. The total is 8 edges. No edge joins two vertices on the same side.' }
+    ] };
+
+  /* (iv) K(1,3) union W(4) = K4, disjoint */
+  var stFour = [
+    { id: 'x', x: 50, y: 40, label: 'x' }, { id: 'y', x: 50, y: 200, label: 'y' }, { id: 'z', x: 150, y: 120, label: 'z' }, { id: 'c', x: 100, y: 120, label: 'c' }
+  ];
+  var star = [{ id: 'cx', a: 'c', b: 'x' }, { id: 'cy', a: 'c', b: 'y' }, { id: 'cz', a: 'c', b: 'z' }];
+  var w4p = { p: [290, 40], q: [390, 40], r: [290, 200], s: [390, 200] };
+  var w4 = pairs(['p', 'q', 'r', 's']).map(function (p) { return { id: p[0] + p[1], a: p[0], b: p[1] }; });
+  var starIds = star.map(function (e) { return e.id; });
+  var w4Ids = w4.map(function (e) { return e.id; });
+  C['ex125iv'] = { kind: 'graph', label: 'K(1,3) union W(4)', w: 460, h: 240, r: 15,
+    nodes: [{ id: 'c', x: 100, y: 120, label: 'c' }, { id: 'x', x: 30, y: 40, label: 'x' }, { id: 'y', x: 30, y: 200, label: 'y' }, { id: 'z', x: 170, y: 120, label: 'z' }]
+      .concat(['p', 'q', 'r', 's'].map(function (k) { return { id: k, x: w4p[k][0], y: w4p[k][1], label: k }; })),
+    edges: star.concat(w4),
+    steps: [
+      { show: starIds, hl: starIds, hn: {}, text: 'K(1,3): a centre c joined to three leaves x, y, z. It has 3 edges.' },
+      { show: starIds.concat(w4Ids), hl: w4Ids, hn: {}, text: 'W(4) is the cycle C(3) with a new hub. C(3) is the triangle pqr, and the hub s is joined to p, q, r. That is K(4): 6 edges, since every pair is joined.' },
+      { show: starIds.concat(w4Ids), hl: [], hn: {}, text: 'The union has vertex-sets {c, x, y, z} and {p, q, r, s}, which are disjoint. No edge joins the two parts, so the union is two separate pieces.' }
+    ] };
+
+  /* (v) complement of C(4) */
+  var sq = { a: [100, 40], b: [220, 40], c: [220, 180], d: [100, 180] };
+  var c4 = [{ id: 'ab', a: 'a', b: 'b' }, { id: 'bc', a: 'b', b: 'c' }, { id: 'cd', a: 'c', b: 'd' }, { id: 'da', a: 'd', b: 'a' }];
+  var diag = [{ id: 'ac', a: 'a', b: 'c' }, { id: 'bd', a: 'b', b: 'd' }];
+  C['ex125v'] = { kind: 'graph', label: 'Complement of C(4)', w: 320, h: 230, r: 16,
+    nodes: ['a', 'b', 'c', 'd'].map(function (k) { return { id: k, x: sq[k][0], y: sq[k][1], label: k }; }),
+    edges: c4.concat(diag),
+    steps: [
+      { show: ['ab', 'bc', 'cd', 'da'], hl: ['ab', 'bc', 'cd', 'da'], hn: {}, text: 'C(4): the square a, b, c, d. Its edges are ab, bc, cd and da.' },
+      { show: ['ac', 'bd'], hl: ['ac', 'bd'], hn: {}, text: 'The complement joins two vertices exactly when they are not joined in C(4). The non-edges are the diagonals ac and bd. So the complement is two separate edges, a and c, and b and d.' }
+    ] };
+})();
+
+/* ================= Exercise 1.25 (iv): redraw W(4) with the hub in the centre ================= */
+(function () {
+  var star = [{ id: 'cx', a: 'c', b: 'x' }, { id: 'cy', a: 'c', b: 'y' }, { id: 'cz', a: 'c', b: 'z' }];
+  var rim = [{ id: 'pq', a: 'p', b: 'q' }, { id: 'qr', a: 'q', b: 'r' }, { id: 'rp', a: 'r', b: 'p' }];
+  var spokes = [{ id: 'sp', a: 's', b: 'p' }, { id: 'sq', a: 's', b: 'q' }, { id: 'sr', a: 's', b: 'r' }];
+  var starIds = star.map(function (e) { return e.id; });
+  var rimIds = rim.map(function (e) { return e.id; });
+  var spIds = spokes.map(function (e) { return e.id; });
+  window.VIZ_CONFIGS['ex125iv'] = { kind: 'graph', label: 'K(1,3) union W(4)', w: 460, h: 240, r: 15,
+    nodes: [
+      { id: 'c', x: 100, y: 120, label: 'c' }, { id: 'x', x: 30, y: 40, label: 'x' }, { id: 'y', x: 30, y: 200, label: 'y' }, { id: 'z', x: 170, y: 120, label: 'z' },
+      { id: 'p', x: 340, y: 35, label: 'p' }, { id: 'q', x: 425, y: 175, label: 'q' }, { id: 'r', x: 255, y: 175, label: 'r' }, { id: 's', x: 340, y: 115, label: 's', sub: 'hub' }
+    ],
+    edges: star.concat(rim, spokes),
+    steps: [
+      { show: starIds, hl: starIds, hn: {}, text: 'K(1,3): a centre c joined to three leaves x, y, z. It has 3 edges.' },
+      { show: starIds.concat(rimIds), hl: rimIds, hn: {}, text: 'W(4) starts with the cycle C(3): the triangle p, q, r. It has 3 edges.' },
+      { show: starIds.concat(rimIds, spIds), hl: spIds, hn: { s: 'c1' }, text: 'The hub s is the new vertex in the middle. It is joined to every vertex of the triangle: p, q and r. Now W(4) has 6 edges, and every pair of its 4 vertices is joined, so W(4) is K(4).' },
+      { show: starIds.concat(rimIds, spIds), hl: [], hn: {}, text: 'The union has vertex-sets {c, x, y, z} and {p, q, r, s}, which are disjoint. No edge joins the two parts, so the union is two separate pieces.' }
+    ] };
+})();
+
+/* ================= Exercise 1.33: finding the components of the complement of K(2,3) ================= */
+(function () {
+  var e = [{ id: 'A1A2', a: 'A1', b: 'A2' }, { id: 'B1B2', a: 'B1', b: 'B2' }, { id: 'B1B3', a: 'B1', b: 'B3' }, { id: 'B2B3', a: 'B2', b: 'B3' }];
+  var ids = e.map(function (x) { return x.id; });
+  window.VIZ_CONFIGS['ex133'] = { kind: 'graph', label: 'Complement of K(2,3): finding the components', w: 360, h: 240, r: 16,
+    nodes: [
+      { id: 'A1', x: 80, y: 60, label: 'A1' }, { id: 'A2', x: 180, y: 60, label: 'A2' },
+      { id: 'B1', x: 80, y: 180, label: 'B1' }, { id: 'B2', x: 180, y: 180, label: 'B2' }, { id: 'B3', x: 280, y: 120, label: 'B3' }
+    ],
+    edges: e,
+    steps: [
+      { show: [], hl: [], hn: {}, text: 'The complement of K(2,3): two vertices A1, A2 joined, and three vertices B1, B2, B3 forming a triangle. Two parts, no edges between them.' },
+      { show: ['A1A2'], hl: ['A1A2'], hn: { A1: 'c1', A2: 'c1' }, text: 'Step 1: start at A1 and follow edges. You reach A2. Component 1 = {A1, A2}. Mark them visited.' },
+      { show: ids, hl: ['B1B2', 'B1B3', 'B2B3'], hn: { A1: 'c1', A2: 'c1', B1: 'c2', B2: 'c2', B3: 'c2' }, text: 'Step 2: the vertices not yet visited are B1, B2, B3. Start at B1 and follow edges. You reach B2 and B3. Component 2 = {B1, B2, B3}. All vertices are now visited.' },
+      { show: ids, hl: [], hn: { A1: 'c1', A2: 'c1', B1: 'c2', B2: 'c2', B3: 'c2' }, text: 'No unvisited vertices remain. The graph has 2 components. Two components, so the complement is K(2) together with K(3).' }
+    ] };
+})();
+
+/* ================= Exercise 1.33: the method on a general graph, and the complement of K(4) ================= */
+(function () {
+  var tri = [{ id: 'ab', a: 'a', b: 'b' }, { id: 'bc', a: 'b', b: 'c' }, { id: 'ca', a: 'c', b: 'a' }];
+  var de = [{ id: 'de', a: 'd', b: 'e' }];
+  var all = tri.concat(de);
+  var allIds = all.map(function (x) { return x.id; });
+  window.VIZ_CONFIGS['ex133m'] = { kind: 'graph', label: 'Finding the components: a general graph', w: 380, h: 240, r: 16,
+    nodes: [
+      { id: 'a', x: 70, y: 50, label: 'a' }, { id: 'b', x: 30, y: 150, label: 'b' }, { id: 'c', x: 110, y: 150, label: 'c' },
+      { id: 'd', x: 230, y: 60, label: 'd' }, { id: 'e', x: 320, y: 60, label: 'e' },
+      { id: 'f', x: 250, y: 180, label: 'f' }
+    ],
+    edges: all,
+    steps: [
+      { show: [], hl: [], hn: {}, text: 'A graph with six vertices. Use the four steps. Nothing is visited yet.' },
+      { show: ['ab', 'bc', 'ca'], hl: ['ab', 'bc', 'ca'], hn: { a: 'c1', b: 'c1', c: 'c1' }, text: 'Step 1: pick a. Step 2: follow edges from a. You reach b and c. Step 3: component 1 = {a, b, c}.' },
+      { show: allIds, hl: ['de'], hn: { a: 'c1', b: 'c1', c: 'c1', d: 'c2', e: 'c2' }, text: 'Step 4: repeat with the unvisited vertices. Pick d. Following edges reaches e. Component 2 = {d, e}.' },
+      { show: allIds, hl: [], hn: { a: 'c1', b: 'c1', c: 'c1', d: 'c2', e: 'c2', f: 'c3' }, text: 'Step 4 again: pick f. It has no edges, so it is a component on its own. Component 3 = {f}. No vertices are left, so the graph has 3 components.' }
+    ] };
+
+  var n4 = ['p', 'q', 'r', 's'];
+  window.VIZ_CONFIGS['ex133k'] = { kind: 'graph', label: 'Complement of K(4): four isolated vertices', w: 400, h: 110, r: 16,
+    nodes: n4.map(function (k, i) { return { id: k, x: 60 + i * 90, y: 50, label: k.toUpperCase() }; }),
+    edges: [],
+    steps: [{ show: [], hl: [], hn: {}, text: 'The complement of K(4) has no edges. Each vertex is isolated, so each vertex is a component. It has 4 components.' }] };
+})();
+
+/* ================= Exercise 1.34: complete tripartite graphs K(2,2,2) and K(3,3,2) ================= */
+(function () {
+  function tripartite(name, label, groups, w, h) {
+    // groups: array of arrays of vertex names; each group in its own column
+    var nodes = [], colClass = ['c1', 'c2', 'colR'], colOf = {};
+    groups.forEach(function (g, gi) {
+      var x = 60 + gi * 120;
+      g.forEach(function (v, vi) {
+        var y = g.length === 1 ? 110 : 40 + vi * (120 / (g.length - 1));
+        nodes.push({ id: v, x: x, y: y, label: v });
+        colOf[v] = colClass[gi];
+      });
+    });
+    var edges = [], ids = [];
+    for (var gi = 0; gi < groups.length; gi++) for (var gj = gi + 1; gj < groups.length; gj++)
+      groups[gi].forEach(function (u) { groups[gj].forEach(function (v) {
+        var id = u + v; edges.push({ id: id, a: u, b: v }); ids.push(id);
+      }); });
+    var hnAll = {}; Object.keys(colOf).forEach(function (v) { hnAll[v] = colOf[v]; });
+    var first = [];
+    groups[0].forEach(function (u) { groups.slice(1).forEach(function (g) { g.forEach(function (v) { first.push(u + v); }); }); });
+    var rest = ids.filter(function (id) { return first.indexOf(id) < 0; });
+    window.VIZ_CONFIGS[name] = { kind: 'graph', label: label, w: w, h: h, r: 15, nodes: nodes, edges: edges,
+      steps: [
+        { show: [], hl: [], hn: hnAll, text: 'Three groups of vertices, one column each. Vertices in the same group are never joined. No edges are drawn yet.' },
+        { show: first, hl: first, hn: hnAll, text: 'Join every vertex of the first group to every vertex of the other two groups. Each join is an edge.' },
+        { show: ids, hl: rest, hn: hnAll, text: 'Join the remaining pairs of different groups. Now every pair of vertices in different groups is joined. Count: ' + ids.length + ' edges.' }
+      ] };
+  }
+  tripartite('ex134a', 'K(2,2,2): three groups of two', [['a1', 'a2'], ['b1', 'b2'], ['c1', 'c2']], 340, 200);
+  tripartite('ex134b', 'K(3,3,2): groups of three, three and two', [['a1', 'a2', 'a3'], ['b1', 'b2', 'b3'], ['c1', 'c2']], 340, 210);
+})();
+
+/* ================= Exercise 1.43: a digraph and its converse ================= */
+(function () {
+  var D = [{ id: 'AB', a: 'A', b: 'B', dir: true }, { id: 'BC', a: 'B', b: 'C', dir: true }, { id: 'CA', a: 'C', b: 'A', dir: true }];
+  var Dc = [{ id: 'BA', a: 'Bp', b: 'Ap', dir: true }, { id: 'CB', a: 'Cp', b: 'Bp', dir: true }, { id: 'AC', a: 'Ap', b: 'Cp', dir: true }];
+  var leftIds = D.map(function (e) { return e.id; });
+  var rightIds = Dc.map(function (e) { return e.id; });
+  window.VIZ_CONFIGS['ex143'] = { kind: 'graph', label: 'A digraph D and its converse D-prime', w: 360, h: 220, r: 16,
+    nodes: [
+      { id: 'A', x: 60, y: 40, label: 'A' }, { id: 'B', x: 20, y: 170, label: 'B' }, { id: 'C', x: 110, y: 170, label: 'C' },
+      { id: 'Ap', x: 250, y: 40, label: 'A' }, { id: 'Bp', x: 210, y: 170, label: 'B' }, { id: 'Cp', x: 300, y: 170, label: 'C' }
+    ],
+    edges: D.concat(Dc),
+    steps: [
+      { show: [], hl: [], hn: {}, text: 'Left: the digraph D. Right: its converse D-prime, with every arc reversed. Both have vertices A, B, C.' },
+      { show: leftIds, hl: leftIds, hn: {}, text: 'D has three arcs: A to B, B to C, and C to A. This is a directed 3-cycle.' },
+      { show: rightIds, hl: rightIds, hn: {}, text: 'D-prime has the reversed arcs: B to A, C to B, and A to C. This is also a directed 3-cycle, traversed the other way.' },
+      { show: leftIds.concat(rightIds), hl: [], hn: { A: 'c1', B: 'c2', C: 'colR', Ap: 'c1', Bp: 'colR', Cp: 'c2' }, tag: { A: 'A to A', B: 'B to C', C: 'C to B', Ap: 'A to A', Bp: 'C to B', Cp: 'B to C' }, text: 'Isomorphism: send A to A, B to C and C to B. The arc A to B becomes A to C, which is an arc of D-prime. The arc B to C becomes C to B, and C to A becomes B to A. So D is isomorphic to its converse.' }
+    ] };
+})();
+
+/* ================= Exercise 1.4: the labelling of the two Petersen drawings ================= */
+(function () {
+  var L = [['O1','O2'],['O2','O3'],['O3','O4'],['O4','O5'],['O5','O1'],['O1','I1'],['O2','I2'],['O5','I3'],['O3','I4'],['O4','I5'],['I1','I4'],['I1','I5'],['I2','I3'],['I2','I5'],['I3','I4']];
+  var R = [['T1','T2'],['T1','L'],['T2','R'],['T1','M2'],['T2','M1'],['M1','C'],['M2','C'],['C','D'],['M1','B1'],['M2','B2'],['L','D'],['R','D'],['L','B1'],['R','B2'],['B1','B2']];
+  var Lids = L.map(function (p) { return 'L' + p[0] + p[1]; });
+  var Rids = R.map(function (p) { return 'R' + p[0] + p[1]; });
+  var nodes = [
+    { id: 'O1', x: 200, y: 35, label: 'O1' }, { id: 'O2', x: 50, y: 135, label: 'O2' }, { id: 'O3', x: 110, y: 265, label: 'O3' },
+    { id: 'O4', x: 290, y: 265, label: 'O4' }, { id: 'O5', x: 350, y: 135, label: 'O5' },
+    { id: 'I1', x: 200, y: 105, label: 'I1' }, { id: 'I2', x: 130, y: 160, label: 'I2' }, { id: 'I3', x: 270, y: 160, label: 'I3' },
+    { id: 'I4', x: 160, y: 215, label: 'I4' }, { id: 'I5', x: 240, y: 215, label: 'I5' },
+    { id: 'T1', x: 470, y: 35, label: 'T1' }, { id: 'T2', x: 650, y: 35, label: 'T2' }, { id: 'L', x: 400, y: 130, label: 'L' },
+    { id: 'R', x: 720, y: 130, label: 'R' }, { id: 'M1', x: 530, y: 110, label: 'M1' }, { id: 'M2', x: 600, y: 110, label: 'M2' },
+    { id: 'C', x: 565, y: 160, label: 'C' }, { id: 'D', x: 565, y: 215, label: 'D' }, { id: 'B1', x: 450, y: 265, label: 'B1' }, { id: 'B2', x: 680, y: 265, label: 'B2' }
+  ];
+  var edges = L.map(function (p) { return { id: 'L' + p[0] + p[1], a: p[0], b: p[1] }; })
+    .concat(R.map(function (p) { return { id: 'R' + p[0] + p[1], a: p[0], b: p[1] }; }));
+  var map = { B2: 'O1', M2: 'O2', T1: 'O3', T2: 'O4', R: 'O5', B1: 'I1', C: 'I2', D: 'I3', L: 'I4', M1: 'I5' };
+  var lab = {}; Object.keys(map).forEach(function (k) { lab[k] = map[k]; });
+  var labL = { O1: 'O1', O2: 'O2', O3: 'O3', O4: 'O4', O5: 'O5', I1: 'I1', I2: 'I2', I3: 'I3', I4: 'I4', I5: 'I5' };
+  window.VIZ_CONFIGS['ex14'] = { kind: 'graph', label: 'Exercise 1.4: the labelling of the two Petersen drawings', w: 760, h: 300, r: 15,
+    nodes: nodes, edges: edges,
+    steps: [
+      { show: [], hl: [], hn: {}, text: 'Left: the outer ring O1 to O5 and the inner star I1 to I5. Right: the same shape with the names T1, T2, L, R, M1, M2, C, D, B1, B2.' },
+      { show: Lids, hl: Lids, hn: {}, text: 'Left graph: 15 edges. Outer ring: O1O2, O2O3, O3O4, O4O5, O5O1. Spokes: O1I1, O2I2, O3I4, O4I5, O5I3. Inner star: I1I4, I1I5, I2I3, I2I5, I3I4.' },
+      { show: Lids.concat(Rids), hl: Rids, hn: {}, text: 'Right graph: 15 edges with the names T, L, R, M, C, D, B.' },
+      { show: Lids.concat(Rids), hl: [], hn: {}, label: lab, text: 'Relabel the right graph with the matching: B2 becomes O1, M2 becomes O2, T1 becomes O3, T2 becomes O4, R becomes O5, B1 becomes I1, C becomes I2, D becomes I3, L becomes I4, M1 becomes I5.' },
+      { show: Lids.concat(Rids), hl: ['LO1O2', 'RM2B2'], hn: {}, label: lab, text: 'Check one edge: O1O2 on the left matches B2M2 on the right, and B2M2 is an edge. Doing this for all 15 edges shows the labelled graphs are the same.' }
+    ] };
+})();
+
+/* ================= Exercise 1.4: easier labelling, numbers 1 to 10 on both graphs ================= */
+(function () {
+  var L = [['O1','O2'],['O2','O3'],['O3','O4'],['O4','O5'],['O5','O1'],['O1','I1'],['O2','I2'],['O5','I3'],['O3','I4'],['O4','I5'],['I1','I4'],['I1','I5'],['I2','I3'],['I2','I5'],['I3','I4']];
+  var R = [['T1','T2'],['T1','L'],['T2','R'],['T1','M2'],['T2','M1'],['M1','C'],['M2','C'],['C','D'],['M1','B1'],['M2','B2'],['L','D'],['R','D'],['L','B1'],['R','B2'],['B1','B2']];
+  var Lids = L.map(function (p) { return 'L' + p[0] + p[1]; });
+  var Rids = R.map(function (p) { return 'R' + p[0] + p[1]; });
+  var numL = { O1: '1', O2: '2', O3: '3', O4: '4', O5: '5', I1: '6', I2: '7', I3: '8', I4: '9', I5: '10' };
+  var numR = { B2: '1', M2: '2', T1: '3', T2: '4', R: '5', B1: '6', C: '7', D: '8', L: '9', M1: '10' };
+  var nodes = [
+    { id: 'O1', x: 200, y: 35, label: '1' }, { id: 'O2', x: 50, y: 135, label: '2' }, { id: 'O3', x: 110, y: 265, label: '3' },
+    { id: 'O4', x: 290, y: 265, label: '4' }, { id: 'O5', x: 350, y: 135, label: '5' },
+    { id: 'I1', x: 200, y: 105, label: '6' }, { id: 'I2', x: 130, y: 160, label: '7' }, { id: 'I3', x: 270, y: 160, label: '8' },
+    { id: 'I4', x: 160, y: 215, label: '9' }, { id: 'I5', x: 240, y: 215, label: '10' },
+    { id: 'T1', x: 470, y: 35, label: 'T1' }, { id: 'T2', x: 650, y: 35, label: 'T2' }, { id: 'L', x: 400, y: 130, label: 'L' },
+    { id: 'R', x: 720, y: 130, label: 'R' }, { id: 'M1', x: 530, y: 110, label: 'M1' }, { id: 'M2', x: 600, y: 110, label: 'M2' },
+    { id: 'C', x: 565, y: 160, label: 'C' }, { id: 'D', x: 565, y: 215, label: 'D' }, { id: 'B1', x: 450, y: 265, label: 'B1' }, { id: 'B2', x: 680, y: 265, label: 'B2' }
+  ];
+  var edges = L.map(function (p) { return { id: 'L' + p[0] + p[1], a: p[0], b: p[1] }; })
+    .concat(R.map(function (p) { return { id: 'R' + p[0] + p[1], a: p[0], b: p[1] }; }));
+  var rightNums = {}; Object.keys(numR).forEach(function (k) { rightNums[k] = numR[k]; });
+  window.VIZ_CONFIGS['ex14'] = { kind: 'graph', label: 'Exercise 1.4: the labelling with numbers 1 to 10', w: 760, h: 300, r: 15,
+    nodes: nodes, edges: edges,
+    steps: [
+      { show: [], hl: [], hn: {}, label: numL, text: 'Left graph G: the outer ring has the numbers 1 to 5. The inner vertices are 6 to 10, each numbered by the outer vertex it is joined to (6 to 1, 7 to 2, 8 to 5, 9 to 3, 10 to 4).' },
+      { show: Lids, hl: Lids, hn: {}, label: numL, text: 'Left graph edges: 12, 23, 34, 45, 15, the spokes 1-6, 2-7, 3-9, 4-10, 5-8, and the inner edges 6-9, 6-10, 7-8, 7-10, 8-9.' },
+      { show: Lids.concat(Rids), hl: Rids, hn: {}, label: rightNums, text: 'Right graph H: label each vertex by the number it is matched with. B2 is 1, M2 is 2, T1 is 3, T2 is 4, R is 5, B1 is 6, C is 7, D is 8, L is 9, M1 is 10.' },
+      { show: Lids.concat(Rids), hl: [], hn: {}, label: rightNums, text: 'Now the right graph has edges 12, 23, 34, 45, 15, 1-6, 2-7, 3-9, 4-10, 5-8, 6-9, 6-10, 7-8, 7-10, 8-9. These are exactly the same 15 edges as the left graph.' },
+      { show: Lids.concat(Rids), hl: ['LO1O2', 'RM2B2'], hn: {}, label: rightNums, text: 'Each vertex has the same number on both sides, so the matching is "same number to same number". The edges match in both directions, so the graphs are isomorphic.' }
+    ] };
+})();
+
+/* ================= Exercise 1.5: degree-2 vertices adjacent in one graph only ================= */
+(function () {
+  var Lp = [['A','B'],['B','C'],['C','D'],['D','A'],['A','p'],['p','q'],['q','r'],['r','s'],['s','p'],['r','C']];
+  var Rp = [['TL','TR'],['TR','BR'],['BR','BL'],['BL','TL'],['TL','p2'],['TR','q2'],['p2','q2'],['p2','r2'],['q2','s2'],['r2','s2']];
+  var Lids = Lp.map(function (p) { return 'L' + p[0] + p[1]; });
+  var Rids = Rp.map(function (p) { return 'R' + p[0] + p[1]; });
+  var nodes = [
+    { id: 'A', x: 40, y: 30, label: 'A' }, { id: 'B', x: 260, y: 30, label: 'B' }, { id: 'C', x: 260, y: 250, label: 'C' }, { id: 'D', x: 40, y: 250, label: 'D' },
+    { id: 'p', x: 110, y: 100, label: 'p' }, { id: 'q', x: 190, y: 100, label: 'q' }, { id: 'r', x: 190, y: 180, label: 'r' }, { id: 's', x: 110, y: 180, label: 's' },
+    { id: 'TL', x: 420, y: 30, label: 'TL' }, { id: 'TR', x: 640, y: 30, label: 'TR' }, { id: 'BR', x: 640, y: 250, label: 'BR' }, { id: 'BL', x: 420, y: 250, label: 'BL' },
+    { id: 'p2', x: 490, y: 100, label: 'p' }, { id: 'q2', x: 570, y: 100, label: 'q' }, { id: 'r2', x: 490, y: 180, label: 'r' }, { id: 's2', x: 570, y: 180, label: 's' }
+  ];
+  var edges = Lp.map(function (p) { return { id: 'L' + p[0] + p[1], a: p[0], b: p[1] }; })
+    .concat(Rp.map(function (p) { return { id: 'R' + p[0] + p[1], a: p[0], b: p[1] }; }));
+  var degL = { B: 'c2', D: 'c2', q: 'c2', s: 'c2' };
+  var degR = { BR: 'c2', BL: 'c2', r2: 'c2', s2: 'c2' };
+  window.VIZ_CONFIGS['ex15'] = { kind: 'graph', label: 'Exercise 1.5: degree-2 vertices', w: 720, h: 290, r: 15,
+    nodes: nodes, edges: edges,
+    steps: [
+      { show: [], hl: [], hn: {}, text: 'Two graphs with 8 vertices and 10 edges each. Vertices of degree 2 are the ones to watch.' },
+      { show: Lids, hl: [], hn: degL, deg: Lids, text: 'Left graph: the degree-2 vertices are B, D, q and s. No two of them are joined. B is joined to A and C, D to A and C, q to p and r, and s to r and p.' },
+      { show: Lids.concat(Rids), hl: [], hn: degR, deg: Rids, text: 'Right graph: the degree-2 vertices are BR, BL, r and s. BR is joined to BL, and r is joined to s. So they are adjacent in pairs.' },
+      { show: Lids.concat(Rids), hl: ['RBRBL', 'Rr2s2'], hn: degR, text: 'An isomorphism keeps adjacency. The adjacent pair BR and BL would have to go to two adjacent degree-2 vertices on the left. There are none. So no isomorphism maps one graph onto the other.' }
+    ] };
+})();
+
+/* ================= Exercise 1.4: reverted labelling (O and I on the left, the book's names on the right) ================= */
+(function () {
+  var L = [['O1','O2'],['O2','O3'],['O3','O4'],['O4','O5'],['O5','O1'],['O1','I1'],['O2','I2'],['O5','I3'],['O3','I4'],['O4','I5'],['I1','I4'],['I1','I5'],['I2','I3'],['I2','I5'],['I3','I4']];
+  var R = [['T1','T2'],['T1','L'],['T2','R'],['T1','M2'],['T2','M1'],['M1','C'],['M2','C'],['C','D'],['M1','B1'],['M2','B2'],['L','D'],['R','D'],['L','B1'],['R','B2'],['B1','B2']];
+  var Lids = L.map(function (p) { return 'L' + p[0] + p[1]; });
+  var Rids = R.map(function (p) { return 'R' + p[0] + p[1]; });
+  var map = { B2: 'O1', M2: 'O2', T1: 'O3', T2: 'O4', R: 'O5', B1: 'I1', C: 'I2', D: 'I3', L: 'I4', M1: 'I5' };
+  var nodes = [
+    { id: 'O1', x: 200, y: 35, label: 'O1' }, { id: 'O2', x: 50, y: 135, label: 'O2' }, { id: 'O3', x: 110, y: 265, label: 'O3' },
+    { id: 'O4', x: 290, y: 265, label: 'O4' }, { id: 'O5', x: 350, y: 135, label: 'O5' },
+    { id: 'I1', x: 200, y: 105, label: 'I1' }, { id: 'I2', x: 130, y: 160, label: 'I2' }, { id: 'I3', x: 270, y: 160, label: 'I3' },
+    { id: 'I4', x: 160, y: 215, label: 'I4' }, { id: 'I5', x: 240, y: 215, label: 'I5' },
+    { id: 'T1', x: 470, y: 35, label: 'T1' }, { id: 'T2', x: 650, y: 35, label: 'T2' }, { id: 'L', x: 400, y: 130, label: 'L' },
+    { id: 'R', x: 720, y: 130, label: 'R' }, { id: 'M1', x: 530, y: 110, label: 'M1' }, { id: 'M2', x: 600, y: 110, label: 'M2' },
+    { id: 'C', x: 565, y: 160, label: 'C' }, { id: 'D', x: 565, y: 215, label: 'D' }, { id: 'B1', x: 450, y: 265, label: 'B1' }, { id: 'B2', x: 680, y: 265, label: 'B2' }
+  ];
+  var edges = L.map(function (p) { return { id: 'L' + p[0] + p[1], a: p[0], b: p[1] }; })
+    .concat(R.map(function (p) { return { id: 'R' + p[0] + p[1], a: p[0], b: p[1] }; }));
+  window.VIZ_CONFIGS['ex14'] = { kind: 'graph', label: 'Exercise 1.4: the labelling of the two Petersen drawings', w: 760, h: 300, r: 15,
+    nodes: nodes, edges: edges,
+    steps: [
+      { show: [], hl: [], hn: {}, text: 'Left: the outer ring O1 to O5 and the inner star I1 to I5. Right: the same shape with the names T1, T2, L, R, M1, M2, C, D, B1, B2.' },
+      { show: Lids, hl: Lids, hn: {}, text: 'Left graph: 15 edges. Outer ring: O1O2, O2O3, O3O4, O4O5, O5O1. Spokes: O1I1, O2I2, O3I4, O4I5, O5I3. Inner star: I1I4, I1I5, I2I3, I2I5, I3I4.' },
+      { show: Lids.concat(Rids), hl: Rids, hn: {}, text: 'Right graph: 15 edges with the names T, L, R, M, C, D, B.' },
+      { show: Lids.concat(Rids), hl: [], hn: {}, label: map, text: 'Relabel the right graph with the matching: B2 becomes O1, M2 becomes O2, T1 becomes O3, T2 becomes O4, R becomes O5, B1 becomes I1, C becomes I2, D becomes I3, L becomes I4, M1 becomes I5.' },
+      { show: Lids.concat(Rids), hl: ['LO1O2', 'RM2B2'], hn: {}, label: map, text: 'Check one edge: O1O2 on the left matches B2M2 on the right, and B2M2 is an edge. Doing this for all 15 edges shows the labelled graphs are the same.' }
+    ] };
+})();
+
+/* ================= Exercise 1.19: graphs and their complements ================= */
+(function () {
+  function pairsOf(list) { var out = []; for (var i = 0; i < list.length; i++) for (var j = i + 1; j < list.length; j++) out.push([list[i], list[j]]); return out; }
+  function mk(name, label, nodes, origEdges, compEdges, texts, w, h) {
+    var E = origEdges.map(function (p) { return { id: 'O' + p[0] + p[1], a: p[0], b: p[1] }; })
+      .concat(compEdges.map(function (p) { return { id: 'C' + p[0] + p[1], a: p[0], b: p[1] }; }));
+    var oIds = origEdges.map(function (p) { return 'O' + p[0] + p[1]; });
+    var cIds = compEdges.map(function (p) { return 'C' + p[0] + p[1]; });
+    window.VIZ_CONFIGS[name] = { kind: 'graph', label: label, w: w, h: h, r: 14, nodes: nodes, edges: E,
+      steps: [
+        { show: oIds, hl: oIds, hn: {}, text: texts[0] },
+        { show: cIds, hl: cIds, hn: {}, text: texts[1] }
+      ] };
+  }
+  // 1.13: triangle A,B,C with pendant D at C. Left original, right complement (A-D, B-D; C isolated)
+  mk('ex119a', 'Figure 1.13 and its complement', [
+    { id: 'A', x: 30, y: 150, label: 'A' }, { id: 'B', x: 150, y: 150, label: 'B' }, { id: 'C', x: 90, y: 40, label: 'C' }, { id: 'D', x: 200, y: 40, label: 'D' },
+    { id: 'A2', x: 330, y: 150, label: 'A' }, { id: 'B2', x: 450, y: 150, label: 'B' }, { id: 'C2', x: 390, y: 40, label: 'C' }, { id: 'D2', x: 500, y: 40, label: 'D' }
+  ], [['A', 'B'], ['B', 'C'], ['C', 'A'], ['C', 'D']],
+    [['A2', 'D2'], ['B2', 'D2']],
+    ['Left: Figure 1.13. The triangle A, B, C and the pendant edge CD. Its edges are AB, BC, CA and CD.', 'Right: the complement. Two vertices are joined in the complement exactly when they are not joined in the graph. The complement has AD and BD only. C is isolated, so it is not joined to anything.'], 540, 200);
+  // 1.14: five vertices p,q,r,s,t
+  mk('ex119b', 'Figure 1.14 and its complement', [
+    { id: 'p', x: 50, y: 200, label: 'p' }, { id: 'q', x: 100, y: 70, label: 'q' }, { id: 'r', x: 160, y: 200, label: 'r' }, { id: 's', x: 210, y: 70, label: 's' }, { id: 't', x: 270, y: 200, label: 't' },
+    { id: 'p2', x: 370, y: 200, label: 'p' }, { id: 'q2', x: 420, y: 70, label: 'q' }, { id: 'r2', x: 480, y: 200, label: 'r' }, { id: 's2', x: 530, y: 70, label: 's' }, { id: 't2', x: 590, y: 200, label: 't' }
+  ], [['p', 'q'], ['q', 'r'], ['p', 'r'], ['r', 's'], ['s', 't'], ['r', 't'], ['q', 's']],
+    [['p2', 's2'], ['p2', 't2'], ['q2', 't2']],
+    ['Left: Figure 1.14. The edges are pq, qr, pr, rs, st, rt and qs. There are 7 edges.', 'Right: the complement has the edges ps, pt and qt, which are the pairs that are not joined on the left. So the complement is the path s, p, t, q. The vertex r is isolated.'], 640, 240);
+  // 1.15: K(3,3) drawn as a hexagon with three long diagonals; complement is two triangles
+  var hex = { a1: [60, 40], a2: [160, 40], a3: [210, 130], b1: [160, 220], b2: [60, 220], b3: [10, 130] };
+  var nodes15 = Object.keys(hex).map(function (k) { return { id: k, x: hex[k][0], y: hex[k][1], label: k }; });
+  var k33 = [['a1','b1'],['a1','b2'],['a1','b3'],['a2','b1'],['a2','b2'],['a2','b3'],['a3','b1'],['a3','b2'],['a3','b3']];
+  var tri = [{ id: 'x1', x: 330, y: 40, label: 'a1' }, { id: 'x2', x: 300, y: 150, label: 'a2' }, { id: 'x3', x: 370, y: 150, label: 'a3' },
+             { id: 'y1', x: 480, y: 40, label: 'b1' }, { id: 'y2', x: 450, y: 150, label: 'b2' }, { id: 'y3', x: 520, y: 150, label: 'b3' }];
+  var all15 = nodes15.map(function (n) { return n; }).concat(tri);
+  var E15 = k33.map(function (p, i) { return { id: 'O' + p[0] + p[1], a: p[0], b: p[1] }; })
+    .concat([['x1','x2'],['x2','x3'],['x1','x3'],['y1','y2'],['y2','y3'],['y1','y3']].map(function (p) { return { id: 'C' + p[0] + p[1], a: p[0], b: p[1] }; }));
+  var oIds15 = k33.map(function (p) { return 'O' + p[0] + p[1]; });
+  var cIds15 = ['x1x2','x2x3','x1x3','y1y2','y2y3','y1y3'].map(function (x) { return 'C' + x; });
+  window.VIZ_CONFIGS['ex119c'] = { kind: 'graph', label: 'Figure 1.15 and its complement', w: 600, h: 240, r: 14,
+    nodes: all15, edges: E15,
+    steps: [
+      { show: oIds15, hl: oIds15, hn: {}, text: 'Left: Figure 1.15, six vertices and nine edges. Each vertex is joined to the three vertices of the other side, so it is K(3,3).' },
+      { show: cIds15, hl: cIds15, hn: {}, text: 'Right: the complement. Pairs on the same side are not joined in K(3,3), so they are joined in the complement. The complement is two triangles: a1, a2, a3 and b1, b2, b3.' }
+    ] };
+})();
+
+/* ================= Exercise 1.19 (corrected): the pendant edge of Figure 1.13 is BD ================= */
+(function () {
+  var nodes = [
+    { id: 'A', x: 30, y: 150, label: 'A' }, { id: 'B', x: 90, y: 40, label: 'B' }, { id: 'C', x: 150, y: 150, label: 'C' }, { id: 'D', x: 200, y: 40, label: 'D' },
+    { id: 'A2', x: 330, y: 150, label: 'A' }, { id: 'B2', x: 390, y: 40, label: 'B' }, { id: 'C2', x: 450, y: 150, label: 'C' }, { id: 'D2', x: 500, y: 40, label: 'D' }
+  ];
+  var orig = ['OAB', 'OBC', 'OCA', 'OBD'];
+  var comp = ['CAD', 'CCD'];
+  window.VIZ_CONFIGS['ex119a'] = { kind: 'graph', label: 'Figure 1.13 and its complement', w: 540, h: 200, r: 14,
+    nodes: nodes,
+    edges: [
+      { id: 'OAB', a: 'A', b: 'B' }, { id: 'OBC', a: 'B', b: 'C' }, { id: 'OCA', a: 'C', b: 'A' }, { id: 'OBD', a: 'B', b: 'D' },
+      { id: 'CAD', a: 'A2', b: 'D2' }, { id: 'CCD', a: 'C2', b: 'D2' }
+    ],
+    steps: [
+      { show: orig, hl: orig, hn: {}, text: 'Left: Figure 1.13. The triangle A, B, C, and the pendant edge BD. Its edges are AB, BC, CA and BD.' },
+      { show: comp, hl: comp, hn: { B2: 'c2' }, text: 'Right: the complement. The complement has AD and CD, the pairs that are not joined on the left. So it is the path A-D-C. B is joined to A, C and D on the left, so B is isolated in the complement.' }
+    ] };
+})();
+
+/* ================= Exercise 1.19 (vertices kept in place, only the pendant edge moved to B) ================= */
+(function () {
+  var nodes = [
+    { id: 'A', x: 30, y: 150, label: 'A' }, { id: 'B', x: 150, y: 150, label: 'B' }, { id: 'C', x: 90, y: 40, label: 'C' }, { id: 'D', x: 200, y: 40, label: 'D' },
+    { id: 'A2', x: 330, y: 150, label: 'A' }, { id: 'B2', x: 450, y: 150, label: 'B' }, { id: 'C2', x: 390, y: 40, label: 'C' }, { id: 'D2', x: 500, y: 40, label: 'D' }
+  ];
+  var orig = ['OAB', 'OBC', 'OCA', 'OBD'];
+  var comp = ['CAD', 'CCD'];
+  window.VIZ_CONFIGS['ex119a'] = { kind: 'graph', label: 'Figure 1.13 and its complement', w: 540, h: 200, r: 14,
+    nodes: nodes,
+    edges: [
+      { id: 'OAB', a: 'A', b: 'B' }, { id: 'OBC', a: 'B', b: 'C' }, { id: 'OCA', a: 'C', b: 'A' }, { id: 'OBD', a: 'B', b: 'D' },
+      { id: 'CAD', a: 'A2', b: 'D2' }, { id: 'CCD', a: 'C2', b: 'D2' }
+    ],
+    steps: [
+      { show: orig, hl: orig, hn: {}, text: 'Left: Figure 1.13. The triangle A, B, C, and the pendant edge BD. Its edges are AB, BC, CA and BD.' },
+      { show: comp, hl: comp, hn: { B2: 'c2' }, text: 'Right: the complement. The complement has AD and CD, the pairs that are not joined on the left. So it is the path A-D-C. B is joined to A, C and D on the left, so B is isolated in the complement.' }
+    ] };
+})();
+
+/* ================= Challenge 1.51: self-complementary graphs ================= */
+(function(){
+window.VIZ_CONFIGS["ex151a"] = {"kind": "graph", "label": "P(4) and its complement", "w": 600, "h": 200, "r": 14, "nodes": [{"id": "g1", "x": 40, "y": 60, "label": "1"}, {"id": "g2", "x": 110, "y": 60, "label": "2"}, {"id": "g3", "x": 180, "y": 60, "label": "3"}, {"id": "g4", "x": 250, "y": 60, "label": "4"}, {"id": "h1", "x": 340, "y": 60, "label": "1"}, {"id": "h2", "x": 410, "y": 60, "label": "2"}, {"id": "h3", "x": 480, "y": 60, "label": "3"}, {"id": "h4", "x": 550, "y": 60, "label": "4"}], "edges": [{"id": "G1_2", "a": "g1", "b": "g2"}, {"id": "G2_3", "a": "g2", "b": "g3"}, {"id": "G3_4", "a": "g3", "b": "g4"}, {"id": "C1_3", "a": "h1", "b": "h3"}, {"id": "C1_4", "a": "h1", "b": "h4"}, {"id": "C2_4", "a": "h2", "b": "h4"}], "steps": [{"show": ["G1_2", "G2_3", "G3_4"], "hl": ["G1_2", "G2_3", "G3_4"], "hn": {}, "text": "Left: the graph G with 3 edges."}, {"show": ["G1_2", "G2_3", "G3_4", "C1_3", "C1_4", "C2_4"], "hl": ["C1_3", "C1_4", "C2_4"], "hn": {}, "text": "Right: its complement. A pair is an edge of the complement exactly when it is not an edge of G. The complement also has 3 edges, so the counts match."}, {"show": ["G1_2", "G2_3", "G3_4", "C1_3", "C1_4", "C2_4"], "hl": [], "hn": {}, "label": {"h1": "2", "h2": "4", "h3": "1", "h4": "3"}, "text": "Relabel the complement: each vertex gets the number of the vertex it is matched with (vertex 1 of the complement is named 2, and so on). Now the complement has exactly the edges of G, so G is isomorphic to its complement."}]};
+window.VIZ_CONFIGS["ex151b"] = {"kind": "graph", "label": "C(5) and its complement", "w": 540, "h": 240, "r": 14, "nodes": [{"id": "g1", "x": 90.0, "y": 40.0, "label": "1"}, {"id": "g2", "x": 166.0845213036123, "y": 95.2786404500042, "label": "2"}, {"id": "g3", "x": 137.02282018339787, "y": 184.72135954999578, "label": "3"}, {"id": "g4", "x": 42.97717981660216, "y": 184.72135954999578, "label": "4"}, {"id": "g5", "x": 13.915478696387709, "y": 95.27864045000422, "label": "5"}, {"id": "h1", "x": 390.0, "y": 40.0, "label": "1"}, {"id": "h2", "x": 466.0845213036123, "y": 95.2786404500042, "label": "2"}, {"id": "h3", "x": 437.02282018339787, "y": 184.72135954999578, "label": "3"}, {"id": "h4", "x": 342.9771798166022, "y": 184.72135954999578, "label": "4"}, {"id": "h5", "x": 313.9154786963877, "y": 95.27864045000422, "label": "5"}], "edges": [{"id": "G1_2", "a": "g1", "b": "g2"}, {"id": "G2_3", "a": "g2", "b": "g3"}, {"id": "G3_4", "a": "g3", "b": "g4"}, {"id": "G4_5", "a": "g4", "b": "g5"}, {"id": "G1_5", "a": "g1", "b": "g5"}, {"id": "C1_3", "a": "h1", "b": "h3"}, {"id": "C1_4", "a": "h1", "b": "h4"}, {"id": "C2_4", "a": "h2", "b": "h4"}, {"id": "C2_5", "a": "h2", "b": "h5"}, {"id": "C3_5", "a": "h3", "b": "h5"}], "steps": [{"show": ["G1_2", "G2_3", "G3_4", "G4_5", "G1_5"], "hl": ["G1_2", "G2_3", "G3_4", "G4_5", "G1_5"], "hn": {}, "text": "Left: the graph G with 5 edges."}, {"show": ["G1_2", "G2_3", "G3_4", "G4_5", "G1_5", "C1_3", "C1_4", "C2_4", "C2_5", "C3_5"], "hl": ["C1_3", "C1_4", "C2_4", "C2_5", "C3_5"], "hn": {}, "text": "Right: its complement. A pair is an edge of the complement exactly when it is not an edge of G. The complement also has 5 edges, so the counts match."}, {"show": ["G1_2", "G2_3", "G3_4", "G4_5", "G1_5", "C1_3", "C1_4", "C2_4", "C2_5", "C3_5"], "hl": [], "hn": {}, "label": {"h1": "1", "h2": "4", "h3": "2", "h4": "5", "h5": "3"}, "text": "Relabel the complement: each vertex gets the number of the vertex it is matched with (vertex 1 of the complement is named 1, and so on). Now the complement has exactly the edges of G, so G is isomorphic to its complement."}]};
+window.VIZ_CONFIGS["ex151c"] = {"kind": "graph", "label": "The bull and its complement", "w": 540, "h": 220, "r": 14, "nodes": [{"id": "g1", "x": 90, "y": 40, "label": "1"}, {"id": "g2", "x": 50, "y": 150, "label": "2"}, {"id": "g3", "x": 130, "y": 150, "label": "3"}, {"id": "g4", "x": 170, "y": 40, "label": "4"}, {"id": "g5", "x": 10, "y": 150, "label": "5"}, {"id": "h1", "x": 390, "y": 40, "label": "1"}, {"id": "h2", "x": 350, "y": 150, "label": "2"}, {"id": "h3", "x": 430, "y": 150, "label": "3"}, {"id": "h4", "x": 470, "y": 40, "label": "4"}, {"id": "h5", "x": 310, "y": 150, "label": "5"}], "edges": [{"id": "G1_2", "a": "g1", "b": "g2"}, {"id": "G2_3", "a": "g2", "b": "g3"}, {"id": "G1_3", "a": "g1", "b": "g3"}, {"id": "G1_4", "a": "g1", "b": "g4"}, {"id": "G2_5", "a": "g2", "b": "g5"}, {"id": "C1_5", "a": "h1", "b": "h5"}, {"id": "C2_4", "a": "h2", "b": "h4"}, {"id": "C3_4", "a": "h3", "b": "h4"}, {"id": "C3_5", "a": "h3", "b": "h5"}, {"id": "C4_5", "a": "h4", "b": "h5"}], "steps": [{"show": ["G1_2", "G2_3", "G1_3", "G1_4", "G2_5"], "hl": ["G1_2", "G2_3", "G1_3", "G1_4", "G2_5"], "hn": {}, "text": "Left: the graph G with 5 edges."}, {"show": ["G1_2", "G2_3", "G1_3", "G1_4", "G2_5", "C1_5", "C2_4", "C3_4", "C3_5", "C4_5"], "hl": ["C1_5", "C2_4", "C3_4", "C3_5", "C4_5"], "hn": {}, "text": "Right: its complement. A pair is an edge of the complement exactly when it is not an edge of G. The complement also has 5 edges, so the counts match."}, {"show": ["G1_2", "G2_3", "G1_3", "G1_4", "G2_5", "C1_5", "C2_4", "C3_4", "C3_5", "C4_5"], "hl": [], "hn": {}, "label": {"h1": "4", "h2": "5", "h3": "3", "h4": "2", "h5": "1"}, "text": "Relabel the complement: each vertex gets the number of the vertex it is matched with (vertex 1 of the complement is named 4, and so on). Now the complement has exactly the edges of G, so G is isomorphic to its complement."}]};
+window.VIZ_CONFIGS["ex151d"] = {"kind": "graph", "label": "An 8-vertex self-complementary graph and its complement", "w": 500, "h": 280, "r": 14, "nodes": [{"id": "g1", "x": 130.0, "y": 35.0, "label": "1"}, {"id": "g2", "x": 204.2462120245875, "y": 65.75378797541252, "label": "2"}, {"id": "g3", "x": 235.0, "y": 140.0, "label": "3"}, {"id": "g4", "x": 204.2462120245875, "y": 214.24621202458746, "label": "4"}, {"id": "g5", "x": 130.0, "y": 245.0, "label": "5"}, {"id": "g6", "x": 55.75378797541252, "y": 214.2462120245875, "label": "6"}, {"id": "g7", "x": 25.0, "y": 140.0, "label": "7"}, {"id": "g8", "x": 55.75378797541249, "y": 65.75378797541252, "label": "8"}, {"id": "h1", "x": 460.0, "y": 35.0, "label": "1"}, {"id": "h2", "x": 534.2462120245875, "y": 65.75378797541252, "label": "2"}, {"id": "h3", "x": 565.0, "y": 140.0, "label": "3"}, {"id": "h4", "x": 534.2462120245875, "y": 214.24621202458746, "label": "4"}, {"id": "h5", "x": 460.0, "y": 245.0, "label": "5"}, {"id": "h6", "x": 385.75378797541254, "y": 214.2462120245875, "label": "6"}, {"id": "h7", "x": 355.0, "y": 140.0, "label": "7"}, {"id": "h8", "x": 385.7537879754125, "y": 65.75378797541252, "label": "8"}], "edges": [{"id": "G1_3", "a": "g1", "b": "g3"}, {"id": "G1_5", "a": "g1", "b": "g5"}, {"id": "G1_6", "a": "g1", "b": "g6"}, {"id": "G1_8", "a": "g1", "b": "g8"}, {"id": "G2_4", "a": "g2", "b": "g4"}, {"id": "G2_6", "a": "g2", "b": "g6"}, {"id": "G3_8", "a": "g3", "b": "g8"}, {"id": "G4_6", "a": "g4", "b": "g6"}, {"id": "G4_7", "a": "g4", "b": "g7"}, {"id": "G4_8", "a": "g4", "b": "g8"}, {"id": "G5_6", "a": "g5", "b": "g6"}, {"id": "G5_7", "a": "g5", "b": "g7"}, {"id": "G6_8", "a": "g6", "b": "g8"}, {"id": "G7_8", "a": "g7", "b": "g8"}, {"id": "C1_2", "a": "h1", "b": "h2"}, {"id": "C1_4", "a": "h1", "b": "h4"}, {"id": "C1_7", "a": "h1", "b": "h7"}, {"id": "C2_3", "a": "h2", "b": "h3"}, {"id": "C2_5", "a": "h2", "b": "h5"}, {"id": "C2_7", "a": "h2", "b": "h7"}, {"id": "C2_8", "a": "h2", "b": "h8"}, {"id": "C3_4", "a": "h3", "b": "h4"}, {"id": "C3_5", "a": "h3", "b": "h5"}, {"id": "C3_6", "a": "h3", "b": "h6"}, {"id": "C3_7", "a": "h3", "b": "h7"}, {"id": "C4_5", "a": "h4", "b": "h5"}, {"id": "C5_8", "a": "h5", "b": "h8"}, {"id": "C6_7", "a": "h6", "b": "h7"}], "steps": [{"show": ["G1_3", "G1_5", "G1_6", "G1_8", "G2_4", "G2_6", "G3_8", "G4_6", "G4_7", "G4_8", "G5_6", "G5_7", "G6_8", "G7_8"], "hl": ["G1_3", "G1_5", "G1_6", "G1_8", "G2_4", "G2_6", "G3_8", "G4_6", "G4_7", "G4_8", "G5_6", "G5_7", "G6_8", "G7_8"], "hn": {}, "text": "Left: the graph G with 14 edges."}, {"show": ["G1_3", "G1_5", "G1_6", "G1_8", "G2_4", "G2_6", "G3_8", "G4_6", "G4_7", "G4_8", "G5_6", "G5_7", "G6_8", "G7_8", "C1_2", "C1_4", "C1_7", "C2_3", "C2_5", "C2_7", "C2_8", "C3_4", "C3_5", "C3_6", "C3_7", "C4_5", "C5_8", "C6_7"], "hl": ["C1_2", "C1_4", "C1_7", "C2_3", "C2_5", "C2_7", "C2_8", "C3_4", "C3_5", "C3_6", "C3_7", "C4_5", "C5_8", "C6_7"], "hn": {}, "text": "Right: its complement. A pair is an edge of the complement exactly when it is not an edge of G. The complement also has 14 edges, so the counts match."}, {"show": ["G1_3", "G1_5", "G1_6", "G1_8", "G2_4", "G2_6", "G3_8", "G4_6", "G4_7", "G4_8", "G5_6", "G5_7", "G6_8", "G7_8", "C1_2", "C1_4", "C1_7", "C2_3", "C2_5", "C2_7", "C2_8", "C3_4", "C3_5", "C3_6", "C3_7", "C4_5", "C5_8", "C6_7"], "hl": [], "hn": {}, "label": {"h1": "7", "h2": "8", "h3": "6", "h4": "5", "h5": "1", "h6": "2", "h7": "4", "h8": "3"}, "text": "Relabel the complement: each vertex gets the number of the vertex it is matched with (vertex 1 of the complement is named 7, and so on). Now the complement has exactly the edges of G, so G is isomorphic to its complement."}]};
+})();
+
+/* ================= Chapter 2 theory figures ================= */
+(function () {
+  var C = window.VIZ_CONFIGS;
+  var pos = { v: [60, 60], w: [200, 60], x: [200, 180], y: [60, 180], z: [270, 120] };
+  var nodes = Object.keys(pos).map(function (k) { return { id: k, x: pos[k][0], y: pos[k][1], label: k }; });
+  var edges = [
+    { id: 'vw', a: 'v', b: 'w' }, { id: 'wx', a: 'w', b: 'x' }, { id: 'xy', a: 'x', b: 'y' }, { id: 'yv', a: 'y', b: 'v' },
+    { id: 'yz', a: 'y', b: 'z' }, { id: 'zx', a: 'z', b: 'x' }, { id: 'xv', a: 'x', b: 'v' }
+  ];
+  var path = ['vw', 'wx', 'xy', 'yz'];
+  var cyc = ['vw', 'wx', 'xy', 'yv'];
+  var ctrail = ['vw', 'wx', 'xy', 'yz', 'zx', 'xv'];
+  C['ch2walk'] = { kind: 'graph', label: 'Walk, trail, path and cycle', w: 340, h: 230, r: 15, nodes: nodes, edges: edges,
+    steps: [
+      { show: path, hl: path, hn: {}, text: 'A path: v, w, x, y, z. Every vertex is different and every edge is used once. This is a path of length 4.' },
+      { show: cyc, hl: cyc, hn: {}, text: 'A cycle: v, w, x, y, back to v. It is a closed path with at least one edge. This is a cycle of length 4.' },
+      { show: ctrail, hl: ctrail, hn: {}, text: 'A closed trail: v, w, x, y, z, x, v. Every edge is used once, but x is visited twice. So it is a trail and not a path.' }
+    ] };
+
+  // bipartite: two-colouring of the 6-cycle
+  var hex = { '1': [160, 30], '2': [260, 90], '3': [260, 180], '4': [160, 240], '5': [60, 180], '6': [60, 90] };
+  var n6 = Object.keys(hex).map(function (k) { return { id: 'h' + k, x: hex[k][0], y: hex[k][1], label: k }; });
+  var e6 = [['1', '2'], ['2', '3'], ['3', '4'], ['4', '5'], ['5', '6'], ['6', '1']].map(function (p) { return { id: 'h' + p[0] + p[1], a: 'h' + p[0], b: 'h' + p[1] }; });
+  C['ch2bip'] = { kind: 'graph', label: 'Two-colouring the 6-cycle', w: 320, h: 270, r: 16, nodes: n6, edges: e6,
+    steps: [
+      { show: [], hl: [], hn: {}, text: 'Start: colour vertex 1 with colour A (green).' },
+      { show: ['h12', 'h61'], hl: ['h12', 'h61'], hn: { h1: 'c1', h2: 'c2', h6: 'c2' }, text: 'Each neighbour of 1 gets the other colour B (blue). So 2 and 6 are blue.' },
+      { show: ['h12', 'h23', 'h61', 'h56'], hl: ['h23', 'h56'], hn: { h1: 'c1', h2: 'c2', h6: 'c2', h3: 'c1', h5: 'c1' }, text: 'The neighbours of 2 and 6 get colour A. So 3 and 5 are green.' },
+      { show: e6.map(function (e) { return e.id; }), hl: ['h34', 'h45'], hn: { h1: 'c1', h2: 'c2', h3: 'c1', h4: 'c2', h5: 'c1', h6: 'c2' }, text: 'The last vertex, 4, is blue. Every edge joins a green and a blue vertex, so the 6-cycle is bipartite. An odd cycle would fail at the last step, because its last vertex would need both colours.' }
+    ] };
+
+  // Eulerian: bowtie, Euler circuit c-a-b-c-d-e-c
+  var bp = { c: [200, 120], a: [90, 40], b: [90, 200], d: [310, 40], e: [310, 200] };
+  var bn = Object.keys(bp).map(function (k) { return { id: k, x: bp[k][0], y: bp[k][1], label: k }; });
+  var be = [['c','a'],['a','b'],['b','c'],['c','d'],['d','e'],['e','c']].map(function (p) { return { id: p[0] + p[1], a: p[0], b: p[1] }; });
+  var seq = ['ca', 'ab', 'bc', 'cd', 'de', 'ec'];
+  var stepsE = [{ show: [], hl: [], hn: { c: 'c1' }, text: 'Every vertex has even degree: c has degree 4, and a, b, d, e each have degree 2. So the graph is Eulerian, by Theorem 2.9. Start at c.' }];
+  for (var k = 1; k <= seq.length; k++) {
+    stepsE.push({ show: seq.slice(0, k), hl: [seq[k - 1]], hn: { c: 'c1' }, text: 'Trail step ' + k + ': follow the edge ' + seq[k - 1] + ' without repeating an edge. ' + (k === seq.length ? 'Back at c after using every edge once: an Eulerian trail.' : '') });
+  }
+  C['ch2euler'] = { kind: 'graph', label: 'An Eulerian trail', w: 380, h: 240, r: 16, nodes: bn, edges: be, steps: stepsE };
+
+  // Hamiltonian: K4 with the cycle 1-2-3-4-1
+  var kp = { '1': [60, 40], '2': [320, 40], '3': [320, 200], '4': [60, 200] };
+  var kn = Object.keys(kp).map(function (k) { return { id: 'k' + k, x: kp[k][0], y: kp[k][1], label: k }; });
+  var ke = [['1','2'],['1','3'],['1','4'],['2','3'],['2','4'],['3','4']].map(function (p) { return { id: 'k' + p[0] + p[1], a: 'k' + p[0], b: 'k' + p[1] }; });
+  var ham = ['k12', 'k23', 'k34', 'k14'];
+  C['ch2ham'] = { kind: 'graph', label: 'A Hamiltonian cycle', w: 380, h: 240, r: 16, nodes: kn, edges: ke,
+    steps: [
+      { show: ke.map(function (e) { return e.id; }), hl: [], hn: {}, text: 'K4: four vertices, every pair joined. Each vertex has degree 3, which is at least n/2 = 2, so Dirac (Corollary 2.17) says it is Hamiltonian.' },
+      { show: ['k12'], hl: ['k12'], hn: {}, text: 'Find a closed walk through every vertex exactly once. Start at 1 and go to 2.' },
+      { show: ['k12', 'k23'], hl: ['k23'], hn: {}, text: 'Go from 2 to 3.' },
+      { show: ['k12', 'k23', 'k34'], hl: ['k34'], hn: {}, text: 'Go from 3 to 4.' },
+      { show: ham, hl: ['k14'], hn: {}, text: 'Go from 4 back to 1. The cycle 1, 2, 3, 4, 1 visits each vertex once. It is a Hamiltonian cycle.' }
+    ] };
+})();
+
+/* ================= Chapter 2 exercise 2.5: a disconnected graph and its complement ================= */
+(function () {
+  var nodes = [
+    { id: 'p1', x: 40, y: 60, label: '1' }, { id: 'p2', x: 40, y: 170, label: '2' }, { id: 'p3', x: 170, y: 60, label: '3' }, { id: 'p4', x: 170, y: 170, label: '4' },
+    { id: 'q1', x: 340, y: 60, label: '1' }, { id: 'q2', x: 340, y: 170, label: '2' }, { id: 'q3', x: 470, y: 60, label: '3' }, { id: 'q4', x: 470, y: 170, label: '4' }
+  ];
+  var G = ['Gp1p2', 'Gp3p4'];
+  var Cc = ['Cq1q3', 'Cq1q4', 'Cq2q3', 'Cq2q4'];
+  window.VIZ_CONFIGS['ch2c5'] = { kind: 'graph', label: 'Exercise 2.5: G disconnected, complement connected', w: 540, h: 230, r: 15,
+    nodes: nodes,
+    edges: [
+      { id: 'Gp1p2', a: 'p1', b: 'p2' }, { id: 'Gp3p4', a: 'p3', b: 'p4' },
+      { id: 'Cq1q3', a: 'q1', b: 'q3' }, { id: 'Cq1q4', a: 'q1', b: 'q4' }, { id: 'Cq2q3', a: 'q2', b: 'q3' }, { id: 'Cq2q4', a: 'q2', b: 'q4' }
+    ],
+    steps: [
+      { show: G, hl: G, hn: {}, text: 'G has two components: {1, 2} and {3, 4}. G is disconnected.' },
+      { show: Cc, hl: Cc, hn: {}, text: 'The complement joins every vertex of one component to every vertex of the other. The complement has 4 edges: 13, 14, 23 and 24.' },
+      { show: Cc, hl: ['Cq1q3', 'Cq2q3'], hn: { q1: 'c1', q2: 'c1', q3: 'c1' }, text: 'Take vertices 1 and 2, which are in the same component of G. Pick 3 in the other component. Then 1 to 3 to 2 is a path in the complement. So the complement is connected.' }
+    ] };
+})();
+
+/* ================= Exercise 2.1: the Petersen graph (labels as in Chapter 1, Exercise 1.4) ================= */
+(function () {
+  var P = { O1: [200, 35], O2: [50, 135], O3: [110, 265], O4: [290, 265], O5: [350, 135], I1: [200, 105], I2: [130, 160], I3: [270, 160], I4: [160, 215], I5: [240, 215] };
+  var nodes = Object.keys(P).map(function (k) { return { id: k, x: P[k][0], y: P[k][1], label: k }; });
+  var E = [['O1','O2'],['O2','O3'],['O3','O4'],['O4','O5'],['O5','O1'],['O1','I1'],['O2','I2'],['O5','I3'],['O3','I4'],['O4','I5'],['I1','I4'],['I1','I5'],['I2','I3'],['I2','I5'],['I3','I4']];
+  var edges = E.map(function (p) { return { id: p[0] + p[1], a: p[0], b: p[1] }; });
+  function ids(pairs) { return pairs.map(function (p) { var a = p[0], b = p[1]; var f = E.filter(function (q) { return (q[0] === a && q[1] === b) || (q[0] === b && q[1] === a); })[0]; return f[0] + f[1]; }); }
+  function pairsOf(seq) { var out = []; for (var i = 0; i + 1 < seq.length; i++) out.push([seq[i], seq[i + 1]]); return out; }
+  var trail5 = ids(pairsOf(['O1','O5','O4','O3','I4','I1']));
+  var path9 = ids(pairsOf(['O1','O5','O4','O3','O2','I2','I3','I4','I1','I5']));
+  var cyc5 = ids(pairsOf(['O1','O5','O4','O3','O2','O1']));
+  var cyc6 = ids(pairsOf(['I1','I4','O3','O4','O5','O1','I1']));
+  var cut3 = ids([['O2','O1'],['O2','O3'],['O2','I2']]);
+  var all = E.map(function (p) { return p[0] + p[1]; });
+  var keep3 = all.filter(function (x) { return cut3.indexOf(x) < 0; });
+  window.VIZ_CONFIGS['ch2pet'] = { kind: 'graph', label: 'Exercise 2.1: the Petersen graph', w: 400, h: 300, r: 15, nodes: nodes, edges: edges,
+    steps: [
+      { show: trail5, hl: trail5, hn: {}, text: 'Trail of length 5: O1, O5, O4, O3, I4, I1. The five edges are different, so it is a trail. Vertices may repeat in a trail, but edges may not.' },
+      { show: path9, hl: path9, hn: {}, text: 'Path of length 9: O1, O5, O4, O3, O2, I2, I3, I4, I1, I5. All ten vertices are different, so it is a path of length 9.' },
+      { show: cyc5, hl: cyc5, hn: {}, text: 'Cycle of length 5: the outer ring O1, O5, O4, O3, O2, back to O1.' },
+      { show: cyc6, hl: cyc6, hn: {}, text: 'Cycle of length 6: I1, I4, O3, O4, O5, O1, back to I1.' },
+      { show: keep3, hl: [], hn: { O2: 'c2' }, text: 'Cutset of size 3: delete the three edges at O2 (O1O2, O2O3, O2I2). O2 is cut off, so the graph is disconnected. No smaller set disconnects it, so these three edges form a cutset.' }
+    ] };
+})();
+
+/* ================= Exercise 1.32: connected simple cubic graphs on at most eight vertices ================= */
+(function(){
+window.VIZ_CONFIGS["ex132_1"] = {"kind": "graph", "label": "Cubic graph 1: K(4), the complete graph on four vertices", "w": 300, "h": 290, "r": 14, "nodes": [{"id": "v0", "x": 150, "y": 30, "label": "1"}, {"id": "v1", "x": 260, "y": 140, "label": "2"}, {"id": "v2", "x": 150, "y": 250, "label": "3"}, {"id": "v3", "x": 40, "y": 140, "label": "4"}], "edges": [{"id": "e0_1", "a": "v0", "b": "v1"}, {"id": "e0_2", "a": "v0", "b": "v2"}, {"id": "e0_3", "a": "v0", "b": "v3"}, {"id": "e1_2", "a": "v1", "b": "v2"}, {"id": "e1_3", "a": "v1", "b": "v3"}, {"id": "e2_3", "a": "v2", "b": "v3"}], "steps": [{"show": ["e0_1", "e0_2", "e0_3", "e1_2", "e1_3", "e2_3"], "hl": ["e0_1", "e0_2", "e0_3", "e1_2", "e1_3", "e2_3"], "hn": {}, "text": "Cubic graph 1 on 4 vertices: every vertex has degree 3. It is K(4), the complete graph on four vertices."}]};
+window.VIZ_CONFIGS["ex132_2"] = {"kind": "graph", "label": "Cubic graph 2: the triangular prism", "w": 300, "h": 290, "r": 14, "nodes": [{"id": "v0", "x": 150, "y": 30, "label": "1"}, {"id": "v1", "x": 245, "y": 85, "label": "2"}, {"id": "v2", "x": 245, "y": 195, "label": "3"}, {"id": "v3", "x": 150, "y": 250, "label": "4"}, {"id": "v4", "x": 55, "y": 195, "label": "5"}, {"id": "v5", "x": 55, "y": 85, "label": "6"}], "edges": [{"id": "e0_1", "a": "v0", "b": "v1"}, {"id": "e0_2", "a": "v0", "b": "v2"}, {"id": "e0_5", "a": "v0", "b": "v5"}, {"id": "e1_2", "a": "v1", "b": "v2"}, {"id": "e1_4", "a": "v1", "b": "v4"}, {"id": "e2_3", "a": "v2", "b": "v3"}, {"id": "e3_4", "a": "v3", "b": "v4"}, {"id": "e3_5", "a": "v3", "b": "v5"}, {"id": "e4_5", "a": "v4", "b": "v5"}], "steps": [{"show": ["e0_1", "e0_2", "e0_5", "e1_2", "e1_4", "e2_3", "e3_4", "e3_5", "e4_5"], "hl": ["e0_1", "e0_2", "e0_5", "e1_2", "e1_4", "e2_3", "e3_4", "e3_5", "e4_5"], "hn": {}, "text": "Cubic graph 2 on 6 vertices: every vertex has degree 3. It is the triangular prism."}]};
+window.VIZ_CONFIGS["ex132_3"] = {"kind": "graph", "label": "Cubic graph 3: K(3,3), bipartite", "w": 300, "h": 290, "r": 14, "nodes": [{"id": "v0", "x": 150, "y": 30, "label": "1"}, {"id": "v1", "x": 245, "y": 85, "label": "2"}, {"id": "v2", "x": 245, "y": 195, "label": "3"}, {"id": "v3", "x": 150, "y": 250, "label": "4"}, {"id": "v4", "x": 55, "y": 195, "label": "5"}, {"id": "v5", "x": 55, "y": 85, "label": "6"}], "edges": [{"id": "e0_3", "a": "v0", "b": "v3"}, {"id": "e0_4", "a": "v0", "b": "v4"}, {"id": "e0_5", "a": "v0", "b": "v5"}, {"id": "e1_3", "a": "v1", "b": "v3"}, {"id": "e1_4", "a": "v1", "b": "v4"}, {"id": "e1_5", "a": "v1", "b": "v5"}, {"id": "e2_3", "a": "v2", "b": "v3"}, {"id": "e2_4", "a": "v2", "b": "v4"}, {"id": "e2_5", "a": "v2", "b": "v5"}], "steps": [{"show": ["e0_3", "e0_4", "e0_5", "e1_3", "e1_4", "e1_5", "e2_3", "e2_4", "e2_5"], "hl": ["e0_3", "e0_4", "e0_5", "e1_3", "e1_4", "e1_5", "e2_3", "e2_4", "e2_5"], "hn": {}, "text": "Cubic graph 3 on 6 vertices: every vertex has degree 3. It is K(3,3), bipartite."}]};
+window.VIZ_CONFIGS["ex132_4"] = {"kind": "graph", "label": "Cubic graph 4: an 8-vertex cubic graph with triangles", "w": 300, "h": 290, "r": 14, "nodes": [{"id": "v0", "x": 150, "y": 30, "label": "1"}, {"id": "v1", "x": 228, "y": 62, "label": "2"}, {"id": "v2", "x": 260, "y": 140, "label": "3"}, {"id": "v3", "x": 228, "y": 218, "label": "4"}, {"id": "v4", "x": 150, "y": 250, "label": "5"}, {"id": "v5", "x": 72, "y": 218, "label": "6"}, {"id": "v6", "x": 40, "y": 140, "label": "7"}, {"id": "v7", "x": 72, "y": 62, "label": "8"}], "edges": [{"id": "e0_3", "a": "v0", "b": "v3"}, {"id": "e0_5", "a": "v0", "b": "v5"}, {"id": "e0_6", "a": "v0", "b": "v6"}, {"id": "e1_2", "a": "v1", "b": "v2"}, {"id": "e1_4", "a": "v1", "b": "v4"}, {"id": "e1_7", "a": "v1", "b": "v7"}, {"id": "e2_4", "a": "v2", "b": "v4"}, {"id": "e2_6", "a": "v2", "b": "v6"}, {"id": "e3_6", "a": "v3", "b": "v6"}, {"id": "e3_7", "a": "v3", "b": "v7"}, {"id": "e4_5", "a": "v4", "b": "v5"}, {"id": "e5_7", "a": "v5", "b": "v7"}], "steps": [{"show": ["e0_3", "e0_5", "e0_6", "e1_2", "e1_4", "e1_7", "e2_4", "e2_6", "e3_6", "e3_7", "e4_5", "e5_7"], "hl": ["e0_3", "e0_5", "e0_6", "e1_2", "e1_4", "e1_7", "e2_4", "e2_6", "e3_6", "e3_7", "e4_5", "e5_7"], "hn": {}, "text": "Cubic graph 4 on 8 vertices: every vertex has degree 3. It is an 8-vertex cubic graph with triangles."}]};
+window.VIZ_CONFIGS["ex132_5"] = {"kind": "graph", "label": "Cubic graph 5: the cube Q(3), bipartite and triangle-free", "w": 300, "h": 290, "r": 14, "nodes": [{"id": "v0", "x": 150, "y": 30, "label": "1"}, {"id": "v1", "x": 228, "y": 62, "label": "2"}, {"id": "v2", "x": 260, "y": 140, "label": "3"}, {"id": "v3", "x": 228, "y": 218, "label": "4"}, {"id": "v4", "x": 150, "y": 250, "label": "5"}, {"id": "v5", "x": 72, "y": 218, "label": "6"}, {"id": "v6", "x": 40, "y": 140, "label": "7"}, {"id": "v7", "x": 72, "y": 62, "label": "8"}], "edges": [{"id": "e0_1", "a": "v0", "b": "v1"}, {"id": "e0_5", "a": "v0", "b": "v5"}, {"id": "e0_7", "a": "v0", "b": "v7"}, {"id": "e1_3", "a": "v1", "b": "v3"}, {"id": "e1_6", "a": "v1", "b": "v6"}, {"id": "e2_4", "a": "v2", "b": "v4"}, {"id": "e2_5", "a": "v2", "b": "v5"}, {"id": "e2_7", "a": "v2", "b": "v7"}, {"id": "e3_4", "a": "v3", "b": "v4"}, {"id": "e3_7", "a": "v3", "b": "v7"}, {"id": "e4_6", "a": "v4", "b": "v6"}, {"id": "e5_6", "a": "v5", "b": "v6"}], "steps": [{"show": ["e0_1", "e0_5", "e0_7", "e1_3", "e1_6", "e2_4", "e2_5", "e2_7", "e3_4", "e3_7", "e4_6", "e5_6"], "hl": ["e0_1", "e0_5", "e0_7", "e1_3", "e1_6", "e2_4", "e2_5", "e2_7", "e3_4", "e3_7", "e4_6", "e5_6"], "hn": {}, "text": "Cubic graph 5 on 8 vertices: every vertex has degree 3. It is the cube Q(3), bipartite and triangle-free."}]};
+window.VIZ_CONFIGS["ex132_6"] = {"kind": "graph", "label": "Cubic graph 6: an 8-vertex cubic graph with triangles", "w": 300, "h": 290, "r": 14, "nodes": [{"id": "v0", "x": 150, "y": 30, "label": "1"}, {"id": "v1", "x": 228, "y": 62, "label": "2"}, {"id": "v2", "x": 260, "y": 140, "label": "3"}, {"id": "v3", "x": 228, "y": 218, "label": "4"}, {"id": "v4", "x": 150, "y": 250, "label": "5"}, {"id": "v5", "x": 72, "y": 218, "label": "6"}, {"id": "v6", "x": 40, "y": 140, "label": "7"}, {"id": "v7", "x": 72, "y": 62, "label": "8"}], "edges": [{"id": "e0_2", "a": "v0", "b": "v2"}, {"id": "e0_5", "a": "v0", "b": "v5"}, {"id": "e0_6", "a": "v0", "b": "v6"}, {"id": "e1_3", "a": "v1", "b": "v3"}, {"id": "e1_4", "a": "v1", "b": "v4"}, {"id": "e1_7", "a": "v1", "b": "v7"}, {"id": "e2_3", "a": "v2", "b": "v3"}, {"id": "e2_5", "a": "v2", "b": "v5"}, {"id": "e3_7", "a": "v3", "b": "v7"}, {"id": "e4_6", "a": "v4", "b": "v6"}, {"id": "e4_7", "a": "v4", "b": "v7"}, {"id": "e5_6", "a": "v5", "b": "v6"}], "steps": [{"show": ["e0_2", "e0_5", "e0_6", "e1_3", "e1_4", "e1_7", "e2_3", "e2_5", "e3_7", "e4_6", "e4_7", "e5_6"], "hl": ["e0_2", "e0_5", "e0_6", "e1_3", "e1_4", "e1_7", "e2_3", "e2_5", "e3_7", "e4_6", "e4_7", "e5_6"], "hn": {}, "text": "Cubic graph 6 on 8 vertices: every vertex has degree 3. It is an 8-vertex cubic graph with triangles."}]};
+window.VIZ_CONFIGS["ex132_7"] = {"kind": "graph", "label": "Cubic graph 7: the Wagner graph (8 vertices, triangle-free, not bipartite)", "w": 300, "h": 290, "r": 14, "nodes": [{"id": "v0", "x": 150, "y": 30, "label": "1"}, {"id": "v1", "x": 228, "y": 62, "label": "2"}, {"id": "v2", "x": 260, "y": 140, "label": "3"}, {"id": "v3", "x": 228, "y": 218, "label": "4"}, {"id": "v4", "x": 150, "y": 250, "label": "5"}, {"id": "v5", "x": 72, "y": 218, "label": "6"}, {"id": "v6", "x": 40, "y": 140, "label": "7"}, {"id": "v7", "x": 72, "y": 62, "label": "8"}], "edges": [{"id": "e0_1", "a": "v0", "b": "v1"}, {"id": "e0_3", "a": "v0", "b": "v3"}, {"id": "e0_5", "a": "v0", "b": "v5"}, {"id": "e1_2", "a": "v1", "b": "v2"}, {"id": "e1_6", "a": "v1", "b": "v6"}, {"id": "e2_4", "a": "v2", "b": "v4"}, {"id": "e2_5", "a": "v2", "b": "v5"}, {"id": "e3_4", "a": "v3", "b": "v4"}, {"id": "e3_6", "a": "v3", "b": "v6"}, {"id": "e4_7", "a": "v4", "b": "v7"}, {"id": "e5_7", "a": "v5", "b": "v7"}, {"id": "e6_7", "a": "v6", "b": "v7"}], "steps": [{"show": ["e0_1", "e0_3", "e0_5", "e1_2", "e1_6", "e2_4", "e2_5", "e3_4", "e3_6", "e4_7", "e5_7", "e6_7"], "hl": ["e0_1", "e0_3", "e0_5", "e1_2", "e1_6", "e2_4", "e2_5", "e3_4", "e3_6", "e4_7", "e5_7", "e6_7"], "hn": {}, "text": "Cubic graph 7 on 8 vertices: every vertex has degree 3. It is the Wagner graph (8 vertices, triangle-free, not bipartite)."}]};
+window.VIZ_CONFIGS["ex132_8"] = {"kind": "graph", "label": "Cubic graph 8: an 8-vertex cubic graph with triangles", "w": 300, "h": 290, "r": 14, "nodes": [{"id": "v0", "x": 150, "y": 30, "label": "1"}, {"id": "v1", "x": 228, "y": 62, "label": "2"}, {"id": "v2", "x": 260, "y": 140, "label": "3"}, {"id": "v3", "x": 228, "y": 218, "label": "4"}, {"id": "v4", "x": 150, "y": 250, "label": "5"}, {"id": "v5", "x": 72, "y": 218, "label": "6"}, {"id": "v6", "x": 40, "y": 140, "label": "7"}, {"id": "v7", "x": 72, "y": 62, "label": "8"}], "edges": [{"id": "e0_3", "a": "v0", "b": "v3"}, {"id": "e0_5", "a": "v0", "b": "v5"}, {"id": "e0_7", "a": "v0", "b": "v7"}, {"id": "e1_2", "a": "v1", "b": "v2"}, {"id": "e1_4", "a": "v1", "b": "v4"}, {"id": "e1_5", "a": "v1", "b": "v5"}, {"id": "e2_3", "a": "v2", "b": "v3"}, {"id": "e2_6", "a": "v2", "b": "v6"}, {"id": "e3_7", "a": "v3", "b": "v7"}, {"id": "e4_6", "a": "v4", "b": "v6"}, {"id": "e4_7", "a": "v4", "b": "v7"}, {"id": "e5_6", "a": "v5", "b": "v6"}], "steps": [{"show": ["e0_3", "e0_5", "e0_7", "e1_2", "e1_4", "e1_5", "e2_3", "e2_6", "e3_7", "e4_6", "e4_7", "e5_6"], "hl": ["e0_3", "e0_5", "e0_7", "e1_2", "e1_4", "e1_5", "e2_3", "e2_6", "e3_7", "e4_6", "e4_7", "e5_6"], "hn": {}, "text": "Cubic graph 8 on 8 vertices: every vertex has degree 3. It is an 8-vertex cubic graph with triangles."}]};
+})();
+
+/* ================= Section 2, van Steen Q6: the party of handshakes ================= */
+(function () {
+  var pos = { A: [150, 40], B: [60, 130], C: [240, 130], D: [110, 230], E: [200, 230] };
+  var nodes = Object.keys(pos).map(function (k) { return { id: k, x: pos[k][0], y: pos[k][1], label: k }; });
+  var E = [['A','B'],['A','C'],['A','D'],['B','C'],['B','E']];
+  var edges = E.map(function (p) { return { id: p[0] + p[1], a: p[0], b: p[1] }; });
+  var ids = edges.map(function (e) { return e.id; });
+  window.VIZ_CONFIGS['s2q6'] = { kind: 'graph', label: 'Five people and their handshakes', w: 320, h: 270, r: 16, nodes: nodes, edges: edges,
+    steps: [
+      { show: [], hl: [], hn: {}, text: 'Five people, A to E, and no handshakes yet. Each person is a vertex and each handshake is an edge.' },
+      { show: ids, hl: ids, hn: {}, text: 'Add the handshakes. Each handshake is an edge joining two people.' },
+      { show: ids, hl: [], hn: { A: 'c1', B: 'c1' }, deg: ids, text: 'Degrees (number of handshakes): A 3, B 3, C 2, D 1, E 1. A and B both shook 3 hands, so two people have the same degree.' }
+    ] };
+})();
+
+/* ================= Section 2, van Steen Q22 / Exercise 2.5: the triangle inequality ================= */
+(function () {
+  var pos = { u: [60, 60], x: [170, 30], v: [280, 60], y: [280, 170], w: [170, 200], z: [60, 170] };
+  var nodes = Object.keys(pos).map(function (k) { return { id: k, x: pos[k][0], y: pos[k][1], label: k }; });
+  var E = [['u','x'],['x','v'],['v','y'],['y','w'],['w','z'],['z','u']];
+  var edges = E.map(function (p) { return { id: p[0] + p[1], a: p[0], b: p[1] }; });
+  var uv = ['ux', 'xv'], vw = ['vy', 'yw'], uw = ['wz', 'zu'];
+  window.VIZ_CONFIGS['s2q22'] = { kind: 'graph', label: 'The triangle inequality for distances', w: 340, h: 240, r: 15, nodes: nodes, edges: edges,
+    steps: [
+      { show: uv, hl: uv, hn: { u: 'c1', v: 'c2' }, text: 'Take a shortest path from u to v. It has length d(u,v) = 2, via x.' },
+      { show: uv.concat(vw), hl: vw, hn: { u: 'c1', v: 'c2', w: 'c2' }, text: 'Take a shortest path from v to w. It has length d(v,w) = 2, via y. Joining the two paths gives a walk from u to w of length 2 + 2 = 4.' },
+      { show: uv.concat(vw, uw), hl: uw, hn: { u: 'c1', w: 'c2' }, text: 'The walk from u to w has length 4, but it is not always a path. The shortest path from u to w is u, z, w, of length d(u,w) = 2. So d(u,w) = 2 is at most 4 = d(u,v) + d(v,w).' }
+    ] };
+})();
+
+/* ================= PP 6: twelve edges, six vertices of degree 3, a 9-vertex example ================= */
+(function () {
+  var pos = { a1: [150, 40], a2: [230, 80], a3: [230, 160], a4: [150, 200], a5: [70, 160], a6: [70, 80], b1: [255, 15], b2: [255, 235], b3: [15, 120] };
+  var nodes = Object.keys(pos).map(function (k) { return { id: k, x: pos[k][0], y: pos[k][1], label: k }; });
+  var cyc = [['a1','a2'],['a2','a3'],['a3','a4'],['a4','a5'],['a5','a6'],['a6','a1']];
+  var bed = [['b1','a1'],['b1','a2'],['b2','a3'],['b2','a4'],['b3','a5'],['b3','a6']];
+  var all = cyc.concat(bed).map(function (p) { return { id: p[0] + p[1], a: p[0], b: p[1] }; });
+  var cIds = cyc.map(function (p) { return p[0] + p[1]; });
+  var allIds = all.map(function (e) { return e.id; });
+  window.VIZ_CONFIGS['s2pp6'] = { kind: 'graph', label: 'PP 6: a 9-vertex graph with 12 edges', w: 320, h: 260, r: 14, nodes: nodes, edges: all,
+    steps: [
+      { show: cIds, hl: cIds, hn: {}, text: 'Start with a 6-cycle a1 to a6. Each a vertex has degree 2 so far.' },
+      { show: allIds, hl: allIds.filter(function (x) { return cIds.indexOf(x) < 0; }), hn: {}, text: 'Add b1 joined to a1 and a2, b2 joined to a3 and a4, and b3 joined to a5 and a6. Each a vertex now has degree 3, and each b vertex has degree 2.' },
+      { show: allIds, hl: [], hn: {}, deg: allIds, text: 'Check: six vertices of degree 3, three of degree 2. The degree sum is 6 times 3 plus 3 times 2 = 24, which is twice the 12 edges.' }
+    ] };
+})();
+
+/* ================= PP 8(c): join i and j when i + j > n, here n = 4 ================= */
+(function () {
+  var pos = { '1': [60, 60], '2': [60, 200], '3': [200, 200], '4': [200, 60] };
+  var nodes = Object.keys(pos).map(function (k) { return { id: 'v' + k, x: pos[k][0], y: pos[k][1], label: k }; });
+  var pairs = [['1','4'],['2','3'],['2','4'],['3','4']];
+  var edges = pairs.map(function (p) { return { id: 'e' + p[0] + p[1], a: 'v' + p[0], b: 'v' + p[1] }; });
+  var ids = edges.map(function (e) { return e.id; });
+  window.VIZ_CONFIGS['s2pp8c'] = { kind: 'graph', label: 'PP 8(c): n = 4, join i and j when i + j > 4', w: 280, h: 260, r: 16, nodes: nodes, edges: edges,
+    steps: [
+      { show: [], hl: [], hn: {}, text: 'Four vertices labelled 1 to 4. Join i and j (i not equal to j) when i + j is greater than 4.' },
+      { show: ids, hl: ids, hn: {}, text: 'The pairs with sum greater than 4 are 1+4 = 5, 2+3 = 5, 2+4 = 6 and 3+4 = 7. So the edges are 14, 23, 24 and 34. The pair 1+3 = 4 is not greater than 4, so 1 and 3 are not joined.' },
+      { show: ids, hl: [], hn: { v2: 'c1', v3: 'c1' }, deg: ids, text: 'Degrees: vertex 1 has 1, vertices 2 and 3 have 2, and vertex 4 has 3. Only 2 and 3 have the same degree.' }
+    ] };
+})();
+
+/* ================= PP 11(a): an isolated vertex with the most edges elsewhere (n = 5) ================= */
+(function () {
+  var nodes = [
+    { id: 'v', x: 60, y: 140, label: 'v', sub: 'degree 0' },
+    { id: 'a', x: 190, y: 50, label: 'a' }, { id: 'b', x: 320, y: 50, label: 'b' },
+    { id: 'c', x: 320, y: 220, label: 'c' }, { id: 'd', x: 190, y: 220, label: 'd' }
+  ];
+  var pairs = [['a','b'],['a','c'],['a','d'],['b','c'],['b','d'],['c','d']];
+  var edges = pairs.map(function (p) { return { id: p[0] + p[1], a: p[0], b: p[1] }; });
+  var ids = edges.map(function (e) { return e.id; });
+  window.VIZ_CONFIGS['pp11a'] = { kind: 'graph', label: 'PP 11(a): n = 5, vertex v of degree 0', w: 380, h: 270, r: 16, nodes: nodes, edges: edges,
+    steps: [
+      { show: [], hl: [], hn: { v: 'c2' }, text: 'Suppose v has degree 0, with n = 5. The other four vertices a, b, c, d can hold at most C(4, 2) = 6 edges between them.' },
+      { show: ids, hl: ids, hn: { v: 'c2' }, text: 'Join every pair of a, b, c, d. This is the most edges they can have: 6 = C(4, 2). v is still isolated.' },
+      { show: ids, hl: [], hn: { v: 'c2' }, text: 'Any further edge would have to end at v, which is impossible. So a graph with v of degree 0 has at most C(n-1, 2) edges, which contradicts m > C(n-1, 2). So no vertex has degree 0.' }
+    ] };
+})();
+
+/* ================= PP 11(b): a disconnected graph splits into two parts ================= */
+(function () {
+  var nodes = [
+    { id: 'a1', x: 60, y: 80, label: 'a1' }, { id: 'a2', x: 60, y: 190, label: 'a2' },
+    { id: 'b1', x: 230, y: 40, label: 'b1' }, { id: 'b2', x: 330, y: 130, label: 'b2' }, { id: 'b3', x: 230, y: 220, label: 'b3' }
+  ];
+  var A = [['a1','a2']], B = [['b1','b2'],['b2','b3'],['b1','b3']];
+  var eA = A.map(function (p) { return { id: p[0] + p[1], a: p[0], b: p[1] }; });
+  var eB = B.map(function (p) { return { id: p[0] + p[1], a: p[0], b: p[1] }; });
+  var idsA = eA.map(function (e) { return e.id; }), idsB = eB.map(function (e) { return e.id; });
+  var all = idsA.concat(idsB);
+  window.VIZ_CONFIGS['pp11b'] = { kind: 'graph', label: 'PP 11(b): a disconnected graph with parts of sizes 2 and 3', w: 400, h: 260, r: 16,
+    nodes: nodes, edges: eA.concat(eB),
+    steps: [
+      { show: [], hl: [], hn: {}, text: 'The problem gives the assumption m > C(n-1, 2), and we suppose the graph is disconnected. Split the vertices into two parts: a = 2 vertices (a1, a2) and n - a = 3 vertices (b1, b2, b3). No edge joins the two parts.' },
+      { show: all, hl: all, hn: {}, text: 'The most edges inside each part: C(2, 2) + C(3, 2) = 1 + 3 = 4 edges.' },
+      { show: all, hl: [], hn: {}, text: 'Compare with a = 1: all 4 other vertices in one part give C(4, 2) = 6 edges. The sum is largest at the extremes a = 1 or a = n - 1, so it is at most C(n-1, 2). This contradicts the assumption m > C(n-1, 2) from the problem. So the graph is connected.' }
+    ] };
+})();
+
+/* ================= PP 11(c): K(n-1) plus one isolated vertex is disconnected ================= */
+(function () {
+  var nodes = [
+    { id: 'a', x: 190, y: 50, label: 'a' }, { id: 'b', x: 320, y: 50, label: 'b' },
+    { id: 'c', x: 320, y: 220, label: 'c' }, { id: 'd', x: 190, y: 220, label: 'd' }, { id: 'v', x: 60, y: 140, label: 'v' }
+  ];
+  var pairs = [['a','b'],['a','c'],['a','d'],['b','c'],['b','d'],['c','d']];
+  var edges = pairs.map(function (p) { return { id: p[0] + p[1], a: p[0], b: p[1] }; });
+  var ids = edges.map(function (e) { return e.id; });
+  window.VIZ_CONFIGS['pp11c'] = { kind: 'graph', label: 'PP 11(c): K(n-1) plus an isolated vertex, n = 5', w: 380, h: 270, r: 16, nodes: nodes, edges: edges,
+    steps: [
+      { show: [], hl: [], hn: {}, text: 'Take n = 5. Start with the complete graph on n - 1 = 4 vertices a, b, c, d.' },
+      { show: ids, hl: ids, hn: {}, text: 'K(4) has C(4, 2) = 6 edges, which is C(n-1, 2).' },
+      { show: ids, hl: [], hn: { v: 'c1' }, text: 'Add one extra vertex v with no edges. The graph has 5 vertices and 6 edges, and it is disconnected: v is a component on its own. So the bound C(n-1, 2) is the best possible.' }
+    ] };
+})();
+
+/* ================= PP 12: a triangle in G or in its complement (6 vertices) ================= */
+(function () {
+  var pos = { v: [90, 130], x: [200, 40], y: [200, 130], z: [200, 220], u: [310, 60], w: [310, 200] };
+  var nodes = Object.keys(pos).map(function (k) { return { id: k, x: pos[k][0], y: pos[k][1], label: k }; });
+  var caseA = [{ id: 'vx', a: 'v', b: 'x' }, { id: 'vy', a: 'v', b: 'y' }, { id: 'vz', a: 'v', b: 'z' }, { id: 'xy', a: 'x', b: 'y' }];
+  var idsA = caseA.map(function (e) { return e.id; });
+  window.VIZ_CONFIGS['pp12a'] = { kind: 'graph', label: 'PP 12(a), case 1: two of x, y, z are joined in G', w: 380, h: 270, r: 16, nodes: nodes, edges: caseA,
+    steps: [
+      { show: [], hl: [], hn: {}, text: 'Six vertices. Pick v. Its five other vertices are split into neighbours of v in G and neighbours of v in the complement. One group has at least 3 vertices: here x, y and z are neighbours of v in G.' },
+      { show: ['vx', 'vy', 'vz'], hl: ['vx', 'vy', 'vz'], hn: { v: 'c1' }, text: 'v is joined in G to x, y and z.' },
+      { show: idsA, hl: ['xy'], hn: { v: 'c1', x: 'c2', y: 'c2' }, text: 'Case 1: two of x, y, z are joined in G, here x and y. Then v, x, y is a triangle in G.' }
+    ] };
+  var caseB = [{ id: 'cxy', a: 'x', b: 'y' }, { id: 'cyz', a: 'y', b: 'z' }, { id: 'cxz', a: 'x', b: 'z' }];
+  var gB = [{ id: 'vx', a: 'v', b: 'x' }, { id: 'vy', a: 'v', b: 'y' }, { id: 'vz', a: 'v', b: 'z' }];
+  var idsB = caseB.map(function (e) { return e.id; }), gIdsB = gB.map(function (e) { return e.id; });
+  window.VIZ_CONFIGS['pp12a2'] = { kind: 'graph', label: 'PP 12(a), case 2: x, y, z pairwise not joined in G', w: 380, h: 270, r: 16,
+    nodes: nodes, edges: gB.concat(caseB),
+    steps: [
+      { show: gIdsB, hl: gIdsB, hn: { v: 'c1' }, text: 'v is joined in G to x, y and z. Case 2: no two of x, y, z are joined in G.' },
+      { show: gIdsB.concat(idsB), hl: idsB, hn: { x: 'c2', y: 'c2', z: 'c2' }, text: 'Then all three pairs xy, yz and xz are not joined in G, so they are joined in the complement. x, y and z form a triangle in the complement.' }
+    ] };
+})();
+
+/* ================= PP 12(b): C(5) and its complement have no triangle ================= */
+(function () {
+  var P = { '1': [150, 30], '2': [260, 110], '3': [220, 220], '4': [80, 220], '5': [40, 110] };
+  var Q = { '1': [390, 30], '2': [500, 110], '3': [460, 220], '4': [320, 220], '5': [280, 110] };
+  var nodes = [];
+  Object.keys(P).forEach(function (k) { nodes.push({ id: 'p' + k, x: P[k][0], y: P[k][1], label: k }); });
+  Object.keys(Q).forEach(function (k) { nodes.push({ id: 'q' + k, x: Q[k][0], y: Q[k][1], label: k }); });
+  var G = [['1','2'],['2','3'],['3','4'],['4','5'],['5','1']];
+  var C = [['1','3'],['3','5'],['5','2'],['2','4'],['4','1']];
+  var gE = G.map(function (p) { return { id: 'G' + p[0] + p[1], a: 'p' + p[0], b: 'p' + p[1] }; });
+  var cE = C.map(function (p) { return { id: 'C' + p[0] + p[1], a: 'q' + p[0], b: 'q' + p[1] }; });
+  var gI = gE.map(function (e) { return e.id; }), cI = cE.map(function (e) { return e.id; });
+  window.VIZ_CONFIGS['pp12b'] = { kind: 'graph', label: 'PP 12(b): C(5) and its complement', w: 560, h: 260, r: 15, nodes: nodes, edges: gE.concat(cE),
+    steps: [
+      { show: gI, hl: gI, hn: {}, text: 'Left: the 5-cycle C(5). Going round the cycle, every triangle would need three vertices pairwise joined. No three vertices of C(5) are pairwise joined, so C(5) has no triangle.' },
+      { show: gI.concat(cI), hl: cI, hn: {}, text: 'Right: the complement of C(5) is also a 5-cycle (1, 3, 5, 2, 4). It also has no triangle. So neither G nor its complement has a triangle: 5 vertices are not enough.' }
+    ] };
+})();
+
+/* ================= PP 13(a): a longest path, its end's neighbours, and the cycle they close ================= */
+(function () {
+  var pos = { x0: [40, 130], x1: [110, 50], x2: [200, 50], x3: [270, 130], x4: [200, 210], x5: [110, 210] };
+  var nodes = Object.keys(pos).map(function (k) { return { id: k, x: pos[k][0], y: pos[k][1], label: k }; });
+  var P = [['x0','x1'],['x1','x2'],['x2','x3'],['x3','x4'],['x4','x5']];
+  var N = [['x0','x3'],['x0','x5']];
+  var pe = P.map(function (p) { return { id: p[0] + p[1], a: p[0], b: p[1] }; });
+  var ne = N.map(function (p) { return { id: p[0] + p[1], a: p[0], b: p[1] }; });
+  var pI = pe.map(function (e) { return e.id; }), nI = ne.map(function (e) { return e.id; });
+  window.VIZ_CONFIGS['pp13a'] = { kind: 'graph', label: 'PP 13(a): a longest path and a cycle', w: 320, h: 260, r: 15, nodes: nodes, edges: pe.concat(ne),
+    steps: [
+      { show: pI, hl: pI, hn: { x0: 'c1', x5: 'c2' }, text: 'Take a longest path P = x0, x1, x2, x3, x4, x5. It has length 5.' },
+      { show: pI.concat(nI), hl: nI, hn: { x0: 'c1' }, text: 'Every neighbour of x0 lies on P. Otherwise P could be made longer. Here x0 has neighbours x1, x3 and x5, all on P.' },
+      { show: pI.concat(nI), hl: ['x0x5'], hn: { x0: 'c1', x5: 'c2' }, text: 'Let xj be the farthest neighbour of x0 on P, here x5 with j = 5. The vertices x0, x1, ..., x5 joined back to x0 form a cycle of length j + 1 = 6.' }
+    ] };
+})();
+
+/* ================= PP 13(b): K(delta+1) with delta = 3: a path of length 3 and a cycle of length 4 ================= */
+(function () {
+  var pos = { '1': [70, 40], '2': [250, 40], '3': [250, 200], '4': [70, 200] };
+  var nodes = Object.keys(pos).map(function (k) { return { id: 'k' + k, x: pos[k][0], y: pos[k][1], label: k }; });
+  var K = [['1','2'],['1','3'],['1','4'],['2','3'],['2','4'],['3','4']];
+  var ke = K.map(function (p) { return { id: 'k' + p[0] + p[1], a: 'k' + p[0], b: 'k' + p[1] }; });
+  var path = ['k12', 'k23', 'k34'], cyc = ['k12', 'k23', 'k34', 'k14'];
+  var all = ke.map(function (e) { return e.id; });
+  window.VIZ_CONFIGS['pp13b'] = { kind: 'graph', label: 'PP 13(b): K(4), delta = 3', w: 320, h: 250, r: 16, nodes: nodes, edges: ke,
+    steps: [
+      { show: all, hl: [], hn: {}, text: 'K(4): every vertex has degree delta = 3. There are 4 vertices.' },
+      { show: all, hl: path, hn: { k1: 'c1', k4: 'c2' }, text: 'A path through all 4 vertices: 1, 2, 3, 4. Its length is 3 = delta. So the path bound is reached.' },
+      { show: all, hl: cyc, hn: {}, text: 'A cycle through all 4 vertices: 1, 2, 3, 4, back to 1. Its length is 4 = delta + 1. So the cycle bound is reached.' }
+    ] };
+})();
+
+/* ================= PP 13(c): the path result without delta at least 2 ================= */
+(function () {
+  var nodes = [{ id: 'a', x: 50, y: 120, label: 'a' }, { id: 'b', x: 160, y: 60, label: 'b' }, { id: 'c', x: 270, y: 120, label: 'c' }];
+  var E = [{ id: 'ab', a: 'a', b: 'b' }, { id: 'bc', a: 'b', b: 'c' }];
+  var all = ['ab', 'bc'];
+  window.VIZ_CONFIGS['pp13c'] = { kind: 'graph', label: 'PP 13(c): a path on 3 vertices', w: 320, h: 200, r: 16, nodes: nodes, edges: E,
+    steps: [
+      { show: all, hl: all, hn: {}, text: 'A path on 3 vertices. Its minimum degree is 1 (the two ends). The longest path has length 2, which is at least delta = 1, so the path result still holds.' },
+      { show: all, hl: [], hn: {}, text: 'But there is no cycle at all. So the cycle result fails when delta is 1: a cycle of length at least delta + 1 = 2 does not exist.' }
+    ] };
+})();

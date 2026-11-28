@@ -37,19 +37,19 @@
 
   <section class="notation" aria-labelledby="notation-h">
     <h2 id="notation-h">Notation used on this page</h2>
-    <p class="muted">These symbols come from Wilson, Chapter 0 and Chapter 1. A symbol marked with * is added for this course.</p>
+    <p class="muted">These symbols come from Wilson, <a class="goto" href="Chapter0_Exercises.html">Chapter 0</a> and <a class="goto" href="Chapter1_Exercises.html">Chapter 1</a>. A symbol marked with * is added for this course.</p>
     <table class="grid">
       <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
       <tbody>
         <tr><td>G, V(G), E(G)</td><td>A graph G. V(G) is its set of vertices. E(G) is its set of edges.</td></tr>
         <tr><td>vw</td><td>The edge that joins vertex v and vertex w.</td></tr>
-        <tr><td>deg(v)</td><td>The degree of v. It is the number of edges that end at v.</td></tr>
+        <tr><td>\(\deg(v)\)</td><td>The degree of v. It is the number of edges that end at v.</td></tr>
         <tr><td>D, V(D), A(D)</td><td>A digraph D. V(D) is its vertices. A(D) is its arcs. An arc is an edge with a direction.</td></tr>
         <tr><td>walk, path, cycle</td><td>A walk is a list of vertices, where each vertex is joined to the next. A path has no repeated vertex. A cycle is a path that ends where it starts.</td></tr>
         <tr><td>K_n, C_n, complement</td><td>K_n is the complete graph on n vertices. C_n is the cycle on n vertices. The complement of G has the same vertices, and it has an edge exactly where G has none.</td></tr>
         <tr><td>|S|, Ø</td><td>|S| is the number of elements in a set S. Ø is the empty set.</td></tr>
-        <tr><td>dist(u, v)*</td><td>The distance from u to v. It is the number of edges in a shortest path from u to v.</td></tr>
-        <tr><td>δ(G)*, diam(G)*</td><td>δ(G) is the smallest degree in G. diam(G) is the diameter, the largest distance between two vertices.</td></tr>
+        <tr><td>\(\mathrm{dist}(u,v)\)*</td><td>The distance from u to v. It is the number of edges in a shortest path from u to v.</td></tr>
+        <tr><td>δ(G)*, \(\operatorname{diam}(G)\)*</td><td>δ(G) is the smallest degree in G. \(\operatorname{diam}(G)\) is the diameter, the largest distance between two vertices.</td></tr>
       </tbody>
     </table>
   </section>
@@ -207,7 +207,7 @@
   <!-- ========== BOOK EXERCISES ========== -->
   <section class="part" id="book" aria-labelledby="book-h">
     <h2 id="book-h">Book exercises</h2>
-    <p class="lede">These exercises are from Wilson, Chapter 1, Section 1.4. Try each one before you read the solution.</p>
+    <p class="lede">These exercises are from Wilson, Chapter 1, <a class="goto" data-goto="c15">Section 1.4</a>. Try each one before you read the solution.</p>
 
     <article class="item" id="ex147">
       <div class="item-head"><h3>Exercise 1.47: another solution of the eight-circles problem</h3><span class="ref">Wilson 1.47</span></div>
@@ -432,7 +432,7 @@
         <li><strong>Extra edges.</strong> The graph has exactly 5 edges. So it has no edge beyond its spanning tree.</li>
         <li><strong>No cycle.</strong> A cycle would need one extra edge. Since there is none, the graph has no cycle.</li>
         <li><strong>Result.</strong> The graph is connected and has no cycle, so it is a tree.</li>
-        <li><strong>Check with Fig 0.14.</strong> Its degrees add up to 10, which is 2 times 5 edges.</li>
+        <li><strong>Check with Fig 0.14.</strong> Its degrees add up to 10, which is \(2 \times 5\) edges.</li>
       </ul>
       <p class="example-intro">Example: Fig 0.14 is a connected graph with 6 vertices and 5 edges.</p>
       <div class="viz" data-viz="ex01ii"></div>
@@ -454,15 +454,15 @@
 
     <article class="entry" id="doubt-party-vs-1-48">
       <h3>D4 · The party has six people, but Exercise 1.48 has five. Are they different problems?</h3>
-      <p><strong>Question:</strong> The party problem uses six people, but Exercise 1.48 uses five. Are they different problems?</p>
+      <p><strong>Question:</strong> The party problem uses six people, but <a class="goto" data-goto="ex148">Exercise 1.48</a> uses five. Are they different problems?</p>
       <p><strong>Answer:</strong> Yes. They are two sides of the same fact.</p>
       <ul class="points">
         <li><strong>The party problem (six people).</strong> It proves that six people always contain a triangle of one kind. So six is enough.</li>
-        <li><strong>Exercise 1.48 (five people).</strong> It gives five people with no triangle of either kind. So five is not enough.</li>
+        <li><strong><a class="goto" data-goto="ex148">Exercise 1.48</a> (five people).</strong> It gives five people with no triangle of either kind. So five is not enough.</li>
         <li><strong>Together.</strong> Five people can avoid the triangles, but six cannot. So the smallest number that forces a triangle is six. This is R(3,3) = 6.</li>
         <li><strong>The five-person picture.</strong> The solid edges form a 5-cycle, and the dotted edges form the star.</li>
       </ul>
-      <p class="example-intro">Example: the five-person gathering from Exercise 1.48.</p>
+      <p class="example-intro">Example: the five-person gathering from <a class="goto" data-goto="ex148">Exercise 1.48</a>.</p>
       <div class="viz" data-viz="pent"></div>
     </article>
 

@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2 exercises (Wilson)</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/study.css">
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] } };</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-section="2c">
+
+<nav class="topbar" aria-label="Breadcrumb">
+  <a class="back-btn" href="../Graph_Theory_Study_Plan.html"><span aria-hidden="true">&larr;</span> Back to the study plan</a>
+  <span class="crumb">Wilson Chapter 2 notes</span>
+</nav>
+
+<main class="sheet">
+  <header>
+    <h1>Wilson, Chapter 2: paths and cycles</h1>
+    <p class="muted">Theory from Wilson, Chapter 2, Sections 2.1 to 2.3. Each part shows the book's definition, the explanation, and a figure. Exercises will be added after the theory.</p>
+    <p>Where a topic is covered in Sections 1 or 2 of the study material, it is linked, not repeated.</p>
+  </header>
+
+  <nav class="index" aria-label="Parts of this chapter">
+    <a href="#theory">Theory</a>
+    <a href="#solved">Solved</a>
+    <a href="#pending">Pending</a>
+    <a href="#doubts">My doubts</a>
+  </nav>
+
+  <section class="part" id="theory" aria-labelledby="theory-h">
+    <h2 id="theory-h">Theory from Wilson, Chapter 2</h2>
+    <p class="lede">Read each part in order. The definitions come first, then the theorems, then the methods.</p>
+
+    <article class="concept" id="c2walk">
+      <h3>Walks, trails, paths and cycles</h3>
+      <details class="background"><summary>Background: going from one vertex to another</summary><div><p>A walk is a route through a graph: you follow edges, one after another. The rules below make the route stricter, step by step.</p></div></details>
+      <div class="book-def"><p><strong>Wilson's definitions (Section 2.1):</strong> A <em>walk</em> in G is a finite sequence of edges v0v1, v1v2, ..., v(\(m-1\))vm, in which any two consecutive edges are adjacent or identical. Its <em>length</em> is the number of edges. A walk in which all the edges are distinct is a <em>trail</em>. If, in addition, the vertices v0, v1, ..., vm are distinct (except possibly v0 = vm), the trail is a <em>path</em>. A walk, path or trail is <em>closed</em> if v0 = vm, and a closed path with at least one edge is a <em>cycle</em>.</p></div>
+      <ul class="points">
+        <li>A loop is a cycle of length 1. A pair of multiple edges is a cycle of length 2.</li>
+        <li>A cycle of length 3 is a <strong>triangle</strong>.</li>
+        <li>Every path is a trail, and every trail is a walk. The converse is false: a trail can repeat a vertex.</li>
+        <li>The distance between two vertices and the diameter are in <a class="goto" data-goto="c23">Concept 2.3</a>.</li>
+      </ul>
+      <div class="viz" data-viz="ch2walk" data-goto="c2walk"></div>
+    </article>
+
+    <article class="concept" id="c2conn">
+      <h3>Connectivity and the number of edges</h3>
+      <details class="background"><summary>Background: connected pieces and the edge count</summary><div><p>A connected graph is one piece. The number of edges of a connected graph is limited: it cannot be too small or too large.</p></div></details>
+      <ul class="points">
+        <li>A graph is <strong>connected</strong> exactly when there is a path between each pair of vertices. Components are defined in <a class="goto" href="Chapter1_Exercises.html#th-comp">Chapter 1 theory</a>.</li>
+        <li>A graph with k components is still allowed to have many edges. Theorem 2.2 limits how many.</li>
+      </ul>
+      <div class="book-def"><p><strong>Wilson's theorem 2.2:</strong> Let G be a simple graph on n vertices. If G has k components, then the number m of edges of G satisfies n - k &le; m &le; (n - k)(n - k + 1)/2.</p></div>
+<div class="math">$$n-k \le m \le \frac{(n-k)(n-k+1)}{2}$$</div>      <ul class="points">
+        <li>The lower bound: a graph with k components has at least n - k edges. Each removed edge that is not a bridge would split off a component, so a spanning forest has n - k edges.</li>
+        <li>The upper bound: the most edges are in a complete graph on n - k + 1 vertices plus k - 1 isolated vertices. That gives (n - k)(n - k + 1)/2 edges.</li>
+        <li>Corollary 2.3 in the book applies the bound to get a result for graphs with many edges.</li>
+      </ul>
+    </article>
+
+    <article class="concept" id="c2bip">
+      <h3>Bipartite graphs and even cycles</h3>
+      <details class="background"><summary>Background: two colours with no clash</summary><div><p>A graph is bipartite if you can colour each vertex with one of two colours so that no edge has two ends of the same colour. Chapter 1 defines bipartite graphs with two sets A and B.</p></div></details>
+      <div class="book-def"><p><strong>Wilson's theorem 2.1:</strong> A graph G is bipartite if and only if every cycle of G has even length.</p></div>
+      <ul class="points">
+        <li><strong>Why it holds (one direction).</strong> If G is bipartite, the vertices of a cycle alternate between A and B. So the cycle returns to its start after an even number of steps.</li>
+        <li><strong>Why it holds (the other direction).</strong> If all cycles are even, pick a vertex v. Put the vertices whose shortest path from v has even length in A, and the rest in B. An edge inside A or inside B would close an odd cycle.</li>
+      </ul>
+      <h4 class="sub-h">The method: test whether a graph is bipartite</h4>
+      <div class="key-box">
+        <h4>Two-colouring test</h4>
+        <ol class="steps">
+          <li><strong>Pick</strong> an uncoloured vertex and give it colour A.</li>
+          <li><strong>Colour the neighbours</strong> of every coloured vertex with the other colour.</li>
+          <li><strong>Check each edge.</strong> If an edge joins two vertices of the same colour, stop: the graph is not bipartite (it has an odd cycle).</li>
+          <li><strong>Repeat</strong> from step 1 for any uncoloured vertex in another component.</li>
+          <li><strong>If no edge clashes,</strong> the colours give the two sets A and B: the graph is bipartite.</li>
+        </ol>
+      </div>
+      <div class="viz" data-viz="ch2bip" data-goto="c2bip"></div>
+      <ul class="points">
+        <li>The 6-cycle passes the test. A 5-cycle fails it, because the colours clash on the last edge.</li>
+      </ul>
+    </article>
+
+    <article class="concept" id="c2euler">
+      <h3>Eulerian graphs</h3>
+      <details class="background"><summary>Background: the Konigsberg bridges</summary><div><p>In 1735 Euler asked whether you can cross each of the seven bridges of Konigsberg exactly once and return to the start. The answer depends on the degrees of the land areas, which is the idea behind this section.</p></div></details>
+      <div class="book-def"><p><strong>Wilson's definitions (Section 2.2):</strong> A connected graph G is <em>Eulerian</em> if there exists a closed trail that includes every edge of G; such a trail is an <em>Eulerian trail</em>. A non-Eulerian graph G is <em>semi-Eulerian</em> if there exists a (non-closed) trail that includes every edge of G.</p></div>
+      <ul class="points">
+        <li>An Eulerian trail uses every edge once, and it starts and ends at the same vertex.</li>
+        <li>A semi-Eulerian trail uses every edge once, but starts and ends at different vertices.</li>
+      </ul>
+      <div class="book-def"><p><strong>Wilson's theorem 2.9 (Euler, 1735):</strong> A connected graph G is Eulerian if and only if the degree of each vertex of G is even.</p></div>
+      <ul class="points">
+        <li><strong>Why the even degrees are needed.</strong> Each time an Eulerian trail passes through a vertex, it uses two edges there (one in, one out). So the degree is a sum of 2s, and it is even.</li>
+        <li><strong>Why they are enough.</strong> The proof is by induction. Each vertex has degree at least 2, so the graph has a cycle (Lemma 2.8). Remove that cycle and join the trails of the pieces.</li>
+        <li><strong>Corollary 2.10.</strong> A connected graph is Eulerian if and only if its edges split into edge-disjoint cycles.</li>
+        <li><strong>Corollary 2.11.</strong> A connected graph is semi-Eulerian if and only if it has exactly two vertices of odd degree.</li>
+        <li>A graph cannot have exactly one vertex of odd degree, by the handshaking lemma (<a class="goto" href="Chapter1_Exercises.html#th-deg">degree sequence note</a>).</li>
+      </ul>
+      <h4 class="sub-h">The method: find an Eulerian trail</h4>
+      <div class="key-box">
+        <h4>Eulerian trail test and construction</h4>
+        <ol class="steps">
+          <li><strong>Check the degrees.</strong> If any vertex has odd degree, the graph is not Eulerian (Theorem 2.9). If exactly two vertices have odd degree, the graph is semi-Eulerian (Corollary 2.11).</li>
+          <li><strong>Start</strong> at any vertex (or at an odd vertex, for a semi-Eulerian graph).</li>
+          <li><strong>Follow an unused edge</strong> to a neighbour. Mark the edge as used.</li>
+          <li><strong>Repeat</strong> step 3 from the new vertex until every edge is used.</li>
+          <li><strong>Stop</strong> when no unused edge is left. The trail you traced is an Eulerian trail (or a semi-Eulerian trail, if you finish at the other odd vertex).</li>
+        </ol>
+      </div>
+      <div class="viz" data-viz="ch2euler" data-goto="c2euler"></div>
+    </article>
+
+    <article class="concept" id="c2ham">
+      <h3>Hamiltonian graphs</h3>
+      <details class="background"><summary>Background: visit every vertex once</summary><div><p>An Eulerian trail uses every edge once. A Hamiltonian cycle visits every vertex once. The two problems look alike, but no simple test is known for Hamiltonian cycles.</p></div></details>
+      <div class="book-def"><p><strong>Wilson's definitions (Section 2.3):</strong> A closed trail passing exactly once through each vertex of G is a <em>Hamiltonian cycle</em>. A graph with a Hamiltonian cycle is a <em>Hamiltonian graph</em>. A non-Hamiltonian graph is <em>semi-Hamiltonian</em> if there is a path through every vertex.</p></div>
+      <ul class="points">
+        <li>No characterization of Hamiltonian graphs is known. Most results say: if G has enough edges, then G is Hamiltonian.</li>
+      </ul>
+      <div class="book-def"><p><strong>Wilson's theorem 2.16 (Ore, 1960):</strong> If G is a simple graph with n (at least 3) vertices, and \(\deg(v)\) + \(\deg(w)\) is at least n for each pair of non-adjacent vertices v and w, then G is Hamiltonian.</p></div>
+<div class="math">$$\deg(v)+\deg(w) \ge n \quad\text{for each non-adjacent pair } v,w$$</div>      <div class="book-def"><p><strong>Wilson's corollary 2.17 (Dirac, 1952):</strong> If G is a simple graph with n (at least 3) vertices, and \(\deg(v)\) is at least n/2 for each vertex v, then G is Hamiltonian.</p></div>
+<div class="math">$$\deg(v) \ge \frac{n}{2} \quad\text{for every vertex } v$$</div>      <ul class="points">
+        <li>Dirac's corollary follows from Ore's theorem, because \(\deg(v)\) + \(\deg(w)\) is then at least n for every pair.</li>
+        <li>The proof of Ore's theorem takes a non-Hamiltonian graph with the largest number of edges and derives a Hamiltonian cycle from it, which is a contradiction.</li>
+      </ul>
+      <div class="viz" data-viz="ch2ham" data-goto="c2ham"></div>
+    </article>
+  </section>
+
+  <section class="part" id="solved" aria-labelledby="solved-h">
+    <h2 id="solved-h">Solved exercises</h2>
+    <p class="lede">Exercises are solved in order. A method is written out where it first appears, and refers back when it repeats.</p>
+
+    <article class="item" id="x23">
+      <div class="item-head"><h3>Exercise 2.3: girths of named graphs</h3><span class="ref">Wilson 2.3s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The girth of a graph is the length of its shortest cycle.</p><p><strong>Question.</strong> Write down the girths of K(9), K(5,7), C(8), W(8), Q(5), the Petersen graph and the dodecahedron graph.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>K(9):</strong> any three vertices form a triangle, and there are no shorter cycles. Girth 3.</li>
+          <li><strong>K(5,7):</strong> bipartite, so it has no triangle (an odd cycle). Two vertices on each side give a 4-cycle. Girth 4.</li>
+          <li><strong>C(8):</strong> the only cycle is the whole 8-cycle. Girth 8.</li>
+          <li><strong>W(8):</strong> the hub, with two adjacent rim vertices, forms a triangle. Girth 3.</li>
+          <li><strong>Q(5):</strong> it is bipartite, so no odd cycles. Two coordinates flipped in turn give a 4-cycle. Girth 4.</li>
+          <li><strong>The Petersen graph:</strong> it has no triangle and no 4-cycle (see <a class="goto" href="Chapter1_Exercises.html#w16">Exercise 1.16</a>), but it has the 5-cycle O1 to O5. Girth 5.</li>
+          <li><strong>The dodecahedron:</strong> its faces are pentagons, so it has a 5-cycle. It has no triangle or 4-cycle. Girth 5.</li>
+        </ul>
+        <p class="muted">Book answer: 3, 4, 8, 3, 4, 5, 5. Matches.</p>
+      </div></details>
+    </article>
+
+    <article class="item" id="x25">
+      <div class="item-head"><h3>Exercise 2.5: a graph and its complement cannot both be disconnected</h3><span class="ref">Wilson 2.5s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Let G be a simple graph, and let its complement be written with a bar.</p><p><strong>Question.</strong> Prove that G and its complement cannot both be disconnected.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Assume G is disconnected.</strong> Let v and w be two vertices of the complement. We show they are joined by a path in the complement.</li>
+          <li><strong>Case 1: v and w lie in different components of G.</strong> They are not joined in G, so they are joined in the complement. The path is v to w.</li>
+          <li><strong>Case 2: v and w lie in the same component of G.</strong> Pick a vertex z in another component. Then v and z are in different components, so they are joined in the complement. Likewise z and w. So v to z to w is a path in the complement.</li>
+          <li><strong>Conclusion.</strong> Any two vertices of the complement are joined by a path, so the complement is connected.</li>
+        </ul>
+        <div class="viz" data-viz="ch2c5" data-goto="x25"></div>
+        <p class="muted">Book answer: the same argument, with the path v, z, w in the complement. Matches.</p>
+      </div></details>
+    </article>
+
+    <article class="item" id="x26">
+      <div class="item-head"><h3>Exercise 2.6: vertex connectivity k(G) and edge connectivity l(G)</h3><span class="ref">Wilson 2.6s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> k(G) is the smallest number of vertices whose removal disconnects G (or leaves a complete graph). l(G) is the smallest number of edges whose removal disconnects G.</p><p><strong>Question.</strong> Write down k(G) and l(G) for C(6), W(6), K(4,7) and Q(4).</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Method:</strong> Find a smallest cutset of vertices and a smallest cutset of edges. For each graph, the minimum degree gives an upper bound for both (remove the neighbours of a vertex of minimum degree, or the edges at it). Then show the bound is reached.</li>
+          <li><strong>C(6):</strong> every vertex has degree 2. Removing two non-adjacent vertices disconnects it, and removing one vertex or edge does not. So k = l = 2.</li>
+          <li><strong>W(6):</strong> the hub has degree 5 and the rim vertices have degree 3. Removing the 3 neighbours of a rim vertex (its two rim neighbours and the hub) separates it. Two vertices are not enough. So k = l = 3.</li>
+          <li><strong>K(4,7):</strong> the vertices on the side of size 4 have degree 7, and those on the side of size 7 have degree 4. Removing the 4 neighbours of a vertex of degree 4 isolates it. So k = l = 4.</li>
+          <li><strong>Q(4):</strong> every vertex has degree 4. Removing its 4 neighbours isolates it, and Q(4) is 4-connected. So k = l = 4.</li>
+        </ul>
+        <p class="muted">Book answer: (i) 2, (ii) 3, (iii) 4, (iv) 4. Matches.</p>
+      </div></details>
+    </article>
+    <article class="item" id="x21">
+      <div class="item-head"><h3>Exercise 2.1: trails, paths, cycles and cutsets in the Petersen graph</h3><span class="ref">Wilson 2.1s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The Petersen graph is labelled as in Exercise 1.4: outer ring O1 to O5, inner star I1 to I5.</p><p><strong>Question.</strong> (i) a trail of length 5; (ii) a path of length 9; (iii) cycles of lengths 5, 6, 8 and 9; (iv) cutsets with three, four and five edges.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i) Trail of length 5:</strong> O1, O5, O4, O3, I4, I1 (edges O1O5, O5O4, O4O3, O3I4, I4I1 are all different).</li>
+          <li><strong>(ii) Path of length 9:</strong> O1, O5, O4, O3, O2, I2, I3, I4, I1, I5. All ten vertices are different.</li>
+          <li><strong>(iii) Cycles:</strong> length 5: O1, O5, O4, O3, O2. Length 6: I1, I4, O3, O4, O5, O1. Length 8: I1, I4, O3, O4, I5, I2, O2, O1. Length 9: I1, I4, O3, O4, I5, I2, I3, O5, O1.</li>
+          <li><strong>(iv) Cutsets:</strong> the three edges at O2 (O1O2, O2O3, O2I2) form a cutset of size 3. Size 4: O1O2, O2O3, I2I3, I2I5. Size 5: O1O2, O2O3, O5I3, I2I5, I3I4. Each set disconnects the graph, and removing any one of its edges reconnects it.</li>
+        </ul>
+        <div class="viz" data-viz="ch2pet" data-goto="x21"></div>
+      </div></details>
+    </article>
+
+    <article class="item" id="x22">
+      <div class="item-head"><h3>Exercise 2.2: trails, paths, cycles and cutsets in the dodecahedron graph</h3><span class="ref">Wilson 2.2</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The dodecahedron graph has 20 vertices and 30 edges. Its vertices are the eight corners of a cube and the twelve points (0, plus or minus 1/phi, plus or minus phi) and their cyclic shifts, with phi = (1 + root 5)/2.</p><p><strong>Question.</strong> (i) a trail of length 5; (ii) a path of length 10; (iii) cycles of lengths 5, 8 and 9; (iv) cutsets with three, four and five edges.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>Method.</strong> I found these by computer search on the dodecahedron, then checked each one by hand. Vertices are numbered 0 to 19 by their coordinates.</p>
+        <ul class="points">
+          <li><strong>(i) Trail of length 5:</strong> 0, 8, 14, 6, 13, 4. The five edges are different.</li>
+          <li><strong>(ii) Path of length 10:</strong> 0, 8, 14, 6, 13, 4, 15, 9, 1, 16, 10. All 11 vertices are different.</li>
+          <li><strong>(iii) Cycles:</strong> length 5: 0, 8, 14, 2, 10 (a face). Length 8: 0, 8, 14, 6, 13, 4, 15, 9. Length 9: 0, 8, 14, 6, 13, 19, 5, 15, 9.</li>
+          <li><strong>(iv) Cutsets:</strong> size 3: the three edges at vertex 0 (0-8, 0-9, 0-10), for example. Size 4: 0-8, 0-9, 2-10, 10-16. Size 5: 0-8, 0-9, 1-16, 2-10, 3-16. A cutset has no proper subset that also disconnects the graph.</li>
+        </ul>
+        <p class="muted">A figure of the dodecahedron is not drawn yet.</p>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x24">
+      <div class="item-head"><h3>Exercise 2.4: prove Corollary 2.3</h3><span class="ref">Wilson 2.4</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Corollary 2.3: any simple graph with n vertices and more than (\(n-1\))(\(n-2\))/2 edges is connected.</p><p><strong>Question.</strong> Prove it, using Theorem 2.2.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Assume the graph is disconnected.</strong> Then it has k components, with k at least 2. Theorem 2.2 gives an upper bound for the number m of edges (see the <a class="goto" href="#c2conn">connectivity note</a>):</li>
+        </ul>
+        <div class="math">$$m \le \frac{(n-k)(n-k+1)}{2}$$</div>
+        <ul class="points">
+          <li><strong>The bound is largest when k is smallest.</strong> The expression (\(n-k\))(\(n-k\)+1) decreases as k increases, so for k at least 2 it is at most (\(n-2\))(\(n-1\)). So m is at most (\(n-1\))(\(n-2\))/2.</li>
+          <li><strong>Contradiction.</strong> The graph has more than (\(n-1\))(\(n-2\))/2 edges, so it cannot be disconnected. It is connected.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x27">
+      <div class="item-head"><h3>Exercise 2.7: l(G) and k(G) when the minimum degree is k</h3><span class="ref">Wilson 2.7</span></div>
+      <div class="statement"><p><strong>Problem.</strong> G is connected with minimum degree k. l(G) is the edge-connectivity and k(G) the vertex connectivity (Concepts in Section 2.1 of the book).</p><p><strong>Question.</strong> (i) Show that l(G) is at most k. (ii) Draw a graph G with minimum degree k for which k(G) < l(G) < k.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>(i) Method.</strong> Remove the edges at a vertex of minimum degree.</p>
+        <ul class="points">
+          <li>Let v have degree k, the minimum. Deleting the k edges at v isolates v, and so disconnects G (unless G is a single vertex).</li>
+          <li>So k edges are enough to disconnect G. Hence l(G) is at most k.</li>
+        </ul>
+        <p><strong>(ii) An example.</strong> Take two copies of K(5), with vertices a1 to a5 and b1 to b5. Add three edges between them: a1b1, a1b2 and a2b3.</p>
+        <ul class="points">
+          <li><strong>Minimum degree is 4.</strong> Each vertex of a K(5) has degree 4, and the endpoints of the three new edges have degree 5 or 6. So the minimum degree k is 4.</li>
+          <li><strong>l(G) = 3.</strong> The three new edges form a cutset, so l is at most 3. Any cut through a K(5) needs at least 4 edges, so l is exactly 3.</li>
+          <li><strong>k(G) = 2.</strong> Deleting a1 and a2 removes every new edge, so the two copies are separated. Deleting one vertex does not disconnect G, so k is exactly 2.</li>
+          <li><strong>So k(G) = 2 &lt; l(G) = 3 &lt; 4 = k.</strong></li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x28">
+      <div class="item-head"><h3>Exercise 2.8: 2-edge-connected and 2-connected graphs</h3><span class="ref">Wilson 2.8</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A graph is 2-edge-connected if its edge-connectivity is at least 2. It is 2-connected if its vertex connectivity is at least 2.</p><p><strong>Question.</strong> (i) A graph is 2-edge-connected if and only if any two distinct vertices are joined by at least two paths with no edges in common. (ii) For a graph with at least three vertices, the same statement holds with "no vertices in common" for 2-connected.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>The "if" direction of (i).</strong> Suppose any two vertices are joined by two edge-disjoint paths. Remove any one edge e with ends v and w. The two paths between v and w: at most one of them uses e, so the other one survives. So G minus e is still connected. Hence l(G) is at least 2.</li>
+          <li><strong>The "only if" direction of (i), and (ii).</strong> This is Menger's theorem with k = 2 (Theorem 2.4 for edges, and Theorem 2.5 for vertices). Wilson proves it in Chapter 6, so I have not proved it here.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x29">
+      <div class="item-head"><h3>Exercise 2.9: distances in a connected graph</h3><span class="ref">Wilson 2.9</span></div>
+      <div class="statement"><p><strong>Problem.</strong> In a connected graph, d(v, w) is the length of the shortest path from v to w.</p><p><strong>Question.</strong> (i) If d(v, w) is at least 2, show there is a vertex z with d(v, z) + d(z, w) = d(v, w). (ii) In the Petersen graph, show that d(v, w) is 1 or 2 for any distinct v and w.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>(i) Method.</strong> Take a shortest path and use its second vertex.</p>
+        <ol class="steps">
+          <li>Let P be a shortest path v = v0, v1, ..., vd = w, with d = d(v, w) at least 2.</li>
+          <li>Let z = v1. Then d(v, z) = 1, because z is adjacent to v.</li>
+          <li>The rest of P is a path from z to w of length d - 1, so d(z, w) is at most d - 1.</li>
+          <li>Also d(v, w) is at most 1 + d(z, w), so d(z, w) is at least d - 1.</li>
+          <li>So d(z, w) = d - 1, and d(v, z) + d(z, w) = 1 + (d - 1) = d = d(v, w).</li>
+        </ol>
+        <p><strong>(ii) Method.</strong> Two vertices that are not adjacent have a common neighbour. Then the distance is 2.</p>
+        <ul class="points">
+          <li>If v and w are adjacent, d(v, w) = 1.</li>
+          <li>If not, they have exactly one common neighbour in the Petersen graph (checked in <a class="goto" href="Chapter1_Exercises.html#w16">Exercise 1.16</a> for pairs such as O1 and O3). So d(v, w) = 2.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x210">
+      <div class="item-head"><h3>Exercise 2.10: K(n) and K(r,s) are orientable</h3><span class="ref">Wilson 2.10</span></div>
+      <div class="statement"><p><strong>Problem.</strong> An orientation of a graph turns each edge into an arc. A graph is orientable if some orientation is strongly connected.</p><p><strong>Question.</strong> Show that K(n) (n at least 3) and K(r,s) (r, s at least 2) are orientable.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Use Theorem 2.6.</strong> A connected graph is orientable if and only if each of its edges lies in a cycle (Wilson, Theorem 2.6).</li>
+          <li><strong>K(n), n at least 3.</strong> Every edge vw lies in the triangle v, w, x for any third vertex x. So every edge is in a cycle, and K(n) is orientable.</li>
+          <li><strong>K(r,s), r and s at least 2.</strong> Take an edge vw with v on one side and w on the other. Pick another vertex v2 on v's side and w2 on w's side. Then v, w, v2, w2 is a 4-cycle through vw. So every edge is in a cycle, and K(r,s) is orientable.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x211">
+      <div class="item-head"><h3>Exercise 2.11: orientations of the Petersen graph and the dodecahedron</h3><span class="ref">Wilson 2.11</span></div>
+      <div class="statement"><p><strong>Problem.</strong> An orientation is a choice of direction for each edge.</p><p><strong>Question.</strong> Find orientations for the Petersen graph and the dodecahedron graph.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Use Theorem 2.6.</strong> Each graph is connected, so it is orientable if every edge lies in a cycle.</li>
+          <li><strong>Petersen graph.</strong> The outer ring edges lie in the 5-cycle O1 to O5. Each spoke, for example O1I1, lies in the 6-cycle I1, I4, O3, O4, O5, O1 (Exercise 2.1). The inner star edges lie in cycles too. So an orientation exists.</li>
+          <li><strong>Dodecahedron.</strong> Every edge lies on a pentagonal face, which is a 5-cycle. So an orientation exists.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x212">
+      <div class="item-head"><h3>Exercise 2.12: transitive tournaments</h3><span class="ref">Wilson 2.12</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A tournament is a digraph in which any two vertices are joined by exactly one arc. It is transitive if uv and vw being arcs implies uw is an arc.</p><p><strong>Question.</strong> (i) Give an example of a transitive tournament. (ii) Show that its teams can be ranked so that each team beats all the teams after it. (iii) Deduce that a transitive tournament with at least two vertices is not strongly connected.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i) Example.</strong> Three teams A, B, C with arcs A to B, B to C and A to C. Check: A to B and B to C give A to C, which is an arc. So it is transitive.</li>
+          <li><strong>Step 1: a transitive tournament has no directed cycle.</strong> Suppose u1 to u2 to ... to uk to u1 is a directed cycle with k at least 3. Transitivity gives u1 to u3, then u1 to u4, and so on, until u1 to uk. But uk to u1 is also an arc, and there is exactly one arc between u1 and uk. This is a contradiction.</li>
+          <li><strong>Step 2: every acyclic tournament has a team with no losses.</strong> Take a team with no arc into it. It exists, because otherwise you could walk backwards forever and find a cycle.</li>
+          <li><strong>Step 3: rank by repeating.</strong> Put that team first. It beats all the others, because every other pair has exactly one arc and it has no incoming arc. Remove it and repeat with the rest. The result is a ranking where each team beats all teams after it. This is (ii).</li>
+          <li><strong>(iii).</strong> In a strongly connected digraph, every vertex has an arc into it. The top team in the ranking has no arc into it, so the tournament is not strongly connected.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x213">
+      <div class="item-head"><h3>Exercise 2.13: irreducible tournaments</h3><span class="ref">Wilson 2.13</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A tournament T is irreducible if its vertices cannot be split into two sets V1 and V2 so that every arc between them goes from V1 to V2.</p><p><strong>Question.</strong> (i) Give an example of an irreducible tournament. (ii) Prove that a tournament is irreducible if and only if it is strongly connected.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i) Example.</strong> The 3-cycle A to B, B to C, C to A. Split {A} and {B, C}: the arc C to A goes back, so the split is not one-way. Every split is like this, so the tournament is irreducible.</li>
+          <li><strong>(ii), "strongly connected implies irreducible".</strong> Suppose T is strongly connected and V1, V2 is any split. There is some arc from V2 to V1, because strong connectivity lets you get from V2 back to V1. So the split is not one-way, and T is irreducible.</li>
+          <li><strong>(ii), "irreducible implies strongly connected".</strong> Split T into its strong components. Two components have arcs in one direction only, because arcs both ways would join them into one component. The components can be ordered so that all arcs go forward. Take V1 to be the first component and V2 the rest. All arcs between them go from V1 to V2, so T is reducible. Contrapositive: an irreducible tournament is strongly connected.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x214">
+      <div class="item-head"><h3>Exercise 2.14: an infinite graph where König's lemma fails</h3><span class="ref">Wilson 2.14s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> König's lemma: a connected infinite locally finite graph contains an infinite path starting at any given vertex.</p><p><strong>Question.</strong> Give an example showing the conclusion fails if the graph is not locally finite.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>The example.</strong> The infinite star: one centre vertex joined to infinitely many leaves. It is connected.</li>
+          <li><strong>Not locally finite.</strong> The centre has infinite degree, so the hypothesis of König's lemma fails.</li>
+          <li><strong>No infinite path from the centre.</strong> Any path from the centre goes to one leaf and stops there, because a leaf has only one edge. So no infinite path starts at the centre, and the conclusion fails.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x215">
+      <div class="item-head"><h3>Exercise 2.15: Eulerian or semi-Eulerian graphs</h3><span class="ref">Wilson 2.15s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Theorem 2.9 says a connected graph is Eulerian if all degrees are even. Corollary 2.11 says it is semi-Eulerian if exactly two degrees are odd.</p><p><strong>Question.</strong> Which of K(5), K(2,3), the cube, the octahedron and the Petersen graph are Eulerian or semi-Eulerian?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i) K(5):</strong> every vertex has degree 4, which is even. Eulerian.</li>
+          <li><strong>(ii) K(2,3):</strong> two vertices have degree 3 and three have degree 2. Exactly two odd degrees. Semi-Eulerian.</li>
+          <li><strong>(iii) The cube:</strong> all eight vertices have degree 3. Eight odd degrees. Neither.</li>
+          <li><strong>(iv) The octahedron:</strong> every vertex has degree 4. Eulerian.</li>
+          <li><strong>(v) The Petersen graph:</strong> all ten vertices have degree 3. Neither.</li>
+        </ul>
+        <p class="muted">Book answer: Eulerian, semi-Eulerian, neither, Eulerian, neither. Matches.</p>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x216">
+      <div class="item-head"><h3>Exercise 2.16: Eulerian and semi-Eulerian graphs in the table of Figure 1.9</h3><span class="ref">Wilson 2.16s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The table of Figure 1.9 lists the connected simple graphs. It is in the <a class="goto" href="Chapter1_Exercises.html#th-deg">degree sequence note</a>.</p><p><strong>Question.</strong> Locate all the Eulerian and semi-Eulerian graphs in the table.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Method.</strong> Read the degree sequence of each graph (from the <a class="goto" href="Chapter1_Exercises.html#th-deg">degree sequence note</a>). Count the odd degrees: zero means Eulerian, two means semi-Eulerian.</li>
+          <li><strong>Eulerian (book answer):</strong> 1, 4, 8, 18, 21, 25, 31.</li>
+          <li><strong>Semi-Eulerian (book answer):</strong> 2, 3, 6, 7, 9, 13, 14, 16, 17, 19, 22, 23, 26, 28, 30.</li>
+        </ul>
+        <p class="muted">These are the book's answers. I have not re-checked each graph of the table in this note.</p>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x217">
+      <div class="item-head"><h3>Exercise 2.17: Eulerian complete, complete bipartite, Platonic, wheel and cube graphs</h3><span class="ref">Wilson 2.17</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Use Theorem 2.9: the graph is Eulerian when every degree is even.</p><p><strong>Question.</strong> (i) For which n is K(n) Eulerian? (ii) Which K(r,s) are Eulerian? (iii) Which Platonic graphs are Eulerian? (iv) For which n is W(n) Eulerian? (v) For which k is Q(k) Eulerian?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i) K(n).</strong> Every vertex has degree n - 1. This is even when n is odd. So K(n) is Eulerian for odd n, and not otherwise (for n at least 3).</li>
+          <li><strong>(ii) K(r,s).</strong> Vertices on one side have degree s, and those on the other side have degree r. All degrees are even exactly when r and s are both even.</li>
+          <li><strong>(iii) Platonic graphs.</strong> The tetrahedron (degree 3), the cube (degree 3), the icosahedron (degree 5) and the dodecahedron (degree 3) have odd degrees. The octahedron has degree 4, so it is Eulerian. Only the octahedron is Eulerian.</li>
+          <li><strong>(iv) W(n).</strong> The rim vertices always have degree 3, which is odd. So W(n) is never Eulerian.</li>
+          <li><strong>(v) Q(k).</strong> Every vertex has degree k. So Q(k) is Eulerian exactly when k is even.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x218">
+      <div class="item-head"><h3>Exercise 2.18: prove Corollaries 2.10 and 2.11</h3><span class="ref">Wilson 2.18</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Corollary 2.10: a connected graph is Eulerian if and only if its edges split into edge-disjoint cycles. Corollary 2.11: a connected graph is semi-Eulerian if and only if it has exactly two vertices of odd degree.</p><p><strong>Question.</strong> Prove both.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>Corollary 2.10.</strong></p>
+        <ul class="points">
+          <li><strong>If the graph is Eulerian:</strong> follow the Eulerian trail. Whenever it returns to a vertex it has already visited, the part between the two visits is a closed trail. Cutting the trail at repeated vertices gives edge-disjoint cycles that cover all edges.</li>
+          <li><strong>If the edges split into cycles:</strong> each cycle adds 2 to the degree of each of its vertices, so every degree is even. The graph is connected, so it is Eulerian by Theorem 2.9.</li>
+        </ul>
+        <p><strong>Corollary 2.11.</strong></p>
+        <ul class="points">
+          <li><strong>If there is a semi-Eulerian trail</strong> from u to w (u not equal to w): every vertex other than u and w is passed through, so has even degree. The degrees of u and w are odd. So there are exactly two odd vertices.</li>
+          <li><strong>If there are exactly two odd vertices u and w:</strong> add an edge uw. Now every degree is even, so the graph is Eulerian by Theorem 2.9. Remove the new edge from the Eulerian trail. The result is a trail from u to w that uses every original edge: the graph is semi-Eulerian.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x219">
+      <div class="item-head"><h3>Exercise 2.19: trails covering a graph with odd vertices, and the Figure 2.20 pen-strokes</h3><span class="ref">Wilson 2.19s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> G is connected with k (greater than 0) vertices of odd degree.</p><p><strong>Question.</strong> (i) Show that the least number of edge-disjoint trails that together contain every edge of G is k/2. (ii) How many pen-strokes are needed for the diagram in Figure 2.20 without repeating a line?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>(i) Method.</strong> Join the odd vertices in pairs and use Theorem 2.9.</p>
+        <ol class="steps">
+          <li>Add k/2 new edges, joining the k odd vertices in pairs. Every vertex now has even degree.</li>
+          <li>The new graph is connected and every degree is even, so it has an Eulerian trail (Theorem 2.9).</li>
+          <li>Delete the k/2 added edges from the trail. This leaves at most k/2 trails that cover the edges of G, with no edge in common.</li>
+          <li>Each trail must start or end at an odd vertex of G, and each odd vertex is an end of some trail. So at least k/2 trails are needed. Hence the minimum is k/2.</li>
+        </ol>
+        <p><strong>(ii)</strong> Book answer: four pen-strokes. Figure 2.20 is not in the note yet, so I have not checked the count myself.</p>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x221">
+      <div class="item-head"><h3>Exercise 2.21: randomly traceable Eulerian graphs</h3><span class="ref">Wilson 2.21</span></div>
+      <div class="statement"><p><strong>Problem.</strong> An Eulerian graph is randomly traceable from v if every walk from v that never reuses an edge eventually gives an Eulerian trail.</p><p><strong>Question.</strong> (i) Show that the graph in Figure 2.22 is randomly traceable. (ii) Give an Eulerian graph that is not randomly traceable. (iii) Why might such a graph suit an exhibition layout?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(ii) Example.</strong> The bowtie: two triangles sharing the vertex c. It is Eulerian (all degrees even). Start at a and go a to b to c to a. Now a has used both its edges, so the walk stops. The other triangle is never traced, so the walk is not an Eulerian trail. The bowtie is not randomly traceable from a.</li>
+          <li><strong>(iii)</strong> A randomly traceable graph lets a visitor walk through the exhibition without following a fixed route, and still see every corridor exactly once.</li>
+          <li><strong>(i)</strong> Figure 2.22 is not in the note yet. This part is left open until the figure is added.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x222">
+      <div class="item-head"><h3>Exercise 2.22: an Eulerian trail in the tournament of Figure 2.23</h3><span class="ref">Wilson 2.22s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Figure 2.23 is a tournament. A tournament has one arc between each pair of vertices.</p><p><strong>Question.</strong> Find an Eulerian trail in it.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Method.</strong> In a digraph, follow arcs in their direction. A strongly connected digraph is Eulerian when every vertex has in-degree equal to out-degree (Theorem 2.13).</li>
+          <li><strong>Book answer:</strong> the trail a, e, d, a, b, d, c, b, e, c, a.</li>
+        </ul>
+        <p class="muted">Figure 2.23 is not in the note yet. I have not checked the arcs of the trail myself.</p>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x224">
+      <div class="item-head"><h3>Exercise 2.24: a circular arrangement of nine 1s, nine 2s and nine 3s</h3><span class="ref">Wilson 2.24</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Let D have the vertices 11, 12, 13, 21, 22, 23, 31, 32, 33. An arc joins ij to kl exactly when j = k.</p><p><strong>Question.</strong> Find an Eulerian trail in D, and use it to get a circular arrangement of 27 symbols in which each triple (111, 233, ...) occurs exactly once.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Step 1: check the degrees.</strong> Each vertex ij has out-arcs ij to jk for k = 1, 2, 3. So out-degree 3. Each vertex kl has in-arcs ij to kl for i = 1, 2, 3. So in-degree 3. The digraph is strongly connected, so Theorem 2.13 gives an Eulerian trail.</li>
+          <li><strong>Step 2: find the trail</strong> by following arcs, never reusing an arc (Hierholzer's method). It uses all 27 arcs.</li>
+          <li><strong>Step 3: read the symbols.</strong> Each vertex ij gives the first symbol i. Going round the trail gives a circular list of 27 symbols.</li>
+          <li><strong>Result:</strong> 111211312212313213322232333.</li>
+          <li><strong>Check.</strong> Each arc of the trail is a triple ijk, read as three consecutive symbols. The 27 arcs give 27 different triples, so every triple from 111 to 333 occurs exactly once.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x223">
+      <div class="item-head"><h3>Exercise 2.23: Theorem 2.13 and the digraph analogues of Corollaries 2.10 and 2.11</h3><span class="ref">Wilson 2.23</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Theorem 2.13: a strongly connected digraph is Eulerian if and only if, for each vertex, the in-degree equals the out-degree.</p><p><strong>Question.</strong> Prove Theorem 2.13, and the digraph analogues of Corollaries 2.10 and 2.11.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Theorem 2.13, "only if".</strong> In an Eulerian trail, each visit to a vertex uses one arc in and one arc out. So the in-degree and out-degree of each vertex are equal.</li>
+          <li><strong>Theorem 2.13, "if".</strong> Follow arcs from any vertex until you get stuck. Because in-degree equals out-degree, you can only get stuck at the start. Cut out this closed trail, and insert further closed trails into it, as in the proof of Theorem 2.9. Strong connectivity makes this possible at every step.</li>
+          <li><strong>Digraph analogue of Corollary 2.10.</strong> A strongly connected digraph is Eulerian if and only if its arcs split into arc-disjoint directed cycles. The proof is the same as in Exercise 2.18.</li>
+          <li><strong>Digraph analogue of Corollary 2.11.</strong> A weakly connected digraph has an open Eulerian trail if and only if one vertex has out-degree one more than in-degree, one vertex has in-degree one more than out-degree, and all others balance. Add an arc from the second vertex to the first and use Theorem 2.13.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x229">
+      <div class="item-head"><h3>Exercise 2.29: Hamiltonian complete, complete bipartite, Platonic, wheel and cube graphs</h3><span class="ref">Wilson 2.29</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A Hamiltonian cycle visits every vertex exactly once and returns to the start.</p><p><strong>Question.</strong> (i) For which n is K(n) Hamiltonian? (ii) Which K(r,s) are Hamiltonian? (iii) Which Platonic graphs are Hamiltonian? (iv) For which n is W(n) Hamiltonian? (v) For which k is Q(k) Hamiltonian?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i) K(n).</strong> Hamiltonian for every n at least 3: visit the vertices in any order.</li>
+          <li><strong>(ii) K(r,s).</strong> A Hamiltonian cycle alternates between the two sides, so the sides must be equal: r = s. Conversely, if r = s at least 2, alternate between the sides. So K(r,s) is Hamiltonian exactly when r = s and r is at least 2.</li>
+          <li><strong>(iii) Platonic graphs.</strong> All five are Hamiltonian. The tetrahedron is K(4), the octahedron, the cube, the icosahedron and the dodecahedron each have a Hamiltonian cycle (the dodecahedron cycle is in Figure 2.27 of the book).</li>
+          <li><strong>(iv) W(n).</strong> W(n) is the rim cycle C(\(n-1\)) with a hub. Go around the rim, leaving out one rim edge, and go through the hub to close the cycle. So W(n) is Hamiltonian for every n at least 4.</li>
+          <li><strong>(v) Q(k).</strong> Q(k) is Hamiltonian for every k at least 2: the Gray code lists all k-bit strings so that consecutive ones differ in one bit, and the last one differs from the first in one bit.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x231">
+      <div class="item-head"><h3>Exercise 2.31: bipartite graphs with an odd number of vertices are non-Hamiltonian</h3><span class="ref">Wilson 2.31</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Consider a bipartite graph G with sides A and B.</p><p><strong>Question.</strong> (i) Prove that, if G has an odd number of vertices, it is non-Hamiltonian. (ii) Deduce that the graph of Figure 2.34 is non-Hamiltonian.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i) Proof.</strong> A Hamiltonian cycle alternates between A and B, because each edge joins A to B. Going round the cycle, the vertices alternate A, B, A, B, and so on. So the cycle has the same number of vertices in A as in B. Then the total number of vertices is even, which contradicts the assumption. So G is non-Hamiltonian.</li>
+          <li><strong>(ii)</strong> Figure 2.34 is not in the note yet. Once the figure is checked to be bipartite with an odd number of vertices, (i) applies.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x232">
+      <div class="item-head"><h3>Exercise 2.32: a knight tour</h3><span class="ref">Wilson 2.32</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A knight moves in an L shape. Colour the squares of a chessboard in the usual way.</p><p><strong>Question.</strong> Use Exercise 2.31(i) to show that a knight cannot tour a 5 by 5 or 7 by 7 board and return to its start. Can it visit every square of a 6 by 6 board?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Bipartite.</strong> Each knight move changes the colour of the square, so the knight graph is bipartite with the two colours as its sides.</li>
+          <li><strong>5 by 5 and 7 by 7.</strong> These boards have 25 and 49 squares, an odd number. A closed tour would be a Hamiltonian cycle, which is impossible by Exercise 2.31(i).</li>
+          <li><strong>6 by 6.</strong> 36 squares is even, so Exercise 2.31 does not rule it out. A knight can visit all 36 squares of a 6 by 6 board exactly once (an open tour), but it cannot then return to its start. The argument for the closed case is not decided by this result.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x233">
+      <div class="item-head"><h3>Exercise 2.33: Dirac's condition cannot be weakened to (n - 1)/2</h3><span class="ref">Wilson 2.33s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Dirac: if \(\deg(v)\) is at least n/2 for each vertex, the graph is Hamiltonian.</p><p><strong>Question.</strong> Give an example to show that n/2 cannot be replaced by (n - 1)/2.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>n odd.</strong> Take K(r,s) with r = (\(n-1\))/2 and s = (n+1)/2. Every vertex has degree at least (\(n-1\))/2. It is not Hamiltonian, because the two sides are unequal (Exercise 2.29(ii)).</li>
+          <li><strong>n even.</strong> Take K(n/2 - 1, n/2 + 1). Its degrees are at least n/2 - 1, which is (\(n-2\))/2, and it has unequal sides, so it is not Hamiltonian.</li>
+          <li><strong>Book answer</strong> is the same family: K((\(n-1\))/2, (n+1)/2) for odd n and K(n/2 - 1, n/2 + 1) for even n. Matches.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x234">
+      <div class="item-head"><h3>Exercise 2.34: edges just above the (\(n-1\))(\(n-2\))/2 bound</h3><span class="ref">Wilson 2.34</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Consider graphs with n vertices.</p><p><strong>Question.</strong> (i) Let G have (\(n-1\))(\(n-2\))/2 + 2 edges. Use Ore's theorem to prove that G is Hamiltonian. (ii) Find a non-Hamiltonian graph with (\(n-1\))(\(n-2\))/2 + 1 edges.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>(i) Method.</strong> Count the complement, and use Ore's theorem (Theorem 2.16).</p>
+        <ol class="steps">
+          <li>The complete graph has n(\(n-1\))/2 edges. So the complement of G has n(\(n-1\))/2 - (\(n-1\))(\(n-2\))/2 - 2 = n - 3 edges.</li>
+          <li>Let v and w be non-adjacent in G. Then vw is an edge of the complement. The complement edges at v or w number at most (n - 3) + 1 = n - 2, because vw is counted once and there are only n - 3 complement edges in all.</li>
+          <li>Each vertex has degree n - 1 minus its complement degree. So \(\deg(v)\) + \(\deg(w)\) = 2(n - 1) - (complement edges at v or w) is at least 2(n - 1) - (n - 2) = n.</li>
+          <li>By Ore's theorem (Theorem 2.16), G is Hamiltonian.</li>
+        </ol>
+        <p><strong>(ii) Example.</strong> Take K(\(n-1\)) and add one new vertex joined to one vertex of K(\(n-1\)). The number of edges is (\(n-1\))(\(n-2\))/2 + 1. The new vertex has degree 1, so there is no Hamiltonian cycle.</p>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x235">
+      <div class="item-head"><h3>Exercise 2.35: a Hamiltonian cycle in the tournament of Figure 2.23</h3><span class="ref">Wilson 2.35s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Figure 2.23 is a tournament.</p><p><strong>Question.</strong> Find a Hamiltonian cycle in it.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Book answer:</strong> a, e, c, b, d, a.</li>
+        </ul>
+        <p class="muted">Figure 2.23 is not in the note yet. I have not checked the arcs of this cycle myself.</p>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x2_20">
+      <div class="item-head"><h3>Exercise 2.20: Fleury's algorithm on the graph of Figure 2.21</h3><span class="ref">Wilson 2.20s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Fleury's algorithm builds an Eulerian trail: at each step, cross a bridge only when there is no other choice.</p><p><strong>Question.</strong> Use Fleury's algorithm to find an Eulerian trail for the graph in Figure 2.21.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p>Figure 2.21 is not in the note yet, so this exercise is left open.</p>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x226">
+      <div class="item-head"><h3>Exercises 2.25 and 2.26: Eulerian trails in the infinite lattices</h3><span class="ref">Wilson 2.25</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The infinite square lattice S has four edges at each vertex. The infinite triangular lattice has six edges at each vertex.</p><p><strong>Question.</strong> 2.25: find an Eulerian trail in S and check Theorem 2.14. 2.26: do the same for the triangular lattice.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li>Both lattices are countable, connected and locally finite. Every vertex has even degree (4 for S, 6 for the triangular lattice).</li>
+          <li>Theorem 2.14 and 2.15 give the Eulerian conditions for infinite graphs. The conditions are checked by the even degrees above.</li>
+          <li>Constructing an explicit Eulerian trail in each lattice is left open: it needs the exact conditions of Theorem 2.14, which are not written in this note yet.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x227">
+      <div class="item-head"><h3>Exercise 2.27: Hamiltonian and semi-Hamiltonian graphs from the figures</h3><span class="ref">Wilson 2.27</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Five graphs are given in Figure 2.27 of the book. Classify each as Hamiltonian, semi-Hamiltonian or non-Hamiltonian.</p><p><strong>Question.</strong> Classify each graph.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Book answer:</strong> (i) Hamiltonian, (ii) semi-Hamiltonian, (iii) Hamiltonian, (iv) Hamiltonian, (v) Hamiltonian.</li>
+          <li>The five graphs are not drawn in this note yet, so I have not checked each one.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x228">
+      <div class="item-head"><h3>Exercise 2.28: Hamiltonian and semi-Hamiltonian graphs in the table of Figure 1.9</h3><span class="ref">Wilson 2.28s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The table of Figure 1.9 is in the <a class="goto" href="Chapter1_Exercises.html#th-deg">degree sequence note</a>.</p><p><strong>Question.</strong> Locate all the Hamiltonian and semi-Hamiltonian graphs in the table.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Hamiltonian (book answer):</strong> 1, 4, 8, 9, 10, 18, 22, 26, 27, 28, 29, 30, 31.</li>
+          <li><strong>Semi-Hamiltonian (book answer):</strong> 2, 3, 6, 7, 13, 15, 16, 17, 19, 20, 21, 23, 24, 25.</li>
+          <li>These are the book's answers. I have not re-checked each graph in this note.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+
+    <article class="item" id="x230">
+      <div class="item-head"><h3>Exercise 2.30: the Grotzsch graph</h3><span class="ref">Wilson 2.30</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The Grotzsch graph is shown in Figure 2.33 of the book.</p><p><strong>Question.</strong> Is it Hamiltonian?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p>The Grotzsch graph is not in the note yet, so this exercise is left open until the figure is added and checked.</p>
+        
+      </div></details>
+    </article>
+
+  </section>
+
+  <section class="part" id="pending" aria-labelledby="pending-h">
+    <h2 id="pending-h">Still open</h2>
+    <p class="lede">These exercises are not solved yet.</p>
+    <ul class="points">
+      <li>Still open: the exercises that need figures from the book that are not yet in the note (2.20, 2.21(i), 2.22 check, 2.25, 2.26 construction, 2.27, 2.30, 2.31(ii), 2.35 check).</li>
+      <li>Not in this note, as agreed for the syllabus: the infinite-graph results (Theorem 2.7, Theorem 2.14, Theorem 2.15), and the digraph connectivity parts that depend on them.</li>
+    </ul>
+  </section>
+
+  <section class="doubts" id="doubts" aria-labelledby="doubts-h">
+    <h2 id="doubts-h">My doubts</h2>
+    <p>Questions about this chapter are saved here, each with its answer.</p>
+    <p class="muted">No doubts yet.</p>
+  </section>
+
+  <nav class="section-nav" id="section-nav" aria-label="Section navigation"></nav>
+</main>
+
+<script src="assets/study.js"></script>
+<script src="assets/progress.js"></script>
+<script src="assets/viz-configs.js"></script>
+<script src="assets/viz.js"></script>
+</body>
+</html>

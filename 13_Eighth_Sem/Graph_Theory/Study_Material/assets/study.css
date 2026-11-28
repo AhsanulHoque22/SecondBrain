@@ -301,3 +301,15 @@ a.index-card:hover { background: var(--accent-light); }
 /* book definitions beside the explanation (rule N29) */
 .book-def { border-left: 4px solid var(--accent); background: var(--paper); padding: 10px 14px; margin: 10px 0; }
 .book-def p { margin: 0; }
+
+/* Review later marker: same box style as Done, rust fill, placed beside Done */
+.toggle-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin: 0 0 14px; }
+.toggle-row .done-toggle { margin: 0; }
+.review-toggle input::after { background: var(--rust); }
+article.is-review { box-shadow: inset 4px 0 0 var(--rust); }
+
+/* key result box: highlights a rule or test (same frame as book-def, accent fill) */
+.key-box { border-left: 4px solid var(--accent); background: var(--accent-light); padding: 12px 16px; margin: 14px 0; }
+.key-box h4 { margin: 0 0 8px; font-size: var(--step-body); }
+.key-box p { margin: 0 0 8px; }
+.key-box ul { margin: 0; }
